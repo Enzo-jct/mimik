@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2340e0">
+<meta name="description" content="Tirage Undercover : un perso pour tout le monde, un perso presque pareil pour un seul. Manga, jeux vidéo, films, culture G.">
+<title>Undercover</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Cpath d='M12 60c0-14 9-19 20-19s20 5 20 19z' fill='%23ff5fa2'/%3E%3Ccircle cx='32' cy='27' r='12' fill='%23ff5fa2'/%3E%3Crect x='20' y='23' width='24' height='6' rx='3' fill='%23121212'/%3E%3Cpath d='M21 17c0-10 22-10 22 0z' fill='%23121212'/%3E%3Cellipse cx='32' cy='17' rx='17' ry='3' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:#fff;font:16px/1.5 "Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:540px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+section{flex:1;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+h1,h2,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.005em;line-height:1.02;margin:0}
+h1{font-size:clamp(46px,13vw,64px)}
+h2{font-size:clamp(34px,9vw,44px)}
+p{margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sub{color:#dfe4ff;max-width:34ch}
+.count{font-family:var(--disp);font-size:20px;color:var(--yellow);white-space:nowrap}
+.sheet{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 5px 0 var(--deep)}
+.sheet h3{font-size:17px;margin:0 0 12px;font-weight:700}
+.sheet h3 small{font-weight:400;color:var(--mute);font-size:14px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.seat{position:relative;background:var(--blue);border-radius:14px;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.seat .pion{width:58px;height:58px}
+.seat input{width:100%;font:600 16px/1.2 inherit;text-align:center;border:0;border-radius:9px;padding:8px 4px;background:#fff;color:var(--ink)}
+.seat input::placeholder{color:#8a8fa3;font-weight:400}
+.seat .x{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.seat.add{border:2px dashed #b7bdd6;background:transparent;color:var(--blue);font:700 15px/1.2 inherit;justify-content:center;min-height:128px;cursor:pointer}
+.seat.add span{font-family:var(--disp);font-size:40px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px/1 inherit;padding:12px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.chip small{font-weight:400;opacity:.6;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ ";color:var(--yellow)}
+details{margin-top:12px;border-top:1px solid #e3e1da;padding-top:12px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--disp);font-size:24px}
+details[open] summary::after{content:"−"}
+.addpair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.addpair input,.field{font:16px/1.2 inherit;padding:11px 10px;border:2px solid #d7d5ce;border-radius:10px;background:#fff;color:var(--ink)}
+.addpair input:focus,.seat input:focus,.field:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.mini{font:700 15px/1 inherit;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+.mylist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.mylist li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f1efe8;border-radius:10px;padding:6px 6px 6px 12px}
+.mylist button{border:0;background:none;color:var(--red);font:700 14px inherit;cursor:pointer;min-height:36px;padding:0 8px}
+.rules{margin:10px 0 0;padding-left:20px;color:#2b2e38}
+.rules li{margin:6px 0}
+.bar{position:sticky;bottom:0;margin-top:auto;padding:16px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--blue) 30%)}
+.go{display:block;width:100%;font:400 26px/1 var(--disp);letter-spacing:.02em;padding:18px;border:3px solid var(--ink);border-radius:16px;background:var(--pink);color:var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.go:disabled{background:#c9cde0;color:#5d6170;cursor:not-allowed}
+.go.alt{background:var(--yellow)}
+.link{display:block;width:100%;margin-top:12px;background:none;border:0;color:#fff;font:600 16px/1 inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.err{color:var(--yellow);font-weight:700;min-height:24px;margin-top:8px;text-align:center}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:12px 0 18px}
+.who .pion{width:96px;height:96px}
+.who .name{font-family:var(--disp);font-size:clamp(44px,13vw,64px);line-height:1;overflow-wrap:anywhere}
+.card{position:relative;width:100%;aspect-ratio:5/3.6;max-height:380px;margin-top:8px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--yellow);box-shadow:0 6px 0 var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0;font:inherit;color:var(--ink)}
+.back{position:absolute;inset:0;background:radial-gradient(var(--ink) 1.6px,transparent 1.9px) 0 0/13px 13px,var(--yellow);display:grid;place-items:center}
+.back span{background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:700;font-size:17px}
+.front{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;text-align:left;clip-path:inset(100% 0 0 0);transition:clip-path .22s ease-out}
+.card.open .front{clip-path:inset(0)}
+.front .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.front .word{font-family:var(--disp);font-size:clamp(36px,11vw,58px);line-height:1;overflow-wrap:anywhere}
+.stamp{position:absolute;right:14px;bottom:14px;transform:rotate(-9deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 8px;font:400 18px/1.2 var(--disp);letter-spacing:.04em}
+.hint{text-align:center;color:#dfe4ff;margin-top:14px}
+.round{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.round .count{font-size:22px}
+.speaker{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 16px;box-shadow:0 5px 0 var(--deep);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:12px}
+.speaker .pion{width:84px;height:84px}
+.speaker .name{font-family:var(--disp);font-size:clamp(40px,12vw,56px);line-height:1;overflow-wrap:anywhere}
+.order{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.order li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;font-weight:600}
+.order li .pion{width:34px;height:34px;flex:none}
+.order li.done{opacity:.45;text-decoration:line-through}
+.order li.now{background:rgba(255,255,255,.14)}
+.order li .tag{margin-left:auto;font-size:14px;color:var(--yellow)}
+.forgot{margin-top:18px;color:#dfe4ff}
+.forgot summary{color:#fff}
+.forgot summary::after{color:#fff}
+.forgot .chips{margin-top:10px}
+.forgot .chip{border-color:#fff;background:transparent;color:#fff}
+.votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:16px}
+.vote{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:16px;padding:12px 6px;color:#fff;font:700 16px/1.2 inherit;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;overflow-wrap:anywhere}
+.vote .pion{width:64px;height:64px}
+.vote[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--red)}
+.verdict{text-align:center;margin:6px 0 4px}
+.verdict p{color:#dfe4ff;margin-top:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.duo .tile{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px;box-shadow:0 5px 0 var(--deep);border-top:8px solid var(--blue)}
+.duo .tile.spy{border-top-color:var(--red)}
+.duo .lab{font-size:14px;color:var(--mute);font-weight:600}
+.duo .disp{font-size:clamp(24px,7vw,34px);margin-top:4px;overflow-wrap:anywhere}
+.gain{text-align:center;color:var(--yellow);font-weight:700;margin-top:14px}
+.board{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:minmax(0,7em) 1fr auto;align-items:center;gap:10px;font-weight:600}
+.board .track{height:12px;border-radius:6px;background:#ebe8df;overflow:hidden}
+.board .fill{height:100%;background:var(--pink)}
+.board .pts{font-variant-numeric:tabular-nums;white-space:nowrap}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font:14px inherit;margin-top:10px;cursor:pointer;min-height:36px;padding:0}
+.choice{display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
+@media (min-width:700px){main{padding-top:36px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pion" viewBox="0 0 64 64">
+    <path d="M7 64c0-15 11-22 25-22s25 7 25 22z" fill="currentColor"/>
+    <path d="M7 64c0-15 11-22 25-22v22z" fill="#000" opacity=".12"/>
+    <circle cx="32" cy="28" r="13" fill="currentColor"/>
+    <rect x="18.5" y="24" width="27" height="7" rx="3.5" fill="#121212"/>
+    <rect x="30.5" y="25" width="3" height="2" fill="currentColor"/>
+    <path d="M20 18c0-12 24-12 24 0z" fill="#121212"/>
+    <ellipse cx="32" cy="18" rx="19" ry="3.6" fill="#121212"/>
+    <rect x="20.5" y="13" width="23" height="3" fill="#ff4b3e"/>
+  </symbol>
+</svg>
+<main>
+
+<section id="setup">
+  <div class="top">
+    <h1>Undercover</h1>
+    <span class="count" id="nb"></span>
+  </div>
+  <p class="sub">Tout le monde a le même perso, sauf un. Personne ne sait qui.</p>
+
+  <div class="sheet">
+    <h3>Autour de la table <small>de 3 à 12</small></h3>
+    <div class="seats" id="seats"></div>
+  </div>
+
+  <div class="sheet">
+    <h3>Thèmes <small>coche ce que tout le monde connaît</small></h3>
+    <div class="chips" id="themes"></div>
+    <details id="mine">
+      <summary>Mes paires <span id="mineCount"></span></summary>
+      <p style="color:var(--mute);margin-top:6px">Ajoute tes propres duos, ils forment le thème « Mes paires ».</p>
+      <form class="addpair" id="pairForm">
+        <input id="pa" placeholder="Perso A" maxlength="30" aria-label="Perso A" autocomplete="off">
+        <input id="pb" placeholder="Perso B" maxlength="30" aria-label="Perso B" autocomplete="off">
+        <button class="mini">Ajouter</button>
+      </form>
+      <ul class="mylist" id="mylist"></ul>
+    </details>
+    <details>
+      <summary>Règles</summary>
+      <ol class="rules">
+        <li>Chacun regarde son perso en secret. Un seul joueur, l'undercover, a un perso proche mais différent. Il ne le sait pas.</li>
+        <li>Deux tours : chacun dit un seul mot sur son perso, sans répéter un mot déjà dit.</li>
+        <li>Vous votez pour éliminer quelqu'un.</li>
+        <li>Si l'undercover tombe, il a une dernière chance : deviner le perso des autres.</li>
+        <li>Points : les civils gagnent 2 chacun, l'undercover qui s'en sort en gagne 4, celui qui vole la victoire en gagne 3.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="sheet" id="scoreSheet" hidden>
+    <h3>Scores de la soirée</h3>
+    <ul class="board" id="board0"></ul>
+    <button class="reset" data-reset>Remettre les scores à zéro</button>
+  </div>
+
+  <div class="bar">
+    <div class="err" id="err"></div>
+    <button class="go" id="start">Distribuer les persos</button>
+  </div>
+</section>
+
+<section id="pass" hidden>
+  <div class="who">
+    <p class="sub">Passe le téléphone à</p>
+    <svg class="pion" id="passPion"><use href="#pion"/></svg>
+    <div class="name" id="passName"></div>
+  </div>
+  <button class="card" id="card" aria-label="Maintiens appuyé pour voir ton perso">
+    <span class="back"><span>Maintiens pour voir</span></span>
+    <span class="front">
+      <span class="row"><span>Fiche agent</span><span id="cardTheme"></span></span>
+      <span class="word" id="cardWord"></span>
+      <span class="row"><span id="cardWho"></span></span>
+      <span class="stamp">Secret</span>
+    </span>
+  </button>
+  <p class="hint" id="passHint">Les autres, regardez ailleurs.</p>
+  <div class="bar">
+    <button class="go alt" id="passNext" hidden></button>
+  </div>
+</section>
+
+<section id="play" hidden>
+  <div class="round">
+    <h2 id="roundTitle"></h2>
+    <span class="count" id="roundStep"></span>
+  </div>
+  <div class="speaker">
+    <p style="color:var(--mute);font-weight:600">À toi</p>
+    <svg class="pion" id="spkPion"><use href="#pion"/></svg>
+    <div class="name" id="spkName"></div>
+    <p>Un seul mot sur ton perso.</p>
+  </div>
+  <ol class="order" id="order"></ol>
+  <details class="forgot">
+    <summary>Quelqu'un a oublié son perso ?</summary>
+    <div class="chips" id="forgot"></div>
+  </details>
+  <div class="bar">
+    <button class="go" id="said">Mot donné</button>
+    <button class="link" id="skipVote">Passer direct au vote</button>
+  </div>
+</section>
+
+<section id="vote" hidden>
+  <h2>Qui est l'undercover ?</h2>
+  <p class="sub" style="margin-top:8px">Débattez, votez, puis touchez le joueur éliminé.</p>
+  <div class="votes" id="votes"></div>
+  <div class="bar">
+    <button class="go" id="kill" disabled>Choisis un joueur</button>
+  </div>
+</section>
+
+<section id="last" hidden>
+  <div class="who">
+    <svg class="pion" id="lastPion"><use href="#pion"/></svg>
+    <div class="name" id="lastName"></div>
+    <p class="sub" style="max-width:30ch">était bien l'undercover. Dernière chance : deviner à voix haute le perso des autres.</p>
+  </div>
+  <div class="bar choice">
+    <button class="go alt" id="steal">Trouvé, il vole la victoire</button>
+    <button class="go" id="miss">Raté, les civils gagnent</button>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div class="verdict">
+    <h2 id="verdict"></h2>
+    <p id="verdictSub"></p>
+  </div>
+  <div class="duo">
+    <div class="tile spy"><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div></div>
+    <div class="tile"><div class="lab">Les autres</div><div class="disp" id="civWord"></div></div>
+  </div>
+  <p class="gain" id="gain"></p>
+  <div class="sheet">
+    <h3>Scores de la soirée</h3>
+    <ul class="board" id="board"></ul>
+    <button class="reset" data-reset>Remettre les scores à zéro</button>
+  </div>
+  <div class="bar">
+    <button class="go" id="again">Nouvelle manche</button>
+    <button class="link" id="settings">Changer les joueurs ou les thèmes</button>
+  </div>
+</section>
+
+</main>
+<script>
+{
+const PAIRS = {
+  "Manga & anime": [
+    ["Kakashi","Gojo Satoru"],["Goku","Luffy"],["Naruto","Asta"],["Sasuke","Kurapika"],["Vegeta","Seto Kaiba"],
+    ["Light Yagami","Lelouch"],["L","Shikamaru"],["Zoro","Livaï"],["Tanjiro","Itadori"],["Sukuna","Kyûbi"],
+    ["Madara","Aizen"],["Gon","Deku"],["Killua","Zenitsu"],["Hinata","Mikasa"],["Sakura","Orihime"],
+    ["Jiraiya","Tortue Géniale"],["All Might","Barbe Blanche"],["Ace","Rengoku"],["Ichigo","Yusuke"],["Muzan","Orochimaru"],
+    ["Saitama","Mob"],["Nami","Bulma"],["Chopper","Happy"],["Natsu","Bakugo"],["Dio","Freezer"],
+    ["Usopp","Krilin"],["Kaneki","Eren Jäger"],["Nezuko","Rem"],["Pain","Shigaraki"],["Kirito","Rimuru"],
+    ["Itachi","Byakuya"],["Conan","L"],["Gaara","Toshiro"],["Shanks","Minato"],["Denji","Yuji"],
+    ["Rock Lee","Gai"],["Hisoka","Doflamingo"],["Hinata Shoyo","Ippo"],["Yugi","Ash"],["Akatsuki","Brigade Fantôme"]
+  ],
+  "Jeux vidéo": [
+    ["Mario","Sonic"],["Link","Geralt"],["Minecraft","Terraria"],["Fortnite","Apex Legends"],["Call of Duty","Battlefield"],
+    ["EA FC","eFootball"],["Pikachu","Évoli"],["Dracaufeu","Spyro"],["Kratos","Doom Slayer"],["Lara Croft","Nathan Drake"],
+    ["Master Chief","Samus"],["Pac-Man","Kirby"],["Donkey Kong","Crash Bandicoot"],["GTA","Red Dead Redemption"],["League of Legends","Dota 2"],
+    ["Valorant","Counter-Strike"],["Among Us","Fall Guys"],["Clash Royale","Clash of Clans"],["Tetris","Candy Crush"],["Les Sims","Animal Crossing"],
+    ["Zelda","Peach"],["Bowser","Ganon"],["PlayStation","Xbox"],["Nintendo Switch","Steam Deck"],["Mario Kart","Crash Team Racing"],
+    ["Elden Ring","Dark Souls"],["Pokémon","Yo-kai Watch"],["Tails","Luigi"],["Subway Surfers","Temple Run"],["Hollow Knight","Celeste"],
+    ["Street Fighter","Tekken"],["Smash Bros","Brawlhalla"],["Resident Evil","Silent Hill"],["Five Nights at Freddy's","Poppy Playtime"],["Geometry Dash","Flappy Bird"],
+    ["Roblox","Brawl Stars"],["Rocket League","Fall Guys"],["Assassin's Creed","Ghost of Tsushima"],["Overwatch","Valorant"],["Yoshi","Kirby"]
+  ],
+  "Films & séries": [
+    ["Harry Potter","Frodon"],["Gandalf","Dumbledore"],["Voldemort","Dark Vador"],["Batman","Iron Man"],["Superman","Homelander"],
+    ["Spider-Man","Ant-Man"],["Shrek","Hulk"],["Le Joker","Grippe-Sou"],["Breaking Bad","Narcos"],["Stranger Things","Dark"],
+    ["Game of Thrones","The Witcher"],["La Casa de Papel","Lupin"],["Squid Game","Alice in Borderland"],["Titanic","Avatar"],["Matrix","Inception"],
+    ["Friends","How I Met Your Mother"],["The Office","Brooklyn Nine-Nine"],["Jack Sparrow","Capitaine Crochet"],["Yoda","Maître Splinter"],["James Bond","Ethan Hunt"],
+    ["Rocky","Karaté Kid"],["Terminator","RoboCop"],["Godzilla","King Kong"],["Sherlock Holmes","Hercule Poirot"],["The Walking Dead","The Last of Us"],
+    ["Peaky Blinders","Le Parrain"],["Mercredi Addams","Coraline"],["Interstellar","Seul sur Mars"],["Pirates des Caraïbes","Indiana Jones"],["Fast & Furious","Taxi"],
+    ["Thanos","Ultron"],["Wolverine","Deadpool"],["Jurassic Park","King Kong"],["Prison Break","La Casa de Papel"]
+  ],
+  "Dessins animés": [
+    ["Tom","Oggy"],["Sylvestre","Garfield"],["Jerry","Speedy Gonzales"],["Scooby-Doo","Pluto"],["Mickey","Bugs Bunny"],
+    ["Donald","Daffy Duck"],["Winnie l'ourson","Petit Ours Brun"],["Peppa Pig","Bluey"],["Dora","Oui-Oui"],["Ladybug","Totally Spies"],
+    ["Ben 10","Danny Fantôme"],["Pat' Patrouille","Pyjamasques"],["Stitch","Krokmou"],["Woody","Lucky Luke"],["Aladdin","Mowgli"],
+    ["Jasmine","Pocahontas"],["Ursula","Maléfique"],["Olaf","Baymax"],["Simba","Bambi"],["Elsa","Raiponce"],
+    ["Les Minions","Les Lapins Crétins"],["Gru","Megamind"],["Les Simpson","Les Griffin"],["Bob l'éponge","Gumball"],["Nemo","Polochon"]
+  ],
+  "Culture générale": [
+    ["Pizza","Tarte flambée"],["Croissant","Pain au chocolat"],["Chat","Chien"],["Lion","Tigre"],["Requin","Dauphin"],
+    ["Café","Thé"],["Coca-Cola","Pepsi"],["Netflix","YouTube"],["Instagram","TikTok"],["Snapchat","WhatsApp"],
+    ["iPhone","Samsung"],["Paris","Londres"],["Tour Eiffel","Statue de la Liberté"],["Plage","Piscine"],["Ski","Snowboard"],
+    ["Avion","Hélicoptère"],["Vélo","Trottinette"],["Train","Métro"],["Soleil","Lune"],["Pompier","Policier"],
+    ["Médecin","Dentiste"],["Noël","Nouvel An"],["Père Noël","Lapin de Pâques"],["Guitare","Violon"],["McDo","Burger King"],
+    ["Nutella","Confiture"],["Raclette","Fondue"],["Sushi","Ramen"],["Lunettes","Lentilles"],["Parapluie","K-way"],
+    ["Vampire","Loup-garou"],["Fantôme","Zombie"],["Sirène","Fée"],["Pyramides","Colisée"],["Crêpe","Gaufre"],
+    ["Chocolat chaud","Café au lait"],["Kebab","Tacos"],["Hôpital","Pharmacie"],["Licorne","Pégase"],["Château","Palais"]
+  ],
+  "Sport & stars": [
+    ["Messi","Cristiano Ronaldo"],["Mbappé","Haaland"],["Zidane","Ronaldinho"],["LeBron James","Michael Jordan"],["Football","Rugby"],
+    ["Tennis","Ping-pong"],["Basket","Handball"],["Boxe","MMA"],["Real Madrid","FC Barcelone"],["PSG","OM"],
+    ["Ligue des champions","Coupe du monde"],["Formule 1","MotoGP"],["Squeezie","Cyprien"],["Inoxtag","Michou"],["Jul","Naps"],
+    ["Booba","Kaaris"],["Ninho","Gazo"],["Aya Nakamura","Rihanna"],["Drake","Travis Scott"],["Taylor Swift","Beyoncé"],
+    ["Elon Musk","Jeff Bezos"],["IShowSpeed","Kai Cenat"],["Teddy Riner","Francis Ngannou"],["Usain Bolt","Léon Marchand"],["Wembanyama","Tony Parker"]
+  ]
+};
+const MINE = "Mes paires";
+const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const pion = (i, cls = "pion") => `<svg class="${cls}" style="color:${COLORS[i % COLORS.length]}" aria-hidden="true"><use href="#pion"/></svg>`;
+
+const S = { players: ["", "", "", ""], themes: Object.keys(PAIRS), used: [], custom: [], scores: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
+const name = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
+const n = () => S.players.length;
+let G = null;
+
+const show = id => {
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== id);
+  window.scrollTo(0, 0);
+};
+
+function drawSeats() {
+  $("nb").textContent = n() + " joueurs";
+  $("seats").innerHTML = S.players.map((p, i) =>
+    `<div class="seat">${pion(i)}<input id="p${i}" data-i="${i}" value="${esc(p)}" placeholder="Joueur ${i + 1}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i + 1}">` +
+    (n() > 3 ? `<button class="x" data-rm="${i}" aria-label="Retirer ${esc(name(i))}">×</button>` : "") + `</div>`).join("") +
+    (n() < 12 ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
+}
+
+function themeList() {
+  return Object.keys(PAIRS).concat(S.custom.length ? [MINE] : []);
+}
+function pairsOf(t) { return t === MINE ? S.custom : PAIRS[t] || []; }
+
+function drawThemes() {
+  S.themes = S.themes.filter(t => themeList().includes(t));
+  $("themes").innerHTML = themeList().map(t =>
+    `<button class="chip" data-t="${esc(t)}" aria-pressed="${S.themes.includes(t)}">${esc(t)}<small>${pairsOf(t).length}</small></button>`).join("");
+  $("mineCount").textContent = S.custom.length ? "(" + S.custom.length + ")" : "";
+  $("mylist").innerHTML = S.custom.map((p, i) =>
+    `<li><span>${esc(p[0])} / ${esc(p[1])}</span><button data-del="${i}">Retirer</button></li>`).join("");
+}
+
+function drawBoard(el) {
+  const rows = Object.entries(S.scores).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+  const max = rows.length ? rows[0][1] : 1;
+  el.innerHTML = rows.length ? rows.map(([k, v]) =>
+    `<li><span>${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${v / max * 100}%"></span></span><span class="pts">${v} pt${v > 1 ? "s" : ""}</span></li>`).join("")
+    : `<li style="display:block;color:var(--mute);font-weight:400">Personne n'a encore marqué.</li>`;
+  return rows.length;
+}
+
+function drawSetup() {
+  drawSeats();
+  drawThemes();
+  $("scoreSheet").hidden = !drawBoard($("board0"));
+  $("err").textContent = "";
+}
+
+$("seats").addEventListener("input", e => {
+  const i = +e.target.dataset.i;
+  S.players[i] = e.target.value;
+  save();
+});
+$("seats").addEventListener("click", e => {
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { S.players.splice(+rm.dataset.rm, 1); save(); drawSeats(); return; }
+  if (e.target.closest("#addSeat")) { S.players.push(""); save(); drawSeats(); $("p" + (n() - 1)).focus(); }
+});
+$("themes").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]");
+  if (!b) return;
+  const t = b.dataset.t;
+  S.themes = S.themes.includes(t) ? S.themes.filter(x => x !== t) : S.themes.concat(t);
+  save(); drawThemes(); $("err").textContent = "";
+});
+$("pairForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = $("pa").value.trim(), b = $("pb").value.trim();
+  if (!a || !b || a.toLowerCase() === b.toLowerCase()) { $("pa").focus(); return; }
+  S.custom.push([a, b]);
+  if (!S.themes.includes(MINE)) S.themes.push(MINE);
+  $("pa").value = $("pb").value = "";
+  save(); drawThemes(); $("pa").focus();
+});
+$("mylist").addEventListener("click", e => {
+  const d = e.target.closest("[data-del]");
+  if (!d) return;
+  S.custom.splice(+d.dataset.del, 1);
+  save(); drawThemes();
+});
+document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
+  S.scores = {}; save();
+  $("scoreSheet").hidden = !drawBoard($("board0"));
+  drawBoard($("board"));
+});
+
+function deal() {
+  const pool = S.themes.flatMap(t => pairsOf(t).map(p => ({ t, p })));
+  if (!pool.length) { show("setup"); drawSetup(); $("err").textContent = "Coche au moins un thème."; return; }
+  const key = x => x.p.join("|");
+  let fresh = pool.filter(x => !S.used.includes(key(x)));
+  if (!fresh.length) { S.used = S.used.filter(k => !pool.some(x => key(x) === k)); fresh = pool; }
+  const pick = fresh[rand(fresh.length)];
+  S.used.push(key(pick));
+  save();
+  const flip = rand(2), start = rand(n());
+  G = {
+    theme: pick.t, civil: pick.p[flip], under: pick.p[1 - flip], spy: rand(n()),
+    order: S.players.map((_, k) => (start + k) % n()), turn: 0, round: 1, k: 0, recheck: null
+  };
+  pass(0);
+}
+
+function pass(i) {
+  G.current = i;
+  $("passPion").style.color = COLORS[i % COLORS.length];
+  $("passName").textContent = name(i);
+  $("cardTheme").textContent = G.theme;
+  $("cardWord").textContent = i === G.spy ? G.under : G.civil;
+  $("cardWho").textContent = "Agent " + name(i);
+  $("card").classList.remove("open");
+  $("passNext").hidden = true;
+  $("passHint").textContent = "Les autres, regardez ailleurs.";
+  show("pass");
+}
+
+const card = $("card");
+const open = () => {
+  card.classList.add("open");
+  if (navigator.vibrate) navigator.vibrate(12);
+};
+const close = () => {
+  if (!card.classList.contains("open")) return;
+  card.classList.remove("open");
+  const last = G.recheck === null && G.current === n() - 1;
+  $("passNext").textContent = G.recheck !== null ? "Retour à la partie" : last ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+  $("passNext").hidden = false;
+  $("passHint").textContent = "Tu peux revoir en maintenant encore.";
+};
+card.addEventListener("pointerdown", e => { e.preventDefault(); card.setPointerCapture?.(e.pointerId); open(); });
+["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => card.addEventListener(ev, close));
+card.addEventListener("contextmenu", e => e.preventDefault());
+card.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); open(); } });
+card.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") close(); });
+card.addEventListener("click", e => e.preventDefault());
+
+$("passNext").onclick = () => {
+  if (G.recheck !== null) { G.recheck = null; drawPlay(); return; }
+  if (G.current < n() - 1) pass(G.current + 1);
+  else drawPlay();
+};
+
+function drawPlay() {
+  const who = G.order[G.k];
+  $("roundTitle").textContent = "Tour " + G.round;
+  $("roundStep").textContent = (G.k + 1) + " / " + n();
+  $("spkPion").style.color = COLORS[who % COLORS.length];
+  $("spkName").textContent = name(who);
+  $("order").innerHTML = G.order.map((p, j) =>
+    `<li class="${j < G.k ? "done" : j === G.k ? "now" : ""}">${pion(p)}<span>${esc(name(p))}</span>${j === G.k ? '<span class="tag">parle</span>' : ""}</li>`).join("");
+  $("forgot").innerHTML = S.players.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
+  $("said").textContent = G.k === n() - 1 ? (G.round === 1 ? "Mot donné, tour 2" : "Mot donné, on vote") : "Mot donné";
+  show("play");
+}
+
+$("said").onclick = () => {
+  if (G.k < n() - 1) { G.k++; drawPlay(); return; }
+  if (G.round === 1) { G.round = 2; G.k = 0; drawPlay(); return; }
+  drawVote();
+};
+$("skipVote").onclick = drawVote;
+$("forgot").addEventListener("click", e => {
+  const f = e.target.closest("[data-f]");
+  if (!f) return;
+  G.recheck = +f.dataset.f;
+  pass(G.recheck);
+});
+
+function drawVote() {
+  G.sel = null;
+  $("votes").innerHTML = S.players.map((_, i) =>
+    `<button class="vote" data-v="${i}" aria-pressed="false">${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
+  $("kill").disabled = true;
+  $("kill").textContent = "Choisis un joueur";
+  show("vote");
+}
+$("votes").addEventListener("click", e => {
+  const v = e.target.closest("[data-v]");
+  if (!v) return;
+  G.sel = +v.dataset.v;
+  $("votes").querySelectorAll(".vote").forEach(b => b.setAttribute("aria-pressed", b === v));
+  $("kill").disabled = false;
+  $("kill").textContent = "Éliminer " + name(G.sel);
+});
+$("kill").onclick = () => {
+  if (G.sel === null) return;
+  if (G.sel !== G.spy) return finish("under");
+  $("lastPion").style.color = COLORS[G.spy % COLORS.length];
+  $("lastName").textContent = name(G.spy);
+  show("last");
+};
+$("steal").onclick = () => finish("steal");
+$("miss").onclick = () => finish("civils");
+
+function finish(out) {
+  const spy = name(G.spy);
+  const civils = S.players.map((_, i) => i).filter(i => i !== G.spy).map(name);
+  const add = (who, pts) => { S.scores[who] = (S.scores[who] || 0) + pts; };
+  if (out === "civils") {
+    civils.forEach(c => add(c, 2));
+    $("verdict").textContent = "Les civils gagnent";
+    $("verdictSub").textContent = spy + " a été démasqué et n'a pas trouvé.";
+    $("gain").textContent = "+2 pour " + civils.join(", ");
+  } else if (out === "steal") {
+    add(spy, 3);
+    $("verdict").textContent = "Victoire volée";
+    $("verdictSub").textContent = spy + " a été démasqué mais a deviné votre perso.";
+    $("gain").textContent = "+3 pour " + spy;
+  } else {
+    add(spy, 4);
+    $("verdict").textContent = "L'undercover gagne";
+    $("verdictSub").textContent = name(G.sel) + " était innocent. L'undercover, c'était " + spy + ".";
+    $("gain").textContent = "+4 pour " + spy;
+  }
+  save();
+  $("spyLab").textContent = "Undercover : " + spy;
+  $("spyWord").textContent = G.under;
+  $("civWord").textContent = G.civil;
+  drawBoard($("board"));
+  show("end");
+}
+
+$("start").onclick = () => { S.players = S.players.map(p => p.trim()); save(); deal(); };
+$("again").onclick = deal;
+$("settings").onclick = () => { drawSetup(); show("setup"); };
+drawSetup();
+}
+</script>
+</body>
+</html>
