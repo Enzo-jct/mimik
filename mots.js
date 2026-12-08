@@ -43,7 +43,13 @@ const PAIRS = {
     ["Erza|Fairy Tail", "Mikasa|L'Attaque des Titans"],
    ["Majin Buu|Dragon Ball", "Kirby|Kirby"],
     ["Frieren|Frieren", "Gandalf|Le Seigneur des anneaux"],
-   ["Obito|Naruto", "Anakin Skywalker|Star Wars"]
+   ["Obito|Naruto", "Anakin Skywalker|Star Wars"],
+    ["Itachi|Naruto", "Severus Rogue|Harry Potter"], ["Kabuto|Naruto", "Gin Ichimaru|Bleach"], ["Kisame|Naruto", "Arlong|One Piece"],
+    ["Sanji|One Piece", "Nicky Larson|City Hunter"], ["Misa Amane|Death Note", "Harley Quinn|DC Comics"], ["Krilin|Dragon Ball", "Kenny|South Park"],
+    ["Inosuke|Demon Slayer", "Tarzan|Tarzan"], ["Jotaro Kujo|JoJo's Bizarre Adventure", "Kenshiro|Ken le Survivant"], ["Yor Forger|Spy x Family", "Jane Smith|Mr. & Mrs. Smith"],
+    ["Olive|Olive et Tom", "Isagi Yoichi|Blue Lock"], ["Taro Sakamoto|Sakamoto Days", "John Wick|John Wick"], ["Boa Hancock|One Piece", "Méduse|Mythologie grecque"],
+    ["Crocodile|One Piece", "Gaara|Naruto"], ["Ener|One Piece", "Zeus|Mythologie grecque"], ["All For One|My Hero Academia", "Palpatine|Star Wars"],
+    ["Seto Kaiba|Yu-Gi-Oh!", "Drago Malefoy|Harry Potter"], ["Ippo Makunouchi|Hajime no Ippo", "Rocky Balboa|Rocky"], ["Sailor Moon|Sailor Moon", "Bloom|Winx Club"]
   ],
   "Jeux vidéo": [
     ["Mario|Super Mario", "Sonic|Sonic"],
@@ -93,7 +99,12 @@ const PAIRS = {
     ["Steam", "Epic Games Store"],
     ["Rocket League", "EA FC"],
     ["Mewtwo|Pokémon", "Freezer|Dragon Ball"],
-    ["Toad|Super Mario", "Navi|Zelda"]
+    ["Toad|Super Mario", "Navi|Zelda"],
+    ["Link|Zelda", "Peter Pan|Peter Pan"], ["Donkey Kong|Donkey Kong", "King Kong|King Kong"], ["Shadow|Sonic", "Venom|Spider-Man"],
+    ["Neo Cortex|Crash Bandicoot", "Dr. Robotnik|Sonic"], ["Ronflex|Pokémon", "Garfield|Garfield"], ["Ratchet & Clank", "Jak & Daxter"],
+    ["Enderman|Minecraft", "Slender Man|légende d'internet"], ["Roblox", "Minecraft"], ["Just Dance", "Guitar Hero"],
+    ["Lethal Company", "R.E.P.O."], ["Apex Legends", "Warzone"], ["Wii", "Kinect"],
+    ["Gartic Phone", "Skribbl.io"], ["Agar.io", "Slither.io"], ["Gran Turismo", "Forza"]
   ],
   "Films & séries": [
     ["Harry Potter|Harry Potter", "Frodon|Le Seigneur des anneaux"],
@@ -137,7 +148,14 @@ const PAIRS = {
     ["Les Bronzés", "Camping"],
     ["Bienvenue chez les Ch'tis", "Qu'est-ce qu'on a fait au Bon Dieu ?"],
     ["Prison Break", "La Grande Évasion"],
-    ["Jurassic Park", "Jumanji"]
+    ["Jurassic Park", "Jumanji"],
+    ["Hagrid|Harry Potter", "Chewbacca|Star Wars"], ["Dobby|Harry Potter", "Gollum|Le Seigneur des anneaux"], ["Hawkeye|Marvel", "Green Arrow|DC Comics"],
+    ["Katniss Everdeen|Hunger Games", "Tris Prior|Divergente"], ["Neo|Matrix", "Truman Burbank|The Truman Show"], ["R2-D2|Star Wars", "WALL-E|WALL-E"],
+    ["Han Solo|Star Wars", "Star-Lord|Les Gardiens de la Galaxie"], ["Flash|DC Comics", "Vif-Argent|X-Men"], ["Wonder Woman|DC Comics", "Xena|Xena la guerrière"],
+    ["Jason Voorhees|Vendredi 13", "Michael Myers|Halloween"], ["Chucky|Chucky", "Annabelle|Annabelle"], ["Alien|Alien", "Predator|Predator"],
+    ["Tony Montana|Scarface", "Pablo Escobar|Narcos"], ["Gatsby|Gatsby le Magnifique", "Jordan Belfort|Le Loup de Wall Street"], ["Mr. Bean|Mr. Bean", "Charlot|Charlie Chaplin"],
+    ["OSS 117|OSS 117", "Johnny English|Johnny English"], ["The Boys", "Invincible"], ["Grey's Anatomy", "Scrubs"],
+    ["Percy Jackson|Percy Jackson", "Harry Potter|Harry Potter"], ["Edward Cullen|Twilight", "Stefan Salvatore|Vampire Diaries"], ["Avatar", "Pocahontas"]
   ],
   "Dessins animés": [
     ["Tom|Tom et Jerry", "Sylvestre|Looney Tunes"],
@@ -173,7 +191,12 @@ const PAIRS = {
     ["Les Indestructibles", "Les Quatre Fantastiques"],
     ["Vice-Versa", "Soul"],
     ["Dora l'exploratrice", "Oui-Oui"],
-    ["Pat' Patrouille", "Pyjamasques"]
+    ["Pat' Patrouille", "Pyjamasques"],
+    ["La Team Rocket|Pokémon", "Satanas et Diabolo|Les Fous du volant"], ["Chihiro|Le Voyage de Chihiro", "Alice|Alice au pays des merveilles"], ["Dr Doofenshmirtz|Phinéas et Ferb", "Plankton|Bob l'éponge"],
+    ["Bart Simpson|Les Simpson", "Cartman|South Park"], ["Picsou|La Bande à Picsou", "M. Krabs|Bob l'éponge"], ["Milou|Tintin", "Idéfix|Astérix"],
+    ["Popeye|Popeye", "Astérix|Astérix"], ["Les Schtroumpfs", "Les Trolls"], ["Cendrillon|Cendrillon", "Blanche-Neige|Blanche-Neige"],
+    ["Mulan|Mulan", "Arya Stark|Game of Thrones"], ["Mère Gothel|Raiponce", "La Reine|Blanche-Neige"], ["Scrat|L'Âge de glace", "Vil Coyote|Looney Tunes"],
+    ["L'Âne|Shrek", "Mushu|Mulan"]
   ],
   "Culture générale": [
     ["Pizza", "Tarte flambée"], ["Croissant", "Pain au chocolat"], ["Kebab", "Tacos"], ["Frites", "Potatoes"],
@@ -193,7 +216,35 @@ const PAIRS = {
     ["Noël", "Nouvel An"], ["Père Noël", "Lapin de Pâques"], ["Guitare", "Ukulélé"], ["Lunettes", "Lentilles"],
     ["Parapluie", "K-way"], ["Vampire", "Loup-garou"], ["Fantôme", "Zombie"], ["Momie", "Zombie"],
     ["Sirène", "Licorne"], ["Ninja", "Samouraï"], ["Pirate", "Viking"], ["Chevalier", "Gladiateur"],
-    ["Dragon", "Dinosaure"], ["Robot", "Cyborg"], ["Château", "Palais"], ["Volcan", "Montagne"]
+    ["Dragon", "Dinosaure"], ["Robot", "Cyborg"], ["Château", "Palais"], ["Volcan", "Montagne"],
+    ["Wordle", "Motus"], ["Uno", "8 américain"], ["Échecs", "Dames"],
+    ["Poker", "Blackjack"], ["Lego", "Playmobil"], ["Barbie", "Bratz"],
+    ["Fraise", "Framboise"], ["Orange", "Clémentine"], ["Pomme", "Poire"],
+    ["Concombre", "Courgette"], ["Ketchup", "Mayonnaise"], ["Donut", "Bagel"],
+    ["Orangina", "Fanta"], ["Red Bull", "Monster"], ["Beurre", "Margarine"],
+    ["M&M's", "Smarties"], ["Oreo", "Prince de LU"], ["Domino's", "Pizza Hut"],
+    ["Stylo", "Crayon"], ["Gomme", "Blanco"], ["Sac à dos", "Cartable"],
+    ["Télécommande", "Manette"], ["Ventilateur", "Climatisation"], ["Frigo", "Congélateur"],
+    ["Oreiller", "Coussin"], ["Tongs", "Sandales"], ["Casquette", "Bonnet"],
+    ["Jean", "Jogging"], ["Tatouage", "Piercing"], ["Halloween", "Carnaval"],
+    ["Jungle", "Forêt"], ["Neige", "Grêle"], ["Arc-en-ciel", "Aurore boréale"],
+    ["Étoile filante", "Météorite"], ["Astronaute", "Plongeur"], ["Boulanger", "Pâtissier"],
+    ["Coiffeur", "Barbier"], ["Youtubeur", "Streamer"], ["Président", "Roi"],
+    ["Zoo", "Aquarium"], ["Cirque", "Fête foraine"], ["Escape game", "Laser game"],
+    ["Bowling", "Billard"], ["Karaoké", "Blind test"], ["Mème", "GIF"],
+    ["Emoji", "Sticker"], ["Wi-Fi", "Bluetooth"], ["Google", "ChatGPT"],
+    ["Spotify", "Deezer"], ["Shein", "Temu"], ["Vinted", "Leboncoin"],
+    ["Airbnb", "Booking"], ["Mercedes", "BMW"], ["Renault", "Peugeot"],
+    ["Gucci", "Louis Vuitton"], ["Lacoste", "Ralph Lauren"], ["Zara", "H&M"],
+    ["Carrefour", "Leclerc"], ["Lidl", "Aldi"], ["Mozart", "Beethoven"],
+    ["Napoléon", "Jules César"], ["Einstein", "Newton"], ["Minotaure", "Centaure"],
+    ["Lutin", "Elfe"], ["Sorcière", "Magicien"], ["Clown", "Mime"],
+    ["Espion", "Détective"], ["Jumeaux", "Sosie"], ["Baleine", "Cachalot"],
+    ["Pieuvre", "Calamar"], ["Crabe", "Homard"], ["Hibou", "Chouette"],
+    ["Aigle", "Faucon"], ["Perroquet", "Toucan"], ["Pigeon", "Mouette"],
+    ["Souris", "Rat"], ["Lapin", "Lièvre"], ["Chameau", "Dromadaire"],
+    ["Éléphant", "Rhinocéros"], ["Gorille", "Orang-outan"], ["Kangourou", "Koala"],
+    ["Mouche", "Moustique"], ["Fourmi", "Termite"], ["Araignée", "Scorpion"]
   ],
   "Sport & stars": [
     ["Messi", "Cristiano Ronaldo"], ["Mbappé", "Haaland"], ["Zidane", "Platini"], ["Neymar", "Vinicius"],
@@ -208,7 +259,18 @@ const PAIRS = {
     ["Aya Nakamura|chanteuse", "Rihanna|chanteuse"], ["Taylor Swift|chanteuse", "Beyoncé|chanteuse"],
     ["Michael Jackson|chanteur", "Elvis Presley|chanteur"], ["Eminem|rap", "50 Cent|rap"],
     ["The Weeknd|chanteur", "Bruno Mars|chanteur"], ["Billie Eilish|chanteuse", "Olivia Rodrigo|chanteuse"],
-    ["Elon Musk", "Jeff Bezos"], ["Omar Sy|acteur", "Jamel Debbouze|humoriste"]
+    ["Elon Musk", "Jeff Bezos"], ["Omar Sy|acteur", "Jamel Debbouze|humoriste"],
+    ["Ronaldo|le Brésilien", "Ronaldinho"], ["Harry Kane", "Lewandowski"], ["Kroos", "Modric"],
+    ["Sergio Ramos", "Pepe"], ["Buffon", "Casillas"], ["Mike Tyson", "Mohamed Ali"],
+    ["Conor McGregor", "Khabib"], ["Lewis Hamilton", "Max Verstappen"], ["Ayrton Senna", "Michael Schumacher"],
+    ["Alcaraz", "Sinner"], ["Léon Marchand", "Michael Phelps"], ["Surf", "Skate"],
+    ["Judo", "Karaté"], ["Pétanque", "Curling"], ["Fléchettes", "Tir à l'arc"],
+    ["Norman|youtubeur", "Cyprien|youtubeur"], ["Gotaga|streameur", "Kameto|streameur"], ["Gims|chanteur", "Dadju|chanteur"],
+    ["Orelsan|rap", "Nekfeu|rap"], ["Damso|rap", "Hamza|rap"], ["Gazo|rap", "Tiakola|rap"],
+    ["Angèle|chanteuse", "Clara Luciani|chanteuse"], ["Lady Gaga|chanteuse", "Madonna|chanteuse"], ["Justin Bieber|chanteur", "Shawn Mendes|chanteur"],
+    ["Ariana Grande|chanteuse", "Selena Gomez|chanteuse"], ["Shakira|chanteuse", "Jennifer Lopez|chanteuse"], ["Johnny Hallyday|chanteur", "Michel Sardou|chanteur"],
+    ["Céline Dion|chanteuse", "Mariah Carey|chanteuse"], ["Kim Kardashian", "Paris Hilton"], ["Bill Gates", "Steve Jobs"],
+    ["Leonardo DiCaprio|acteur", "Brad Pitt|acteur"], ["The Rock|acteur", "Vin Diesel|acteur"], ["Jackie Chan|acteur", "Bruce Lee|acteur"]
   ]
 };
 
