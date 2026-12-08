@@ -128,6 +128,19 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .pair{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .pair .go{font-size:22px;padding:16px 8px}
 .verdict .pion{width:92px;height:92px;margin-bottom:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
+.modes button{font:400 22px/1 var(--disp);letter-spacing:.02em;padding:13px 8px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
+.modes button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper .mini{width:48px;font-size:22px;padding:0}
+.stepper .disp{font-size:30px;min-width:3.2em;text-align:center}
+.mid{display:flex;flex-direction:column;gap:6px}
+.src{font-size:15px;font-weight:600;color:var(--mute)}
+.spyw{color:var(--red)}
+.pill{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.timer{font:400 34px/1 var(--disp);color:var(--yellow);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--pink)}
+.duo .lab+.disp+.lab{margin-top:4px}
 @media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
 </style>
@@ -137,10 +150,14 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 
 <section id="setup">
   <div class="top">
-    <h1>Undercover</h1>
+    <h1 id="title">Undercover</h1>
     <span class="count" id="nb"></span>
   </div>
-  <p class="sub">Tout le monde a le même perso, sauf un. Personne ne sait qui.</p>
+  <div class="modes" id="modes">
+    <button data-m="uc" aria-pressed="true">Undercover</button>
+    <button data-m="spy" aria-pressed="false">Spyfall</button>
+  </div>
+  <p class="sub" id="sub"></p>
 
   <div class="sheet">
     <h3>Autour de la table <small>touche un agent pour le relooker</small></h3>
@@ -162,14 +179,31 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     </details>
     <details>
       <summary>Règles</summary>
-      <ol class="rules">
+      <ol class="rules" id="rulesUc">
         <li>Chacun regarde son perso en secret. Un seul joueur, l'undercover, a un perso proche mais différent. Il ne le sait pas.</li>
         <li>Deux tours : chacun dit un seul mot sur son perso, sans répéter un mot déjà dit.</li>
         <li>Vous votez pour éliminer quelqu'un.</li>
         <li>Si l'undercover tombe, il a une dernière chance : deviner le perso des autres.</li>
         <li>Points : les civils gagnent 2 chacun, l'undercover qui s'en sort en gagne 4, celui qui vole la victoire en gagne 3.</li>
       </ol>
+      <ol class="rules" id="rulesSpy">
+        <li>Tout le monde reçoit le même mot et son thème (lieu, technique, objet…). Un seul joueur, l'espion, ne reçoit que le thème. Lui sait qu'il est l'espion.</li>
+        <li>Le chrono tourne. Le joueur désigné pose une question à qui il veut, qui répond en pensant au mot. La personne interrogée pose la question suivante.</li>
+        <li>Les civils doivent prouver qu'ils connaissent le mot sans le donner. L'espion doit répondre sans se griller et deviner le mot.</li>
+        <li>À tout moment, l'espion peut se dévoiler et annoncer le mot. Sinon, à la fin du chrono, on vote.</li>
+        <li>Si l'espion est démasqué, il a une dernière chance : deviner le mot.</li>
+        <li>Points : les civils gagnent 2 chacun, l'espion qui s'en sort ou trouve le mot en gagne 4, celui qui vole la victoire après le vote en gagne 3.</li>
+      </ol>
     </details>
+  </div>
+
+  <div class="sheet" id="timeSheet">
+    <h3>Durée de l'interrogatoire</h3>
+    <div class="stepper">
+      <button class="mini" id="minLess" aria-label="Une minute de moins">−</button>
+      <b class="disp" id="mins"></b>
+      <button class="mini" id="minMore" aria-label="Une minute de plus">+</button>
+    </div>
   </div>
 
   <div class="sheet" id="scoreSheet" hidden>
@@ -194,7 +228,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <span class="back"><span>Maintiens pour voir</span></span>
     <span class="front">
       <span class="row"><span>Fiche agent</span><span id="cardTheme"></span></span>
-      <span class="word" id="cardWord"></span>
+      <span class="mid"><span class="word" id="cardWord"></span><span class="src" id="cardSrc"></span></span>
       <span class="row"><span id="cardWho"></span></span>
       <span class="stamp">Secret</span>
     </span>
@@ -219,7 +253,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <ol class="order" id="order"></ol>
   <details class="forgot">
     <summary>Quelqu'un a oublié son perso ?</summary>
-    <div class="chips" id="forgot"></div>
+    <div class="chips forgotList"></div>
   </details>
   <div class="bar">
     <button class="go" id="said">Mot donné</button>
@@ -227,9 +261,32 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   </div>
 </section>
 
+<section id="ask" hidden>
+  <div class="round">
+    <h2>Interrogatoire</h2>
+    <span class="timer" id="timer"></span>
+  </div>
+  <div class="speaker">
+    <span class="pill" id="askCat"></span>
+    <span id="askPion"></span>
+    <div class="name" id="askName"></div>
+    <p>pose une question à…</p>
+  </div>
+  <div class="votes" id="targets"></div>
+  <p class="hint" id="qCount"></p>
+  <details class="forgot">
+    <summary>Quelqu'un a oublié son mot ?</summary>
+    <div class="chips forgotList"></div>
+  </details>
+  <div class="bar">
+    <button class="go" id="toVote">On passe au vote</button>
+    <button class="link" id="spyReveal">L'espion se dévoile</button>
+  </div>
+</section>
+
 <section id="vote" hidden>
-  <h2>Qui est l'undercover ?</h2>
-  <p class="sub" style="margin-top:8px">Débattez, votez, puis touchez le joueur éliminé.</p>
+  <h2 id="voteTitle"></h2>
+  <p class="sub" style="margin-top:8px" id="voteSub"></p>
   <div class="votes" id="votes"></div>
   <div class="bar">
     <button class="go" id="kill" disabled>Choisis un joueur</button>
@@ -240,7 +297,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <div class="who">
     <span id="lastPion"></span>
     <div class="name" id="lastName"></div>
-    <p class="sub" style="max-width:30ch">était bien l'undercover. Dernière chance : deviner à voix haute le perso des autres.</p>
+    <p class="sub" style="max-width:30ch" id="lastText"></p>
   </div>
   <div class="bar choice">
     <button class="go alt" id="steal">Trouvé, il vole la victoire</button>
@@ -272,8 +329,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <p id="verdictSub"></p>
   </div>
   <div class="duo">
-    <div class="tile spy"><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div></div>
-    <div class="tile"><div class="lab">Les autres</div><div class="disp" id="civWord"></div></div>
+    <div class="tile spy"><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div><div class="lab" id="spySrc"></div></div>
+    <div class="tile"><div class="lab">Les autres</div><div class="disp" id="civWord"></div><div class="lab" id="civSrc"></div></div>
   </div>
   <p class="gain" id="gain"></p>
   <div class="sheet">
@@ -288,63 +345,9 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 </section>
 
 </main>
+<script src="mots.js"></script>
 <script>
 {
-const PAIRS = {
-  "Manga & anime": [
-    ["Kakashi","Gojo Satoru"],["Goku","Luffy"],["Naruto","Asta"],["Sasuke","Kurapika"],["Vegeta","Seto Kaiba"],
-    ["Light Yagami","Lelouch"],["L","Shikamaru"],["Zoro","Livaï"],["Tanjiro","Itadori"],["Sukuna","Kyûbi"],
-    ["Madara","Aizen"],["Gon","Deku"],["Killua","Zenitsu"],["Hinata","Mikasa"],["Sakura","Orihime"],
-    ["Jiraiya","Tortue Géniale"],["All Might","Barbe Blanche"],["Ace","Rengoku"],["Ichigo","Yusuke"],["Muzan","Orochimaru"],
-    ["Saitama","Mob"],["Nami","Bulma"],["Chopper","Happy"],["Natsu","Bakugo"],["Dio","Freezer"],
-    ["Usopp","Krilin"],["Kaneki","Eren Jäger"],["Nezuko","Rem"],["Pain","Shigaraki"],["Kirito","Rimuru"],
-    ["Itachi","Byakuya"],["Conan","L"],["Gaara","Toshiro"],["Shanks","Minato"],["Denji","Yuji"],
-    ["Rock Lee","Gai"],["Hisoka","Doflamingo"],["Hinata Shoyo","Ippo"],["Yugi","Ash"],["Akatsuki","Brigade Fantôme"]
-  ],
-  "Jeux vidéo": [
-    ["Mario","Sonic"],["Link","Geralt"],["Minecraft","Terraria"],["Fortnite","Apex Legends"],["Call of Duty","Battlefield"],
-    ["EA FC","eFootball"],["Pikachu","Évoli"],["Dracaufeu","Spyro"],["Kratos","Doom Slayer"],["Lara Croft","Nathan Drake"],
-    ["Master Chief","Samus"],["Pac-Man","Kirby"],["Donkey Kong","Crash Bandicoot"],["GTA","Red Dead Redemption"],["League of Legends","Dota 2"],
-    ["Valorant","Counter-Strike"],["Among Us","Fall Guys"],["Clash Royale","Clash of Clans"],["Tetris","Candy Crush"],["Les Sims","Animal Crossing"],
-    ["Zelda","Peach"],["Bowser","Ganon"],["PlayStation","Xbox"],["Nintendo Switch","Steam Deck"],["Mario Kart","Crash Team Racing"],
-    ["Elden Ring","Dark Souls"],["Pokémon","Yo-kai Watch"],["Tails","Luigi"],["Subway Surfers","Temple Run"],["Hollow Knight","Celeste"],
-    ["Street Fighter","Tekken"],["Smash Bros","Brawlhalla"],["Resident Evil","Silent Hill"],["Five Nights at Freddy's","Poppy Playtime"],["Geometry Dash","Flappy Bird"],
-    ["Roblox","Brawl Stars"],["Rocket League","Fall Guys"],["Assassin's Creed","Ghost of Tsushima"],["Overwatch","Valorant"],["Yoshi","Kirby"]
-  ],
-  "Films & séries": [
-    ["Harry Potter","Frodon"],["Gandalf","Dumbledore"],["Voldemort","Dark Vador"],["Batman","Iron Man"],["Superman","Homelander"],
-    ["Spider-Man","Ant-Man"],["Shrek","Hulk"],["Le Joker","Grippe-Sou"],["Breaking Bad","Narcos"],["Stranger Things","Dark"],
-    ["Game of Thrones","The Witcher"],["La Casa de Papel","Lupin"],["Squid Game","Alice in Borderland"],["Titanic","Avatar"],["Matrix","Inception"],
-    ["Friends","How I Met Your Mother"],["The Office","Brooklyn Nine-Nine"],["Jack Sparrow","Capitaine Crochet"],["Yoda","Maître Splinter"],["James Bond","Ethan Hunt"],
-    ["Rocky","Karaté Kid"],["Terminator","RoboCop"],["Godzilla","King Kong"],["Sherlock Holmes","Hercule Poirot"],["The Walking Dead","The Last of Us"],
-    ["Peaky Blinders","Le Parrain"],["Mercredi Addams","Coraline"],["Interstellar","Seul sur Mars"],["Pirates des Caraïbes","Indiana Jones"],["Fast & Furious","Taxi"],
-    ["Thanos","Ultron"],["Wolverine","Deadpool"],["Jurassic Park","King Kong"],["Prison Break","La Casa de Papel"]
-  ],
-  "Dessins animés": [
-    ["Tom","Oggy"],["Sylvestre","Garfield"],["Jerry","Speedy Gonzales"],["Scooby-Doo","Pluto"],["Mickey","Bugs Bunny"],
-    ["Donald","Daffy Duck"],["Winnie l'ourson","Petit Ours Brun"],["Peppa Pig","Bluey"],["Dora","Oui-Oui"],["Ladybug","Totally Spies"],
-    ["Ben 10","Danny Fantôme"],["Pat' Patrouille","Pyjamasques"],["Stitch","Krokmou"],["Woody","Lucky Luke"],["Aladdin","Mowgli"],
-    ["Jasmine","Pocahontas"],["Ursula","Maléfique"],["Olaf","Baymax"],["Simba","Bambi"],["Elsa","Raiponce"],
-    ["Les Minions","Les Lapins Crétins"],["Gru","Megamind"],["Les Simpson","Les Griffin"],["Bob l'éponge","Gumball"],["Nemo","Polochon"]
-  ],
-  "Culture générale": [
-    ["Pizza","Tarte flambée"],["Croissant","Pain au chocolat"],["Chat","Chien"],["Lion","Tigre"],["Requin","Dauphin"],
-    ["Café","Thé"],["Coca-Cola","Pepsi"],["Netflix","YouTube"],["Instagram","TikTok"],["Snapchat","WhatsApp"],
-    ["iPhone","Samsung"],["Paris","Londres"],["Tour Eiffel","Statue de la Liberté"],["Plage","Piscine"],["Ski","Snowboard"],
-    ["Avion","Hélicoptère"],["Vélo","Trottinette"],["Train","Métro"],["Soleil","Lune"],["Pompier","Policier"],
-    ["Médecin","Dentiste"],["Noël","Nouvel An"],["Père Noël","Lapin de Pâques"],["Guitare","Violon"],["McDo","Burger King"],
-    ["Nutella","Confiture"],["Raclette","Fondue"],["Sushi","Ramen"],["Lunettes","Lentilles"],["Parapluie","K-way"],
-    ["Vampire","Loup-garou"],["Fantôme","Zombie"],["Sirène","Fée"],["Pyramides","Colisée"],["Crêpe","Gaufre"],
-    ["Chocolat chaud","Café au lait"],["Kebab","Tacos"],["Hôpital","Pharmacie"],["Licorne","Pégase"],["Château","Palais"]
-  ],
-  "Sport & stars": [
-    ["Messi","Cristiano Ronaldo"],["Mbappé","Haaland"],["Zidane","Ronaldinho"],["LeBron James","Michael Jordan"],["Football","Rugby"],
-    ["Tennis","Ping-pong"],["Basket","Handball"],["Boxe","MMA"],["Real Madrid","FC Barcelone"],["PSG","OM"],
-    ["Ligue des champions","Coupe du monde"],["Formule 1","MotoGP"],["Squeezie","Cyprien"],["Inoxtag","Michou"],["Jul","Naps"],
-    ["Booba","Kaaris"],["Ninho","Gazo"],["Aya Nakamura","Rihanna"],["Drake","Travis Scott"],["Taylor Swift","Beyoncé"],
-    ["Elon Musk","Jeff Bezos"],["IShowSpeed","Kai Cenat"],["Teddy Riner","Francis Ngannou"],["Usain Bolt","Léon Marchand"],["Wembanyama","Tony Parker"]
-  ]
-};
 const MINE = "Mes paires";
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff"];
 const $ = id => document.getElementById(id);
@@ -402,14 +405,17 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), used: [], custom: [], scores: {} };
+const S = { mode: "uc", minutes: 6, players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), used: [], usedSpy: [], custom: [], scores: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
 const pion = i => avatar(S.looks[i]);
 const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
 const name = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
 const n = () => S.players.length;
-let G = null;
+const uc = () => S.mode === "uc";
+const parse = s => { const [w, o = ""] = s.split("|"); return { w, o: o === w ? "" : o }; };
+const spyWords = t => Object.entries(SPY[t] || {}).flatMap(([cat, list]) => list.map(s => ({ t, cat, s })));
+let G = null, tick = null;
 
 const show = id => {
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== id);
@@ -424,15 +430,15 @@ function drawSeats() {
     (n() < 12 ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
 }
 
-function themeList() {
-  return Object.keys(PAIRS).concat(S.custom.length ? [MINE] : []);
-}
 function pairsOf(t) { return t === MINE ? S.custom : PAIRS[t] || []; }
+function themeList() { return uc() ? Object.keys(PAIRS).concat(S.custom.length ? [MINE] : []) : Object.keys(SPY); }
+function countOf(t) { return uc() ? pairsOf(t).length : spyWords(t).length; }
 
 function drawThemes() {
-  S.themes = S.themes.filter(t => themeList().includes(t));
+  S.themes = S.themes.filter(t => t in PAIRS || t in SPY || (t === MINE && S.custom.length));
   $("themes").innerHTML = themeList().map(t =>
-    `<button class="chip" data-t="${esc(t)}" aria-pressed="${S.themes.includes(t)}">${esc(t)}<small>${pairsOf(t).length}</small></button>`).join("");
+    `<button class="chip" data-t="${esc(t)}" aria-pressed="${S.themes.includes(t)}">${esc(t)}<small>${countOf(t)}</small></button>`).join("");
+  $("mine").hidden = !uc();
   $("mineCount").textContent = S.custom.length ? "(" + S.custom.length + ")" : "";
   $("mylist").innerHTML = S.custom.map((p, i) =>
     `<li><span>${esc(p[0])} / ${esc(p[1])}</span><button data-del="${i}">Retirer</button></li>`).join("");
@@ -448,11 +454,31 @@ function drawBoard(el) {
 }
 
 function drawSetup() {
+  $("title").textContent = uc() ? "Undercover" : "Spyfall";
+  document.title = uc() ? "Undercover" : "Spyfall";
+  $("sub").textContent = uc()
+    ? "Tout le monde a le même perso, sauf un. Personne ne sait qui."
+    : "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.";
+  $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
+  $("timeSheet").hidden = uc();
+  $("mins").textContent = S.minutes + " min";
+  $("rulesUc").hidden = !uc();
+  $("rulesSpy").hidden = uc();
+  $("start").textContent = uc() ? "Distribuer les persos" : "Distribuer les mots";
   drawSeats();
   drawThemes();
   $("scoreSheet").hidden = !drawBoard($("board0"));
   $("err").textContent = "";
 }
+
+$("modes").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]");
+  if (!b) return;
+  S.mode = b.dataset.m;
+  save(); drawSetup();
+});
+$("minLess").onclick = () => { S.minutes = Math.max(2, S.minutes - 1); save(); $("mins").textContent = S.minutes + " min"; };
+$("minMore").onclick = () => { S.minutes = Math.min(15, S.minutes + 1); save(); $("mins").textContent = S.minutes + " min"; };
 
 $("seats").addEventListener("input", e => {
   const i = +e.target.dataset.i;
@@ -496,6 +522,7 @@ $("atRows").addEventListener("click", e => {
 $("atName").addEventListener("input", e => { S.players[edit] = e.target.value; save(); });
 $("atRandom").onclick = () => { S.looks[edit] = randomLook(); save(); drawEditor(); };
 $("atDone").onclick = () => { drawSetup(); show("setup"); };
+
 $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
   if (!b) return;
@@ -524,31 +551,56 @@ document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
   drawBoard($("board"));
 });
 
-function deal() {
-  const pool = S.themes.flatMap(t => pairsOf(t).map(p => ({ t, p })));
-  if (!pool.length) { show("setup"); drawSetup(); $("err").textContent = "Coche au moins un thème."; return; }
-  const key = x => x.p.join("|");
-  let fresh = pool.filter(x => !S.used.includes(key(x)));
-  if (!fresh.length) { S.used = S.used.filter(k => !pool.some(x => key(x) === k)); fresh = pool; }
+function fail(msg) {
+  show("setup"); drawSetup();
+  $("err").textContent = msg;
+}
+
+function pickFresh(pool, key, usedKey) {
+  let fresh = pool.filter(x => !S[usedKey].includes(key(x)));
+  if (!fresh.length) { S[usedKey] = S[usedKey].filter(k => !pool.some(x => key(x) === k)); fresh = pool; }
   const pick = fresh[rand(fresh.length)];
-  S.used.push(key(pick));
+  S[usedKey].push(key(pick));
   save();
-  const flip = rand(2), start = rand(n());
-  G = {
-    theme: pick.t, civil: pick.p[flip], under: pick.p[1 - flip], spy: rand(n()),
-    order: S.players.map((_, k) => (start + k) % n()), turn: 0, round: 1, k: 0, recheck: null
-  };
+  return pick;
+}
+
+function deal() {
+  stopTimer();
+  const base = { spy: rand(n()), turn: 0, round: 1, k: 0, recheck: null, revealed: false };
+  const start = rand(n());
+  base.order = S.players.map((_, k) => (start + k) % n());
+  if (uc()) {
+    const pool = S.themes.flatMap(t => pairsOf(t).map(p => ({ t, p })));
+    if (!pool.length) return fail("Coche au moins un thème.");
+    const pick = pickFresh(pool, x => x.p.join("|"), "used");
+    const flip = rand(2);
+    G = { ...base, mode: "uc", theme: pick.t, civil: parse(pick.p[flip]), under: parse(pick.p[1 - flip]) };
+  } else {
+    const pool = S.themes.flatMap(spyWords);
+    if (!pool.length) return fail("Coche au moins un thème (Mes paires ne compte pas au Spyfall).");
+    const pick = pickFresh(pool, x => x.t + "|" + x.cat + "|" + x.s, "usedSpy");
+    G = { ...base, mode: "spy", theme: pick.t, cat: pick.cat, civil: parse(pick.s), asker: start, prev: -1, q: 0 };
+  }
   pass(0);
 }
 
 function pass(i) {
   G.current = i;
+  const spy = i === G.spy;
+  let w, src, top;
+  if (G.mode === "uc") { const x = spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
+  else if (spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; }
+  else { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
   $("passPion").innerHTML = pion(i);
   $("passName").textContent = name(i);
-  $("cardTheme").textContent = G.theme;
-  $("cardWord").textContent = i === G.spy ? G.under : G.civil;
+  $("cardTheme").textContent = top;
+  $("cardWord").textContent = w;
+  $("cardWord").classList.toggle("spyw", G.mode === "spy" && spy);
+  $("cardSrc").textContent = src;
   $("cardWho").textContent = "Agent " + name(i);
-  $("card").classList.remove("open");
+  card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + (G.mode === "uc" ? "perso" : "mot"));
+  card.classList.remove("open");
   $("passNext").hidden = true;
   $("passHint").textContent = "Les autres, regardez ailleurs.";
   show("pass");
@@ -574,11 +626,23 @@ card.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter")
 card.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") close(); });
 card.addEventListener("click", e => e.preventDefault());
 
+const resume = () => G.mode === "uc" ? drawPlay() : drawAsk();
 $("passNext").onclick = () => {
-  if (G.recheck !== null) { G.recheck = null; drawPlay(); return; }
-  if (G.current < n() - 1) pass(G.current + 1);
-  else drawPlay();
+  if (G.recheck !== null) { G.recheck = null; resume(); return; }
+  if (G.current < n() - 1) return pass(G.current + 1);
+  if (G.mode === "uc") return drawPlay();
+  G.end = Date.now() + S.minutes * 60000;
+  drawAsk();
+  runTimer();
 };
+
+const forgotChips = () => S.players.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
+document.querySelectorAll(".forgotList").forEach(el => el.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]");
+  if (!f) return;
+  G.recheck = +f.dataset.f;
+  pass(G.recheck);
+}));
 
 function drawPlay() {
   const who = G.order[G.k];
@@ -588,7 +652,7 @@ function drawPlay() {
   $("spkName").textContent = name(who);
   $("order").innerHTML = G.order.map((p, j) =>
     `<li class="${j < G.k ? "done" : j === G.k ? "now" : ""}">${pion(p)}<span>${esc(name(p))}</span>${j === G.k ? '<span class="tag">parle</span>' : ""}</li>`).join("");
-  $("forgot").innerHTML = S.players.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
+  document.querySelectorAll(".forgotList").forEach(el => el.innerHTML = forgotChips());
   $("said").textContent = G.k === n() - 1 ? (G.round === 1 ? "Mot donné, tour 2" : "Mot donné, on vote") : "Mot donné";
   show("play");
 }
@@ -598,16 +662,54 @@ $("said").onclick = () => {
   if (G.round === 1) { G.round = 2; G.k = 0; drawPlay(); return; }
   drawVote();
 };
-$("skipVote").onclick = drawVote;
-$("forgot").addEventListener("click", e => {
-  const f = e.target.closest("[data-f]");
-  if (!f) return;
-  G.recheck = +f.dataset.f;
-  pass(G.recheck);
-});
+$("skipVote").onclick = () => drawVote();
 
-function drawVote() {
+const fmt = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function stopTimer() { clearInterval(tick); tick = null; }
+function runTimer() {
+  stopTimer();
+  const step = () => {
+    const left = G.end - Date.now();
+    $("timer").textContent = fmt(Math.max(0, left));
+    $("timer").classList.toggle("low", left < 60000);
+    if (left > 0) return;
+    stopTimer();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    if (G.recheck === null) drawVote("Temps écoulé ! Débattez, votez, puis touchez le joueur éliminé.");
+    else G.timeUp = true;
+  };
+  step();
+  tick = setInterval(step, 250);
+}
+
+function drawAsk() {
+  if (G.timeUp) { G.timeUp = false; return drawVote("Temps écoulé ! Débattez, votez, puis touchez le joueur éliminé."); }
+  $("askCat").textContent = "Thème : " + G.cat;
+  $("askPion").innerHTML = pion(G.asker);
+  $("askName").textContent = name(G.asker);
+  $("targets").innerHTML = S.players.map((_, i) => i)
+    .filter(i => i !== G.asker && (n() < 4 || i !== G.prev))
+    .map(i => `<button class="vote" data-q="${i}">${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
+  $("qCount").textContent = G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : "Touche la personne interrogée : c'est elle qui posera la question suivante.";
+  document.querySelectorAll(".forgotList").forEach(el => el.innerHTML = forgotChips());
+  show("ask");
+}
+$("targets").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]");
+  if (!b) return;
+  G.prev = G.asker;
+  G.asker = +b.dataset.q;
+  G.q++;
+  drawAsk();
+});
+$("toVote").onclick = () => { stopTimer(); drawVote(); };
+$("spyReveal").onclick = () => { stopTimer(); G.revealed = true; showLast(); };
+
+function drawVote(note) {
+  stopTimer();
   G.sel = null;
+  $("voteTitle").textContent = G.mode === "uc" ? "Qui est l'undercover ?" : "Qui est l'espion ?";
+  $("voteSub").textContent = note || "Débattez, votez, puis touchez le joueur éliminé.";
   $("votes").innerHTML = S.players.map((_, i) =>
     `<button class="vote" data-v="${i}" aria-pressed="false">${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
   $("kill").disabled = true;
@@ -625,45 +727,69 @@ $("votes").addEventListener("click", e => {
 $("kill").onclick = () => {
   if (G.sel === null) return;
   if (G.sel !== G.spy) return finish("under");
+  G.revealed = false;
+  showLast();
+};
+
+function showLast() {
+  const target = G.mode === "uc" ? "le perso des autres" : "le mot des autres";
   $("lastPion").innerHTML = pion(G.spy);
   $("lastName").textContent = name(G.spy);
+  if (G.revealed) {
+    $("lastText").textContent = "se dévoile : c'est l'espion ! Il annonce maintenant " + target + ".";
+    $("steal").textContent = "Trouvé, l'espion gagne";
+  } else {
+    $("lastText").textContent = "était bien " + (G.mode === "uc" ? "l'undercover" : "l'espion") + ". Dernière chance : deviner à voix haute " + target + ".";
+    $("steal").textContent = "Trouvé, il vole la victoire";
+  }
+  $("miss").textContent = "Raté, les civils gagnent";
   show("last");
-};
-$("steal").onclick = () => finish("steal");
+}
+$("steal").onclick = () => finish(G.revealed ? "guess" : "steal");
 $("miss").onclick = () => finish("civils");
 
 function finish(out) {
+  stopTimer();
+  const isUc = G.mode === "uc";
+  const Role = isUc ? "L'undercover" : "L'espion";
   const spy = name(G.spy);
   const civils = S.players.map((_, i) => i).filter(i => i !== G.spy).map(name);
   const add = (who, pts) => { S.scores[who] = (S.scores[who] || 0) + pts; };
   if (out === "civils") {
     civils.forEach(c => add(c, 2));
     $("verdict").textContent = "Les civils gagnent";
-    $("verdictSub").textContent = spy + " a été démasqué et n'a pas trouvé.";
+    $("verdictSub").textContent = G.revealed ? spy + " s'est dévoilé mais s'est trompé." : spy + " a été démasqué et n'a pas trouvé.";
     $("gain").textContent = "+2 pour " + civils.join(", ");
   } else if (out === "steal") {
     add(spy, 3);
     $("verdict").textContent = "Victoire volée";
-    $("verdictSub").textContent = spy + " a été démasqué mais a deviné votre perso.";
+    $("verdictSub").textContent = spy + " a été démasqué mais a deviné " + (isUc ? "votre perso." : "votre mot.");
     $("gain").textContent = "+3 pour " + spy;
+  } else if (out === "guess") {
+    add(spy, 4);
+    $("verdict").textContent = Role + " gagne";
+    $("verdictSub").textContent = spy + " s'est dévoilé et a trouvé le mot.";
+    $("gain").textContent = "+4 pour " + spy;
   } else {
     add(spy, 4);
-    $("verdict").textContent = "L'undercover gagne";
-    $("verdictSub").textContent = name(G.sel) + " était innocent. L'undercover, c'était " + spy + ".";
+    $("verdict").textContent = Role + " gagne";
+    $("verdictSub").textContent = name(G.sel) + " était innocent. " + Role + ", c'était " + spy + ".";
     $("gain").textContent = "+4 pour " + spy;
   }
   save();
   $("endPion").innerHTML = pion(G.spy);
-  $("spyLab").textContent = "Undercover : " + spy;
-  $("spyWord").textContent = G.under;
-  $("civWord").textContent = G.civil;
+  $("spyLab").textContent = (isUc ? "Undercover : " : "Espion : ") + spy;
+  $("spyWord").textContent = isUc ? G.under.w : "Aucun mot";
+  $("spySrc").textContent = isUc ? G.under.o : "Thème : " + G.cat;
+  $("civWord").textContent = G.civil.w;
+  $("civSrc").textContent = G.civil.o;
   drawBoard($("board"));
   show("end");
 }
 
 $("start").onclick = () => { S.players = S.players.map(p => p.trim()); save(); deal(); };
 $("again").onclick = deal;
-$("settings").onclick = () => { drawSetup(); show("setup"); };
+$("settings").onclick = () => { stopTimer(); drawSetup(); show("setup"); };
 drawSetup();
 }
 </script>
