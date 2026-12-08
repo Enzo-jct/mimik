@@ -149,6 +149,17 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .lobby .tag{margin-left:auto;font-size:13px;color:var(--mute);font-weight:400}
 .netMsg{color:var(--red);font-weight:700;margin-top:8px;min-height:1em}
 .netMsg:empty{display:none}
+.acForm{display:grid;gap:8px}
+.acForm .duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acForm label{font-weight:700;font-size:14px;margin-top:6px}
+.acForm .mini{width:100%}
+.acMe b{display:block;font-size:20px}
+.acMe span{color:var(--mute);font-size:14px}
+.rank li b{width:2ch;text-align:right;color:var(--mute)}
+.rank li.me{outline:3px solid var(--pink)}
+.rank li .tag{font-weight:700;color:var(--ink)}
+.props li{display:block;font-weight:400}
+.props li small{display:block;color:var(--mute)}
 .vote:disabled{cursor:default;opacity:.8}
 .vc{font-size:13px;color:var(--yellow);font-weight:700}
 .vote[aria-pressed=true] .vc{color:var(--red)}
@@ -306,6 +317,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <h3>Jouer à distance <small>chacun sur son téléphone ou son PC</small></h3>
     <div id="netOff">
       <div class="meRow"><button class="face" id="meFace" aria-label="Relooker ton agent"></button><input class="field" id="meName" maxlength="16" placeholder="Ton pseudo" autocomplete="off" aria-label="Ton pseudo"></div>
+      <button class="reset" id="acLink"></button>
       <button class="mini" id="mkRoom">Créer un salon</button>
       <p class="or">ou rejoins celui d'un pote</p>
       <form class="netRow" id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button class="mini">Rejoindre</button></form>
@@ -469,6 +481,51 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <p class="hint" id="grpHint"></p>
     <button class="go" id="grpNext">Question posée, au suivant</button>
   </div>
+</section>
+
+<section id="compte" hidden>
+  <div class="top"><h1>Mon compte</h1></div>
+  <p class="sub">Avec un compte, tes points en salon comptent pour le classement.</p>
+  <div class="sheet" id="acOff">
+    <h3>Connexion <small>pas d'e-mail, juste un pseudo</small></h3>
+    <form class="acForm" id="acForm">
+      <input class="field" id="acPseudo" maxlength="16" placeholder="Pseudo" autocomplete="username" aria-label="Pseudo">
+      <input class="field" id="acPass" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password" aria-label="Mot de passe">
+      <div class="duo2"><button class="mini" id="acIn">Se connecter</button><button class="mini" type="button" id="acNew">Créer mon compte</button></div>
+    </form>
+    <p class="or">Retiens bien ton mot de passe : sans e-mail, on ne peut pas le récupérer.</p>
+  </div>
+  <div class="sheet" id="acOn" hidden>
+    <div class="meRow acMe"><button class="face" id="acFace" aria-label="Personnaliser ton perso"></button><div><b id="acName"></b><span id="acPts"></span></div></div>
+    <p class="or" style="text-align:left">Touche ton perso pour le personnaliser.</p>
+    <button class="reset" id="acOut">Se déconnecter</button>
+  </div>
+  <div class="sheet" id="acProp" hidden>
+    <h3>Ajouter une paire <small>deux persos qui se ressemblent vraiment</small></h3>
+    <form class="acForm" id="propForm">
+      <label>Perso 1</label>
+      <div class="duo2"><input class="field" id="pa" maxlength="40" placeholder="Nom" aria-label="Nom du perso 1"><input class="field" id="pao" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 1"></div>
+      <label>Perso 2</label>
+      <div class="duo2"><input class="field" id="pb" maxlength="40" placeholder="Nom" aria-label="Nom du perso 2"><input class="field" id="pbo" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 2"></div>
+      <input class="field" id="pwhy" maxlength="120" placeholder="Pourquoi ils se ressemblent (facultatif)" aria-label="Pourquoi ils se ressemblent">
+      <button class="mini">Proposer la paire</button>
+    </form>
+    <ul class="lobby props" id="propList"></ul>
+  </div>
+  <p class="err" id="acErr"></p>
+  <div class="bar"><button class="go alt" id="acBack">Retour</button></div>
+</section>
+
+<section id="rank" hidden>
+  <div class="top"><h1>Classement</h1></div>
+  <div class="modes" id="rankTabs">
+    <button data-r="w" aria-pressed="true">Semaine</button>
+    <button data-r="m" aria-pressed="false">Mois</button>
+    <button data-r="t" aria-pressed="false">Depuis toujours</button>
+  </div>
+  <p class="sub" id="rankSub"></p>
+  <div class="sheet"><ul class="lobby rank" id="rankList"></ul></div>
+  <div class="bar"><button class="go alt" id="rankBack">Retour</button></div>
 </section>
 
 <section id="salle" hidden>
@@ -644,7 +701,7 @@ const online = () => NET.role !== null;
 const isHost = () => NET.role === "host";
 const isGuest = () => NET.role === "guest";
 
-let R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {}, home = false, CHAT = [], unread = 0;
+let page = "", R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {}, home = false, CHAT = [], unread = 0;
 const name = i => R.names[i] || "";
 const pion = i => avatar(R.looks[i] || {});
 const n = () => R.names.length;
@@ -725,6 +782,8 @@ function drawNet() {
   $("netOn").hidden = !online();
   $("meFace").innerHTML = avatar(S.me.look);
   if (document.activeElement !== $("meName")) $("meName").value = S.me.name;
+  $("meName").disabled = !!ACC.user;
+  $("acLink").textContent = ACC.user ? "Connecté : " + ACC.pseudo : "Crée ton compte pour être au classement";
   if (online()) {
     $("roomCode").textContent = NET.code;
     $("lobbyList").innerHTML = lobbyHtml(NET.lobby);
@@ -772,6 +831,7 @@ function openEditor(i) {
   atelierOn = true;
   $("atName").value = i === -1 ? S.me.name : S.players[i];
   $("atName").placeholder = i === -1 ? "Ton pseudo" : "Joueur " + (i + 1);
+  $("atName").disabled = i === -1 && !!ACC.user;
   drawEditor();
   show("atelier");
 }
@@ -798,7 +858,7 @@ $("atName").addEventListener("input", e => {
   save();
 });
 $("atRandom").onclick = () => { if (edit === -1) S.me.look = randomLook(); else S.looks[edit] = randomLook(); save(); drawEditor(); };
-$("atDone").onclick = () => { atelierOn = false; meChanged(); paint(); };
+$("atDone").onclick = () => { atelierOn = false; if (edit === -1) saveLook(); meChanged(); paint(); };
 
 $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
@@ -1092,6 +1152,7 @@ function paintEnd() {
     $("civPic").innerHTML = isUc ? pic(G.civil.w, G.civil.o, "pic") : "";
   }
   drawBoard($("board"));
+  countEnd();
   const can = allowed("again", me());
   $("again").hidden = $("settings").hidden = !can;
   $("endHint").textContent = can ? "" : "En attente de " + name(0) + " pour la suite.";
@@ -1196,6 +1257,7 @@ function nextTurn(from) {
 }
 function finishBid(w) {
   if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
+  G.gain = w >= 0 ? { [w]: 2 } : {};
   save();
   G.res = w < 0
     ? { pion: -1, v: "Égalité", sub: "Des teams aussi fortes les unes que les autres. Revanche ?", gain: "" }
@@ -1295,6 +1357,7 @@ function apply(type, d, who) {
       if (view !== "grp" || !Number.isInteger(d) || d < 0 || d >= n() || (online() && who === d)) return;
       S.scores[name(d)] = (S.scores[name(d)] || 0) + 2;
       save();
+      G.gain = { [d]: 2 };
       G.res = { pion: d, v: name(d) + " gagne", sub: online() ? name(d) + " a trouvé le groupe de " + name(who) + " : " + G.groups[who] + "." : name(d) + " a trouvé un groupe adverse en premier.", gain: "+2 pour " + name(d) };
       return commit("end");
     }
@@ -1379,6 +1442,7 @@ function finish(out) {
     res = { v: Role + " gagne", sub: name(G.sel) + " était innocent. " + Role + ", c'était " + spy + ".", gain: "+4 pour " + spy };
   }
   save();
+  G.gain = out === "civils" ? Object.fromEntries(R.names.map((_, i) => [i, 2]).filter(([i]) => i !== G.spy)) : { [G.spy]: out === "steal" ? 3 : 4 };
   G.res = { ...res, pion: G.spy };
   commit("end");
 }
@@ -1396,10 +1460,11 @@ $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
 
-const PAINT = { setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
+const PAINT = { compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
   if (atelierOn) return;
   drawChat();
+  if (page) { PAINT[page](); return show(page); }
   const atHome = home || view === "lobby" || !G;
   if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
   if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
@@ -1537,7 +1602,7 @@ function menuOpen(on) {
   $("menu").hidden = !on;
   $("burger").setAttribute("aria-expanded", on);
   if (!on) return;
-  const it = [["home", "Accueil"]];
+  const it = [["home", "Accueil"], ["compte", ACC.user ? "Mon compte · " + ACC.pseudo : "Se connecter"], ["rank", "Classement"]];
   if (G && (home || view === "lobby")) it.push(["resume", "Reprendre la partie"]);
   it.push(["rules", "Règles"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
@@ -1546,8 +1611,8 @@ function menuOpen(on) {
   $("menu").innerHTML = it.map(([k, t, d]) => `<button data-go="${k}"${d ? ' class="danger"' : ""}>${t}</button>`).join("");
   $("menu").querySelector("button").focus();
 }
-const goHome = () => { atelierOn = false; peekIdx = null; home = true; paint(); };
-const resume = () => { home = false; paint(); };
+const goHome = () => { atelierOn = false; peekIdx = null; home = true; page = ""; paint(); };
+const resume = () => { home = false; page = ""; paint(); };
 function quit() {
   if (confirm(isHost() ? "Fermer le salon ? La partie s'arrête pour tout le monde." : "Quitter le salon ?")) leave();
 }
@@ -1576,6 +1641,7 @@ $("menu").addEventListener("click", e => {
   if (k === "home") goHome();
   else if (k === "resume") resume();
   else if (k === "chat") openChat();
+  else if (k === "compte" || k === "rank") openPage(k);
   else if (k === "quit") quit();
   else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; commit("lobby"); } }
   else {
@@ -1586,6 +1652,140 @@ $("menu").addEventListener("click", e => {
   }
 });
 $("muteChk").onchange = e => { S.mute = e.target.checked; save(); if (isHost()) commit(view); };
+
+const FB = { apiKey: "AIzaSyBuAQM6pHjO9irLbxwDtJ4B6DNg1yhBv8I", authDomain: "undercover-fb5f3.firebaseapp.com", projectId: "undercover-fb5f3", appId: "1:658528759826:web:6327c25e9aa228f047e8cb" };
+const ACC = { user: null, pseudo: "", prof: null };
+let fbp = null, making = false;
+const fb = () => fbp || (fbp = (async () => {
+  if (!FB.apiKey) throw new Error("off");
+  const v = "https://www.gstatic.com/firebasejs/11.0.2/";
+  const [{ initializeApp }, A, F] = await Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(f => import(v + f)));
+  const app = initializeApp(FB);
+  const r = { A, F, auth: A.getAuth(app), db: F.getFirestore(app) };
+  A.onAuthStateChanged(r.auth, u => { if (!making) onUser(u, r); });
+  return r;
+})().catch(e => { fbp = null; throw e; }));
+const slug = p => p.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const mail = p => slug(p) + "@joueurs.undercover.invalid";
+const wk = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); const y = t.getUTCFullYear(); return "w" + y + "_" + Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7); };
+const mo = d => "m" + d.getFullYear() + "_" + (d.getMonth() + 1);
+const ptsOf = (u, k) => (u && u[k]) || 0;
+
+async function onUser(u, r) {
+  ACC.user = u; ACC.prof = null;
+  if (u) {
+    try { const d = await r.F.getDoc(r.F.doc(r.db, "users", u.uid)); ACC.prof = d.exists() ? d.data() : null; } catch (e) {}
+    if (ACC.prof) { ACC.pseudo = ACC.prof.pseudo; S.me.name = ACC.pseudo; if (ACC.prof.look) S.me.look = ACC.prof.look; }
+    S.acct = true;
+  } else { ACC.pseudo = ""; S.acct = false; }
+  save(); meChanged(); paint();
+}
+const acErr = t => { $("acErr").textContent = t; };
+const AUTH_ERR = { "auth/email-already-in-use": "Ce pseudo est déjà pris.", "auth/invalid-credential": "Pseudo ou mot de passe incorrect.", "auth/wrong-password": "Pseudo ou mot de passe incorrect.", "auth/user-not-found": "Pseudo ou mot de passe incorrect.", "auth/weak-password": "Mot de passe trop court : 6 caractères minimum.", "auth/too-many-requests": "Trop d'essais, réessaie dans quelques minutes.", "auth/network-request-failed": "Pas de connexion internet." };
+async function login(create) {
+  const p = $("acPseudo").value.trim(), pw = $("acPass").value;
+  if (slug(p).length < 3) return acErr("Ton pseudo doit avoir au moins 3 lettres ou chiffres.");
+  if (pw.length < 6) return acErr("Mot de passe trop court : 6 caractères minimum.");
+  acErr(create ? "Création du compte…" : "Connexion…");
+  try {
+    const r = await fb();
+    if (create) {
+      making = true;
+      const c = await r.A.createUserWithEmailAndPassword(r.auth, mail(p), pw);
+      await r.F.setDoc(r.F.doc(r.db, "users", c.user.uid), { pseudo: p, look: S.me.look, total: 0, at: r.F.serverTimestamp() });
+      making = false;
+      await onUser(c.user, r);
+    } else await r.A.signInWithEmailAndPassword(r.auth, mail(p), pw);
+    $("acPass").value = "";
+    acErr("");
+  } catch (e) {
+    making = false;
+    acErr(e.message === "off" ? "Les comptes arrivent très bientôt." : AUTH_ERR[e.code] || "Ça n'a pas marché, réessaie.");
+  }
+}
+$("acForm").addEventListener("submit", e => { e.preventDefault(); login(false); });
+$("acNew").onclick = () => login(true);
+$("acOut").onclick = async () => { const r = await fb(); await r.A.signOut(r.auth); props = null; };
+$("acFace").onclick = () => openEditor(-1);
+$("acLink").onclick = () => openPage("compte");
+$("acBack").onclick = $("rankBack").onclick = () => { page = ""; acErr(""); paint(); };
+
+function saveLook() {
+  if (!ACC.user) return;
+  fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { look: S.me.look })).catch(() => {});
+}
+function countEnd() {
+  if (!online() || !ACC.user || !G.gain || S.counted === G.id) return;
+  S.counted = G.id; save();
+  const p = G.gain[me()];
+  if (!(p > 0)) return;
+  const d = new Date();
+  fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { total: r.F.increment(p), [wk(d)]: r.F.increment(p), [mo(d)]: r.F.increment(p) }))
+    .then(() => { if (ACC.prof) { const d2 = new Date(); ACC.prof.total = ptsOf(ACC.prof, "total") + p; ACC.prof[wk(d2)] = ptsOf(ACC.prof, wk(d2)) + p; ACC.prof[mo(d2)] = ptsOf(ACC.prof, mo(d2)) + p; } })
+    .catch(() => {});
+}
+
+let props = null, rankTab = "w", rankRows = null;
+function openPage(k) {
+  menuOpen(false);
+  page = k; acErr("");
+  if (k === "rank") loadRank();
+  if (k === "compte") { fb().catch(() => acErr("Les comptes arrivent très bientôt.")); if (ACC.user) loadProps(); }
+  paint();
+}
+function paintAcc() {
+  const on = !!ACC.user;
+  $("acOff").hidden = on;
+  $("acOn").hidden = $("acProp").hidden = !on;
+  if (!on) return;
+  const d = new Date(), P = ACC.prof;
+  $("acFace").innerHTML = avatar(S.me.look);
+  $("acName").textContent = ACC.pseudo;
+  $("acPts").textContent = "Semaine " + ptsOf(P, wk(d)) + " pts · Mois " + ptsOf(P, mo(d)) + " pts · Total " + ptsOf(P, "total") + " pts";
+  const st = { ok: "Ajoutée au jeu", non: "Refusée" };
+  $("propList").innerHTML = props === null ? "" : props.length ? props.map(x => `<li>${esc(x.a.replace("|", " (") + ")")} / ${esc(x.b.replace("|", " (") + ")")}<small>${st[x.etat] || "En attente : je regarde ça bientôt"}</small></li>`).join("") : '<li class="none">Aucune paire proposée pour l\'instant.</li>';
+}
+async function loadProps() {
+  try {
+    const r = await fb();
+    const s = await r.F.getDocs(r.F.query(r.F.collection(r.db, "proposals"), r.F.where("uid", "==", ACC.user.uid)));
+    props = s.docs.map(x => x.data()).sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
+  } catch (e) { props = []; }
+  if (page === "compte") paint();
+}
+$("propForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v("pa") || !v("pao") || !v("pb") || !v("pbo")) return acErr("Remplis le nom et l'œuvre des deux persos.");
+  if (!ACC.user) return;
+  acErr("Envoi…");
+  try {
+    const r = await fb();
+    await r.F.addDoc(r.F.collection(r.db, "proposals"), { uid: ACC.user.uid, pseudo: ACC.pseudo, a: v("pa") + "|" + v("pao"), b: v("pb") + "|" + v("pbo"), why: v("pwhy"), at: r.F.serverTimestamp() });
+    ["pa", "pao", "pb", "pbo", "pwhy"].forEach(id => $(id).value = "");
+    acErr("Merci ! Ta paire est envoyée.");
+    loadProps();
+  } catch (e) { acErr("L'envoi n'a pas marché, réessaie."); }
+});
+
+async function loadRank() {
+  rankRows = null;
+  try {
+    const r = await fb(), d = new Date(), f = rankTab === "w" ? wk(d) : rankTab === "m" ? mo(d) : "total";
+    const s = await r.F.getDocs(r.F.query(r.F.collection(r.db, "users"), r.F.orderBy(f, "desc"), r.F.limit(30)));
+    rankRows = s.docs.map(x => ({ id: x.id, ...x.data(), pts: x.data()[f] })).filter(u => u.pts > 0);
+  } catch (e) { rankRows = e.message === "off" ? "off" : "err"; }
+  if (page === "rank") paint();
+}
+function paintRank() {
+  $("rankTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === rankTab));
+  $("rankSub").textContent = { w: "Remis à zéro chaque lundi.", m: "Remis à zéro le 1er du mois.", t: "Tous les points depuis la création du compte." }[rankTab] + " Seules les parties en salon comptent.";
+  const R2 = rankRows;
+  $("rankList").innerHTML = R2 === null ? "<li>Chargement…</li>" : R2 === "off" ? "<li>Les comptes arrivent très bientôt.</li>" : R2 === "err" ? "<li>Classement indisponible pour l'instant.</li>" : !R2.length ? "<li>Personne n'a encore marqué.</li>"
+    : R2.map((u, k) => `<li class="${ACC.user && u.id === ACC.user.uid ? "me" : ""}"><b>${k + 1}</b>${avatar(u.look || {})}<span>${esc(u.pseudo)}</span><span class="tag">${u.pts} pt${u.pts > 1 ? "s" : ""}</span></li>`).join("");
+}
+$("rankTabs").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rankTab = b.dataset.r; loadRank(); paint(); });
+if (S.acct && FB.apiKey) fb().catch(() => {});
 
 function meChanged() {
   if (isHost() && NET.lobby[0]) { NET.lobby[0].name = myName(); NET.lobby[0].look = S.me.look; commit(view); }
