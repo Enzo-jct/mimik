@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Tirage Undercover : un perso pour tout le monde, un perso presque pareil pour un seul. Manga, jeux vidéo, films, culture G.">
+<meta name="description" content="Undercover, Spyfall et Enchères : trois jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
 <title>Undercover</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Cpath d='M12 60c0-14 9-19 20-19s20 5 20 19z' fill='%23ff5fa2'/%3E%3Ccircle cx='32' cy='27' r='12' fill='%23ff5fa2'/%3E%3Crect x='20' y='23' width='24' height='6' rx='3' fill='%23121212'/%3E%3Cpath d='M21 17c0-10 22-10 22 0z' fill='%23121212'/%3E%3Cellipse cx='32' cy='17' rx='17' ry='3' fill='%23121212'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,14 +123,59 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .pair{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .pair .go{font-size:22px;padding:16px 8px}
 .verdict .pion{width:92px;height:92px;margin-bottom:6px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
-.modes button{font:400 22px/1 var(--disp);letter-spacing:.02em;padding:13px 8px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
+.modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
 .modes button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .mid{display:flex;flex-direction:column;gap:6px}
 .src{font-size:15px;font-weight:600;color:var(--mute)}
 .spyw{color:var(--red)}
 .pill{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
 .duo .lab+.disp+.lab{margin-top:4px}
+.mini{font:700 15px/1 var(--txt);border:2px solid var(--ink);background:var(--yellow);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+.mini:active{transform:translateY(1px)}
+.meRow{display:flex;align-items:center;gap:10px}
+.meRow .face .pion{width:56px;height:56px;display:block;background:var(--blue);border-radius:12px}
+.meRow .field{flex:1}
+.netRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.netRow .field{text-transform:uppercase;letter-spacing:.2em;font-weight:700;text-align:center}
+#mkRoom{width:100%;margin-top:10px;background:var(--pink)}
+.or{color:var(--mute);text-align:center;font-size:14px;margin-top:8px}
+.codeLine{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-weight:600}
+.codeLine .disp{font-size:44px;letter-spacing:.08em;color:var(--blue)}
+.lobby{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.lobby li{display:flex;align-items:center;gap:10px;font-weight:600;background:#f1efe8;border-radius:12px;padding:6px 10px}
+.lobby .pion{width:36px;height:36px;flex:none;background:var(--blue);border-radius:9px}
+.lobby .tag{margin-left:auto;font-size:13px;color:var(--mute);font-weight:400}
+.netMsg{color:var(--red);font-weight:700;margin-top:8px;min-height:1em}
+.netMsg:empty{display:none}
+.vote:disabled{cursor:default;opacity:.8}
+.vc{font-size:13px;color:var(--yellow);font-weight:700}
+.vote[aria-pressed=true] .vc{color:var(--red)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stepper .mini{padding:0 10px}
+.stepper .disp{font-size:34px;min-width:2.9em;text-align:center}
+.duelists{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:16px;padding:10px;font-size:14px}
+.team.now{border-color:var(--yellow)}
+.team .th{display:flex;align-items:center;gap:8px}
+.team .th .pion{width:40px;height:40px;flex:none}
+.team .th b{display:block;font-size:16px;overflow-wrap:anywhere}
+.team .th span{color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums}
+.team ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.team li{display:flex;justify-content:space-between;gap:6px;align-items:baseline;background:rgba(0,0,0,.14);border-radius:8px;padding:4px 7px;font-weight:600}
+.team li small{display:block;font-weight:400;opacity:.7;font-size:12px}
+.team li b{white-space:nowrap;color:var(--yellow)}
+.team li.none{background:none;opacity:.6;font-weight:400;padding-left:0}
+.teams{display:grid;gap:10px;margin-top:16px}
+.teams .team{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--deep)}
+.teams .team li{background:#f1efe8}
+.teams .team li b,.teams .team .th span{color:var(--blue)}
+.tot{margin-top:8px;font-weight:700;display:flex;justify-content:space-between}
+.tot b{font-family:var(--disp);font-size:24px;font-weight:400}
+.reveal{display:flex;flex-direction:column;gap:2px;background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin-top:8px;width:100%}
+.reveal .disp{font-size:clamp(30px,9vw,42px)}
+.reveal .lab{font-size:14px;font-weight:600;color:#3b3b3b}
+.reveal .rk{font-weight:700}
 @media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
 </style>
@@ -146,10 +191,11 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <div class="modes" id="modes">
     <button data-m="uc" aria-pressed="true">Undercover</button>
     <button data-m="spy" aria-pressed="false">Spyfall</button>
+    <button data-m="bid" aria-pressed="false">Enchères</button>
   </div>
   <p class="sub" id="sub"></p>
 
-  <div class="sheet">
+  <div class="sheet" id="seatSheet">
     <h3>Autour de la table <small>touche un agent pour le relooker</small></h3>
     <div class="seats" id="seats"></div>
   </div>
@@ -174,7 +220,30 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
         <li>Si l'espion est démasqué, il a une dernière chance : deviner le mot.</li>
         <li>Points : les civils gagnent 2 chacun, l'espion qui s'en sort ou trouve le mot en gagne 4, celui qui vole la victoire après le vote en gagne 3.</li>
       </ol>
+      <ol class="rules" id="rulesBid">
+        <li>Deux joueurs, 500 M chacun, 5 persos maximum par équipe.</li>
+        <li>Chacun son tour, on pioche une carte en secret : un perso, son œuvre et sa puissance.</li>
+        <li>Celui qui pioche lance l'enchère, par tranches de 10 M. Il peut bluffer : miser gros sur un perso nul, ou petit sur un monstre.</li>
+        <li>L'autre surenchérit ou dit « Je te le laisse ». Le dernier qui a misé paie et prend le perso.</li>
+        <li>Quand les deux équipes sont pleines, on additionne la puissance. La plus forte gagne (égalité : celui qui a gardé le plus d'argent).</li>
+      </ol>
     </details>
+  </div>
+
+  <div class="sheet" id="netSheet">
+    <h3>Jouer à distance <small>chacun sur son téléphone ou son PC</small></h3>
+    <div id="netOff">
+      <div class="meRow"><button class="face" id="meFace" aria-label="Relooker ton agent"></button><input class="field" id="meName" maxlength="16" placeholder="Ton pseudo" autocomplete="off" aria-label="Ton pseudo"></div>
+      <button class="mini" id="mkRoom">Créer un salon</button>
+      <p class="or">ou rejoins celui d'un pote</p>
+      <form class="netRow" id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button class="mini">Rejoindre</button></form>
+    </div>
+    <div id="netOn" hidden>
+      <p class="codeLine">Code à donner à tes potes <b class="disp" id="roomCode"></b></p>
+      <ul class="lobby" id="lobbyList"></ul>
+      <button class="reset" id="leave">Fermer le salon</button>
+    </div>
+    <p class="netMsg" id="netMsg"></p>
   </div>
 
   <div class="sheet" id="scoreSheet" hidden>
@@ -191,7 +260,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 
 <section id="pass" hidden>
   <div class="who">
-    <p class="sub">Passe le téléphone à</p>
+    <p class="sub" id="passLead">Passe le téléphone à</p>
     <span id="passPion"></span>
     <div class="name" id="passName"></div>
   </div>
@@ -216,17 +285,18 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <span class="count" id="roundStep"></span>
   </div>
   <div class="speaker">
-    <p style="color:var(--mute);font-weight:600">À toi</p>
+    <p style="color:var(--mute);font-weight:600" id="spkLead">À toi</p>
     <span id="spkPion"></span>
     <div class="name" id="spkName"></div>
     <p>Un seul mot sur ton perso.</p>
   </div>
   <ol class="order" id="order"></ol>
   <details class="forgot">
-    <summary>Quelqu'un a oublié son perso ?</summary>
+    <summary class="forgotSum" data-local="Quelqu'un a oublié son perso ?">Quelqu'un a oublié son perso ?</summary>
     <div class="chips forgotList"></div>
   </details>
   <div class="bar">
+    <p class="hint" id="playHint"></p>
     <button class="go" id="said">Mot donné</button>
     <button class="link" id="skipVote">Passer direct au vote</button>
   </div>
@@ -240,12 +310,12 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <span class="pill" id="askCat"></span>
     <span id="askPion"></span>
     <div class="name" id="askName"></div>
-    <p>pose une question à…</p>
+    <p id="askLead">pose une question à…</p>
   </div>
   <div class="votes" id="targets"></div>
   <p class="hint" id="qCount"></p>
   <details class="forgot">
-    <summary>Quelqu'un a oublié son mot ?</summary>
+    <summary class="forgotSum" data-local="Quelqu'un a oublié son mot ?">Quelqu'un a oublié son mot ?</summary>
     <div class="chips forgotList"></div>
   </details>
   <div class="bar">
@@ -259,6 +329,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <p class="sub" style="margin-top:8px" id="voteSub"></p>
   <div class="votes" id="votes"></div>
   <div class="bar">
+    <p class="hint" id="voteHint"></p>
     <button class="go" id="kill" disabled>Choisis un joueur</button>
   </div>
 </section>
@@ -269,9 +340,54 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <div class="name" id="lastName"></div>
     <p class="sub" style="max-width:30ch" id="lastText"></p>
   </div>
+  <p class="hint" id="lastHint"></p>
   <div class="bar choice">
     <button class="go alt" id="steal">Trouvé, il vole la victoire</button>
     <button class="go" id="miss">Raté, les civils gagnent</button>
+  </div>
+</section>
+
+<section id="bid" hidden>
+  <div class="duelists" id="duel"></div>
+  <div class="speaker">
+    <span class="pill" id="bidPill"></span>
+    <span id="bidPion"></span>
+    <div class="name" id="bidName"></div>
+    <p id="bidText"></p>
+    <div class="reveal" id="bidReveal" hidden></div>
+    <div class="stepper" id="bidCtl" hidden>
+      <button class="mini" data-d="-10" aria-label="10 millions de moins">−10</button>
+      <b class="disp" id="bidAmt"></b>
+      <button class="mini" data-d="10" aria-label="10 millions de plus">+10</button>
+      <button class="mini" data-d="50" aria-label="50 millions de plus">+50</button>
+    </div>
+  </div>
+  <button class="link" id="bidSee" hidden></button>
+  <div class="bar choice">
+    <button class="go" id="bidGo"></button>
+    <button class="go alt" id="bidPass" hidden></button>
+  </div>
+</section>
+
+<section id="salle" hidden>
+  <div class="top">
+    <h1 id="salleTitle"></h1>
+    <span class="count" id="salleCode"></span>
+  </div>
+  <p class="sub" id="salleSub"></p>
+  <div class="sheet">
+    <h3>Dans le salon</h3>
+    <ul class="lobby" id="salleList"></ul>
+    <button class="mini" id="salleMe" style="margin-top:10px">Relooker mon agent</button>
+  </div>
+  <div class="sheet">
+    <h3>Thèmes choisis</h3>
+    <p id="salleThemes"></p>
+  </div>
+  <p class="hint" id="salleNet"></p>
+  <div class="bar">
+    <p class="hint" id="salleWait"></p>
+    <button class="link" id="salleLeave">Quitter le salon</button>
   </div>
 </section>
 
@@ -298,10 +414,11 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <h2 id="verdict"></h2>
     <p id="verdictSub"></p>
   </div>
-  <div class="duo">
+  <div class="duo" id="duo">
     <div class="tile spy"><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div><div class="lab" id="spySrc"></div></div>
     <div class="tile"><div class="lab">Les autres</div><div class="disp" id="civWord"></div><div class="lab" id="civSrc"></div></div>
   </div>
+  <div class="teams" id="teams" hidden></div>
   <p class="gain" id="gain"></p>
   <div class="sheet">
     <h3>Scores de la soirée</h3>
@@ -309,6 +426,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <button class="reset" data-reset>Remettre les scores à zéro</button>
   </div>
   <div class="bar">
+    <p class="hint" id="endHint"></p>
     <button class="go" id="again">Nouvelle manche</button>
     <button class="link" id="settings">Changer les joueurs ou les thèmes</button>
   </div>
@@ -374,42 +492,64 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), used: [], usedSpy: [], scores: {} };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null };
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
-const pion = i => avatar(S.looks[i]);
+if (!S.me) S.me = { name: "", look: randomLook() };
 const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
-const name = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
-const n = () => S.players.length;
-const uc = () => S.mode === "uc";
+const sname = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
+const myName = () => S.me.name.trim() || "Agent " + NET.id.slice(0, 3).toUpperCase();
 const parse = s => { const [w, o = ""] = s.split("|"); return { w, o: o === w ? "" : o }; };
+const parseBid = (t, s) => { const a = s.split("|"); return { w: a[0], o: a.length > 2 ? a[1] : t, p: +a[a.length - 1] }; };
 const spyWords = t => Object.entries(SPY[t] || {}).flatMap(([cat, list]) => list.map(s => ({ t, cat, s })));
-let G = null;
+const tier = p => p >= 90 ? "S" : p >= 75 ? "A" : p >= 55 ? "B" : p >= 35 ? "C" : "D";
+const M = v => v + " M";
 
+const NET = { role: null, code: "", id: localStorage.getItem("uc-id") || "", cli: null, lobby: [], heard: false };
+if (!NET.id) { NET.id = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join(""); try { localStorage.setItem("uc-id", NET.id); } catch (e) {} }
+const online = () => NET.role !== null;
+const isHost = () => NET.role === "host";
+const isGuest = () => NET.role === "guest";
+
+let R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {};
+const name = i => R.names[i] || "";
+const pion = i => avatar(R.looks[i] || {});
+const n = () => R.names.length;
+const me = () => online() ? R.ids.indexOf(NET.id) : -1;
+const uc = () => S.mode === "uc";
+const scores = () => isGuest() ? SC : S.scores;
+
+let shown = "";
 const show = id => {
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== id);
-  window.scrollTo(0, 0);
+  if (shown !== id) window.scrollTo(0, 0);
+  shown = id;
 };
 
+const themeKey = () => S.mode === "bid" ? "bidThemes" : "themes";
+const themeList = () => S.mode === "uc" ? Object.keys(PAIRS) : S.mode === "spy" ? Object.keys(SPY) : Object.keys(ENCH);
+const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (ENCH[t] || []).length;
+
 function drawSeats() {
-  $("nb").textContent = n() + " joueurs";
-  $("seats").innerHTML = S.players.map((p, i) =>
-    `<div class="seat"><button class="face" data-edit="${i}" aria-label="Relooker l'agent de ${esc(name(i))}">${pion(i)}</button><input id="p${i}" data-i="${i}" value="${esc(p)}" placeholder="Joueur ${i + 1}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i + 1}">` +
-    (n() > 3 ? `<button class="x" data-rm="${i}" aria-label="Retirer ${esc(name(i))}">×</button>` : "") + `</div>`).join("") +
-    (n() < 12 ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
+  const two = S.mode === "bid";
+  while (two && S.players.length < 2) { S.players.push(""); S.looks.push(randomLook()); }
+  const list = two ? S.players.slice(0, 2) : S.players;
+  $("nb").textContent = online() ? NET.lobby.length + " connecté" + (NET.lobby.length > 1 ? "s" : "") : two ? "2 joueurs" : S.players.length + " joueurs";
+  $("seats").innerHTML = list.map((p, i) =>
+    `<div class="seat"><button class="face" data-edit="${i}" aria-label="Relooker l'agent de ${esc(sname(i))}">${avatar(S.looks[i])}</button><input id="p${i}" data-i="${i}" value="${esc(p)}" placeholder="Joueur ${i + 1}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i + 1}">` +
+    (!two && S.players.length > 3 ? `<button class="x" data-rm="${i}" aria-label="Retirer ${esc(sname(i))}">×</button>` : "") + `</div>`).join("") +
+    (!two && S.players.length < 12 ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
 }
 
-function themeList() { return uc() ? Object.keys(PAIRS) : Object.keys(SPY); }
-function countOf(t) { return uc() ? (PAIRS[t] || []).length : spyWords(t).length; }
-
 function drawThemes() {
-  S.themes = S.themes.filter(t => t in PAIRS || t in SPY);
-  $("themes").innerHTML = themeList().map(t =>
-    `<button class="chip" data-t="${esc(t)}" aria-pressed="${S.themes.includes(t)}">${esc(t)}<small>${countOf(t)}</small></button>`).join("");
+  const k = themeKey(), list = themeList();
+  S[k] = S[k].filter(t => k === "themes" ? (t in PAIRS || t in SPY) : t in ENCH);
+  $("themes").innerHTML = list.map(t =>
+    `<button class="chip" data-t="${esc(t)}" aria-pressed="${S[k].includes(t)}">${esc(t)}<small>${countOf(t)}</small></button>`).join("");
 }
 
 function drawBoard(el) {
-  const rows = Object.entries(S.scores).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+  const rows = Object.entries(scores()).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
   const max = rows.length ? rows[0][1] : 1;
   el.innerHTML = rows.length ? rows.map(([k, v]) =>
     `<li><span>${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${v / max * 100}%"></span></span><span class="pts">${v} pt${v > 1 ? "s" : ""}</span></li>`).join("")
@@ -417,32 +557,60 @@ function drawBoard(el) {
   return rows.length;
 }
 
+const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
+
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères" };
+const SUBS = {
+  uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
+  spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
+  bid: "Deux joueurs, 500 M chacun. Piochez, bluffez, montez la team la plus forte."
+};
+
 function drawSetup() {
-  $("title").textContent = uc() ? "Undercover" : "Spyfall";
-  document.title = uc() ? "Undercover" : "Spyfall";
-  $("sub").textContent = uc()
-    ? "Tout le monde a le même perso, sauf un. Personne ne sait qui."
-    : "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.";
+  $("title").textContent = TITLES[S.mode];
+  document.title = TITLES[S.mode];
+  $("sub").textContent = SUBS[S.mode];
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
-  $("rulesUc").hidden = !uc();
-  $("rulesSpy").hidden = uc();
-  $("start").textContent = uc() ? "Distribuer les persos" : "Distribuer les mots";
-  drawSeats();
+  ["Uc", "Spy", "Bid"].forEach(m => $("rules" + m).hidden = m.toLowerCase() !== S.mode);
+  $("start").textContent = S.mode === "uc" ? "Distribuer les persos" : S.mode === "spy" ? "Distribuer les mots" : "Lancer les enchères";
+  $("seatSheet").hidden = online();
+  if (!online()) drawSeats(); else $("nb").textContent = NET.lobby.length + " connecté" + (NET.lobby.length > 1 ? "s" : "");
   drawThemes();
+  drawNet();
   $("scoreSheet").hidden = !drawBoard($("board0"));
   $("err").textContent = "";
+}
+
+function drawNet() {
+  $("netOff").hidden = online();
+  $("netOn").hidden = !online();
+  $("meFace").innerHTML = avatar(S.me.look);
+  if (document.activeElement !== $("meName")) $("meName").value = S.me.name;
+  if (online()) {
+    $("roomCode").textContent = NET.code;
+    $("lobbyList").innerHTML = lobbyHtml(NET.lobby);
+  }
+}
+
+function drawSalle() {
+  const L = LOBBY;
+  $("salleTitle").textContent = TITLES[L.mode] || "Salon";
+  $("salleCode").textContent = NET.code;
+  $("salleSub").textContent = SUBS[L.mode] || "";
+  $("salleList").innerHTML = lobbyHtml(L.lobby || []);
+  $("salleThemes").textContent = (L.themes || []).join(" · ") || "Aucun pour l'instant";
+  $("salleWait").textContent = "En attente de " + ((L.lobby || [])[0] || {}).name + " pour lancer la partie.";
 }
 
 $("modes").addEventListener("click", e => {
   const b = e.target.closest("[data-m]");
   if (!b) return;
   S.mode = b.dataset.m;
-  save(); drawSetup();
+  save(); drawSetup(); pushLobby();
 });
 
 $("seats").addEventListener("input", e => {
-  const i = +e.target.dataset.i;
-  S.players[i] = e.target.value;
+  S.players[+e.target.dataset.i] = e.target.value;
   save();
 });
 $("seats").addEventListener("click", e => {
@@ -450,19 +618,21 @@ $("seats").addEventListener("click", e => {
   if (rm) { S.players.splice(+rm.dataset.rm, 1); S.looks.splice(+rm.dataset.rm, 1); save(); drawSeats(); return; }
   const ed = e.target.closest("[data-edit]");
   if (ed) { openEditor(+ed.dataset.edit); return; }
-  if (e.target.closest("#addSeat")) { S.players.push(""); S.looks.push(randomLook()); save(); drawSeats(); $("p" + (n() - 1)).focus(); }
+  if (e.target.closest("#addSeat")) { S.players.push(""); S.looks.push(randomLook()); save(); drawSeats(); $("p" + (S.players.length - 1)).focus(); }
 });
 
 let edit = 0;
+const lookOf = () => edit === -1 ? S.me.look : S.looks[edit];
 function openEditor(i) {
   edit = i;
-  $("atName").value = S.players[i];
-  $("atName").placeholder = "Joueur " + (i + 1);
+  atelierOn = true;
+  $("atName").value = i === -1 ? S.me.name : S.players[i];
+  $("atName").placeholder = i === -1 ? "Ton pseudo" : "Joueur " + (i + 1);
   drawEditor();
   show("atelier");
 }
 function drawEditor() {
-  const a = S.looks[edit];
+  const a = lookOf();
   const keep = [...document.querySelectorAll(".pick")].map(r => r.scrollLeft);
   $("atPreview").innerHTML = avatar(a);
   $("row-c").innerHTML = COLORS.map((c, k) =>
@@ -476,28 +646,34 @@ function drawEditor() {
 $("atRows").addEventListener("click", e => {
   const b = e.target.closest("[data-k]");
   if (!b) return;
-  S.looks[edit][b.dataset.k] = +b.dataset.v;
+  lookOf()[b.dataset.k] = +b.dataset.v;
   save(); drawEditor();
 });
-$("atName").addEventListener("input", e => { S.players[edit] = e.target.value; save(); });
-$("atRandom").onclick = () => { S.looks[edit] = randomLook(); save(); drawEditor(); };
-$("atDone").onclick = () => { drawSetup(); show("setup"); };
+$("atName").addEventListener("input", e => {
+  if (edit === -1) S.me.name = e.target.value; else S.players[edit] = e.target.value;
+  save();
+});
+$("atRandom").onclick = () => { if (edit === -1) S.me.look = randomLook(); else S.looks[edit] = randomLook(); save(); drawEditor(); };
+$("atDone").onclick = () => { atelierOn = false; meChanged(); paint(); };
 
 $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
   if (!b) return;
-  const t = b.dataset.t;
-  S.themes = S.themes.includes(t) ? S.themes.filter(x => x !== t) : S.themes.concat(t);
-  save(); drawThemes(); $("err").textContent = "";
+  const t = b.dataset.t, k = themeKey();
+  S[k] = S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
+  save(); drawThemes(); $("err").textContent = ""; pushLobby();
 });
 document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
+  if (isGuest()) return;
   S.scores = {}; save();
   $("scoreSheet").hidden = !drawBoard($("board0"));
   drawBoard($("board"));
+  if (isHost()) commit(view);
 });
 
 function fail(msg) {
-  show("setup"); drawSetup();
+  G = null;
+  if (isHost()) commit("lobby"); else { view = "lobby"; paint(); }
   $("err").textContent = msg;
 }
 
@@ -510,150 +686,174 @@ function pickFresh(pool, key, usedKey) {
   return pick;
 }
 
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
 function deal() {
-  const base = { spy: rand(n()), turn: 0, round: 1, k: 0, recheck: null, revealed: false };
+  if (online()) R = { names: NET.lobby.map(p => p.name), looks: NET.lobby.map(p => p.look), ids: NET.lobby.map(p => p.id) };
+  else {
+    const k = S.mode === "bid" ? 2 : S.players.length;
+    R = { names: S.players.slice(0, k).map((_, i) => sname(i)), looks: S.looks.slice(0, k), ids: [] };
+  }
+  if (S.mode === "bid" && n() !== 2) return fail(online() ? "Les enchères se jouent à 2 : il faut exactement 2 personnes dans le salon." : "Il faut 2 joueurs.");
+  if (S.mode !== "bid" && n() < 3) return fail("Il faut au moins 3 joueurs.");
+  const id = rand(1e9);
+  const base = { id, spy: rand(n()), round: 1, k: 0, ready: [], votes: {}, sel: null, revealed: false, current: 0 };
   const start = rand(n());
-  base.order = S.players.map((_, k) => (start + k) % n());
-  if (uc()) {
-    const pool = S.themes.flatMap(t => (PAIRS[t] || []).map(p => ({ t, p })));
+  base.order = R.names.map((_, k) => (start + k) % n());
+  if (S.mode === "uc") {
+    const pool = S.themes.filter(t => t in PAIRS).flatMap(t => PAIRS[t].map(p => ({ t, p })));
     if (!pool.length) return fail("Coche au moins un thème.");
     const pick = pickFresh(pool, x => x.p.join("|"), "used");
     const flip = rand(2);
     G = { ...base, mode: "uc", theme: pick.t, civil: parse(pick.p[flip]), under: parse(pick.p[1 - flip]) };
-  } else {
-    const pool = S.themes.flatMap(spyWords);
+  } else if (S.mode === "spy") {
+    const pool = S.themes.filter(t => t in SPY).flatMap(spyWords);
     if (!pool.length) return fail("Coche au moins un thème.");
     const pick = pickFresh(pool, x => x.t + "|" + x.cat + "|" + x.s, "usedSpy");
     G = { ...base, mode: "spy", theme: pick.t, cat: pick.cat, civil: parse(pick.s), asker: start, prev: -1, q: 0 };
+  } else {
+    const deck = shuffle(S.bidThemes.filter(t => t in ENCH).flatMap(t => ENCH[t].map(s => parseBid(t, s))));
+    if (deck.length < 10) return fail("Coche au moins un thème.");
+    G = { ...base, mode: "bid", deck, money: [500, 500], team: [[], []], drawer: start, card: null, bid: 0, bidder: -1, turn: start, phase: "draw", drawn: 0, note: "" };
+    return commit("bid");
   }
-  pass(0);
-}
-
-function pass(i) {
-  G.current = i;
-  const spy = i === G.spy;
-  let w, src, top;
-  if (G.mode === "uc") { const x = spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
-  else if (spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; }
-  else { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
-  $("passPion").innerHTML = pion(i);
-  $("passName").textContent = name(i);
-  $("cardTheme").textContent = top;
-  $("cardWord").textContent = w;
-  $("cardWord").classList.toggle("spyw", G.mode === "spy" && spy);
-  $("cardSrc").textContent = src;
-  $("cardWho").textContent = "Agent " + name(i);
-  card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + (G.mode === "uc" ? "perso" : "mot"));
-  card.classList.remove("open");
-  $("passNext").hidden = true;
-  $("passHint").textContent = "Les autres, regardez ailleurs.";
-  show("pass");
+  commit("pass");
 }
 
 const card = $("card");
+function fillCard(i) {
+  let w, src, top, red = false;
+  if (G.mode === "uc") { const x = i === G.spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
+  else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; red = true; }
+  else if (G.mode === "spy") { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
+  else { const c = G.card; w = c.w; src = c.o; top = "Rang " + tier(c.p) + " · puissance " + c.p; }
+  $("cardTheme").textContent = top;
+  $("cardWord").textContent = w;
+  $("cardWord").classList.toggle("spyw", red);
+  $("cardSrc").textContent = src;
+  $("cardWho").textContent = G.mode === "bid" ? "Carte de " + name(i) : "Agent " + name(i);
+  card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + (G.mode === "uc" ? "perso" : G.mode === "spy" ? "mot" : "perso"));
+}
+
+const passKey = i => G.id + "-" + G.drawn + "-" + i + "-" + (peekIdx !== null);
+function passIdx() {
+  if (peekIdx !== null) return peekIdx;
+  if (G.mode === "bid") return G.drawer;
+  return online() ? me() : G.current;
+}
+function paintPass() {
+  const on = online(), m = me(), i = passIdx();
+  const mine = !on || (i >= 0 && i === m);
+  $("passLead").textContent = !on ? "Passe le téléphone à" : mine ? "Ta carte, ne la montre à personne" : i >= 0 ? "Au tour de" : "Partie en cours";
+  $("passPion").innerHTML = i >= 0 ? pion(i) : "";
+  $("passName").textContent = i >= 0 ? name(i) : "Tu joues à la prochaine";
+  card.hidden = !mine;
+  card.classList.remove("open");
+  if (mine) fillCard(i);
+  const ready = on && G.mode !== "bid" && peekIdx === null && G.ready[m];
+  let hint;
+  if (!mine) hint = i >= 0 ? name(i) + " regarde sa carte en secret…" : "Regarde la partie, tu seras distribué à la prochaine manche.";
+  else if (ready) hint = "En attente des autres : " + G.ready.filter(Boolean).length + " / " + n() + " prêts.";
+  else if (peekIdx !== null || seenKey === passKey(i)) hint = "Tu peux revoir en maintenant encore.";
+  else hint = on ? "Maintiens la carte pour la voir." : "Les autres, regardez ailleurs.";
+  $("passHint").textContent = hint;
+  $("passNext").hidden = !mine || ready || seenKey !== passKey(i);
+  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : on ? "Je suis prêt" : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+}
+
 const open = () => {
   card.classList.add("open");
   if (navigator.vibrate) navigator.vibrate(12);
 };
 const close = () => {
   if (!card.classList.contains("open")) return;
-  card.classList.remove("open");
-  const last = G.recheck === null && G.current === n() - 1;
-  $("passNext").textContent = G.recheck !== null ? "Retour à la partie" : last ? "Tout le monde est prêt" : "C'est retenu, au suivant";
-  $("passNext").hidden = false;
-  $("passHint").textContent = "Tu peux revoir en maintenant encore.";
+  seenKey = passKey(passIdx());
+  paintPass();
 };
-card.addEventListener("pointerdown", e => { e.preventDefault(); card.setPointerCapture?.(e.pointerId); open(); });
+card.addEventListener("pointerdown", e => { e.preventDefault(); try { card.setPointerCapture(e.pointerId); } catch (err) {} open(); });
 ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => card.addEventListener(ev, close));
 card.addEventListener("contextmenu", e => e.preventDefault());
 card.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); open(); } });
 card.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") close(); });
 card.addEventListener("click", e => e.preventDefault());
 
-const resume = () => G.mode === "uc" ? drawPlay() : drawAsk();
 $("passNext").onclick = () => {
-  if (G.recheck !== null) { G.recheck = null; resume(); return; }
-  if (G.current < n() - 1) return pass(G.current + 1);
-  if (G.mode === "uc") return drawPlay();
-  drawAsk();
+  if (peekIdx !== null) { peekIdx = null; paint(); return; }
+  if (G.mode === "bid") return act("peeked");
+  act(online() ? "ready" : "passed");
 };
 
-const forgotChips = () => S.players.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
+const forgotChips = () => online()
+  ? (me() >= 0 ? `<button class="chip" data-f="${me()}">Revoir ma carte</button>` : "")
+  : R.names.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
 document.querySelectorAll(".forgotList").forEach(el => el.addEventListener("click", e => {
   const f = e.target.closest("[data-f]");
   if (!f) return;
-  G.recheck = +f.dataset.f;
-  pass(G.recheck);
+  peekIdx = +f.dataset.f;
+  paint();
 }));
+const paintForgot = () => {
+  document.querySelectorAll(".forgotList").forEach(el => el.innerHTML = forgotChips());
+  document.querySelectorAll(".forgotSum").forEach(el => el.textContent = online() ? "Revoir ma carte" : el.dataset.local);
+};
 
-function drawPlay() {
+function paintPlay() {
   const who = G.order[G.k];
   $("roundTitle").textContent = "Tour " + G.round;
   $("roundStep").textContent = (G.k + 1) + " / " + n();
+  $("spkLead").textContent = online() && who !== me() ? "C'est au tour de" : "À toi";
   $("spkPion").innerHTML = pion(who);
   $("spkName").textContent = name(who);
   $("order").innerHTML = G.order.map((p, j) =>
     `<li class="${j < G.k ? "done" : j === G.k ? "now" : ""}">${pion(p)}<span>${esc(name(p))}</span>${j === G.k ? '<span class="tag">parle</span>' : ""}</li>`).join("");
-  document.querySelectorAll(".forgotList").forEach(el => el.innerHTML = forgotChips());
+  paintForgot();
+  const can = allowed("said", me());
+  $("said").hidden = !can;
   $("said").textContent = G.k === n() - 1 ? (G.round === 1 ? "Mot donné, tour 2" : "Mot donné, on vote") : "Mot donné";
-  show("play");
+  $("skipVote").hidden = !allowed("skipVote", me());
+  $("playHint").textContent = can ? "" : name(who) + " donne son mot.";
 }
 
-$("said").onclick = () => {
-  if (G.k < n() - 1) { G.k++; drawPlay(); return; }
-  if (G.round === 1) { G.round = 2; G.k = 0; drawPlay(); return; }
-  drawVote();
-};
-$("skipVote").onclick = () => drawVote();
-
-function drawAsk() {
+function paintAsk() {
+  const on = online(), m = me(), can = allowed("ask", m);
   $("askCat").textContent = "Thème : " + G.cat;
   $("askPion").innerHTML = pion(G.asker);
   $("askName").textContent = name(G.asker);
-  $("targets").innerHTML = S.players.map((_, i) => i)
+  $("askLead").textContent = on && G.asker === m ? "C'est toi qui poses la question à…" : "pose une question à…";
+  $("targets").innerHTML = R.names.map((_, i) => i)
     .filter(i => i !== G.asker && (n() < 4 || i !== G.prev))
-    .map(i => `<button class="vote" data-q="${i}">${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
-  $("qCount").textContent = G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : "Touche la personne interrogée : c'est elle qui posera la question suivante.";
-  document.querySelectorAll(".forgotList").forEach(el => el.innerHTML = forgotChips());
-  show("ask");
+    .map(i => `<button class="vote" data-q="${i}" ${can ? "" : "disabled"}>${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
+  $("qCount").textContent = G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : can ? "Touche la personne interrogée : c'est elle qui posera la question suivante." : name(G.asker) + " choisit qui interroger.";
+  paintForgot();
+  $("spyReveal").hidden = on && m !== G.spy;
+  $("spyReveal").textContent = on ? "Je suis l'espion, je me dévoile" : "L'espion se dévoile";
 }
-$("targets").addEventListener("click", e => {
-  const b = e.target.closest("[data-q]");
-  if (!b) return;
-  G.prev = G.asker;
-  G.asker = +b.dataset.q;
-  G.q++;
-  drawAsk();
-});
-$("toVote").onclick = () => drawVote();
-$("spyReveal").onclick = () => { G.revealed = true; showLast(); };
 
-function drawVote(note) {
-  G.sel = null;
-  $("voteTitle").textContent = G.mode === "uc" ? "Qui est l'undercover ?" : "Qui est l'espion ?";
-  $("voteSub").textContent = note || "Débattez, votez, puis touchez le joueur éliminé.";
-  $("votes").innerHTML = S.players.map((_, i) =>
-    `<button class="vote" data-v="${i}" aria-pressed="false">${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
-  $("kill").disabled = true;
-  $("kill").textContent = "Choisis un joueur";
-  show("vote");
-}
-$("votes").addEventListener("click", e => {
-  const v = e.target.closest("[data-v]");
-  if (!v) return;
-  G.sel = +v.dataset.v;
-  $("votes").querySelectorAll(".vote").forEach(b => b.setAttribute("aria-pressed", b === v));
-  $("kill").disabled = false;
-  $("kill").textContent = "Éliminer " + name(G.sel);
-});
-$("kill").onclick = () => {
-  if (G.sel === null) return;
-  if (G.sel !== G.spy) return finish("under");
-  G.revealed = false;
-  showLast();
+const tally = () => { const c = {}; Object.values(G.votes).forEach(t => c[t] = (c[t] || 0) + 1); return c; };
+const topVote = () => {
+  const c = tally(), e = Object.entries(c).sort((a, b) => b[1] - a[1]);
+  return e.length && (e.length === 1 || e[0][1] > e[1][1]) ? +e[0][0] : null;
 };
+function paintVote() {
+  const on = online(), m = me(), c = tally();
+  $("voteTitle").textContent = G.mode === "uc" ? "Qui est l'undercover ?" : "Qui est l'espion ?";
+  $("voteSub").textContent = G.note || (on ? "Débattez, puis chacun vote sur son écran." : "Débattez, votez, puis touchez le joueur éliminé.");
+  $("votes").innerHTML = R.names.map((_, i) => {
+    const pressed = on ? G.votes[m] === i : G.sel === i;
+    return `<button class="vote" data-v="${i}" aria-pressed="${pressed}" ${on && m < 0 ? "disabled" : ""}>${pion(i)}<span>${esc(name(i))}</span>${on && c[i] ? `<b class="vc">${c[i]} vote${c[i] > 1 ? "s" : ""}</b>` : ""}</button>`;
+  }).join("");
+  const target = on ? topVote() : G.sel;
+  $("kill").hidden = !allowed("kill", m);
+  $("kill").disabled = target === null;
+  $("kill").textContent = target === null ? (on && Object.keys(G.votes).length ? "Égalité, départagez-vous" : "Choisis un joueur") : "Éliminer " + name(target);
+  const voted = Object.keys(G.votes).length;
+  $("voteHint").textContent = on ? voted + " / " + n() + " ont voté." + (allowed("kill", m) ? "" : " " + name(0) + " valide l'élimination.") : "";
+}
 
-function showLast() {
+function paintLast() {
   const target = G.mode === "uc" ? "le perso des autres" : "le mot des autres";
   $("lastPion").innerHTML = pion(G.spy);
   $("lastName").textContent = name(G.spy);
@@ -665,53 +865,391 @@ function showLast() {
     $("steal").textContent = "Trouvé, il vole la victoire";
   }
   $("miss").textContent = "Raté, les civils gagnent";
-  show("last");
+  const can = allowed("steal", me());
+  $("steal").hidden = $("miss").hidden = !can;
+  $("lastHint").textContent = can ? "" : me() === G.spy ? "Annonce ta réponse à voix haute, les autres jugent." : "En attente du verdict.";
 }
-$("steal").onclick = () => finish(G.revealed ? "guess" : "steal");
-$("miss").onclick = () => finish("civils");
+
+function paintEnd() {
+  const x = G.res, isBid = G.mode === "bid";
+  $("endPion").innerHTML = x.pion >= 0 ? pion(x.pion) : "";
+  $("verdict").textContent = x.v;
+  $("verdictSub").textContent = x.sub;
+  $("gain").textContent = x.gain;
+  $("duo").hidden = isBid;
+  $("teams").hidden = !isBid;
+  if (isBid) $("teams").innerHTML = [0, 1].map(i => teamHtml(i, true)).join("");
+  else {
+    const isUc = G.mode === "uc";
+    $("spyLab").textContent = (isUc ? "Undercover : " : "Espion : ") + name(G.spy);
+    $("spyWord").textContent = isUc ? G.under.w : "Aucun mot";
+    $("spySrc").textContent = isUc ? G.under.o : "Thème : " + G.cat;
+    $("civWord").textContent = G.civil.w;
+    $("civSrc").textContent = G.civil.o;
+  }
+  drawBoard($("board"));
+  const can = allowed("again", me());
+  $("again").hidden = $("settings").hidden = !can;
+  $("endHint").textContent = can ? "" : "En attente de " + name(0) + " pour la suite.";
+}
+
+const power = i => G.team[i].reduce((s, c) => s + c.p, 0);
+const teamHtml = (i, total) => `<div class="team${!total && G.phase !== "won" && G.turn === i ? " now" : ""}">
+  <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${M(G.money[i])} · ${G.team[i].length}/5</span></div></div>
+  <ul>${G.team[i].map(c => `<li><span>${esc(c.w)}<small>${esc(c.o)}</small></span><b>${tier(c.p)} ${c.p}</b></li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  ${total ? `<p class="tot">Puissance totale <b>${power(i)}</b></p>` : ""}</div>`;
+
+let amt = 10;
+const full = i => G.team[i].length >= 5;
+const minBid = () => G.phase === "open" ? 10 : G.bid + 10;
+function paintBid() {
+  const on = online(), m = me();
+  $("duel").innerHTML = [0, 1].map(i => teamHtml(i, false)).join("");
+  const box = (who, pill, text) => { $("bidPill").textContent = pill; $("bidPion").innerHTML = pion(who); $("bidName").textContent = name(who); $("bidText").textContent = text; };
+  $("bidCtl").hidden = true;
+  $("bidGo").hidden = $("bidPass").hidden = true;
+  $("bidSee").hidden = true;
+  $("bidReveal").hidden = true;
+  const left = "Cartes restantes : " + G.deck.length;
+  if (G.phase === "draw") {
+    box(G.drawer, left, G.note || "pioche une carte.");
+    if (allowed("draw", m)) { $("bidGo").hidden = false; $("bidGo").textContent = on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
+  } else if (G.phase === "won") {
+    const L = G.last;
+    box(L.w, "Adjugé !", L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
+    $("bidReveal").hidden = false;
+    $("bidReveal").innerHTML = `<span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span><span class="rk">Rang ${tier(L.card.p)} · puissance ${L.card.p}</span>${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}`;
+    $("bidGo").hidden = false;
+    $("bidGo").textContent = done() ? "Voir le résultat" : "Carte suivante";
+  } else {
+    const t = G.turn, mine = !on || t === m;
+    const text = G.phase === "open" ? "lance l'enchère sur sa carte." : name(G.bidder) + " a misé " + M(G.bid) + ". Tu montes ou tu lui laisses ?";
+    box(t, G.phase === "open" ? "Mise de départ" : "Sur la table : " + M(G.bid), mine || G.phase === "open" ? text : name(G.bidder) + " a misé " + M(G.bid) + ". " + name(t) + " réfléchit…");
+    if (mine) {
+      amt = Math.min(Math.max(amt, minBid()), G.money[t]);
+      $("bidCtl").hidden = false;
+      $("bidAmt").textContent = M(amt);
+      $("bidGo").hidden = false;
+      $("bidGo").textContent = "Miser " + M(amt);
+      if (G.phase === "raise") { $("bidPass").hidden = false; $("bidPass").textContent = "Je te le laisse"; }
+    }
+    $("bidSee").hidden = !(on ? m === G.drawer : true);
+    $("bidSee").textContent = on ? "Revoir ma carte" : "Revoir la carte (" + name(G.drawer) + " seulement)";
+  }
+}
+$("bidCtl").addEventListener("click", e => {
+  const b = e.target.closest("[data-d]");
+  if (!b) return;
+  amt = Math.min(Math.max(amt + +b.dataset.d, minBid()), G.money[G.turn]);
+  $("bidAmt").textContent = M(amt);
+  $("bidGo").textContent = "Miser " + M(amt);
+});
+$("bidGo").onclick = () => {
+  if (G.phase === "draw") return act("draw");
+  if (G.phase === "won") return act("next");
+  act("raise", amt);
+};
+$("bidPass").onclick = () => act("leave");
+$("bidSee").onclick = () => { peekIdx = G.drawer; paint(); };
+
+const done = () => (full(0) && full(1)) || !G.deck.length;
+function award(w, note) {
+  G.money[w] -= G.bid;
+  G.team[w].push(G.card);
+  G.last = { w, card: G.card, price: G.bid };
+  G.card = null;
+  G.phase = "won";
+  G.note = note || "";
+}
+function autoStep() {
+  const d = G.drawer, o = 1 - d;
+  if (G.phase === "open") {
+    if (full(o)) { G.bid = G.money[d] >= 10 ? 10 : 0; return award(d, name(o) + " a déjà 5 persos, la carte part au prix minimum."); }
+    if (G.money[d] < 10) { G.bid = 0; G.bidder = d; G.turn = o; G.phase = "raise"; G.note = name(d) + " n'a plus de quoi miser."; }
+  }
+  if (G.phase === "raise") {
+    const t = G.turn;
+    if (full(t)) return award(G.bidder, name(t) + " a déjà 5 persos.");
+    if (G.money[t] < G.bid + 10) return award(G.bidder, name(t) + " n'avait plus assez pour surenchérir.");
+  }
+}
+function finishBid() {
+  const a = power(0), b = power(1);
+  const w = a !== b ? (a > b ? 0 : 1) : G.money[0] !== G.money[1] ? (G.money[0] > G.money[1] ? 0 : 1) : -1;
+  if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
+  save();
+  G.res = w < 0
+    ? { pion: -1, v: "Égalité parfaite", sub: "Même puissance, même argent. Revanche ?", gain: "" }
+    : { pion: w, v: name(w) + " gagne", sub: a !== b ? "Puissance " + Math.max(a, b) + " contre " + Math.min(a, b) + "." : "Même puissance, mais " + M(G.money[w]) + " en poche contre " + M(G.money[1 - w]) + ".", gain: "+2 pour " + name(w) };
+  commit("end");
+}
+
+function allowed(type, who) {
+  if (!online()) return true;
+  const master = isHost() && who === me();
+  switch (type) {
+    case "said": return master || who === G.order[G.k];
+    case "ask": return master || who === G.asker;
+    case "reveal": return who === G.spy;
+    case "steal": case "miss": return who >= 0 && who !== G.spy;
+    case "vote": case "ready": return who >= 0;
+    case "draw": case "peeked": return who === G.drawer;
+    case "raise": case "leave": return who === G.turn;
+    case "toVote": case "next": return who >= 0;
+    default: return master;
+  }
+}
+
+function startPhase() {
+  if (G.mode === "uc") return commit("play");
+  commit("ask");
+}
+
+function apply(type, d, who) {
+  if (!G || !allowed(type, who)) return;
+  switch (type) {
+    case "passed":
+      if (G.current < n() - 1) { G.current++; return commit("pass"); }
+      return startPhase();
+    case "ready":
+      if (view !== "pass") return;
+      G.ready[who] = true;
+      if (R.names.every((_, i) => G.ready[i])) return startPhase();
+      return commit("pass");
+    case "said":
+      if (view !== "play") return;
+      if (G.k < n() - 1) { G.k++; return commit("play"); }
+      if (G.round === 1) { G.round = 2; G.k = 0; return commit("play"); }
+      return toVote();
+    case "skipVote": case "toVote":
+      if (view !== "play" && view !== "ask") return;
+      return toVote();
+    case "ask":
+      if (view !== "ask" || !Number.isInteger(d) || d < 0 || d >= n() || d === G.asker) return;
+      G.prev = G.asker; G.asker = d; G.q++;
+      return commit("ask");
+    case "reveal":
+      if (view !== "ask") return;
+      G.revealed = true;
+      return commit("last");
+    case "vote":
+      if (view !== "vote" || !Number.isInteger(d) || d < 0 || d >= n()) return;
+      if (online()) G.votes[who] = d; else G.sel = d;
+      return commit("vote");
+    case "kill": {
+      if (view !== "vote") return;
+      const t = online() ? topVote() : G.sel;
+      if (t === null) return;
+      G.sel = t;
+      if (t !== G.spy) return finish("under");
+      G.revealed = false;
+      return commit("last");
+    }
+    case "steal": if (view === "last") finish(G.revealed ? "guess" : "steal"); return;
+    case "miss": if (view === "last") finish("civils"); return;
+    case "again": if (view === "end") deal(); return;
+    case "settings": if (view === "end") { G = null; commit("lobby"); } return;
+    case "draw":
+      if (view !== "bid" || G.phase !== "draw") return;
+      G.card = G.deck.pop(); G.drawn++; G.note = "";
+      G.phase = "peek";
+      return commit("pass");
+    case "peeked":
+      if (view !== "pass" || G.phase !== "peek") return;
+      G.phase = "open"; G.turn = G.drawer; G.bid = 0; G.bidder = -1;
+      amt = 10;
+      autoStep();
+      return commit("bid");
+    case "raise": {
+      if (view !== "bid" || (G.phase !== "open" && G.phase !== "raise")) return;
+      const t = G.turn;
+      if (!Number.isInteger(d) || d % 10 || d < minBid() || d > G.money[t]) return;
+      G.bid = d; G.bidder = t; G.turn = 1 - t; G.phase = "raise"; G.note = "";
+      amt = d + 10;
+      autoStep();
+      return commit("bid");
+    }
+    case "leave":
+      if (view !== "bid" || G.phase !== "raise") return;
+      award(G.bidder, name(G.turn) + " lui a laissé.");
+      return commit("bid");
+    case "next": {
+      if (view !== "bid" || G.phase !== "won") return;
+      if (done()) return finishBid();
+      const o = 1 - G.drawer;
+      G.drawer = full(o) ? G.drawer : o;
+      G.turn = G.drawer; G.phase = "draw"; G.note = "";
+      return commit("bid");
+    }
+  }
+}
+
+function toVote() {
+  G.votes = {}; G.sel = null; G.note = "";
+  commit("vote");
+}
+
+function act(type, d) {
+  if (isGuest()) { send("a", { t: type, d, from: NET.id }); return; }
+  apply(type, d, online() ? me() : null);
+}
 
 function finish(out) {
   const isUc = G.mode === "uc";
   const Role = isUc ? "L'undercover" : "L'espion";
   const spy = name(G.spy);
-  const civils = S.players.map((_, i) => i).filter(i => i !== G.spy).map(name);
+  const civils = R.names.filter((_, i) => i !== G.spy);
   const add = (who, pts) => { S.scores[who] = (S.scores[who] || 0) + pts; };
+  let res;
   if (out === "civils") {
     civils.forEach(c => add(c, 2));
-    $("verdict").textContent = "Les civils gagnent";
-    $("verdictSub").textContent = G.revealed ? spy + " s'est dévoilé mais s'est trompé." : spy + " a été démasqué et n'a pas trouvé.";
-    $("gain").textContent = "+2 pour " + civils.join(", ");
+    res = { v: "Les civils gagnent", sub: G.revealed ? spy + " s'est dévoilé mais s'est trompé." : spy + " a été démasqué et n'a pas trouvé.", gain: "+2 pour " + civils.join(", ") };
   } else if (out === "steal") {
     add(spy, 3);
-    $("verdict").textContent = "Victoire volée";
-    $("verdictSub").textContent = spy + " a été démasqué mais a deviné " + (isUc ? "votre perso." : "votre mot.");
-    $("gain").textContent = "+3 pour " + spy;
+    res = { v: "Victoire volée", sub: spy + " a été démasqué mais a deviné " + (isUc ? "votre perso." : "votre mot."), gain: "+3 pour " + spy };
   } else if (out === "guess") {
     add(spy, 4);
-    $("verdict").textContent = Role + " gagne";
-    $("verdictSub").textContent = spy + " s'est dévoilé et a trouvé le mot.";
-    $("gain").textContent = "+4 pour " + spy;
+    res = { v: Role + " gagne", sub: spy + " s'est dévoilé et a trouvé le mot.", gain: "+4 pour " + spy };
   } else {
     add(spy, 4);
-    $("verdict").textContent = Role + " gagne";
-    $("verdictSub").textContent = name(G.sel) + " était innocent. " + Role + ", c'était " + spy + ".";
-    $("gain").textContent = "+4 pour " + spy;
+    res = { v: Role + " gagne", sub: name(G.sel) + " était innocent. " + Role + ", c'était " + spy + ".", gain: "+4 pour " + spy };
   }
   save();
-  $("endPion").innerHTML = pion(G.spy);
-  $("spyLab").textContent = (isUc ? "Undercover : " : "Espion : ") + spy;
-  $("spyWord").textContent = isUc ? G.under.w : "Aucun mot";
-  $("spySrc").textContent = isUc ? G.under.o : "Thème : " + G.cat;
-  $("civWord").textContent = G.civil.w;
-  $("civSrc").textContent = G.civil.o;
-  drawBoard($("board"));
-  show("end");
+  G.res = { ...res, pion: G.spy };
+  commit("end");
 }
 
+$("said").onclick = () => act("said");
+$("skipVote").onclick = () => act("skipVote");
+$("targets").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) act("ask", +b.dataset.q); });
+$("toVote").onclick = () => act("toVote");
+$("spyReveal").onclick = () => act("reveal");
+$("votes").addEventListener("click", e => { const v = e.target.closest("[data-v]"); if (v) act("vote", +v.dataset.v); });
+$("kill").onclick = () => act("kill");
+$("steal").onclick = () => act("steal");
+$("miss").onclick = () => act("miss");
+$("again").onclick = () => act("again");
+$("settings").onclick = () => act("settings");
+
+const PAINT = { setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid };
+function paint() {
+  if (atelierOn) return;
+  if (peekIdx !== null && G && G.mode === "bid" && !G.card) peekIdx = null;
+  if (peekIdx !== null && G) { paintPass(); return show("pass"); }
+  const v = view === "lobby" || !G ? (isGuest() ? "salle" : "setup") : view;
+  PAINT[v]();
+  show(v);
+}
+
+function commit(v) {
+  view = v;
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: S[themeKey()].slice(), lobby: NET.lobby } }, true);
+  paint();
+}
+const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
+
+const BROKER = "wss://broker.emqx.io:8084/mqtt";
+const topic = k => "uc7f3a/" + NET.code + "/" + k;
+const netMsg = t => { $("netMsg").textContent = t; if ($("salleNet")) $("salleNet").textContent = t; };
+function send(k, obj, keep) {
+  if (!NET.cli) return;
+  NET.cli.publish(topic(k), obj === null ? "" : JSON.stringify(obj), keep ? { retain: true, qos: 1, properties: { messageExpiryInterval: 21600 } } : { qos: 1 });
+}
+const loadLib = () => window.mqtt ? Promise.resolve() : new Promise((ok, ko) => {
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js";
+  s.onload = ok; s.onerror = ko;
+  document.head.append(s);
+});
+
+async function connect(code, role) {
+  netMsg("Connexion…");
+  try { await loadLib(); } catch (e) { return netMsg("Impossible de joindre le serveur. Vérifie ta connexion."); }
+  NET.code = code; NET.role = role; NET.heard = false;
+  if (role === "host") { NET.lobby = [{ id: NET.id, name: myName(), look: S.me.look }]; view = "lobby"; G = null; }
+  const cli = mqtt.connect(BROKER, { protocolVersion: 5, clientId: "uc_" + NET.id + "_" + rand(1e6), reconnectPeriod: 2000, connectTimeout: 10000 });
+  NET.cli = cli;
+  cli.on("connect", () => {
+    netMsg("");
+    cli.subscribe(topic(role === "host" ? "a" : "s"), { qos: 1 });
+    if (role === "host") commit(view);
+    else {
+      hello();
+      setTimeout(() => { if (NET.cli === cli && !NET.heard) { leave(); netMsg("Salon " + code + " introuvable. Vérifie le code."); } }, 6000);
+    }
+  });
+  cli.on("offline", () => netMsg("Connexion perdue, on réessaie…"));
+  cli.on("message", (t, buf) => {
+    let m = null;
+    try { m = buf.length ? JSON.parse(buf.toString()) : null; } catch (e) { return; }
+    if (role === "host") onAction(m); else onState(m);
+  });
+  paint();
+}
+const hello = () => send("a", { t: "join", from: NET.id, name: myName(), look: S.me.look });
+
+function onAction(m) {
+  if (!m || !m.from) return;
+  if (m.t === "join") {
+    const p = NET.lobby.find(x => x.id === m.from), look = m.look && typeof m.look === "object" ? m.look : randomLook();
+    const nm = String(m.name || "Agent").slice(0, 16);
+    if (p) { p.name = nm; p.look = look; }
+    else if (NET.lobby.length < 12) NET.lobby.push({ id: m.from, name: nm, look });
+    return commit(view);
+  }
+  if (m.t === "bye") {
+    NET.lobby = NET.lobby.filter(x => x.id !== m.from);
+    return commit(view);
+  }
+  apply(m.t, m.d, R.ids.indexOf(m.from));
+}
+
+function onState(m) {
+  NET.heard = true;
+  if (!m) { leave(); netMsg("Le salon a été fermé."); return; }
+  if (m.G && G && m.G.id !== G.id) peekIdx = null;
+  if (m.G && G && m.G.drawn !== G.drawn) peekIdx = null;
+  G = m.G; R = m.R || R; SC = m.sc || {}; LOBBY = m.L || {}; view = m.v;
+  if (G && G.mode === "bid" && view === "bid" && G.turn !== me()) amt = 10;
+  paint();
+}
+
+function leave() {
+  const cli = NET.cli;
+  if (cli) {
+    if (isHost()) send("s", null, true);
+    else send("a", { t: "bye", from: NET.id });
+    setTimeout(() => cli.end(true), 300);
+  }
+  NET.cli = null; NET.role = null; NET.code = ""; NET.lobby = [];
+  G = null; view = "setup"; peekIdx = null;
+  paint();
+}
+
+function meChanged() {
+  if (isHost() && NET.lobby[0]) { NET.lobby[0].name = myName(); NET.lobby[0].look = S.me.look; commit(view); }
+  if (isGuest()) hello();
+}
+$("meName").addEventListener("input", e => { S.me.name = e.target.value; save(); });
+$("meName").addEventListener("change", meChanged);
+$("meFace").onclick = () => openEditor(-1);
+$("mkRoom").onclick = () => {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  connect(Array.from({ length: 4 }, () => A[rand(A.length)]).join(""), "host");
+};
+$("joinForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const code = $("joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 4) { netMsg("Le code fait 4 caractères."); return; }
+  connect(code, "guest");
+});
+$("leave").onclick = leave;
+$("salleLeave").onclick = leave;
+$("salleMe").onclick = () => openEditor(-1);
+
 $("start").onclick = () => { S.players = S.players.map(p => p.trim()); save(); deal(); };
-$("again").onclick = deal;
-$("settings").onclick = () => { drawSetup(); show("setup"); };
-drawSetup();
+window.addEventListener("pagehide", () => { if (NET.cli) { if (isHost()) send("s", null, true); else send("a", { t: "bye", from: NET.id }); } });
+paint();
 }
 </script>
 </body>

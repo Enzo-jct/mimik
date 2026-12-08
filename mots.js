@@ -312,3 +312,106 @@ const SPY = {
     "Star": ["Mbappé", "Zidane", "Messi", "Cristiano Ronaldo", "LeBron James", "Teddy Riner", "Antoine Dupont", "Wembanyama", "Usain Bolt", "Squeezie", "Inoxtag", "Jul", "Aya Nakamura", "IShowSpeed", "Léon Marchand"]
   }
 };
+
+const ENCH = {
+  "Dragon Ball": [
+    "Goku|98", "Vegeta|96", "Gohan|90", "Piccolo|74", "Freezer|88", "Cell|85", "Majin Buu|87", "Beerus|99", "Whis|100",
+    "Jiren|97", "Broly|96", "Trunks|80", "Goten|68", "Gotenks|84", "Vegetto|99", "Gogeta|99", "C-17|82", "C-18|72",
+    "Hit|90", "Zamasu|93", "Cooler|86", "Krilin|45", "Tenshinhan|46", "Yamcha|25", "Chaozu|18", "Raditz|30", "Nappa|35",
+    "Ginyu|40", "Dodoria|22", "Bardock|42", "Tortue Géniale|30", "Videl|15", "Chichi|10", "Bulma|3", "Oolong|2", "Mr. Satan|8"
+  ],
+  "One Piece": [
+    "Luffy|95", "Zoro|90", "Sanji|86", "Nami|30", "Usopp|38", "Chopper|45", "Robin|60", "Franky|62", "Brook|63", "Jinbe|78",
+    "Shanks|97", "Barbe Blanche|96", "Barbe Noire|94", "Kaido|96", "Big Mom|93", "Gol D. Roger|99", "Imu|99", "Garp|92",
+    "Monkey D. Dragon|92", "Akainu|90", "Aokiji|88", "Kizaru|88", "Mihawk|93", "Ace|80", "Law|85", "Kid|85", "Marco|87",
+    "Katakuri|86", "Doflamingo|82", "Boa Hancock|78", "Crocodile|70", "Ener|72", "Lucci|70", "Smoker|55", "Koby|50",
+    "Arlong|30", "Baggy|15", "Wapol|10"
+  ],
+  "Naruto": [
+    "Naruto|95", "Sasuke|95", "Kaguya|99", "Madara|98", "Hashirama|96", "Obito|90", "Itachi|85", "Pain|88", "Minato|87",
+    "Kakashi|80", "Gaï|82", "Killer Bee|82", "Le Raikage|80", "Jiraiya|78", "Orochimaru|77", "Kabuto|76", "Tsunade|75",
+    "Gaara|75", "Kisame|74", "Deidara|70", "Danzo|70", "Sasori|68", "Hidan|60", "Sakura|62", "Rock Lee|60", "Neji|55",
+    "Shikamaru|50", "Zabuza|50", "Hinata|45", "Haku|45", "Chôji|45", "Shino|38", "Kiba|35", "Ino|30", "Tenten|28",
+    "Iruka|25", "Konohamaru|20"
+  ],
+  "Bleach": [
+    "Ichigo|96", "Aizen|99", "Yhwach|100", "Yamamoto|97", "Kenpachi|93", "Unohana|92", "Urahara|92", "Shunsui|90",
+    "Ulquiorra|88", "Starrk|86", "Byakuya|85", "Yoruichi|85", "Gin|82", "Ukitake|82", "Toshiro|80", "Mayuri|80",
+    "Grimmjow|78", "Uryu|70", "Tosen|70", "Komamura|70", "Renji|65", "Rukia|60", "Chad|55", "Ikkaku|55", "Yumichika|45",
+    "Orihime|40", "Don Kanonji|8", "Kon|5", "Keigo|2"
+  ],
+  "Jujutsu Kaisen": [
+    "Sukuna|100", "Gojo|99", "Yuta|95", "Kenjaku|93", "Toji|90", "Geto|88", "Hakari|87", "Yuji|85", "Maki|82", "Higuruma|82",
+    "Mahito|80", "Yorozu|80", "Jogo|78", "Todo|78", "Uraume|75", "Megumi|75", "Choso|72", "Hanami|70", "Nanami|70",
+    "Mei Mei|65", "Nobara|55", "Inumaki|55", "Panda|50", "Kusakabe|50", "Mechamaru|40", "Junpei|15", "Ijichi|5"
+  ],
+  "Demon Slayer": [
+    "Yoriichi|100", "Muzan|98", "Kokushibo|95", "Gyomei|92", "Douma|90", "Akaza|88", "Rengoku|86", "Giyu|85", "Sanemi|85",
+    "Tengen|84", "Muichiro|84", "Tanjiro|80", "Mitsuri|80", "Obanai|80", "Gyutaro|75", "Nezuko|70", "Shinobu|70",
+    "Zenitsu|65", "Kanao|65", "Inosuke|63", "Urokodaki|60", "Genya|55", "Rui|50", "Enmu|45", "Murata|15"
+  ],
+  "My Hero Academia": [
+    "All For One|97", "All Might|95", "Shigaraki|95", "Deku|88", "Endeavor|88", "Bakugo|82", "Todoroki|82", "Hawks|80",
+    "Dabi|80", "Mirio|80", "Overhaul|78", "Aizawa|65", "Tokoyami|60", "Stain|60", "Gran Torino|60", "Twice|58",
+    "Kirishima|55", "Toga|55", "Nighteye|55", "Uraraka|50", "Iida|50", "Momo|50", "Kaminari|45", "Tsuyu|40",
+    "Present Mic|30", "Mineta|10"
+  ],
+  "Hunter x Hunter": [
+    "Meruem|100", "Netero|95", "Ging|90", "Neferpitou|88", "Silva|88", "Zeno|87", "Youpi|87", "Chrollo|86", "Hisoka|85",
+    "Killua|82", "Illumi|82", "Gon|80", "Kurapika|80", "Pouf|80", "Feitan|75", "Biscuit|75", "Kite|75", "Nobunaga|70",
+    "Morel|70", "Knuckle|60", "Wing|60", "Leorio|35", "Tonpa|3"
+  ],
+  "L'Attaque des Titans": [
+    "Ymir Fritz|100", "Eren|95", "Livaï|90", "Mikasa|85", "Zeke|85", "Reiner|75", "Annie|75", "Bertolt|72", "Grisha|70",
+    "Kenny|65", "Porco|62", "Armin|60", "Ymir|60", "Pieck|60", "Erwin|55", "Jean|50", "Hansi|45", "Sasha|35", "Falco|35",
+    "Connie|30", "Gabi|30", "Historia|20"
+  ],
+  "Animé": [
+    "Saitama|One Punch Man|100", "Garou|One Punch Man|90", "Tatsumaki|One Punch Man|88", "Genos|One Punch Man|60",
+    "Rimuru|Moi, quand je me réincarne en Slime|97", "Meliodas|Seven Deadly Sins|93", "Escanor|Seven Deadly Sins|92",
+    "Mob|Mob Psycho 100|92", "Giorno|JoJo's Bizarre Adventure|92", "Dio|JoJo's Bizarre Adventure|90",
+    "Jotaro|JoJo's Bizarre Adventure|88", "Frieren|Frieren|90", "Makima|Chainsaw Man|90", "Denji|Chainsaw Man|75",
+    "Power|Chainsaw Man|55", "Asta|Black Clover|85", "Yuno|Black Clover|83", "Natsu|Fairy Tail|82", "Erza|Fairy Tail|80",
+    "Kaneki|Tokyo Ghoul|80", "Kafka Hibino|Kaiju n°8|80", "Roy Mustang|Fullmetal Alchemist|78",
+    "Shinra|Fire Force|78", "Edward Elric|Fullmetal Alchemist|70", "Vash|Trigun|70", "Kirito|Sword Art Online|65",
+    "Okarun|Dandadan|60", "Yor Forger|Spy x Family|60", "Light Yagami|Death Note|55", "Loid Forger|Spy x Family|45",
+    "Spike Spiegel|Cowboy Bebop|40", "Lelouch|Code Geass|40", "L|Death Note|10", "Reigen|Mob Psycho 100|5",
+    "Anya Forger|Spy x Family|5"
+  ],
+  "Manga": [
+    "Yujiro Hanma|Baki|95", "Raoh|Ken le Survivant|92", "Skull Knight|Berserk|92", "Griffith|Berserk|90",
+    "Kenshiro|Ken le Survivant|90", "Shaka|Saint Seiya|88", "Guts|Berserk|85", "Ôki|Kingdom|85", "Baki|Baki|80",
+    "Taro Sakamoto|Sakamoto Days|80", "Ikki|Saint Seiya|78", "Shishio|Kenshin le vagabond|78", "Seiya|Saint Seiya|75",
+    "Chihiro|Kagurabachi|72", "Kenshin|Kenshin le vagabond|72", "Musashi|Vagabond|70", "Shin|Kingdom|70",
+    "Gintoki|Gintama|70", "Cobra|Cobra|70", "Mikey|Tokyo Revengers|65", "Ippo|Hajime no Ippo|55",
+    "Draken|Tokyo Revengers|55", "Nicky Larson|City Hunter|40", "Nagi|Blue Lock|22", "Isagi|Blue Lock|20",
+    "Takemichi|Tokyo Revengers|15", "Senku|Dr. Stone|10"
+  ],
+  "Manhwa": [
+    "Sung Jinwoo|Solo Leveling|99", "Ashborn|Solo Leveling|98", "Antares|Solo Leveling|96", "Beru|Solo Leveling|85",
+    "Thomas Andre|Solo Leveling|82", "Igris|Solo Leveling|80", "Go Gunhee|Solo Leveling|78", "Cha Hae-in|Solo Leveling|75",
+    "Choi Jong-in|Solo Leveling|65", "Yoo Jinho|Solo Leveling|15",
+    "Kim Dokja|Omniscient Reader|90", "Yoo Joonghyuk|Omniscient Reader|88", "Han Sooyoung|Omniscient Reader|70",
+    "Jung Heewon|Omniscient Reader|60", "Yoo Sangah|Omniscient Reader|50",
+    "Arthur Leywin|The Beginning After the End|90", "Agrona|The Beginning After the End|96",
+    "Sylvie|The Beginning After the End|85", "Tessia|The Beginning After the End|70",
+    "Bam|Tower of God|90", "Khun|Tower of God|60", "Rak|Tower of God|62",
+    "Jin Mori|The God of High School|98", "Han Daewi|The God of High School|60",
+    "Raizel|Noblesse|98", "Frankenstein|Noblesse|85",
+    "Kayden|Eleceed|92", "Jiwoo|Eleceed|70",
+    "Lee Geon|Return of the Disaster-Class Hero|92", "Kim Yuwon|Leveling with the Gods|88",
+    "Yeon-woo|Ranker Who Lives a Second Time|88", "Grid|Overgeared|85", "Kim Gong-ja|SSS-Class Revival Hunter|80",
+    "Kang Jinhyuk|Solo Max-Level Newbie|80", "Lloyd Frontera|The Greatest Estate Developer|30"
+  ],
+  "Jeux vidéo": [
+    "Arceus|Pokémon|99", "Kratos|God of War|95", "Doom Slayer|Doom|94", "Sephiroth|Final Fantasy VII|93",
+    "Mewtwo|Pokémon|92", "Vergil|Devil May Cry|91", "Dante|Devil May Cry|90", "Kirby|Kirby|90", "Ganondorf|Zelda|88",
+    "Bayonetta|Bayonetta|88", "Cloud|Final Fantasy VII|85", "Samus|Metroid|82", "Master Chief|Halo|80", "Sans|Undertale|80",
+    "Geralt|The Witcher|78", "Link|Zelda|75", "Sonic|Sonic|75", "Scorpion|Mortal Kombat|75", "Sub-Zero|Mortal Kombat|74",
+    "Bowser|Super Mario|70", "Ryu|Street Fighter|70", "Donkey Kong|Donkey Kong|65", "Mario|Super Mario|60",
+    "Ezio|Assassin's Creed|55", "Snake|Metal Gear Solid|55", "Pikachu|Pokémon|50", "Arthur Morgan|Red Dead Redemption 2|50",
+    "Luigi|Super Mario|45", "Lara Croft|Tomb Raider|45", "Crash|Crash Bandicoot|40", "Joel|The Last of Us|40",
+    "Yoshi|Super Mario|35", "Freddy Fazbear|Five Nights at Freddy's|35", "Steve|Minecraft|30", "Pac-Man|Pac-Man|25",
+    "Creeper|Minecraft|20", "Peach|Super Mario|20", "Toad|Super Mario|5"
+  ]
+};
