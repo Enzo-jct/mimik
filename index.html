@@ -175,13 +175,68 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .reveal{display:flex;flex-direction:column;gap:2px;background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin-top:8px;width:100%}
 .reveal .disp{font-size:clamp(30px,9vw,42px)}
 .reveal .lab{font-size:14px;font-weight:600;color:#3b3b3b}
-.reveal .rk{font-weight:700}
+.reveal{flex-direction:row;align-items:center;gap:12px;text-align:left}
+.reveal .pic{width:92px;height:116px;flex:none;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:10px;background:var(--paper)}
+.team li{align-items:center;justify-content:flex-start}
+.team li > span{flex:1}
+.team li b{margin-left:auto}
+.thumb{width:30px;height:30px;flex:none;object-fit:cover;object-position:top;border-radius:7px;background:rgba(255,255,255,.3)}
+.front .pic{position:absolute;right:16px;top:42px;bottom:52px;width:36%;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.front.hasPic .mid{max-width:58%}
+.front.hasPic .word{font-size:clamp(28px,8.5vw,46px)}
+.duo .pic{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:8px;background:#ebe8df}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:calc(-1 * max(18px,env(safe-area-inset-top))) -4px 10px;padding:max(10px,env(safe-area-inset-top)) 4px 8px;background:var(--blue)}
+.brand{font:400 22px/1 var(--disp);letter-spacing:.02em;color:#fff;background:none;border:0;padding:8px 0;cursor:pointer}
+.navR{display:flex;gap:8px;align-items:center}
+.ico{position:relative;min-height:42px;min-width:42px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:700 15px/1 var(--txt);padding:0 12px;cursor:pointer}
+.ico b{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:var(--ink);font-size:13px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--ink)}
+#burger{display:grid;place-items:center;padding:0}
+#burger span,#burger span::before,#burger span::after{display:block;width:18px;height:2.5px;border-radius:2px;background:#fff;position:relative}
+#burger span::before,#burger span::after{content:"";position:absolute;left:0}
+#burger span::before{top:-6px}
+#burger span::after{top:6px}
+.menu{position:fixed;z-index:9;top:60px;right:max(12px,calc(50vw - 258px));width:min(260px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:6px;display:grid;gap:2px}
+.menu button{text-align:left;font:600 17px/1.2 var(--txt);padding:12px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:#ece9df}
+.menu .danger{color:#c4291e}
+.chat{position:fixed;inset:0;z-index:8;background:rgba(10,16,60,.55);display:flex;align-items:flex-end;justify-content:center}
+.chatIn{width:min(540px,100%);height:min(72vh,620px);background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+.chatTop{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}
+.chatTop .ico{border-color:var(--ink);color:var(--ink)}
+.msgs{flex:1;overflow-y:auto;list-style:none;margin:0;padding:4px;display:flex;flex-direction:column;gap:6px}
+.msgs li{max-width:85%;background:#ece9df;border-radius:12px;padding:6px 10px;overflow-wrap:anywhere;align-self:flex-start}
+.msgs li b{display:block;font-size:13px;color:var(--blue)}
+.msgs li.me{align-self:flex-end;background:var(--yellow)}
+.msgs li.sys{align-self:center;background:none;color:var(--mute);font-size:14px;text-align:center}
+.msgs li.sys q{color:var(--ink);font-weight:700}
+.msgs .empty{align-self:center;background:none;color:var(--mute)}
+.chatForm{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.tog{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
+.tog input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+.tog small{display:block;font-weight:400;color:var(--mute)}
+.flash{background:var(--yellow);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:8px}
+.clueForm{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin-top:6px}
+.clues{font-weight:700;color:var(--yellow);overflow-wrap:anywhere}
+.order li .clues{margin-left:auto;font-size:15px}
+.vote small{font-weight:600;font-size:13px;opacity:.85}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.judge .go{font-size:20px;padding:14px 6px;overflow-wrap:anywhere}
+.judge .link{grid-column:1/-1;margin-top:0}
 @media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
 </style>
 </head>
 <body>
 <main>
+
+<header class="nav">
+  <button class="brand" id="home">Undercover</button>
+  <div class="navR">
+    <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
+    <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" hidden></nav>
 
 <section id="setup">
   <div class="top">
@@ -222,10 +277,10 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
       </ol>
       <ol class="rules" id="rulesBid">
         <li>Deux joueurs, 500 M chacun, 5 persos maximum par équipe.</li>
-        <li>Chacun son tour, on pioche une carte en secret : un perso, son œuvre et sa puissance.</li>
+        <li>Chacun son tour, on pioche une carte en secret : un perso et son œuvre. À vous de savoir s'il est fort.</li>
         <li>Celui qui pioche lance l'enchère, par tranches de 10 M. Il peut bluffer : miser gros sur un perso nul, ou petit sur un monstre.</li>
         <li>L'autre surenchérit ou dit « Je te le laisse ». Le dernier qui a misé paie et prend le perso.</li>
-        <li>Quand les deux équipes sont pleines, on additionne la puissance. La plus forte gagne (égalité : celui qui a gardé le plus d'argent).</li>
+        <li>Quand les deux équipes sont pleines, vous comparez les deux teams. Débattez, cherchez si besoin, puis votez pour la plus forte : il faut tomber d'accord.</li>
       </ol>
     </details>
   </div>
@@ -241,6 +296,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <div id="netOn" hidden>
       <p class="codeLine">Code à donner à tes potes <b class="disp" id="roomCode"></b></p>
       <ul class="lobby" id="lobbyList"></ul>
+      <label class="tog"><input type="checkbox" id="muteChk"><span>Mode muet<small>Pour jouer sans parler (en classe…) : chacun écrit son indice à son tour, et on débat dans le chat.</small></span></label>
       <button class="reset" id="leave">Fermer le salon</button>
     </div>
     <p class="netMsg" id="netMsg"></p>
@@ -254,11 +310,13 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 
   <div class="bar">
     <div class="err" id="err"></div>
+    <button class="go alt" id="resume" hidden>Reprendre la partie</button>
     <button class="go" id="start">Distribuer les persos</button>
   </div>
 </section>
 
 <section id="pass" hidden>
+  <p class="flash" id="passFlash" hidden></p>
   <div class="who">
     <p class="sub" id="passLead">Passe le téléphone à</p>
     <span id="passPion"></span>
@@ -266,8 +324,9 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   </div>
   <button class="card" id="card" aria-label="Maintiens appuyé pour voir ton perso">
     <span class="back"><span>Maintiens pour voir</span></span>
-    <span class="front">
+    <span class="front" id="cardFront">
       <span class="row"><span>Fiche agent</span><span id="cardTheme"></span></span>
+      <img class="pic" id="cardImg" alt="" referrerpolicy="no-referrer" hidden>
       <span class="mid"><span class="word" id="cardWord"></span><span class="src" id="cardSrc"></span></span>
       <span class="row"><span id="cardWho"></span></span>
       <span class="stamp">Secret</span>
@@ -276,6 +335,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <p class="hint" id="passHint">Les autres, regardez ailleurs.</p>
   <div class="bar">
     <button class="go alt" id="passNext" hidden></button>
+    <button class="link" id="unknown" hidden></button>
   </div>
 </section>
 
@@ -288,7 +348,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <p style="color:var(--mute);font-weight:600" id="spkLead">À toi</p>
     <span id="spkPion"></span>
     <div class="name" id="spkName"></div>
-    <p>Un seul mot sur ton perso.</p>
+    <p id="spkRule">Un seul mot sur ton perso.</p>
+    <form class="clueForm" id="clueForm" hidden><input class="field" id="clueTxt" maxlength="30" autocomplete="off" placeholder="Ton mot" aria-label="Ton mot"><button class="mini">Envoyer</button></form>
   </div>
   <ol class="order" id="order"></ol>
   <details class="forgot">
@@ -363,7 +424,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     </div>
   </div>
   <button class="link" id="bidSee" hidden></button>
-  <div class="bar choice">
+  <div class="bar judge" id="judge" hidden></div>
+  <div class="bar choice" id="bidBar">
     <button class="go" id="bidGo"></button>
     <button class="go alt" id="bidPass" hidden></button>
   </div>
@@ -383,10 +445,15 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <div class="sheet">
     <h3>Thèmes choisis</h3>
     <p id="salleThemes"></p>
+    <details id="salleRulesBox">
+      <summary>Règles</summary>
+      <ol class="rules" id="salleRules"></ol>
+    </details>
   </div>
   <p class="hint" id="salleNet"></p>
   <div class="bar">
     <p class="hint" id="salleWait"></p>
+    <button class="go alt" id="salleResume" hidden>Reprendre la partie</button>
     <button class="link" id="salleLeave">Quitter le salon</button>
   </div>
 </section>
@@ -415,8 +482,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <p id="verdictSub"></p>
   </div>
   <div class="duo" id="duo">
-    <div class="tile spy"><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div><div class="lab" id="spySrc"></div></div>
-    <div class="tile"><div class="lab">Les autres</div><div class="disp" id="civWord"></div><div class="lab" id="civSrc"></div></div>
+    <div class="tile spy"><span id="spyPic"></span><div class="lab" id="spyLab"></div><div class="disp" id="spyWord"></div><div class="lab" id="spySrc"></div></div>
+    <div class="tile"><span id="civPic"></span><div class="lab">Les autres</div><div class="disp" id="civWord"></div><div class="lab" id="civSrc"></div></div>
   </div>
   <div class="teams" id="teams" hidden></div>
   <p class="gain" id="gain"></p>
@@ -433,7 +500,15 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 </section>
 
 </main>
+<div class="chat" id="chat" hidden>
+  <div class="chatIn" role="dialog" aria-label="Chat du salon">
+    <div class="chatTop"><b>Chat du salon</b><button class="ico" id="chatClose">Fermer</button></div>
+    <ol class="msgs" id="msgs"></ol>
+    <form class="chatForm" id="chatForm"><input class="field" id="chatTxt" maxlength="200" autocomplete="off" placeholder="Écris un message" aria-label="Message"><button class="mini">Envoyer</button></form>
+  </div>
+</div>
 <script src="mots.js"></script>
+<script src="images.js"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff"];
@@ -492,18 +567,28 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false };
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
 if (!S.me) S.me = { name: "", look: randomLook() };
+if (!S.knownBid) S.bidThemes = Object.keys(ENCH);
+S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => !(S.knownBid || []).includes(t) && !S.bidThemes.includes(t)));
+S.knownBid = Object.keys(ENCH);
 const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
 const sname = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
 const myName = () => S.me.name.trim() || "Agent " + NET.id.slice(0, 3).toUpperCase();
 const parse = s => { const [w, o = ""] = s.split("|"); return { w, o: o === w ? "" : o }; };
-const parseBid = (t, s) => { const a = s.split("|"); return { w: a[0], o: a.length > 2 ? a[1] : t, p: +a[a.length - 1] }; };
+const parseBid = (t, s) => { const [w, o] = s.split("|"); return { w, o: o || t }; };
 const spyWords = t => Object.entries(SPY[t] || {}).flatMap(([cat, list]) => list.map(s => ({ t, cat, s })));
-const tier = p => p >= 90 ? "S" : p >= 75 ? "A" : p >= 55 ? "B" : p >= 35 ? "C" : "D";
 const M = v => v + " M";
+const IMGS = typeof IMG === "object" ? IMG : {};
+const PFX = { "a:": "https://s4.anilist.co/file/anilistcdn/character/large/", "p:": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/", "f:": "https://static.wikia.nocookie.net/", "w:": "https://upload.wikimedia.org/wikipedia/commons/thumb/" };
+const picUrl = (w, o) => {
+  const u = IMGS[w + "|" + (o || w)] || IMGS[w + "|" + o] || IMGS[w] || "";
+  const p = PFX[u.slice(0, 2)];
+  return p ? p + u.slice(2) : u;
+};
+const pic = (w, o, cls) => { const u = picUrl(w, o); return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""; };
 
 const NET = { role: null, code: "", id: localStorage.getItem("uc-id") || "", cli: null, lobby: [], heard: false };
 if (!NET.id) { NET.id = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join(""); try { localStorage.setItem("uc-id", NET.id); } catch (e) {} }
@@ -511,7 +596,7 @@ const online = () => NET.role !== null;
 const isHost = () => NET.role === "host";
 const isGuest = () => NET.role === "guest";
 
-let R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {};
+let R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {}, home = false, CHAT = [], unread = 0;
 const name = i => R.names[i] || "";
 const pion = i => avatar(R.looks[i] || {});
 const n = () => R.names.length;
@@ -573,6 +658,8 @@ function drawSetup() {
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   ["Uc", "Spy", "Bid"].forEach(m => $("rules" + m).hidden = m.toLowerCase() !== S.mode);
   $("start").textContent = S.mode === "uc" ? "Distribuer les persos" : S.mode === "spy" ? "Distribuer les mots" : "Lancer les enchères";
+  $("resume").hidden = !G;
+  $("start").hidden = !!G;
   $("seatSheet").hidden = online();
   if (!online()) drawSeats(); else $("nb").textContent = NET.lobby.length + " connecté" + (NET.lobby.length > 1 ? "s" : "");
   drawThemes();
@@ -589,6 +676,7 @@ function drawNet() {
   if (online()) {
     $("roomCode").textContent = NET.code;
     $("lobbyList").innerHTML = lobbyHtml(NET.lobby);
+    $("muteChk").checked = !!S.mute;
   }
 }
 
@@ -596,10 +684,13 @@ function drawSalle() {
   const L = LOBBY;
   $("salleTitle").textContent = TITLES[L.mode] || "Salon";
   $("salleCode").textContent = NET.code;
-  $("salleSub").textContent = SUBS[L.mode] || "";
+  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && L.mode !== "bid" ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "");
   $("salleList").innerHTML = lobbyHtml(L.lobby || []);
   $("salleThemes").textContent = (L.themes || []).join(" · ") || "Aucun pour l'instant";
-  $("salleWait").textContent = "En attente de " + ((L.lobby || [])[0] || {}).name + " pour lancer la partie.";
+  const rules = $("rules" + { uc: "Uc", spy: "Spy", bid: "Bid" }[L.mode]);
+  $("salleRules").innerHTML = rules ? rules.innerHTML : "";
+  $("salleResume").hidden = !G;
+  $("salleWait").textContent = G ? "Une partie est en cours." : "En attente de " + ((L.lobby || [])[0] || {}).name + " pour lancer la partie.";
 }
 
 $("modes").addEventListener("click", e => {
@@ -691,7 +782,8 @@ function shuffle(a) {
   return a;
 }
 
-function deal() {
+function deal(flash) {
+  home = false;
   if (online()) R = { names: NET.lobby.map(p => p.name), looks: NET.lobby.map(p => p.look), ids: NET.lobby.map(p => p.id) };
   else {
     const k = S.mode === "bid" ? 2 : S.players.length;
@@ -700,9 +792,9 @@ function deal() {
   if (S.mode === "bid" && n() !== 2) return fail(online() ? "Les enchères se jouent à 2 : il faut exactement 2 personnes dans le salon." : "Il faut 2 joueurs.");
   if (S.mode !== "bid" && n() < 3) return fail("Il faut au moins 3 joueurs.");
   const id = rand(1e9);
-  const base = { id, spy: rand(n()), round: 1, k: 0, ready: [], votes: {}, sel: null, revealed: false, current: 0 };
+  const base = { id, spy: rand(n()), round: 1, k: 0, ready: [], votes: {}, sel: null, revealed: false, current: 0, mute: online() && !!S.mute, clues: [], flash: flash || "" };
   const start = rand(n());
-  base.order = R.names.map((_, k) => (start + k) % n());
+  base.order = shuffle(R.names.map((_, k) => k));
   if (S.mode === "uc") {
     const pool = S.themes.filter(t => t in PAIRS).flatMap(t => PAIRS[t].map(p => ({ t, p })));
     if (!pool.length) return fail("Coche au moins un thème.");
@@ -715,7 +807,8 @@ function deal() {
     const pick = pickFresh(pool, x => x.t + "|" + x.cat + "|" + x.s, "usedSpy");
     G = { ...base, mode: "spy", theme: pick.t, cat: pick.cat, civil: parse(pick.s), asker: start, prev: -1, q: 0 };
   } else {
-    const deck = shuffle(S.bidThemes.filter(t => t in ENCH).flatMap(t => ENCH[t].map(s => parseBid(t, s))));
+    const all = shuffle(S.bidThemes.filter(t => t in ENCH).flatMap(t => ENCH[t].map(s => parseBid(t, s))));
+    const deck = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k).slice(0, 10);
     if (deck.length < 10) return fail("Coche au moins un thème.");
     G = { ...base, mode: "bid", deck, money: [500, 500], team: [[], []], drawer: start, card: null, bid: 0, bidder: -1, turn: start, phase: "draw", drawn: 0, note: "" };
     return commit("bid");
@@ -729,7 +822,11 @@ function fillCard(i) {
   if (G.mode === "uc") { const x = i === G.spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
   else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; red = true; }
   else if (G.mode === "spy") { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
-  else { const c = G.card; w = c.w; src = c.o; top = "Rang " + tier(c.p) + " · puissance " + c.p; }
+  else { const c = G.card; w = c.w; src = c.o; top = "Carte " + G.drawn + " / 10"; }
+  const u = G.mode === "spy" ? "" : picUrl(w, src);
+  $("cardImg").hidden = !u;
+  if (u) $("cardImg").src = u; else $("cardImg").removeAttribute("src");
+  $("cardFront").classList.toggle("hasPic", !!u);
   $("cardTheme").textContent = top;
   $("cardWord").textContent = w;
   $("cardWord").classList.toggle("spyw", red);
@@ -761,8 +858,15 @@ function paintPass() {
   else hint = on ? "Maintiens la carte pour la voir." : "Les autres, regardez ailleurs.";
   $("passHint").textContent = hint;
   $("passNext").hidden = !mine || ready || seenKey !== passKey(i);
-  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : on ? "Je suis prêt" : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+  const thing = G.mode === "uc" ? "perso" : "mot";
+  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || G.mode === "bid" || (G.mode === "spy" && i === G.spy);
+  $("unknown").textContent = "Je ne connais pas ce " + thing + ", on change";
+  $("passFlash").hidden = !G.flash || G.mode === "bid";
+  $("passFlash").textContent = G.flash || "";
 }
+$("unknown").onclick = () => act("unknown");
+$("cardImg").onerror = () => { $("cardImg").hidden = true; $("cardFront").classList.remove("hasPic"); };
 
 const open = () => {
   card.classList.add("open");
@@ -807,15 +911,29 @@ function paintPlay() {
   $("spkLead").textContent = online() && who !== me() ? "C'est au tour de" : "À toi";
   $("spkPion").innerHTML = pion(who);
   $("spkName").textContent = name(who);
-  $("order").innerHTML = G.order.map((p, j) =>
-    `<li class="${j < G.k ? "done" : j === G.k ? "now" : ""}">${pion(p)}<span>${esc(name(p))}</span>${j === G.k ? '<span class="tag">parle</span>' : ""}</li>`).join("");
+  const mute = G.mute;
+  $("order").innerHTML = G.order.map((p, j) => {
+    const w = cluesOf(p);
+    return `<li class="${j < G.k && !mute ? "done" : j === G.k ? "now" : ""}">${pion(p)}<span>${esc(name(p))}</span>${w ? `<span class="clues">${esc(w)}</span>` : j === G.k ? `<span class="tag">${mute ? "écrit" : "parle"}</span>` : ""}</li>`;
+  }).join("");
   paintForgot();
-  const can = allowed("said", me());
-  $("said").hidden = !can;
-  $("said").textContent = G.k === n() - 1 ? (G.round === 1 ? "Mot donné, tour 2" : "Mot donné, on vote") : "Mot donné";
+  const can = allowed("said", me()), mine = !online() || who === me();
+  const write = mute && mine;
+  $("spkRule").textContent = mute ? (mine ? "Écris un seul mot sur ton perso." : "écrit son mot. Débattez dans le chat en attendant.") : "Un seul mot sur ton perso.";
+  $("clueForm").hidden = !write;
+  $("said").hidden = !can || write;
+  $("said").textContent = mute ? "Passer son tour" : G.k === n() - 1 ? (G.round === 1 ? "Mot donné, tour 2" : "Mot donné, on vote") : "Mot donné";
   $("skipVote").hidden = !allowed("skipVote", me());
-  $("playHint").textContent = can ? "" : name(who) + " donne son mot.";
+  $("playHint").textContent = can || write ? "" : name(who) + (mute ? " écrit son mot." : " donne son mot.");
 }
+const cluesOf = p => (G.clues || []).filter(c => c.p === p).map(c => c.w).join(" · ");
+$("clueForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const w = $("clueTxt").value.trim();
+  if (!w) return $("clueTxt").focus();
+  $("clueTxt").value = "";
+  act("said", w);
+});
 
 function paintAsk() {
   const on = online(), m = me(), can = allowed("ask", m);
@@ -826,7 +944,7 @@ function paintAsk() {
   $("targets").innerHTML = R.names.map((_, i) => i)
     .filter(i => i !== G.asker && (n() < 4 || i !== G.prev))
     .map(i => `<button class="vote" data-q="${i}" ${can ? "" : "disabled"}>${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
-  $("qCount").textContent = G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : can ? "Touche la personne interrogée : c'est elle qui posera la question suivante." : name(G.asker) + " choisit qui interroger.";
+  $("qCount").textContent = (G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : can ? "Touche la personne interrogée : c'est elle qui posera la question suivante." : name(G.asker) + " choisit qui interroger.") + (G.mute ? " Question et réponse s'écrivent dans le chat." : "");
   paintForgot();
   $("spyReveal").hidden = on && m !== G.spy;
   $("spyReveal").textContent = on ? "Je suis l'espion, je me dévoile" : "L'espion se dévoile";
@@ -843,7 +961,8 @@ function paintVote() {
   $("voteSub").textContent = G.note || (on ? "Débattez, puis chacun vote sur son écran." : "Débattez, votez, puis touchez le joueur éliminé.");
   $("votes").innerHTML = R.names.map((_, i) => {
     const pressed = on ? G.votes[m] === i : G.sel === i;
-    return `<button class="vote" data-v="${i}" aria-pressed="${pressed}" ${on && m < 0 ? "disabled" : ""}>${pion(i)}<span>${esc(name(i))}</span>${on && c[i] ? `<b class="vc">${c[i]} vote${c[i] > 1 ? "s" : ""}</b>` : ""}</button>`;
+    const w = cluesOf(i);
+    return `<button class="vote" data-v="${i}" aria-pressed="${pressed}" ${on && m < 0 ? "disabled" : ""}>${pion(i)}<span>${esc(name(i))}</span>${w ? `<small>${esc(w)}</small>` : ""}${on && c[i] ? `<b class="vc">${c[i]} vote${c[i] > 1 ? "s" : ""}</b>` : ""}</button>`;
   }).join("");
   const target = on ? topVote() : G.sel;
   $("kill").hidden = !allowed("kill", m);
@@ -886,6 +1005,8 @@ function paintEnd() {
     $("spySrc").textContent = isUc ? G.under.o : "Thème : " + G.cat;
     $("civWord").textContent = G.civil.w;
     $("civSrc").textContent = G.civil.o;
+    $("spyPic").innerHTML = isUc ? pic(G.under.w, G.under.o, "pic") : "";
+    $("civPic").innerHTML = isUc ? pic(G.civil.w, G.civil.o, "pic") : "";
   }
   drawBoard($("board"));
   const can = allowed("again", me());
@@ -893,11 +1014,10 @@ function paintEnd() {
   $("endHint").textContent = can ? "" : "En attente de " + name(0) + " pour la suite.";
 }
 
-const power = i => G.team[i].reduce((s, c) => s + c.p, 0);
-const teamHtml = (i, total) => `<div class="team${!total && G.phase !== "won" && G.turn === i ? " now" : ""}">
+const teamHtml = (i, total) => `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && G.turn === i ? " now" : ""}">
   <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${M(G.money[i])} · ${G.team[i].length}/5</span></div></div>
-  <ul>${G.team[i].map(c => `<li><span>${esc(c.w)}<small>${esc(c.o)}</small></span><b>${tier(c.p)} ${c.p}</b></li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
-  ${total ? `<p class="tot">Puissance totale <b>${power(i)}</b></p>` : ""}</div>`;
+  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small></span><b>${M(c.price || 0)}</b></li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  ${total ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`;
 
 let amt = 10;
 const full = i => G.team[i].length >= 5;
@@ -910,17 +1030,29 @@ function paintBid() {
   $("bidGo").hidden = $("bidPass").hidden = true;
   $("bidSee").hidden = true;
   $("bidReveal").hidden = true;
+  $("judge").hidden = G.phase !== "judge";
+  $("bidBar").hidden = G.phase === "judge";
   const left = "Cartes restantes : " + G.deck.length;
-  if (G.phase === "draw") {
+  if (G.phase === "judge") {
+    const J = G.judge || {}, pick = on ? J[m] : undefined;
+    const lab = k => k === 2 ? "égalité" : "la team de " + name(k);
+    $("bidPill").textContent = "Les équipes sont faites";
+    $("bidPion").innerHTML = "";
+    $("bidName").textContent = "Qui a la meilleure team ?";
+    $("bidText").textContent = on
+      ? (J[0] !== undefined && J[1] !== undefined ? "Pas d'accord : " + name(0) + " dit " + lab(J[0]) + ", " + name(1) + " dit " + lab(J[1]) + ". Débattez encore." : pick !== undefined ? "Tu as voté pour " + lab(pick) + ". En attente de l'autre." : "Comparez, débattez, cherchez si besoin. Il faut voter pareil tous les deux.")
+      : "Comparez, débattez, cherchez si besoin, puis désignez la gagnante.";
+    $("judge").innerHTML = m < 0 && on ? "" : [0, 1].map(k => `<button class="go${k ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="2">Égalité</button>`;
+  } else if (G.phase === "draw") {
     box(G.drawer, left, G.note || "pioche une carte.");
     if (allowed("draw", m)) { $("bidGo").hidden = false; $("bidGo").textContent = on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
   } else if (G.phase === "won") {
     const L = G.last;
     box(L.w, "Adjugé !", L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
     $("bidReveal").hidden = false;
-    $("bidReveal").innerHTML = `<span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span><span class="rk">Rang ${tier(L.card.p)} · puissance ${L.card.p}</span>${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}`;
+    $("bidReveal").innerHTML = `${pic(L.card.w, L.card.o, "pic")}<span class="mid"><span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span>${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}</span>`;
     $("bidGo").hidden = false;
-    $("bidGo").textContent = done() ? "Voir le résultat" : "Carte suivante";
+    $("bidGo").textContent = done() ? "Comparer les teams" : "Carte suivante";
   } else {
     const t = G.turn, mine = !on || t === m;
     const text = G.phase === "open" ? "lance l'enchère sur sa carte." : name(G.bidder) + " a misé " + M(G.bid) + ". Tu montes ou tu lui laisses ?";
@@ -955,7 +1087,7 @@ $("bidSee").onclick = () => { peekIdx = G.drawer; paint(); };
 const done = () => (full(0) && full(1)) || !G.deck.length;
 function award(w, note) {
   G.money[w] -= G.bid;
-  G.team[w].push(G.card);
+  G.team[w].push({ ...G.card, price: G.bid });
   G.last = { w, card: G.card, price: G.bid };
   G.card = null;
   G.phase = "won";
@@ -973,14 +1105,12 @@ function autoStep() {
     if (G.money[t] < G.bid + 10) return award(G.bidder, name(t) + " n'avait plus assez pour surenchérir.");
   }
 }
-function finishBid() {
-  const a = power(0), b = power(1);
-  const w = a !== b ? (a > b ? 0 : 1) : G.money[0] !== G.money[1] ? (G.money[0] > G.money[1] ? 0 : 1) : -1;
-  if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
+function finishBid(w) {
+  if (w < 2) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
   save();
-  G.res = w < 0
-    ? { pion: -1, v: "Égalité parfaite", sub: "Même puissance, même argent. Revanche ?", gain: "" }
-    : { pion: w, v: name(w) + " gagne", sub: a !== b ? "Puissance " + Math.max(a, b) + " contre " + Math.min(a, b) + "." : "Même puissance, mais " + M(G.money[w]) + " en poche contre " + M(G.money[1 - w]) + ".", gain: "+2 pour " + name(w) };
+  G.res = w === 2
+    ? { pion: -1, v: "Égalité", sub: "Deux teams aussi fortes l'une que l'autre. Revanche ?", gain: "" }
+    : { pion: w, v: name(w) + " gagne", sub: "La team de " + name(w) + " a été jugée la plus forte.", gain: "+2 pour " + name(w) };
   commit("end");
 }
 
@@ -992,7 +1122,7 @@ function allowed(type, who) {
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
     case "steal": case "miss": return who >= 0 && who !== G.spy;
-    case "vote": case "ready": return who >= 0;
+    case "vote": case "ready": case "unknown": case "judge": return who >= 0;
     case "draw": case "peeked": return who === G.drawer;
     case "raise": case "leave": return who === G.turn;
     case "toVote": case "next": return who >= 0;
@@ -1018,6 +1148,12 @@ function apply(type, d, who) {
       return commit("pass");
     case "said":
       if (view !== "play") return;
+      if (G.mute) {
+        const w = typeof d === "string" ? d.trim().slice(0, 30) : "";
+        const p = G.order[G.k];
+        G.clues.push({ p, r: G.round, w: w || "(passe)" });
+        sendChat({ sys: true, txt: name(p) + " : ", q: w || "passe son tour" });
+      }
       if (G.k < n() - 1) { G.k++; return commit("play"); }
       if (G.round === 1) { G.round = 2; G.k = 0; return commit("play"); }
       return toVote();
@@ -1048,6 +1184,17 @@ function apply(type, d, who) {
     case "steal": if (view === "last") finish(G.revealed ? "guess" : "steal"); return;
     case "miss": if (view === "last") finish("civils"); return;
     case "again": if (view === "end") deal(); return;
+    case "unknown": {
+      if (view !== "pass" || G.mode === "bid" || (G.mode === "spy" && who === G.spy)) return;
+      const nm = name(online() ? who : G.current);
+      return deal(nm + " ne connaissait pas son " + (G.mode === "uc" ? "perso" : "mot") + " : nouvelle donne, regardez votre nouvelle carte.");
+    }
+    case "judge":
+      if (view !== "bid" || G.phase !== "judge" || ![0, 1, 2].includes(d)) return;
+      if (!online()) return finishBid(d);
+      G.judge = { ...G.judge, [who]: d };
+      if (G.judge[0] === G.judge[1]) return finishBid(d);
+      return commit("bid");
     case "settings": if (view === "end") { G = null; commit("lobby"); } return;
     case "draw":
       if (view !== "bid" || G.phase !== "draw") return;
@@ -1075,7 +1222,7 @@ function apply(type, d, who) {
       return commit("bid");
     case "next": {
       if (view !== "bid" || G.phase !== "won") return;
-      if (done()) return finishBid();
+      if (done()) { G.phase = "judge"; G.judge = {}; G.note = ""; return commit("bid"); }
       const o = 1 - G.drawer;
       G.drawer = full(o) ? G.drawer : o;
       G.turn = G.drawer; G.phase = "draw"; G.note = "";
@@ -1130,20 +1277,23 @@ $("steal").onclick = () => act("steal");
 $("miss").onclick = () => act("miss");
 $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
+$("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
 
 const PAINT = { setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid };
 function paint() {
   if (atelierOn) return;
-  if (peekIdx !== null && G && G.mode === "bid" && !G.card) peekIdx = null;
-  if (peekIdx !== null && G) { paintPass(); return show("pass"); }
-  const v = view === "lobby" || !G ? (isGuest() ? "salle" : "setup") : view;
+  drawChat();
+  const atHome = home || view === "lobby" || !G;
+  if (!atHome && peekIdx !== null && G.mode === "bid" && !G.card) peekIdx = null;
+  if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
+  const v = atHome ? (isGuest() ? "salle" : "setup") : view;
   PAINT[v]();
   show(v);
 }
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: S[themeKey()].slice(), lobby: NET.lobby } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: S[themeKey()].slice(), lobby: NET.lobby, mute: !!S.mute } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
@@ -1171,7 +1321,7 @@ async function connect(code, role) {
   NET.cli = cli;
   cli.on("connect", () => {
     netMsg("");
-    cli.subscribe(topic(role === "host" ? "a" : "s"), { qos: 1 });
+    cli.subscribe([topic(role === "host" ? "a" : "s"), topic("c")], { qos: 1 });
     if (role === "host") commit(view);
     else {
       hello();
@@ -1180,8 +1330,10 @@ async function connect(code, role) {
   });
   cli.on("offline", () => netMsg("Connexion perdue, on réessaie…"));
   cli.on("message", (t, buf) => {
+    if (NET.cli !== cli) return;
     let m = null;
     try { m = buf.length ? JSON.parse(buf.toString()) : null; } catch (e) { return; }
+    if (t.endsWith("/c")) return onChat(m);
     if (role === "host") onAction(m); else onState(m);
   });
   paint();
@@ -1208,6 +1360,7 @@ function onState(m) {
   NET.heard = true;
   if (!m) { leave(); netMsg("Le salon a été fermé."); return; }
   if (m.G && G && m.G.id !== G.id) peekIdx = null;
+  if (m.G && (!G || m.G.id !== G.id)) home = false;
   if (m.G && G && m.G.drawn !== G.drawn) peekIdx = null;
   G = m.G; R = m.R || R; SC = m.sc || {}; LOBBY = m.L || {}; view = m.v;
   if (G && G.mode === "bid" && view === "bid" && G.turn !== me()) amt = 10;
@@ -1222,9 +1375,89 @@ function leave() {
     setTimeout(() => cli.end(true), 300);
   }
   NET.cli = null; NET.role = null; NET.code = ""; NET.lobby = [];
-  G = null; view = "setup"; peekIdx = null;
+  G = null; view = "setup"; peekIdx = null; home = false;
+  CHAT = []; unread = 0; $("chat").hidden = true;
   paint();
 }
+
+function sendChat(o) { send("c", { ...o, from: NET.id, name: o.sys ? "" : myName() }); }
+function onChat(m) {
+  if (!m || typeof m.txt !== "string") return;
+  CHAT.push({ me: m.from === NET.id, sys: !!m.sys, name: String(m.name || "").slice(0, 16), txt: m.txt.slice(0, 200), q: m.q ? String(m.q).slice(0, 40) : "" });
+  if (CHAT.length > 300) CHAT.shift();
+  if ($("chat").hidden && m.from !== NET.id) unread++;
+  drawChat();
+}
+function drawChat() {
+  $("chatBtn").hidden = !online();
+  $("unread").hidden = !unread;
+  $("unread").textContent = unread > 9 ? "9+" : unread;
+  if ($("chat").hidden) return;
+  const el = $("msgs"), stick = el.scrollTop + el.clientHeight >= el.scrollHeight - 40;
+  el.innerHTML = CHAT.length ? CHAT.map(c => c.sys ? `<li class="sys">${esc(c.txt)}<q>${esc(c.q)}</q></li>` : `<li class="${c.me ? "me" : ""}">${c.me ? "" : `<b>${esc(c.name)}</b>`}${esc(c.txt)}</li>`).join("") : `<li class="empty">Personne n'a encore écrit.</li>`;
+  if (stick) el.scrollTop = el.scrollHeight;
+}
+function openChat() {
+  menuOpen(false);
+  $("chat").hidden = false;
+  unread = 0;
+  drawChat();
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+  $("chatTxt").focus();
+}
+$("chatBtn").onclick = openChat;
+$("chatClose").onclick = () => { $("chat").hidden = true; drawChat(); };
+$("chat").addEventListener("click", e => { if (e.target === $("chat")) $("chatClose").click(); });
+$("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = $("chatTxt").value.trim();
+  if (!t) return;
+  $("chatTxt").value = "";
+  sendChat({ txt: t.slice(0, 200) });
+});
+
+function menuOpen(on) {
+  $("menu").hidden = !on;
+  $("burger").setAttribute("aria-expanded", on);
+  if (!on) return;
+  const it = [["home", "Accueil"]];
+  if (G && (home || view === "lobby")) it.push(["resume", "Reprendre la partie"]);
+  it.push(["rules", "Règles"]);
+  it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
+  if (G && !isGuest()) it.push(["stop", "Arrêter la partie", 1]);
+  if (online()) it.push(["quit", isHost() ? "Fermer le salon" : "Quitter le salon", 1]);
+  $("menu").innerHTML = it.map(([k, t, d]) => `<button data-go="${k}"${d ? ' class="danger"' : ""}>${t}</button>`).join("");
+  $("menu").querySelector("button").focus();
+}
+const goHome = () => { atelierOn = false; peekIdx = null; home = true; paint(); };
+const resume = () => { home = false; paint(); };
+function quit() {
+  if (confirm(isHost() ? "Fermer le salon ? La partie s'arrête pour tout le monde." : "Quitter le salon ?")) leave();
+}
+$("burger").onclick = e => { e.stopPropagation(); menuOpen($("menu").hidden); };
+document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest("#menu")) menuOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { menuOpen(false); if (!$("chat").hidden) $("chatClose").click(); } });
+$("home").onclick = goHome;
+$("resume").onclick = resume;
+$("salleResume").onclick = resume;
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  const k = b.dataset.go;
+  menuOpen(false);
+  if (k === "home") goHome();
+  else if (k === "resume") resume();
+  else if (k === "chat") openChat();
+  else if (k === "quit") quit();
+  else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; commit("lobby"); } }
+  else {
+    goHome();
+    const t = k === "net" ? $("netSheet") : isGuest() ? $("salleRulesBox") : document.querySelector("#setup details");
+    if (t.tagName === "DETAILS") t.open = true;
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+$("muteChk").onchange = e => { S.mute = e.target.checked; save(); if (isHost()) commit(view); };
 
 function meChanged() {
   if (isHost() && NET.lobby[0]) { NET.lobby[0].name = myName(); NET.lobby[0].look = S.me.look; commit(view); }
@@ -1243,8 +1476,8 @@ $("joinForm").addEventListener("submit", e => {
   if (code.length !== 4) { netMsg("Le code fait 4 caractères."); return; }
   connect(code, "guest");
 });
-$("leave").onclick = leave;
-$("salleLeave").onclick = leave;
+$("leave").onclick = quit;
+$("salleLeave").onclick = quit;
 $("salleMe").onclick = () => openEditor(-1);
 
 $("start").onclick = () => { S.players = S.players.map(p => p.trim()); save(); deal(); };
