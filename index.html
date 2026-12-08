@@ -123,7 +123,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .pair{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .pair .go{font-size:22px;padding:16px 8px}
 .verdict .pion{width:92px;height:92px;margin-bottom:6px}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
+.modes button:nth-child(-n+3){grid-column:span 2}.modes button:nth-child(n+4){grid-column:span 3}
 .modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
 .modes button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .mid{display:flex;flex-direction:column;gap:6px}
@@ -154,7 +155,9 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .stepper{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .stepper .mini{padding:0 10px}
 .stepper .disp{font-size:34px;min-width:2.9em;text-align:center}
-.duelists{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duelists{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.found{margin-top:0}
+.found .vote{font-size:14px}
 .team{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:16px;padding:10px;font-size:14px}
 .team.now{border-color:var(--yellow)}
 .team .th{display:flex;align-items:center;gap:8px}
@@ -247,6 +250,8 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <button data-m="uc" aria-pressed="true">Undercover</button>
     <button data-m="spy" aria-pressed="false">Spyfall</button>
     <button data-m="bid" aria-pressed="false">Enchères</button>
+    <button data-m="ind" aria-pressed="false">L'indice</button>
+    <button data-m="grp" aria-pressed="false">Groupes</button>
   </div>
   <p class="sub" id="sub"></p>
 
@@ -256,7 +261,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   </div>
 
   <div class="sheet">
-    <h3>Thèmes <small>coche ce que tout le monde connaît</small></h3>
+    <h3>Thèmes <small id="themeHelp">coche ce que tout le monde connaît</small></h3>
     <div class="chips" id="themes"></div>
     <details>
       <summary>Règles</summary>
@@ -276,11 +281,23 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
         <li>Points : les civils gagnent 2 chacun, l'espion qui s'en sort ou trouve le mot en gagne 4, celui qui vole la victoire après le vote en gagne 3.</li>
       </ol>
       <ol class="rules" id="rulesBid">
-        <li>Deux joueurs, 500 M chacun, 5 persos maximum par équipe.</li>
+        <li>Deux ou trois joueurs, 500 M chacun, 5 persos maximum par équipe.</li>
         <li>Chacun son tour, on pioche une carte en secret : un perso et son œuvre. À vous de savoir s'il est fort.</li>
         <li>Celui qui pioche lance l'enchère, par tranches de 10 M. Il peut bluffer : miser gros sur un perso nul, ou petit sur un monstre.</li>
-        <li>L'autre surenchérit ou dit « Je te le laisse ». Le dernier qui a misé paie et prend le perso.</li>
-        <li>Quand les deux équipes sont pleines, vous comparez les deux teams. Débattez, cherchez si besoin, puis votez pour la plus forte : il faut tomber d'accord.</li>
+        <li>Les autres, chacun leur tour, surenchérissent ou passent. Le dernier qui a misé paie et prend le perso.</li>
+        <li>Quand les équipes sont pleines, vous les comparez. Débattez, cherchez si besoin, puis votez pour la plus forte : à 2 il faut tomber d'accord, à 3 la majorité l'emporte.</li>
+      </ol>
+      <ol class="rules" id="rulesInd">
+        <li>Deux ou trois joueurs, une seule œuvre, 5 persos par équipe.</li>
+        <li>Chacun son tour, on pioche une carte en secret. Le joueur suivant lui pose une seule question sur le perso, et il doit répondre la vérité.</li>
+        <li>Selon la réponse, il dit « Je le prends » et le perso va dans son équipe, ou « Je te le laisse » et il va dans celle de celui qui a pioché.</li>
+        <li>Quand les équipes sont pleines, vous les comparez et votez pour la plus forte, comme aux enchères.</li>
+      </ol>
+      <ol class="rules" id="rulesGrp">
+        <li>Deux ou trois joueurs. Chacun reçoit en secret un groupe de persos, toutes œuvres confondues : les chauves, les épéistes, les cheveux roses…</li>
+        <li>Chacun son tour, on demande à un adversaire : « Dans ton groupe, il y a Naruto ? ». Il répond oui ou non, sans jamais mentir.</li>
+        <li>Quand tu penses avoir trouvé, annonce le groupe. Si c'est le bon, son propriétaire le confirme.</li>
+        <li>Le premier qui trouve le groupe d'un adversaire gagne 2 points.</li>
       </ol>
     </details>
   </div>
@@ -431,6 +448,29 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   </div>
 </section>
 
+<section id="grp" hidden>
+  <div class="round">
+    <h2>Groupes secrets</h2>
+    <span class="count" id="grpStep"></span>
+  </div>
+  <div class="speaker">
+    <p style="color:var(--mute);font-weight:600" id="grpLead"></p>
+    <span id="grpPion"></span>
+    <div class="name" id="grpName"></div>
+    <p id="grpRule"></p>
+  </div>
+  <details class="forgot">
+    <summary class="forgotSum" data-local="Quelqu'un a oublié son groupe ?">Quelqu'un a oublié son groupe ?</summary>
+    <div class="chips forgotList"></div>
+  </details>
+  <h3 class="sub" style="margin-top:18px" id="grpFoundLab"></h3>
+  <div class="votes found" id="grpFound"></div>
+  <div class="bar">
+    <p class="hint" id="grpHint"></p>
+    <button class="go" id="grpNext">Question posée, au suivant</button>
+  </div>
+</section>
+
 <section id="salle" hidden>
   <div class="top">
     <h1 id="salleTitle"></h1>
@@ -567,13 +607,21 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], six: false };
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
 if (!S.me) S.me = { name: "", look: randomLook() };
 if (!S.knownBid) S.bidThemes = Object.keys(ENCH);
 S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => !(S.knownBid || []).includes(t) && !S.bidThemes.includes(t)));
 S.knownBid = Object.keys(ENCH);
+const WORKS = Object.keys(ENCH).filter(t => new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1);
+if (!S.indThemes.length) S.indThemes = [WORKS[0]];
+const TEAM = m => m === "bid" || m === "ind";
+const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : 3;
+const MINP = m => m === "uc" || m === "spy" ? 3 : 2;
+const CAP = () => S.six ? 6 : 5;
+const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe" })[m] || "perso";
+const RK = m => "rules" + m[0].toUpperCase() + m.slice(1);
 const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
 const sname = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
 const myName = () => S.me.name.trim() || "Agent " + NET.id.slice(0, 3).toUpperCase();
@@ -611,24 +659,26 @@ const show = id => {
   shown = id;
 };
 
-const themeKey = () => S.mode === "bid" ? "bidThemes" : "themes";
-const themeList = () => S.mode === "uc" ? Object.keys(PAIRS) : S.mode === "spy" ? Object.keys(SPY) : Object.keys(ENCH);
+const themeKey = () => ({ bid: "bidThemes", ind: "indThemes", grp: "" })[S.mode] ?? "themes";
+const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), ind: WORKS })[S.mode] || [];
 const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (ENCH[t] || []).length;
 
 function drawSeats() {
-  const two = S.mode === "bid";
-  while (two && S.players.length < 2) { S.players.push(""); S.looks.push(randomLook()); }
-  const list = two ? S.players.slice(0, 2) : S.players;
-  $("nb").textContent = online() ? NET.lobby.length + " connecté" + (NET.lobby.length > 1 ? "s" : "") : two ? "2 joueurs" : S.players.length + " joueurs";
+  const max = MAXP(S.mode), min = MINP(S.mode);
+  while (S.players.length < min) { S.players.push(""); S.looks.push(randomLook()); }
+  const list = S.players.slice(0, max);
+  $("nb").textContent = online() ? NET.lobby.length + " connecté" + (NET.lobby.length > 1 ? "s" : "") : list.length + " joueurs";
   $("seats").innerHTML = list.map((p, i) =>
     `<div class="seat"><button class="face" data-edit="${i}" aria-label="Relooker l'agent de ${esc(sname(i))}">${avatar(S.looks[i])}</button><input id="p${i}" data-i="${i}" value="${esc(p)}" placeholder="Joueur ${i + 1}" maxlength="16" autocomplete="off" aria-label="Prénom du joueur ${i + 1}">` +
-    (!two && S.players.length > 3 ? `<button class="x" data-rm="${i}" aria-label="Retirer ${esc(sname(i))}">×</button>` : "") + `</div>`).join("") +
-    (!two && S.players.length < 12 ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
+    (list.length > min ? `<button class="x" data-rm="${i}" aria-label="Retirer ${esc(sname(i))}">×</button>` : "") + `</div>`).join("") +
+    (S.players.length < max ? `<button class="seat add" id="addSeat"><span>+</span>Ajouter</button>` : "");
 }
 
 function drawThemes() {
   const k = themeKey(), list = themeList();
-  S[k] = S[k].filter(t => k === "themes" ? (t in PAIRS || t in SPY) : t in ENCH);
+  $("themeHelp").textContent = S.mode === "ind" ? "choisis une seule œuvre" : k ? "coche ce que tout le monde connaît" : "";
+  if (!k) { $("themes").innerHTML = '<p class="hint">Pas de thème à choisir : les groupes mélangent toutes les œuvres.</p>'; return; }
+  S[k] = S[k].filter(t => k === "themes" ? (t in PAIRS || t in SPY) : list.includes(t));
   $("themes").innerHTML = list.map(t =>
     `<button class="chip" data-t="${esc(t)}" aria-pressed="${S[k].includes(t)}">${esc(t)}<small>${countOf(t)}</small></button>`).join("");
 }
@@ -644,11 +694,13 @@ function drawBoard(el) {
 
 const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
 
-const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères" };
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets" };
 const SUBS = {
   uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
   spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
-  bid: "Deux joueurs, 500 M chacun. Piochez, bluffez, montez la team la plus forte."
+  bid: "Deux ou trois joueurs, 500 M chacun. Piochez, bluffez, montez la team la plus forte.",
+  ind: "Une seule œuvre. Celui qui pioche répond à une question sans mentir, l'autre décide s'il prend le perso.",
+  grp: "Chacun a un groupe secret de persos. Posez vos questions, le premier qui trouve un groupe gagne."
 };
 
 function drawSetup() {
@@ -656,8 +708,8 @@ function drawSetup() {
   document.title = TITLES[S.mode];
   $("sub").textContent = SUBS[S.mode];
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
-  ["Uc", "Spy", "Bid"].forEach(m => $("rules" + m).hidden = m.toLowerCase() !== S.mode);
-  $("start").textContent = S.mode === "uc" ? "Distribuer les persos" : S.mode === "spy" ? "Distribuer les mots" : "Lancer les enchères";
+  Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
+  $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes" }[S.mode];
   $("resume").hidden = !G;
   $("start").hidden = !!G;
   $("seatSheet").hidden = online();
@@ -684,13 +736,14 @@ function drawSalle() {
   const L = LOBBY;
   $("salleTitle").textContent = TITLES[L.mode] || "Salon";
   $("salleCode").textContent = NET.code;
-  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && L.mode !== "bid" ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "");
+  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && !TEAM(L.mode) ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "");
   $("salleList").innerHTML = lobbyHtml(L.lobby || []);
-  $("salleThemes").textContent = (L.themes || []).join(" · ") || "Aucun pour l'instant";
-  const rules = $("rules" + { uc: "Uc", spy: "Spy", bid: "Bid" }[L.mode]);
+  $("salleThemes").textContent = L.mode === "grp" ? "Toutes les œuvres" : (L.themes || []).join(" · ") || "Aucun pour l'instant";
+  const rules = L.mode && $(RK(L.mode));
   $("salleRules").innerHTML = rules ? rules.innerHTML : "";
   $("salleResume").hidden = !G;
-  $("salleWait").textContent = G ? "Une partie est en cours." : "En attente de " + ((L.lobby || [])[0] || {}).name + " pour lancer la partie.";
+  const lb = L.lobby || [], out = !lb.some(p => p.id === NET.id) && lb.length >= (L.cap || 12);
+  $("salleWait").textContent = out ? "Salon plein (" + lb.length + " joueurs max) : tu regardes sans jouer." : G ? "Une partie est en cours." : "En attente de " + ((L.lobby || [])[0] || {}).name + " pour lancer la partie.";
 }
 
 $("modes").addEventListener("click", e => {
@@ -751,7 +804,7 @@ $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
   if (!b) return;
   const t = b.dataset.t, k = themeKey();
-  S[k] = S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
+  S[k] = S.mode === "ind" ? [t] : S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
   save(); drawThemes(); $("err").textContent = ""; pushLobby();
 });
 document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
@@ -784,13 +837,14 @@ function shuffle(a) {
 
 function deal(flash) {
   home = false;
+  const max = MAXP(S.mode), min = MINP(S.mode);
   if (online()) R = { names: NET.lobby.map(p => p.name), looks: NET.lobby.map(p => p.look), ids: NET.lobby.map(p => p.id) };
   else {
-    const k = S.mode === "bid" ? 2 : S.players.length;
+    const k = Math.min(S.players.length, max);
     R = { names: S.players.slice(0, k).map((_, i) => sname(i)), looks: S.looks.slice(0, k), ids: [] };
   }
-  if (S.mode === "bid" && n() !== 2) return fail(online() ? "Les enchères se jouent à 2 : il faut exactement 2 personnes dans le salon." : "Il faut 2 joueurs.");
-  if (S.mode !== "bid" && n() < 3) return fail("Il faut au moins 3 joueurs.");
+  if (n() < min) return fail("Il faut au moins " + min + " joueurs pour " + TITLES[S.mode] + ".");
+  if (n() > max) return fail(TITLES[S.mode] + " : " + max + " joueurs maximum, vous êtes " + n() + " dans le salon.");
   const id = rand(1e9);
   const base = { id, spy: rand(n()), round: 1, k: 0, ready: [], votes: {}, sel: null, revealed: false, current: 0, mute: online() && !!S.mute, clues: [], flash: flash || "" };
   const start = rand(n());
@@ -806,11 +860,17 @@ function deal(flash) {
     if (!pool.length) return fail("Coche au moins un thème.");
     const pick = pickFresh(pool, x => x.t + "|" + x.cat + "|" + x.s, "usedSpy");
     G = { ...base, mode: "spy", theme: pick.t, cat: pick.cat, civil: parse(pick.s), asker: start, prev: -1, q: 0 };
+  } else if (S.mode === "grp") {
+    const gs = shuffle(Object.keys(GROUPES)).slice(0, n());
+    G = { ...base, mode: "grp", groups: gs, ex: gs.map(g => shuffle(GROUPES[g].slice()).slice(0, 4)), asker: start, q: 0 };
   } else {
-    const all = shuffle(S.bidThemes.filter(t => t in ENCH).flatMap(t => ENCH[t].map(s => parseBid(t, s))));
-    const deck = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k).slice(0, 10);
-    if (deck.length < 10) return fail("Coche au moins un thème.");
-    G = { ...base, mode: "bid", deck, money: [500, 500], team: [[], []], drawer: start, card: null, bid: 0, bidder: -1, turn: start, phase: "draw", drawn: 0, note: "" };
+    const ind = S.mode === "ind", size = 5 * n();
+    const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
+    if (!ths.length) return fail(ind ? "Choisis une œuvre." : "Coche au moins un thème.");
+    const all = shuffle(ths.flatMap(t => ENCH[t].map(s => parseBid(t, s))));
+    const deck = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k).slice(0, size);
+    if (deck.length < size) return fail("Pas assez de persos pour " + n() + " joueurs : coche plus de thèmes.");
+    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "" };
     return commit("bid");
   }
   commit("pass");
@@ -822,8 +882,9 @@ function fillCard(i) {
   if (G.mode === "uc") { const x = i === G.spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
   else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; red = true; }
   else if (G.mode === "spy") { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
-  else { const c = G.card; w = c.w; src = c.o; top = "Carte " + G.drawn + " / 10"; }
-  const u = G.mode === "spy" ? "" : picUrl(w, src);
+  else if (G.mode === "grp") { w = G.groups[i]; src = "Par exemple : " + G.ex[i].map(s => s.split("|")[0]).join(", "); top = "Groupe secret"; }
+  else { const c = G.card; w = c.w; src = c.o; top = "Carte " + G.drawn + " / " + (G.total || 10); }
+  const u = G.mode === "spy" || G.mode === "grp" ? "" : picUrl(w, src);
   $("cardImg").hidden = !u;
   if (u) $("cardImg").src = u; else $("cardImg").removeAttribute("src");
   $("cardFront").classList.toggle("hasPic", !!u);
@@ -831,14 +892,14 @@ function fillCard(i) {
   $("cardWord").textContent = w;
   $("cardWord").classList.toggle("spyw", red);
   $("cardSrc").textContent = src;
-  $("cardWho").textContent = G.mode === "bid" ? "Carte de " + name(i) : "Agent " + name(i);
-  card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + (G.mode === "uc" ? "perso" : G.mode === "spy" ? "mot" : "perso"));
+  $("cardWho").textContent = TEAM(G.mode) ? "Carte de " + name(i) : "Agent " + name(i);
+  card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + THING(G.mode));
 }
 
 const passKey = i => G.id + "-" + G.drawn + "-" + i + "-" + (peekIdx !== null);
 function passIdx() {
   if (peekIdx !== null) return peekIdx;
-  if (G.mode === "bid") return G.drawer;
+  if (TEAM(G.mode)) return G.drawer;
   return online() ? me() : G.current;
 }
 function paintPass() {
@@ -850,7 +911,7 @@ function paintPass() {
   card.hidden = !mine;
   card.classList.remove("open");
   if (mine) fillCard(i);
-  const ready = on && G.mode !== "bid" && peekIdx === null && G.ready[m];
+  const ready = on && !TEAM(G.mode) && peekIdx === null && G.ready[m];
   let hint;
   if (!mine) hint = i >= 0 ? name(i) + " regarde sa carte en secret…" : "Regarde la partie, tu seras distribué à la prochaine manche.";
   else if (ready) hint = "En attente des autres : " + G.ready.filter(Boolean).length + " / " + n() + " prêts.";
@@ -858,11 +919,11 @@ function paintPass() {
   else hint = on ? "Maintiens la carte pour la voir." : "Les autres, regardez ailleurs.";
   $("passHint").textContent = hint;
   $("passNext").hidden = !mine || ready || seenKey !== passKey(i);
-  const thing = G.mode === "uc" ? "perso" : "mot";
-  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
-  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || G.mode === "bid" || (G.mode === "spy" && i === G.spy);
+  const thing = THING(G.mode);
+  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : G.mode === "ind" ? "C'est retenu, place à la question" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || TEAM(G.mode) || G.mode === "grp" || (G.mode === "spy" && i === G.spy);
   $("unknown").textContent = "Je ne connais pas ce " + thing + ", on change";
-  $("passFlash").hidden = !G.flash || G.mode === "bid";
+  $("passFlash").hidden = !G.flash || TEAM(G.mode);
   $("passFlash").textContent = G.flash || "";
 }
 $("unknown").onclick = () => act("unknown");
@@ -886,7 +947,7 @@ card.addEventListener("click", e => e.preventDefault());
 
 $("passNext").onclick = () => {
   if (peekIdx !== null) { peekIdx = null; paint(); return; }
-  if (G.mode === "bid") return act("peeked");
+  if (TEAM(G.mode)) return act("peeked");
   act(online() ? "ready" : "passed");
 };
 
@@ -950,6 +1011,27 @@ function paintAsk() {
   $("spyReveal").textContent = on ? "Je suis l'espion, je me dévoile" : "L'espion se dévoile";
 }
 
+function paintGrp() {
+  const on = online(), m = me(), a = G.asker;
+  $("grpStep").textContent = G.q ? G.q + " question" + (G.q > 1 ? "s" : "") : "";
+  $("grpLead").textContent = on && a !== m ? "C'est au tour de" : "À toi";
+  $("grpPion").innerHTML = pion(a);
+  $("grpName").textContent = name(a);
+  $("grpRule").textContent = "Demande à " + (n() === 2 ? name(1 - a) : "un adversaire") + " : « Dans ton groupe, il y a … ? ». Réponse oui ou non, sans mentir." + (G.mute ? " Questions et réponses dans le chat." : "");
+  paintForgot();
+  const list = R.names.map((_, i) => i).filter(i => !on || i !== m);
+  $("grpFoundLab").textContent = on ? (m >= 0 ? "Quelqu'un a trouvé ton groupe ?" : "") : "Quelqu'un a trouvé un groupe ?";
+  $("grpFound").innerHTML = on && m < 0 ? "" : list.map(i => `<button class="vote" data-g="${i}">${pion(i)}<span>${esc(name(i))} a trouvé${on ? " mon groupe" : ""}</span></button>`).join("");
+  const can = allowed("qnext", m);
+  $("grpNext").hidden = !can;
+  $("grpHint").textContent = can ? "" : name(a) + " pose sa question.";
+}
+$("grpNext").onclick = () => act("qnext");
+$("grpFound").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]");
+  if (b && confirm(name(+b.dataset.g) + " a vraiment trouvé " + (online() ? "ton groupe ?" : "un groupe ?"))) act("found", +b.dataset.g);
+});
+
 const tally = () => { const c = {}; Object.values(G.votes).forEach(t => c[t] = (c[t] || 0) + 1); return c; };
 const topVote = () => {
   const c = tally(), e = Object.entries(c).sort((a, b) => b[1] - a[1]);
@@ -990,14 +1072,15 @@ function paintLast() {
 }
 
 function paintEnd() {
-  const x = G.res, isBid = G.mode === "bid";
+  const x = G.res, isBid = TEAM(G.mode) || G.mode === "grp";
   $("endPion").innerHTML = x.pion >= 0 ? pion(x.pion) : "";
   $("verdict").textContent = x.v;
   $("verdictSub").textContent = x.sub;
   $("gain").textContent = x.gain;
   $("duo").hidden = isBid;
   $("teams").hidden = !isBid;
-  if (isBid) $("teams").innerHTML = [0, 1].map(i => teamHtml(i, true)).join("");
+  if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small></span></li>`; }).join("")}</ul></div>`).join("");
+  else if (isBid) $("teams").innerHTML = R.names.map((_, i) => teamHtml(i, true)).join("");
   else {
     const isUc = G.mode === "uc";
     $("spyLab").textContent = (isUc ? "Undercover : " : "Espion : ") + name(G.spy);
@@ -1014,17 +1097,17 @@ function paintEnd() {
   $("endHint").textContent = can ? "" : "En attente de " + name(0) + " pour la suite.";
 }
 
-const teamHtml = (i, total) => `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && G.turn === i ? " now" : ""}">
-  <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${M(G.money[i])} · ${G.team[i].length}/5</span></div></div>
-  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small></span><b>${M(c.price || 0)}</b></li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
-  ${total ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`;
+const teamHtml = (i, total) => { const bid = G.mode === "bid", now = G.phase === "ask" ? G.asker : G.turn; return `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && now === i ? " now" : ""}">
+  <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${bid ? M(G.money[i]) + " · " : ""}${G.team[i].length}/5</span></div></div>
+  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small></span>${bid ? `<b>${M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  ${total && bid ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`; };
 
 let amt = 10;
 const full = i => G.team[i].length >= 5;
 const minBid = () => G.phase === "open" ? 10 : G.bid + 10;
 function paintBid() {
   const on = online(), m = me();
-  $("duel").innerHTML = [0, 1].map(i => teamHtml(i, false)).join("");
+  $("duel").innerHTML = R.names.map((_, i) => teamHtml(i, false)).join("");
   const box = (who, pill, text) => { $("bidPill").textContent = pill; $("bidPion").innerHTML = pion(who); $("bidName").textContent = name(who); $("bidText").textContent = text; };
   $("bidCtl").hidden = true;
   $("bidGo").hidden = $("bidPass").hidden = true;
@@ -1034,28 +1117,34 @@ function paintBid() {
   $("bidBar").hidden = G.phase === "judge";
   const left = "Cartes restantes : " + G.deck.length;
   if (G.phase === "judge") {
-    const J = G.judge || {}, pick = on ? J[m] : undefined;
-    const lab = k => k === 2 ? "égalité" : "la team de " + name(k);
+    const J = G.judge || {}, pick = on ? J[m] : undefined, votes = Object.entries(J);
+    const lab = k => k === -1 ? "égalité" : "la team de " + name(k);
     $("bidPill").textContent = "Les équipes sont faites";
     $("bidPion").innerHTML = "";
     $("bidName").textContent = "Qui a la meilleure team ?";
     $("bidText").textContent = on
-      ? (J[0] !== undefined && J[1] !== undefined ? "Pas d'accord : " + name(0) + " dit " + lab(J[0]) + ", " + name(1) + " dit " + lab(J[1]) + ". Débattez encore." : pick !== undefined ? "Tu as voté pour " + lab(pick) + ". En attente de l'autre." : "Comparez, débattez, cherchez si besoin. Il faut voter pareil tous les deux.")
+      ? (pick === undefined && !votes.length ? "Comparez, débattez, cherchez si besoin. " + (n() === 2 ? "Il faut voter pareil tous les deux." : "La majorité l'emporte.") : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === n() ? ". Pas d'accord, débattez encore." : ". En attente des autres."))
       : "Comparez, débattez, cherchez si besoin, puis désignez la gagnante.";
-    $("judge").innerHTML = m < 0 && on ? "" : [0, 1].map(k => `<button class="go${k ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="2">Égalité</button>`;
+    $("judge").innerHTML = m < 0 && on ? "" : R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="-1">Égalité</button>`;
   } else if (G.phase === "draw") {
     box(G.drawer, left, G.note || "pioche une carte.");
     if (allowed("draw", m)) { $("bidGo").hidden = false; $("bidGo").textContent = on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
   } else if (G.phase === "won") {
     const L = G.last;
-    box(L.w, "Adjugé !", L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
+    box(L.w, G.mode === "ind" ? (L.w === G.drawer ? "Gardé" : "Pris !") : "Adjugé !", G.mode === "ind" ? (L.w === G.drawer ? "garde sa carte." : "prend la carte.") : L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
     $("bidReveal").hidden = false;
     $("bidReveal").innerHTML = `${pic(L.card.w, L.card.o, "pic")}<span class="mid"><span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span>${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}</span>`;
     $("bidGo").hidden = false;
     $("bidGo").textContent = done() ? "Comparer les teams" : "Carte suivante";
+  } else if (G.phase === "ask") {
+    const a = G.asker, mine = !on || a === m;
+    box(a, "Carte " + G.drawn + " / " + G.total, "pose une seule question à " + name(G.drawer) + " sur sa carte" + (G.mute ? " dans le chat" : "") + ". " + name(G.drawer) + " répond sans mentir." + (mine ? " Ensuite, tu choisis." : ""));
+    if (mine) { $("bidGo").hidden = $("bidPass").hidden = false; $("bidGo").textContent = "Je le prends"; $("bidPass").textContent = "Je te le laisse"; }
+    $("bidSee").hidden = !(on ? m === G.drawer : true);
+    $("bidSee").textContent = on ? "Revoir ma carte" : "Revoir la carte (" + name(G.drawer) + " seulement)";
   } else {
     const t = G.turn, mine = !on || t === m;
-    const text = G.phase === "open" ? "lance l'enchère sur sa carte." : name(G.bidder) + " a misé " + M(G.bid) + ". Tu montes ou tu lui laisses ?";
+    const text = G.phase === "open" ? "lance l'enchère sur sa carte." : name(G.bidder) + " a misé " + M(G.bid) + (n() === 2 ? ". Tu montes ou tu lui laisses ?" : ". Tu montes ou tu passes ?");
     box(t, G.phase === "open" ? "Mise de départ" : "Sur la table : " + M(G.bid), mine || G.phase === "open" ? text : name(G.bidder) + " a misé " + M(G.bid) + ". " + name(t) + " réfléchit…");
     if (mine) {
       amt = Math.min(Math.max(amt, minBid()), G.money[t]);
@@ -1063,7 +1152,7 @@ function paintBid() {
       $("bidAmt").textContent = M(amt);
       $("bidGo").hidden = false;
       $("bidGo").textContent = "Miser " + M(amt);
-      if (G.phase === "raise") { $("bidPass").hidden = false; $("bidPass").textContent = "Je te le laisse"; }
+      if (G.phase === "raise") { $("bidPass").hidden = false; $("bidPass").textContent = n() === 2 ? "Je te le laisse" : "Je passe"; }
     }
     $("bidSee").hidden = !(on ? m === G.drawer : true);
     $("bidSee").textContent = on ? "Revoir ma carte" : "Revoir la carte (" + name(G.drawer) + " seulement)";
@@ -1079,37 +1168,37 @@ $("bidCtl").addEventListener("click", e => {
 $("bidGo").onclick = () => {
   if (G.phase === "draw") return act("draw");
   if (G.phase === "won") return act("next");
+  if (G.phase === "ask") return act("take", 1);
   act("raise", amt);
 };
-$("bidPass").onclick = () => act("leave");
+$("bidPass").onclick = () => G.phase === "ask" ? act("take", 0) : act("leave");
 $("bidSee").onclick = () => { peekIdx = G.drawer; paint(); };
 
-const done = () => (full(0) && full(1)) || !G.deck.length;
+const done = () => G.team.every((_, i) => full(i)) || !G.deck.length;
+const after = d => { for (let k = 1; k < n(); k++) { const i = (d + k) % n(); if (!full(i)) return i; } return -1; };
 function award(w, note) {
-  G.money[w] -= G.bid;
+  if (G.money) G.money[w] -= G.bid;
   G.team[w].push({ ...G.card, price: G.bid });
   G.last = { w, card: G.card, price: G.bid };
   G.card = null;
   G.phase = "won";
   G.note = note || "";
 }
-function autoStep() {
-  const d = G.drawer, o = 1 - d;
-  if (G.phase === "open") {
-    if (full(o)) { G.bid = G.money[d] >= 10 ? 10 : 0; return award(d, name(o) + " a déjà 5 persos, la carte part au prix minimum."); }
-    if (G.money[d] < 10) { G.bid = 0; G.bidder = d; G.turn = o; G.phase = "raise"; G.note = name(d) + " n'a plus de quoi miser."; }
+const canBid = i => !full(i) && !G.out.includes(i) && G.money[i] >= G.bid + 10;
+const why = i => name(i) + (full(i) ? " a déjà 5 persos." : G.out.includes(i) ? (n() === 2 ? " lui a laissé." : " a passé.") : " n'avait plus assez pour suivre.");
+function nextTurn(from) {
+  for (let k = 1; k < n(); k++) {
+    const i = (from + k) % n();
+    if (i === G.bidder) break;
+    if (canBid(i)) { G.turn = i; return; }
   }
-  if (G.phase === "raise") {
-    const t = G.turn;
-    if (full(t)) return award(G.bidder, name(t) + " a déjà 5 persos.");
-    if (G.money[t] < G.bid + 10) return award(G.bidder, name(t) + " n'avait plus assez pour surenchérir.");
-  }
+  award(G.bidder, R.names.map((_, i) => i).filter(i => i !== G.bidder).map(why).join(" "));
 }
 function finishBid(w) {
-  if (w < 2) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
+  if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
   save();
-  G.res = w === 2
-    ? { pion: -1, v: "Égalité", sub: "Deux teams aussi fortes l'une que l'autre. Revanche ?", gain: "" }
+  G.res = w < 0
+    ? { pion: -1, v: "Égalité", sub: "Des teams aussi fortes les unes que les autres. Revanche ?", gain: "" }
     : { pion: w, v: name(w) + " gagne", sub: "La team de " + name(w) + " a été jugée la plus forte.", gain: "+2 pour " + name(w) };
   commit("end");
 }
@@ -1119,6 +1208,9 @@ function allowed(type, who) {
   const master = isHost() && who === me();
   switch (type) {
     case "said": return master || who === G.order[G.k];
+    case "qnext": return master || who === G.asker;
+    case "take": return who === G.asker;
+    case "found": return who >= 0;
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
     case "steal": case "miss": return who >= 0 && who !== G.spy;
@@ -1132,7 +1224,7 @@ function allowed(type, who) {
 
 function startPhase() {
   if (G.mode === "uc") return commit("play");
-  commit("ask");
+  commit(G.mode === "grp" ? "grp" : "ask");
 }
 
 function apply(type, d, who) {
@@ -1185,15 +1277,31 @@ function apply(type, d, who) {
     case "miss": if (view === "last") finish("civils"); return;
     case "again": if (view === "end") deal(); return;
     case "unknown": {
-      if (view !== "pass" || G.mode === "bid" || (G.mode === "spy" && who === G.spy)) return;
+      if (view !== "pass" || TEAM(G.mode) || G.mode === "grp" || (G.mode === "spy" && who === G.spy)) return;
       const nm = name(online() ? who : G.current);
-      return deal(nm + " ne connaissait pas son " + (G.mode === "uc" ? "perso" : "mot") + " : nouvelle donne, regardez votre nouvelle carte.");
+      return deal(nm + " ne connaissait pas son " + THING(G.mode) + " : nouvelle donne, regardez votre nouvelle carte.");
     }
     case "judge":
-      if (view !== "bid" || G.phase !== "judge" || ![0, 1, 2].includes(d)) return;
+      if (view !== "bid" || G.phase !== "judge" || !Number.isInteger(d) || d < -1 || d >= n()) return;
       if (!online()) return finishBid(d);
       G.judge = { ...G.judge, [who]: d };
-      if (G.judge[0] === G.judge[1]) return finishBid(d);
+      if (Object.values(G.judge).filter(x => x === d).length * 2 > n()) return finishBid(d);
+      return commit("bid");
+    case "qnext":
+      if (view !== "grp") return;
+      G.asker = (G.asker + 1) % n(); G.q++;
+      return commit("grp");
+    case "found": {
+      if (view !== "grp" || !Number.isInteger(d) || d < 0 || d >= n() || (online() && who === d)) return;
+      S.scores[name(d)] = (S.scores[name(d)] || 0) + 2;
+      save();
+      G.res = { pion: d, v: name(d) + " gagne", sub: online() ? name(d) + " a trouvé le groupe de " + name(who) + " : " + G.groups[who] + "." : name(d) + " a trouvé un groupe adverse en premier.", gain: "+2 pour " + name(d) };
+      return commit("end");
+    }
+    case "take":
+      if (view !== "bid" || G.phase !== "ask") return;
+      G.bid = 0;
+      award(d ? G.asker : G.drawer, d ? "" : name(G.asker) + " lui a laissé.");
       return commit("bid");
     case "settings": if (view === "end") { G = null; commit("lobby"); } return;
     case "draw":
@@ -1203,28 +1311,37 @@ function apply(type, d, who) {
       return commit("pass");
     case "peeked":
       if (view !== "pass" || G.phase !== "peek") return;
-      G.phase = "open"; G.turn = G.drawer; G.bid = 0; G.bidder = -1;
+      G.turn = G.drawer; G.bid = 0; G.bidder = -1; G.out = [];
       amt = 10;
-      autoStep();
+      if (G.mode === "ind") {
+        const a = after(G.drawer);
+        if (a < 0) award(G.drawer, "Les autres ont déjà 5 persos.");
+        else { G.asker = a; G.phase = "ask"; }
+        return commit("bid");
+      }
+      G.phase = "open";
+      if (after(G.drawer) < 0) { G.bid = Math.min(10, G.money[G.drawer]); award(G.drawer, "Les autres ont déjà 5 persos, la carte part au prix minimum."); }
+      else if (G.money[G.drawer] < 10) { G.bidder = G.drawer; G.phase = "raise"; nextTurn(G.drawer); }
       return commit("bid");
     case "raise": {
       if (view !== "bid" || (G.phase !== "open" && G.phase !== "raise")) return;
       const t = G.turn;
       if (!Number.isInteger(d) || d % 10 || d < minBid() || d > G.money[t]) return;
-      G.bid = d; G.bidder = t; G.turn = 1 - t; G.phase = "raise"; G.note = "";
+      G.bid = d; G.bidder = t; G.phase = "raise"; G.note = "";
       amt = d + 10;
-      autoStep();
+      nextTurn(t);
       return commit("bid");
     }
     case "leave":
       if (view !== "bid" || G.phase !== "raise") return;
-      award(G.bidder, name(G.turn) + " lui a laissé.");
+      G.out.push(G.turn);
+      nextTurn(G.turn);
       return commit("bid");
     case "next": {
       if (view !== "bid" || G.phase !== "won") return;
       if (done()) { G.phase = "judge"; G.judge = {}; G.note = ""; return commit("bid"); }
-      const o = 1 - G.drawer;
-      G.drawer = full(o) ? G.drawer : o;
+      const o = after(G.drawer);
+      if (o >= 0) G.drawer = o;
       G.turn = G.drawer; G.phase = "draw"; G.note = "";
       return commit("bid");
     }
@@ -1279,12 +1396,12 @@ $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
 
-const PAINT = { setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid };
+const PAINT = { setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
   if (atelierOn) return;
   drawChat();
   const atHome = home || view === "lobby" || !G;
-  if (!atHome && peekIdx !== null && G.mode === "bid" && !G.card) peekIdx = null;
+  if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
   if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
   const v = atHome ? (isGuest() ? "salle" : "setup") : view;
   PAINT[v]();
@@ -1293,7 +1410,7 @@ function paint() {
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: S[themeKey()].slice(), lobby: NET.lobby, mute: !!S.mute } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP() } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
@@ -1346,7 +1463,7 @@ function onAction(m) {
     const p = NET.lobby.find(x => x.id === m.from), look = m.look && typeof m.look === "object" ? m.look : randomLook();
     const nm = String(m.name || "Agent").slice(0, 16);
     if (p) { p.name = nm; p.look = look; }
-    else if (NET.lobby.length < 12) NET.lobby.push({ id: m.from, name: nm, look });
+    else if (NET.lobby.length < CAP()) NET.lobby.push({ id: m.from, name: nm, look });
     return commit(view);
   }
   if (m.t === "bye") {
@@ -1437,7 +1554,18 @@ function quit() {
 $("burger").onclick = e => { e.stopPropagation(); menuOpen($("menu").hidden); };
 document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest("#menu")) menuOpen(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { menuOpen(false); if (!$("chat").hidden) $("chatClose").click(); } });
-$("home").onclick = goHome;
+let taps = [];
+$("home").onclick = () => {
+  const t = Date.now();
+  taps = taps.filter(x => t - x < 4000).concat(t);
+  goHome();
+  if (taps.length < 7) return;
+  taps = [];
+  S.six = !S.six;
+  save(); paint();
+  $("err").textContent = S.six ? "6e place débloquée." : "6e place retirée.";
+  if (isHost()) commit(view);
+};
 $("resume").onclick = resume;
 $("salleResume").onclick = resume;
 $("menu").addEventListener("click", e => {

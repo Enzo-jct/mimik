@@ -544,3 +544,26 @@ const ENCH = {
     "Tracer|Overwatch", "Genji|Overwatch", "Jett|Valorant", "Jonesy|Fortnite", "Crewmate|Among Us"
   ]
 };
+
+const GROUPES = {
+  "Les chauves": ["Saitama|One Punch Man", "Krilin|Dragon Ball", "Tenshinhan|Dragon Ball", "Nappa|Dragon Ball", "Ikkaku Madarame|Bleach", "Tortue Géniale|Dragon Ball"],
+  "Les épéistes": ["Zoro|One Piece", "Ichigo|Bleach", "Tanjiro|Demon Slayer", "Kirito|Sword Art Online", "Guts|Berserk", "Mihawk|One Piece"],
+  "Les maîtres du feu": ["Ace|One Piece", "Natsu|Fairy Tail", "Endeavor|My Hero Academia", "Roy Mustang|Fullmetal Alchemist", "Kyojuro Rengoku|Demon Slayer", "Yamamoto|Bleach"],
+  "Les cheveux blancs": ["Gojo|Jujutsu Kaisen", "Kakashi|Naruto", "Kirua|Hunter x Hunter", "Toshiro Hitsugaya|Bleach", "Ken Kaneki|Tokyo Ghoul", "Jiraiya|Naruto"],
+  "Les blonds": ["Naruto|Naruto", "Sanji|One Piece", "Zenitsu|Demon Slayer", "All Might|My Hero Academia", "Erwin Smith|L'Attaque des Titans", "Giorno Giovanna|JoJo's Bizarre Adventure"],
+  "Les cheveux roses": ["Sakura|Naruto", "Zero Two|Darling in the Franxx", "Mitsuri Kanroji|Demon Slayer", "Yuji Itadori|Jujutsu Kaisen", "Yachiru|Bleach", "Natsu|Fairy Tail"],
+  "Les pirates": ["Luffy|One Piece", "Shanks|One Piece", "Barbe Blanche|One Piece", "Jack Sparrow|Pirates des Caraïbes", "Capitaine Crochet|Peter Pan", "Barbe Noire|One Piece"],
+  "Les porteurs de lunettes": ["Uryu Ishida|Bleach", "Conan|Détective Conan", "Shino Aburame|Naruto", "Tenya Iida|My Hero Academia", "Kabuto|Naruto", "Nanami|Jujutsu Kaisen"],
+  "Les yeux spéciaux": ["Sasuke|Naruto", "Itachi|Naruto", "Neji|Naruto", "Gojo|Jujutsu Kaisen", "Lelouch|Code Geass", "Kurapika|Hunter x Hunter"],
+  "Les gros mangeurs": ["Luffy|One Piece", "Goku|Dragon Ball", "Chôji|Naruto", "Sasha Braus|L'Attaque des Titans", "Majin Buu|Dragon Ball", "Mitsuri Kanroji|Demon Slayer"],
+  "Les génies stratèges": ["Light Yagami|Death Note", "L|Death Note", "Shikamaru|Naruto", "Lelouch|Code Geass", "Senku|Dr. Stone", "Armin|L'Attaque des Titans"],
+  "Ceux qui se changent en monstre": ["Eren|L'Attaque des Titans", "Naruto|Naruto", "Ichigo|Bleach", "Gon|Hunter x Hunter", "Denji|Chainsaw Man", "Ken Kaneki|Tokyo Ghoul"],
+  "Robots et cyborgs": ["Genos|One Punch Man", "C-17|Dragon Ball", "C-18|Dragon Ball", "Franky|One Piece", "Mechamaru|Jujutsu Kaisen", "Doraemon|Doraemon"],
+  "Les profs et maîtres": ["Koro-sensei|Assassination Classroom", "Kakashi|Naruto", "Tortue Géniale|Dragon Ball", "Gojo|Jujutsu Kaisen", "Aizawa|My Hero Academia", "Rayleigh|One Piece"],
+  "Ceux qui volent": ["Goku|Dragon Ball", "Tatsumaki|One Punch Man", "Marco|One Piece", "Hawks|My Hero Academia", "Happy|Fairy Tail", "Piccolo|Dragon Ball"],
+  "Les cicatrices au visage": ["Shanks|One Piece", "Zoro|One Piece", "Shoto Todoroki|My Hero Academia", "Kenshin|Kenshin le vagabond", "Tanjiro|Demon Slayer", "Iruka|Naruto"],
+  "Les masqués": ["Kakashi|Naruto", "Obito|Naruto", "Inosuke|Demon Slayer", "Urokodaki|Demon Slayer", "Ken Kaneki|Tokyo Ghoul", "Zorro|Zorro"],
+  "Les rivaux éternels": ["Vegeta|Dragon Ball", "Sasuke|Naruto", "Bakugo|My Hero Academia", "Gray Fullbuster|Fairy Tail", "Seto Kaiba|Yu-Gi-Oh!", "Uryu Ishida|Bleach"],
+  "Les rois et princes": ["Vegeta|Dragon Ball", "Lelouch|Code Geass", "Sukuna|Jujutsu Kaisen", "Meruem|Hunter x Hunter", "Anos Voldigoad|The Misfit of Demon King Academy", "Gilgamesh|Fate"],
+  "Les animaux qui parlent": ["Happy|Fairy Tail", "Chopper|One Piece", "Miaouss|Pokémon", "Kyubey|Madoka Magica", "Kyûbi|Naruto", "Puar|Dragon Ball"]
+};
