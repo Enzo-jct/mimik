@@ -1677,7 +1677,8 @@ async function onUser(u, r) {
     try { const d = await r.F.getDoc(r.F.doc(r.db, "users", u.uid)); ACC.prof = d.exists() ? d.data() : null; } catch (e) {}
     if (ACC.prof) { ACC.pseudo = ACC.prof.pseudo; S.me.name = ACC.pseudo; if (ACC.prof.look) S.me.look = ACC.prof.look; }
     S.acct = true;
-  } else { ACC.pseudo = ""; S.acct = false; }
+    loadProps();
+  } else { ACC.pseudo = ""; S.acct = false; props = null; }
   save(); meChanged(); paint();
 }
 const acErr = t => { $("acErr").textContent = t; };
