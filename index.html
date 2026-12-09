@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Frankenstein : six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
-<title>Undercover</title>
+<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Sabotage, six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
+<title>Mimik</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Cpath d='M12 60c0-14 9-19 20-19s20 5 20 19z' fill='%23ff5fa2'/%3E%3Ccircle cx='32' cy='27' r='12' fill='%23ff5fa2'/%3E%3Crect x='20' y='23' width='24' height='6' rx='3' fill='%23121212'/%3E%3Cpath d='M21 17c0-10 22-10 22 0z' fill='%23121212'/%3E%3Cellipse cx='32' cy='17' rx='17' ry='3' fill='%23121212'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -275,7 +275,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <main>
 
 <header class="nav">
-  <button class="brand" id="home">Undercover</button>
+  <button class="brand" id="home">Mimik</button>
   <div class="navR">
     <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
     <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
@@ -294,7 +294,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
     <button data-m="bid" aria-pressed="false">Enchères</button>
     <button data-m="ind" aria-pressed="false">L'indice</button>
     <button data-m="grp" aria-pressed="false">Groupes</button>
-    <button data-m="frk" aria-pressed="false">Frankenstein</button>
+    <button data-m="frk" aria-pressed="false">Sabotage</button>
   </div>
   <p class="sub" id="sub"></p>
 
@@ -814,7 +814,7 @@ function drawBoard(el) {
 
 const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
 
-const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Frankenstein" };
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Sabotage" };
 const SUBS = {
   uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
   spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
@@ -826,7 +826,7 @@ const SUBS = {
 
 function drawSetup() {
   $("title").textContent = TITLES[S.mode];
-  document.title = TITLES[S.mode];
+  document.title = "Mimik · " + TITLES[S.mode];
   $("sub").textContent = SUBS[S.mode];
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
