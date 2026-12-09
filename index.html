@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f2ea">
+<meta name="theme-color" content="#2340e0">
 <meta name="description" content="Mimik : Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Sabotage, six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
 <title>Mimik</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23f5f2ea'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23d81f26' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23fff'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23ffd23f' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(localStorage.getItem("uc-da")!=="classic")document.documentElement.classList.add("manga")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
-:root{color-scheme:light;--on:#fff;--on2:#dfe4ff;--veil:rgba(255,255,255,.1);--hi:#ffd23f;--edge:#121212;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light;--on:#fff;--on2:#dfe4ff;--veil:rgba(255,255,255,.1);--hi:#ffd23f;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--txt);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -249,49 +249,6 @@ html.dark .msgs li.me{color:var(--ink)}
 html.dark .codeLine .disp,html.dark .seat.add{color:#8fa0ff}
 html.dark .chat{background:rgba(0,0,0,.55)}
 
-html.manga{--disp:"Dela Gothic One",Impact,sans-serif;--on:#111;--on2:#45444a;--veil:rgba(0,0,0,.055);--hi:#d81f26;--bg:#f5f2ea;--blue:#111;--deep:#111;--paper:#fff;--text:#111;--field:#fff;--soft:#f0ede4;--line:#cbc6ba;--rules:#2b2b2b;--pink:#ffe14d;--yellow:#fff;--red:#d81f26;--mute:#5f5d66}
-html.manga body{background:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.4px) 0 0/7px 7px,var(--bg)}
-html.manga .nav{background:var(--bg);border-bottom:3px solid var(--edge)}
-html.manga h1,html.manga h2,html.manga .disp,html.manga .name{letter-spacing:-.01em}
-html.manga h1{transform:rotate(-1.5deg);transform-origin:left bottom}
-html.manga .sheet,html.manga .speaker,html.manga .duo .tile,html.manga .teams .team,html.manga .menu,html.manga .chatIn{border:3px solid var(--edge);border-radius:4px;box-shadow:6px 6px 0 var(--edge)}
-html.manga .duo .tile{border-top-width:10px}
-html.manga .duo .tile.spy{border-top-color:var(--red)}
-html.manga .go{border-radius:4px;border-color:var(--edge);box-shadow:6px 6px 0 var(--edge);letter-spacing:0;font-size:24px}
-html.manga .go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--edge)}
-html.manga .go.alt{background:var(--paper)}
-html.manga .card{border-radius:4px;border-color:var(--edge);box-shadow:6px 6px 0 var(--edge)}
-html.manga .back{background:radial-gradient(#111 1.5px,transparent 1.8px) 0 0/8px 8px,repeating-linear-gradient(-45deg,transparent 0 14px,rgba(0,0,0,.05) 14px 15px),#fff}
-html.manga .back span{border-radius:4px;transform:rotate(-2deg)}
-html.manga .modes{border-radius:4px;background:#111;padding:4px}
-html.manga .modes button{border-radius:2px;font-size:17px}
-html.manga .modes button[aria-pressed=true]{background:var(--pink);color:#111}
-html.manga .chip{border-radius:4px}
-html.manga .seat{border-radius:4px}
-html.manga .seat .pion,html.manga .pick button .pion,html.manga .meRow .face .pion,html.manga .lobby .pion{background:#2340e0}
-html.manga .vote,html.manga .team{border-radius:4px;border:2px solid rgba(0,0,0,.18)}
-html.manga .vote[aria-pressed=true]{border:3px solid var(--red)}
-html.manga .team.now{border:3px solid var(--edge)}
-html.manga .ico{border-radius:4px}
-html.manga .pill{border-radius:2px}
-html.manga .speaker .pill{transform:rotate(-2deg)}
-html.manga .mini{border-radius:4px}
-html.manga .field{border-radius:4px}
-html.manga .reveal{border-radius:4px}
-html.manga .stamp{border-radius:2px}
-html.manga .board .fill{background:var(--edge)}
-html.manga .codeLine .disp{color:var(--red)}
-html.manga .flash{border:3px solid var(--edge);border-radius:4px}
-html.manga .logo{font-size:26px}
-html.manga .logo i::after{bottom:.73em;width:.17em;height:.17em;margin-left:-.085em}
-html.manga h1{font-size:clamp(32px,9.4vw,64px)}
-html.dark.manga{--on:#f2f1ec;--on2:#b9b7bf;--veil:rgba(255,255,255,.07);--hi:#ffe14d;--bg:#111113;--blue:#2c2c33;--paper:#1c1c20;--text:#f2f1ec;--field:#26262b;--soft:#26262b;--line:#3b3b42;--rules:#d6d5db;--yellow:#1c1c20;--mute:#a3a2ab;--edge:#f2f1ec}
-html.dark.manga body{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/7px 7px,var(--bg)}
-html.dark.manga .go.alt,html.dark.manga .mini,html.dark.manga .reveal,html.dark.manga .flash{color:var(--text)}
-html.dark.manga #mkRoom{color:#111}
-html.dark.manga .back{background:radial-gradient(#f2f1ec 1.3px,transparent 1.6px) 0 0/8px 8px,#1c1c20}
-html.dark.manga .vote,html.dark.manga .team{border-color:rgba(255,255,255,.18)}
-html.dark.manga .modes{background:#000;outline:2px solid var(--edge)}
 @media (min-width:1000px){
 main{max-width:1200px;padding-left:32px;padding-right:32px}
 h1{font-size:76px}
@@ -1828,7 +1785,6 @@ function menuOpen(on) {
   if (G && (home || view === "lobby")) it.push(["resume", "Reprendre la partie"]);
   it.push(["rules", "Règles"]);
   it.push(["theme", document.documentElement.classList.contains("dark") ? "Mode clair" : "Mode sombre"]);
-  it.push(["da", document.documentElement.classList.contains("manga") ? "Ambiance classique" : "Ambiance manga"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
   if (G && !isGuest()) it.push(["stop", "Arrêter la partie", 1]);
   if (online()) it.push(["quit", isHost() ? "Fermer le salon" : "Quitter le salon", 1]);
@@ -1867,7 +1823,6 @@ $("menu").addEventListener("click", e => {
   else if (k === "chat") openChat();
   else if (k === "compte" || k === "rank") openPage(k);
   else if (k === "quit") quit();
-  else if (k === "da") { const d = document.documentElement.classList.toggle("manga"); try { localStorage.setItem("uc-da", d ? "manga" : "classic"); } catch (e) {} }
   else if (k === "theme") { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("uc-theme", d ? "dark" : "light"); } catch (e) {} }
   else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; commit("lobby"); } }
   else {
