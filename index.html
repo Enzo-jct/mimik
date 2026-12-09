@@ -823,6 +823,10 @@ const pion = i => avatar(R.looks[i] || {});
 const n = () => R.names.length;
 const idx = id => R.ids.findIndex(x => x === id || (Array.isArray(x) && x.includes(id)));
 const me = () => online() ? idx(NET.id) : -1;
+const RELAY = ["draw", "raise", "leave", "take", "fdraw", "fplace", "qnext"];
+const relay = k => { const t = R.ids[k]; if (!G || !Array.isArray(t)) return null; const r = G.mode === "frk" ? G.build[1 - k].filter(Boolean).length : G.mode === "grp" ? G.q >> 1 : G.drawn - (G.phase === "draw" ? 0 : 1); return t[Math.max(0, r) % t.length]; };
+const hand = id => { const k = idx(id), a = k < 0 ? null : relay(k); return a === null || a === id; };
+const relayTag = k => { const a = relay(k), p = a && ((LOBBY.lobby || NET.lobby || []).find(x => x.id === a)); return p ? " (" + p.name + ")" : ""; };
 const uc = () => S.mode === "uc";
 const scores = () => isGuest() ? SC : S.scores;
 
@@ -1219,7 +1223,7 @@ const buildHtml = (i, total) => `<div class="team${!total && G.phase !== "judge"
   <div class="th">${pion(i)}<div><b>Perso de ${esc(name(i))}</b><span>${G.build[i].filter(Boolean).length}/${G.slots.length}</span></div></div>
   <ul>${G.slots.map((sl, k) => { const c = G.build[i][k]; return c ? `<li>${pic(c.w, c.o, "thumb")}<span>${esc(sl)}<small>${esc(c.w)}</small></span></li>` : `<li class="none"><span>${esc(sl)}<small>à remplir</small></span></li>`; }).join("")}</ul></div>`;
 function paintFrk() {
-  const on = online(), m = me(), t = G.turn, o = 1 - t, mine = !on || t === m;
+  const on = online(), m = me(), t = G.turn, o = 1 - t, mine = !on || (t === m && hand(NET.id));
   $("frkTitle").textContent = G.work;
   $("frkStep").textContent = G.phase === "judge" ? "" : "Tour " + (G.build[0].filter(Boolean).length + G.build[1].filter(Boolean).length + 1) + " / " + G.slots.length * 2;
   $("builds").innerHTML = [0, 1].map(i => buildHtml(i, false)).join("");
@@ -1235,7 +1239,7 @@ function paintFrk() {
     return;
   }
   $("frkPion").innerHTML = pion(t);
-  $("frkName").textContent = name(t);
+  $("frkName").textContent = name(t) + relayTag(t);
   if (G.phase === "draw") {
     $("frkPill").textContent = "Cartes restantes : " + G.deck.length;
     $("frkText").textContent = "pioche un perso pour compléter celui de " + name(o) + ".";
@@ -1277,9 +1281,9 @@ function paintGrp() {
   const list = R.names.map((_, i) => i).filter(i => !on || i !== m);
   $("grpFoundLab").textContent = on ? (m >= 0 ? "Quelqu'un a trouvé ton groupe ?" : "") : "Quelqu'un a trouvé un groupe ?";
   $("grpFound").innerHTML = on && m < 0 ? "" : list.map(i => `<button class="vote" data-g="${i}">${pion(i)}<span>${esc(name(i))} a trouvé${on ? " mon groupe" : ""}</span></button>`).join("");
-  const can = allowed("qnext", m);
+  const can = allowed("qnext", m) && hand(NET.id);
   $("grpNext").hidden = !can;
-  $("grpHint").textContent = can ? "" : name(a) + " pose sa question.";
+  $("grpHint").textContent = can ? "" : name(a) + relayTag(a) + " pose sa question.";
 }
 $("grpNext").onclick = () => act("qnext");
 $("grpFound").addEventListener("click", e => {
@@ -1365,7 +1369,7 @@ const minBid = () => G.phase === "open" ? STEP() : G.bid + STEP();
 function paintBid() {
   const on = online(), m = me();
   $("duel").innerHTML = R.names.map((_, i) => teamHtml(i, false)).join("");
-  const box = (who, pill, text) => { $("bidPill").textContent = pill; $("bidPion").innerHTML = pion(who); $("bidName").textContent = name(who); $("bidText").textContent = text; };
+  const box = (who, pill, text) => { $("bidPill").textContent = pill; $("bidPion").innerHTML = pion(who); $("bidName").textContent = name(who) + relayTag(who); $("bidText").textContent = text; };
   $("bidCtl").hidden = true;
   $("bidGo").hidden = $("bidPass").hidden = true;
   $("bidSee").hidden = true;
@@ -1385,7 +1389,7 @@ function paintBid() {
     $("judge").innerHTML = m < 0 && on ? "" : R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="-1">Égalité</button>`;
   } else if (G.phase === "draw") {
     box(G.drawer, left, G.note || (G.mode === "bl" ? "retourne une carte." : "pioche une carte."));
-    if (allowed("draw", m)) { $("bidGo").hidden = false; $("bidGo").textContent = G.mode === "bl" ? "Retourner une carte" : on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
+    if (allowed("draw", m) && hand(NET.id)) { $("bidGo").hidden = false; $("bidGo").textContent = G.mode === "bl" ? "Retourner une carte" : on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
   } else if (G.phase === "won") {
     const L = G.last;
     if (L.w < 0) { box(G.drawer, "Défaussée", ""); $("bidPion").innerHTML = ""; $("bidName").textContent = "Personne n'en veut"; }
@@ -1395,13 +1399,13 @@ function paintBid() {
     $("bidGo").hidden = false;
     $("bidGo").textContent = done() ? "Comparer les teams" : "Carte suivante";
   } else if (G.phase === "ask") {
-    const a = G.asker, mine = !on || a === m;
+    const a = G.asker, mine = !on || (a === m && hand(NET.id));
     box(a, "Carte " + G.drawn + " / " + G.total, "pose une seule question à " + name(G.drawer) + " sur sa carte" + (G.mute ? " dans le chat" : "") + ". " + name(G.drawer) + " répond sans mentir." + (mine ? " Ensuite, tu choisis." : ""));
     if (mine) { $("bidGo").hidden = $("bidPass").hidden = false; $("bidGo").textContent = "Je le prends"; $("bidPass").textContent = "Je te le laisse"; }
     $("bidSee").hidden = !(on ? m === G.drawer : true);
     $("bidSee").textContent = on ? "Revoir ma carte" : "Revoir la carte (" + name(G.drawer) + " seulement)";
   } else {
-    const t = G.turn, mine = !on || t === m, bl = G.mode === "bl";
+    const t = G.turn, mine = !on || (t === m && hand(NET.id)), bl = G.mode === "bl";
     const text = G.phase === "open" ? (bl ? "ouvre l'enchère ou passe." : "lance l'enchère sur sa carte.") : name(G.bidder) + " a misé " + M(G.bid) + (n() === 2 ? ". Tu montes ou tu lui laisses ?" : ". Tu montes ou tu passes ?");
     box(t, G.phase === "open" ? "Mise de départ" : "Sur la table : " + M(G.bid), mine || G.phase === "open" ? text : name(G.bidder) + " a misé " + M(G.bid) + ". " + name(t) + " réfléchit…");
     if (mine) {
@@ -1655,6 +1659,7 @@ function toVote() {
 }
 
 function act(type, d) {
+  if (online() && RELAY.includes(type) && !hand(NET.id)) return;
   if (isGuest()) { send("a", { t: type, d, from: NET.id }); return; }
   apply(type, d, online() ? me() : null);
 }
@@ -1786,6 +1791,7 @@ function onAction(m) {
     if (p && (k === 0 || k === 1) && p.team === k) NET.tn[k] = String(m.d.name || "").trim().slice(0, 20) || "Team " + (k + 1);
     return commit(view);
   }
+  if (RELAY.includes(m.t) && !hand(m.from)) return;
   apply(m.t, m.d, idx(m.from));
 }
 
