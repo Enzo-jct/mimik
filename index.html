@@ -149,6 +149,10 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .lobby .tag{margin-left:auto;font-size:13px;color:var(--mute);font-weight:400}
 .netMsg{color:var(--red);font-weight:700;margin-top:8px;min-height:1em}
 .netMsg:empty{display:none}
+.info{font-size:13px;line-height:1.35;text-align:left}
+.info summary{cursor:pointer;color:inherit;opacity:.75;font-weight:700;font-family:inherit;font-size:13px}
+.info p{margin:6px 0 0;font-family:inherit;font-size:13px;white-space:normal}
+#cardInfo{margin:10px auto 0;max-width:420px}
 .teamBox{background:var(--soft);color:var(--text);display:flex;flex-direction:column;gap:8px}
 .teamBox .field{width:100%;font-weight:700}
 .teamBox .lobby{margin:0}
@@ -421,6 +425,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
       <span class="stamp">Secret</span>
     </span>
   </button>
+  <div id="cardInfo"></div>
   <p class="hint" id="passHint">Les autres, regardez ailleurs.</p>
   <div class="bar">
     <button class="go alt" id="passNext" hidden></button>
@@ -686,6 +691,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 </div>
 <script src="mots.js"></script>
 <script src="images.js"></script>
+<script src="infos.js"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -819,6 +825,7 @@ const isGuest = () => NET.role === "guest";
 
 let page = "", R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {}, home = false, CHAT = [], unread = 0;
 const name = i => R.names[i] || "";
+const info = (w, o) => { const x = typeof INFO === "object" && INFO[w + "|" + o]; return x ? `<details class="info"><summary>Qui c'est ?</summary><p><b>Niveau :</b> ${esc(x[0])}</p><p>${esc(x[1])}</p>${x[2] ? `<p><b>Capacité spéciale :</b> ${esc(x[2])}</p>` : ""}</details>` : ""; };
 const pion = i => avatar(R.looks[i] || {});
 const n = () => R.names.length;
 const idx = id => R.ids.findIndex(x => x === id || (Array.isArray(x) && x.includes(id)));
@@ -1100,6 +1107,7 @@ function fillCard(i) {
   $("cardTheme").textContent = top;
   $("cardWord").textContent = w;
   $("cardSrc").textContent = src;
+  $("cardInfo").innerHTML = G.mode === "spy" || G.mode === "grp" ? "" : info(w, src);
   $("cardWho").textContent = TEAM(G.mode) ? "Carte de " + name(i) : "Agent " + name(i);
   card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + THING(G.mode));
 }
@@ -1117,6 +1125,7 @@ function paintPass() {
   $("passPion").innerHTML = i >= 0 ? pion(i) : "";
   $("passName").textContent = i >= 0 ? name(i) : "Tu joues à la prochaine";
   card.hidden = !mine;
+  $("cardInfo").hidden = !mine;
   card.classList.remove("open");
   if (mine) fillCard(i);
   const ready = on && !TEAM(G.mode) && peekIdx === null && G.ready[m];
@@ -1221,7 +1230,7 @@ function paintAsk() {
 
 const buildHtml = (i, total) => `<div class="team${!total && G.phase !== "judge" && 1 - G.turn === i ? " now" : ""}">
   <div class="th">${pion(i)}<div><b>Perso de ${esc(name(i))}</b><span>${G.build[i].filter(Boolean).length}/${G.slots.length}</span></div></div>
-  <ul>${G.slots.map((sl, k) => { const c = G.build[i][k]; return c ? `<li>${pic(c.w, c.o, "thumb")}<span>${esc(sl)}<small>${esc(c.w)}</small></span></li>` : `<li class="none"><span>${esc(sl)}<small>à remplir</small></span></li>`; }).join("")}</ul></div>`;
+  <ul>${G.slots.map((sl, k) => { const c = G.build[i][k]; return c ? `<li>${pic(c.w, c.o, "thumb")}<span>${esc(sl)}<small>${esc(c.w)}</small>${info(c.w, c.o)}</span></li>` : `<li class="none"><span>${esc(sl)}<small>à remplir</small></span></li>`; }).join("")}</ul></div>`;
 function paintFrk() {
   const on = online(), m = me(), t = G.turn, o = 1 - t, mine = !on || (t === m && hand(NET.id));
   $("frkTitle").textContent = G.work;
@@ -1249,7 +1258,7 @@ function paintFrk() {
   const c = G.card;
   $("frkPill").textContent = "Pioché";
   $("frkCard").hidden = false;
-  $("frkCard").innerHTML = `${pic(c.w, c.o, "pic")}<span class="mid"><span class="lab">${esc(c.o)}</span><span class="disp">${esc(c.w)}</span></span>`;
+  $("frkCard").innerHTML = `${pic(c.w, c.o, "pic")}<span class="mid"><span class="lab">${esc(c.o)}</span><span class="disp">${esc(c.w)}</span>${info(c.w, c.o)}</span>`;
   $("frkText").textContent = mine ? "Quelle partie de " + c.w + " tu donnes au perso de " + name(o) + " ?" : "choisit quelle partie de " + c.w + " va au perso de " + name(o) + "…";
   if (mine) { $("frkSlots").hidden = false; $("frkSlots").innerHTML = G.slots.map((sl, k) => G.build[o][k] ? "" : `<button class="go alt" data-fs="${k}">${esc(sl)}</button>`).join(""); }
 }
@@ -1339,7 +1348,7 @@ function paintEnd() {
   $("duo").hidden = isBid;
   $("teams").hidden = !isBid;
   if (G.mode === "frk") $("teams").innerHTML = [0, 1].map(i => buildHtml(i, true)).join("");
-  else if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small></span></li>`; }).join("")}</ul></div>`).join("");
+  else if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small>${info(w, o)}</span></li>`; }).join("")}</ul></div>`).join("");
   else if (isBid) $("teams").innerHTML = R.names.map((_, i) => teamHtml(i, true)).join("");
   else {
     const isUc = G.mode === "uc";
@@ -1360,7 +1369,7 @@ function paintEnd() {
 
 const teamHtml = (i, total) => { const bid = PAY(G.mode), now = G.phase === "ask" ? G.asker : G.turn; return `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && now === i ? " now" : ""}">
   <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${bid ? M(G.money[i]) + " · " : ""}${G.team[i].length}/${SIZE()}</span></div></div>
-  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small></span>${bid ? `<b>${M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
   ${total && bid ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`; };
 
 let amt = 10;
@@ -1395,7 +1404,7 @@ function paintBid() {
     if (L.w < 0) { box(G.drawer, "Défaussée", ""); $("bidPion").innerHTML = ""; $("bidName").textContent = "Personne n'en veut"; }
     else box(L.w, G.mode === "ind" ? (L.w === G.drawer ? "Gardé" : "Pris !") : "Adjugé !", G.mode === "ind" ? (L.w === G.drawer ? "garde sa carte." : "prend la carte.") : L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
     $("bidReveal").hidden = false;
-    $("bidReveal").innerHTML = `${pic(L.card.w, L.card.o, "pic")}<span class="mid"><span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span>${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}</span>`;
+    $("bidReveal").innerHTML = `${pic(L.card.w, L.card.o, "pic")}<span class="mid"><span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span>${info(L.card.w, L.card.o)}${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}</span>`;
     $("bidGo").hidden = false;
     $("bidGo").textContent = done() ? "Comparer les teams" : "Carte suivante";
   } else if (G.phase === "ask") {
@@ -1419,7 +1428,7 @@ function paintBid() {
     }
     if (bl) {
       $("bidReveal").hidden = false;
-      $("bidReveal").innerHTML = `${pic(G.card.w, G.card.o, "pic")}<span class="mid"><span class="lab">${esc(G.card.o)}</span><span class="disp">${esc(G.card.w)}</span></span>`;
+      $("bidReveal").innerHTML = `${pic(G.card.w, G.card.o, "pic")}<span class="mid"><span class="lab">${esc(G.card.o)}</span><span class="disp">${esc(G.card.w)}</span>${info(G.card.w, G.card.o)}</span>`;
       $("bidPill").textContent = (G.phase === "open" ? "Carte " + G.drawn + " / " + G.total : "Sur la table : " + M(G.bid));
       return;
     }
