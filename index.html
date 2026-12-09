@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2340e0">
+<meta name="theme-color" content="#f5f2ea">
 <meta name="description" content="Mimik : Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Sabotage, six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
 <title>Mimik</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Cpath d='M12 60c0-14 9-19 20-19s20 5 20 19z' fill='%23ff5fa2'/%3E%3Ccircle cx='32' cy='27' r='12' fill='%23ff5fa2'/%3E%3Crect x='20' y='23' width='24' height='6' rx='3' fill='%23121212'/%3E%3Cpath d='M21 17c0-10 22-10 22 0z' fill='%23121212'/%3E%3Cellipse cx='32' cy='17' rx='17' ry='3' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23f5f2ea'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23d81f26' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(localStorage.getItem("uc-da")!=="classic")document.documentElement.classList.add("manga")}catch(e){}</script>
 <style>
-:root{color-scheme:light;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light;--on:#fff;--on2:#dfe4ff;--veil:rgba(255,255,255,.1);--hi:#ffd23f;--edge:#121212;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 var(--txt);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--txt);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:540px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 section{flex:1;display:flex;flex-direction:column}
 [hidden]{display:none!important}
@@ -23,9 +23,9 @@ h1,h2,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.005em;line-h
 h1{font-size:clamp(46px,13vw,64px)}
 h2{font-size:clamp(34px,9vw,44px)}
 p{margin:0}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
-.sub{color:#dfe4ff;max-width:34ch}
-.count{font-family:var(--disp);font-size:20px;color:var(--yellow);white-space:nowrap}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 12px;margin-bottom:6px}
+.sub{color:var(--on2);max-width:34ch}
+.count{font-family:var(--disp);font-size:20px;color:var(--hi);white-space:nowrap}
 .sheet{background:var(--paper);color:var(--text);border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 5px 0 var(--deep)}
 .sheet h3{font-size:17px;margin:0 0 12px;font-weight:700}
 .sheet h3 small{font-weight:400;color:var(--mute);font-size:14px}
@@ -41,7 +41,7 @@ p{margin:0}
 .chip{font:600 15px/1 var(--txt);padding:12px 14px;border-radius:999px;border:2px solid var(--text);background:var(--field);color:var(--text);cursor:pointer;min-height:44px}
 .chip small{font-weight:400;opacity:.6;margin-left:4px}
 .chip[aria-pressed=true]{background:var(--text);color:var(--paper)}
-.chip[aria-pressed=true]::before{content:"✓ ";color:var(--yellow)}
+.chip[aria-pressed=true]::before{content:"✓ ";color:var(--hi)}
 details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
 summary::-webkit-details-marker{display:none}
@@ -56,8 +56,8 @@ details[open] summary::after{content:"−"}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 .go:disabled{background:#c9cde0;color:#5d6170;cursor:not-allowed}
 .go.alt{background:var(--yellow)}
-.link{display:block;width:100%;margin-top:12px;background:none;border:0;color:#fff;font:600 16px/1 var(--txt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
-.err{color:var(--yellow);font-weight:700;min-height:24px;margin-top:8px;text-align:center}
+.link{display:block;width:100%;margin-top:12px;background:none;border:0;color:var(--on);font:600 16px/1 var(--txt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.err{color:var(--hi);font-weight:700;min-height:24px;margin-top:8px;text-align:center}
 button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:12px 0 18px}
 .who .pion{width:96px;height:96px}
@@ -70,7 +70,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .front .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
 .front .word{font-family:var(--disp);font-size:clamp(36px,11vw,58px);line-height:1;overflow-wrap:anywhere}
 .stamp{position:absolute;right:14px;bottom:14px;transform:rotate(-9deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 8px;font:400 18px/1.2 var(--disp);letter-spacing:.04em}
-.hint{text-align:center;color:#dfe4ff;margin-top:14px}
+.hint{text-align:center;color:var(--on2);margin-top:14px}
 .round{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
 .round .count{font-size:22px}
 .speaker{background:var(--paper);color:var(--text);border-radius:20px;padding:20px 16px;box-shadow:0 5px 0 var(--deep);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:12px}
@@ -80,25 +80,25 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .order li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;font-weight:600}
 .order li .pion{width:34px;height:34px;flex:none}
 .order li.done{opacity:.45;text-decoration:line-through}
-.order li.now{background:rgba(255,255,255,.14)}
-.order li .tag{margin-left:auto;font-size:14px;color:var(--yellow)}
-.forgot{margin-top:18px;color:#dfe4ff}
-.forgot summary{color:#fff}
-.forgot summary::after{color:#fff}
+.order li.now{background:var(--veil)}
+.order li .tag{margin-left:auto;font-size:14px;color:var(--hi)}
+.forgot{margin-top:18px;color:var(--on2)}
+.forgot summary{color:var(--on)}
+.forgot summary::after{color:var(--on)}
 .forgot .chips{margin-top:10px}
-.forgot .chip{border-color:#fff;background:transparent;color:#fff}
+.forgot .chip{border-color:var(--on);background:transparent;color:var(--on)}
 .votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:16px}
-.vote{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:16px;padding:12px 6px;color:#fff;font:700 16px/1.2 var(--txt);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;overflow-wrap:anywhere}
+.vote{background:var(--veil);border:3px solid transparent;border-radius:16px;padding:12px 6px;color:var(--on);font:700 16px/1.2 var(--txt);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;overflow-wrap:anywhere}
 .vote .pion{width:64px;height:64px}
 .vote[aria-pressed=true]{background:var(--paper);color:var(--text);border-color:var(--red)}
 .verdict{text-align:center;margin:6px 0 4px}
-.verdict p{color:#dfe4ff;margin-top:8px}
+.verdict p{color:var(--on2);margin-top:8px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .duo .tile{background:var(--paper);color:var(--text);border-radius:16px;padding:12px;box-shadow:0 5px 0 var(--deep);border-top:8px solid var(--blue)}
 .duo .tile.spy{border-top-color:var(--red)}
 .duo .lab{font-size:14px;color:var(--mute);font-weight:600}
 .duo .disp{font-size:clamp(24px,7vw,34px);margin-top:4px;overflow-wrap:anywhere}
-.gain{text-align:center;color:var(--yellow);font-weight:700;margin-top:14px}
+.gain{text-align:center;color:var(--hi);font-weight:700;margin-top:14px}
 .board{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .board li{display:grid;grid-template-columns:minmax(0,7em) 1fr auto;align-items:center;gap:10px;font-weight:600}
 .board .track{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
@@ -126,7 +126,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .verdict .pion{width:92px;height:92px;margin-bottom:6px}
 .modes{display:flex;flex-wrap:wrap;gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
 .modes button{flex:1 1 auto}
-.modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
+.modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.78);cursor:pointer;min-height:48px}
 .modes button[aria-pressed=true]{background:var(--paper);color:var(--text)}
 .mid{display:flex;flex-direction:column;gap:6px}
 .src{font-size:15px;font-weight:600;color:var(--mute)}
@@ -164,7 +164,7 @@ details.sheet[open] .seats{margin-top:12px}
 .props li{display:block;font-weight:400}
 .props li small{display:block;color:var(--mute)}
 .vote:disabled{cursor:default;opacity:.8}
-.vc{font-size:13px;color:var(--yellow);font-weight:700}
+.vc{font-size:13px;color:var(--hi);font-weight:700}
 .vote[aria-pressed=true] .vc{color:var(--red)}
 .stepper{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .stepper .mini{padding:0 10px}
@@ -172,16 +172,16 @@ details.sheet[open] .seats{margin-top:12px}
 .duelists{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .found{margin-top:0}
 .found .vote{font-size:14px}
-.team{background:rgba(255,255,255,.1);border:3px solid transparent;border-radius:16px;padding:10px;font-size:14px}
-.team.now{border-color:var(--yellow)}
+.team{background:var(--veil);border:3px solid transparent;border-radius:16px;padding:10px;font-size:14px}
+.team.now{border-color:var(--hi)}
 .team .th{display:flex;align-items:center;gap:8px}
 .team .th .pion{width:40px;height:40px;flex:none}
 .team .th b{display:block;font-size:16px;overflow-wrap:anywhere}
-.team .th span{color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums}
+.team .th span{color:var(--hi);font-weight:700;font-variant-numeric:tabular-nums}
 .team ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 .team li{display:flex;justify-content:space-between;gap:6px;align-items:baseline;background:rgba(0,0,0,.14);border-radius:8px;padding:4px 7px;font-weight:600}
 .team li small{display:block;font-weight:400;opacity:.7;font-size:12px}
-.team li b{white-space:nowrap;color:var(--yellow)}
+.team li b{white-space:nowrap;color:var(--hi)}
 .team li.none{background:none;opacity:.6;font-weight:400;padding-left:0}
 .teams{display:grid;gap:10px;margin-top:16px}
 .teams .team{background:var(--paper);color:var(--text);box-shadow:0 5px 0 var(--deep)}
@@ -203,12 +203,16 @@ details.sheet[open] .seats{margin-top:12px}
 .front.hasPic .word{font-size:clamp(28px,8.5vw,46px)}
 .duo .pic{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:8px;background:var(--soft)}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:calc(-1 * max(18px,env(safe-area-inset-top))) -4px 10px;padding:max(10px,env(safe-area-inset-top)) 4px 8px;background:var(--bg)}
-.brand{font:400 22px/1 var(--disp);letter-spacing:.02em;color:#fff;background:none;border:0;padding:8px 0;cursor:pointer}
+.brand{font:400 22px/1 var(--disp);letter-spacing:.02em;color:var(--on);background:none;border:0;padding:4px 0;cursor:pointer}
+.logo{font:400 30px/1 var(--disp);letter-spacing:.01em;color:var(--on)}
+.logo i{font-style:normal;position:relative;display:inline-block}
+.logo i::after{content:"";position:absolute;left:50%;bottom:.86em;width:.16em;height:.16em;margin-left:-.08em;border-radius:50%;background:currentColor}
+.logo i:last-of-type::after{border-radius:.03em;background:var(--hi);transform:rotate(14deg) translate(.03em,-.02em)}
 .navR{display:flex;gap:8px;align-items:center}
-.ico{position:relative;min-height:42px;min-width:42px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:700 15px/1 var(--txt);padding:0 12px;cursor:pointer}
+.ico{position:relative;min-height:42px;min-width:42px;border:2px solid var(--on);border-radius:12px;background:transparent;color:var(--on);font:700 15px/1 var(--txt);padding:0 12px;cursor:pointer}
 .ico b{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:var(--ink);font-size:13px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--ink)}
 #burger{display:grid;place-items:center;padding:0}
-#burger span,#burger span::before,#burger span::after{display:block;width:18px;height:2.5px;border-radius:2px;background:#fff;position:relative}
+#burger span,#burger span::before,#burger span::after{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--on);position:relative}
 #burger span::before,#burger span::after{content:"";position:absolute;left:0}
 #burger span::before{top:-6px}
 #burger span::after{top:6px}
@@ -233,7 +237,7 @@ details.sheet[open] .seats{margin-top:12px}
 .tog small{display:block;font-weight:400;color:var(--mute)}
 .flash{background:var(--yellow);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:8px}
 .clueForm{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin-top:6px}
-.clues{font-weight:700;color:var(--yellow);overflow-wrap:anywhere}
+.clues{font-weight:700;color:var(--hi);overflow-wrap:anywhere}
 .order li .clues{margin-left:auto;font-size:15px}
 .vote small{font-weight:600;font-size:13px;opacity:.85}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -245,6 +249,49 @@ html.dark .msgs li.me{color:var(--ink)}
 html.dark .codeLine .disp,html.dark .seat.add{color:#8fa0ff}
 html.dark .chat{background:rgba(0,0,0,.55)}
 
+html.manga{--disp:"Dela Gothic One",Impact,sans-serif;--on:#111;--on2:#45444a;--veil:rgba(0,0,0,.055);--hi:#d81f26;--bg:#f5f2ea;--blue:#111;--deep:#111;--paper:#fff;--text:#111;--field:#fff;--soft:#f0ede4;--line:#cbc6ba;--rules:#2b2b2b;--pink:#ffe14d;--yellow:#fff;--red:#d81f26;--mute:#5f5d66}
+html.manga body{background:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.4px) 0 0/7px 7px,var(--bg)}
+html.manga .nav{background:var(--bg);border-bottom:3px solid var(--edge)}
+html.manga h1,html.manga h2,html.manga .disp,html.manga .name{letter-spacing:-.01em}
+html.manga h1{transform:rotate(-1.5deg);transform-origin:left bottom}
+html.manga .sheet,html.manga .speaker,html.manga .duo .tile,html.manga .teams .team,html.manga .menu,html.manga .chatIn{border:3px solid var(--edge);border-radius:4px;box-shadow:6px 6px 0 var(--edge)}
+html.manga .duo .tile{border-top-width:10px}
+html.manga .duo .tile.spy{border-top-color:var(--red)}
+html.manga .go{border-radius:4px;border-color:var(--edge);box-shadow:6px 6px 0 var(--edge);letter-spacing:0;font-size:24px}
+html.manga .go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--edge)}
+html.manga .go.alt{background:var(--paper)}
+html.manga .card{border-radius:4px;border-color:var(--edge);box-shadow:6px 6px 0 var(--edge)}
+html.manga .back{background:radial-gradient(#111 1.5px,transparent 1.8px) 0 0/8px 8px,repeating-linear-gradient(-45deg,transparent 0 14px,rgba(0,0,0,.05) 14px 15px),#fff}
+html.manga .back span{border-radius:4px;transform:rotate(-2deg)}
+html.manga .modes{border-radius:4px;background:#111;padding:4px}
+html.manga .modes button{border-radius:2px;font-size:17px}
+html.manga .modes button[aria-pressed=true]{background:var(--pink);color:#111}
+html.manga .chip{border-radius:4px}
+html.manga .seat{border-radius:4px}
+html.manga .seat .pion,html.manga .pick button .pion,html.manga .meRow .face .pion,html.manga .lobby .pion{background:#2340e0}
+html.manga .vote,html.manga .team{border-radius:4px;border:2px solid rgba(0,0,0,.18)}
+html.manga .vote[aria-pressed=true]{border:3px solid var(--red)}
+html.manga .team.now{border:3px solid var(--edge)}
+html.manga .ico{border-radius:4px}
+html.manga .pill{border-radius:2px}
+html.manga .speaker .pill{transform:rotate(-2deg)}
+html.manga .mini{border-radius:4px}
+html.manga .field{border-radius:4px}
+html.manga .reveal{border-radius:4px}
+html.manga .stamp{border-radius:2px}
+html.manga .board .fill{background:var(--edge)}
+html.manga .codeLine .disp{color:var(--red)}
+html.manga .flash{border:3px solid var(--edge);border-radius:4px}
+html.manga .logo{font-size:26px}
+html.manga .logo i::after{bottom:.73em;width:.17em;height:.17em;margin-left:-.085em}
+html.manga h1{font-size:clamp(32px,9.4vw,64px)}
+html.dark.manga{--on:#f2f1ec;--on2:#b9b7bf;--veil:rgba(255,255,255,.07);--hi:#ffe14d;--bg:#111113;--blue:#2c2c33;--paper:#1c1c20;--text:#f2f1ec;--field:#26262b;--soft:#26262b;--line:#3b3b42;--rules:#d6d5db;--yellow:#1c1c20;--mute:#a3a2ab;--edge:#f2f1ec}
+html.dark.manga body{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/7px 7px,var(--bg)}
+html.dark.manga .go.alt,html.dark.manga .mini,html.dark.manga .reveal,html.dark.manga .flash{color:var(--text)}
+html.dark.manga #mkRoom{color:#111}
+html.dark.manga .back{background:radial-gradient(#f2f1ec 1.3px,transparent 1.6px) 0 0/8px 8px,#1c1c20}
+html.dark.manga .vote,html.dark.manga .team{border-color:rgba(255,255,255,.18)}
+html.dark.manga .modes{background:#000;outline:2px solid var(--edge)}
 @media (min-width:1000px){
 main{max-width:1200px;padding-left:32px;padding-right:32px}
 h1{font-size:76px}
@@ -275,7 +322,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <main>
 
 <header class="nav">
-  <button class="brand" id="home">Mimik</button>
+  <button class="brand" id="home" aria-label="Mimik, accueil"><span class="logo" aria-hidden="true">m<i>ı</i>m<i>ı</i>k</span></button>
   <div class="navR">
     <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
     <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
@@ -668,7 +715,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <script src="images.js"></script>
 <script>
 {
-const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff"];
+const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
@@ -684,7 +731,17 @@ const PARTS = {
     { n: "Crête", d: `<path d="M23 21L24.5 5 28.5 18 32 2 35.5 18 39.5 5 41 21z" fill="#b6f25c" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/>` },
     { n: "Auréole", d: `<ellipse cx="32" cy="9" rx="11" ry="3" fill="none" stroke="#ffd23f" stroke-width="2.6"/>` },
     { n: "Cornes", d: `<path d="M21 21c-4-4-4-10-1-14 0 5 3 8 6 10zM43 21c4-4 4-10 1-14 0 5-3 8-6 10z" fill="#ff4b3e" stroke="${K}" stroke-width="1"/>` },
-    { n: "Rien", d: "" }
+    { n: "Rien", d: "" },
+    { n: "Chapeau de paille", d: `<path d="M21 20c0-11 22-11 22 0z" fill="#f2d16b" stroke="${K}" stroke-width="1"/><rect x="21.3" y="15.5" width="21.4" height="3" fill="#ff4b3e"/><ellipse cx="32" cy="20.5" rx="20" ry="3.8" fill="#f2d16b" stroke="${K}" stroke-width="1"/>` },
+    { n: "Bandeau ninja", d: `<path d="M45 19l8 3.5-7 2z" fill="#2340e0" stroke="${K}" stroke-width=".8"/><rect x="18.5" y="16.5" width="27" height="6.5" rx="2" fill="#2340e0" stroke="${K}" stroke-width="1"/><rect x="25" y="17.3" width="14" height="5" rx="1" fill="#cfd3dc" stroke="${K}" stroke-width=".8"/><path d="M29 20q1.5-2 3 0t3 0" fill="none" stroke="${K}" stroke-width=".9"/>` },
+    { n: "Super Saiyan", d: `<path d="M19 26L13 12l8 3.5L19 2l8.5 8.5L32 0l4.5 10.5L45 2l-2 13.5 8-3.5-6 14q-13-9-26 0z" fill="#ffd23f" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/>` },
+    { n: "Skibidi", d: `<rect x="24" y="1.5" width="16" height="10" rx="2" fill="#fff" stroke="${K}" stroke-width="1.2"/><path d="M21 15h22l-3 7H24z" fill="#fff" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="32" cy="14.5" rx="12.5" ry="3" fill="#fff" stroke="${K}" stroke-width="1.2"/><ellipse cx="32" cy="14.5" rx="8" ry="1.5" fill="#cfd3dc"/>` },
+    { n: "Cône de chantier", d: `<path d="M26.5 19.5L32 1l5.5 18.5z" fill="#ff8a3d" stroke="${K}" stroke-width="1" stroke-linejoin="round"/><path d="M29 11h6M27.8 15.5h8.4" stroke="#fff" stroke-width="2"/><rect x="21" y="18.5" width="22" height="3.6" rx="1" fill="#ff8a3d" stroke="${K}" stroke-width="1"/>` },
+    { n: "Bonnet de Noël", d: `<path d="M19.5 22C20 9 37 5 46 15l2 9h-4l-2-5c-2 1-4 2-5 3z" fill="#ff4b3e" stroke="${K}" stroke-width="1" stroke-linejoin="round"/><rect x="18" y="19.5" width="28" height="5" rx="2.5" fill="#fff" stroke="${K}" stroke-width="1"/><circle cx="46" cy="25" r="3.2" fill="#fff" stroke="${K}" stroke-width="1"/>` },
+    { n: "Oreilles de chat", d: `<path d="M20.5 22l.5-14 9 8.5zM43.5 22l-.5-14-9 8.5z" fill="${K}"/><path d="M22.5 17.5l.3-6.5 4.2 4zM41.5 17.5l-.3-6.5-4.2 4z" fill="#ff5fa2"/>` },
+    { n: "Casquette à l'envers", d: `<path d="M19.5 23c0-13 25-13 25 0z" fill="#47e5b0" stroke="${K}" stroke-width="1"/><path d="M22 21.5H9c0 2.6 3 3.5 13 3.5z" fill="${K}"/><circle cx="32" cy="10.6" r="1.6" fill="${K}"/>` },
+    { n: "Cheveux blancs", d: `<path d="M19 26L14.5 13l7 3L20 4l8 7.5L32 2l4 9.5L44 4l-1.5 12 7-3L45 26q-13-9-26 0z" fill="#f4f4f8" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/>` },
+    { n: "Chapeau de sorcier", d: `<path d="M22 20L33 0l2 3-4 4 8 13z" fill="#6b4cff" stroke="${K}" stroke-width="1" stroke-linejoin="round"/><ellipse cx="32" cy="20.5" rx="18" ry="3.5" fill="#6b4cff" stroke="${K}" stroke-width="1"/><path d="M29 14l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="#ffd23f"/>` }
   ],
   eyes: [
     { n: "Lunettes noires", d: `<rect x="18.5" y="25" width="27" height="7" rx="3.5" fill="${K}"/><rect x="21" y="26.5" width="5" height="1.6" rx=".8" fill="#fff" opacity=".5"/>` },
@@ -694,7 +751,14 @@ const PARTS = {
     { n: "Endormi", d: `<path d="M22 29q4 3 8 0M34 29q4 3 8 0" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>` },
     { n: "Lunettes rondes", d: `<circle cx="26" cy="29" r="4.6" fill="#fff" fill-opacity=".45" stroke="${K}" stroke-width="1.6"/><circle cx="38" cy="29" r="4.6" fill="#fff" fill-opacity=".45" stroke="${K}" stroke-width="1.6"/><path d="M30.6 29h2.8" stroke="${K}" stroke-width="1.6"/><circle cx="26" cy="29" r="1.5" fill="${K}"/><circle cx="38" cy="29" r="1.5" fill="${K}"/>` },
     { n: "Pirate", d: `<path d="M19 24L45 33" stroke="${K}" stroke-width="1.6"/><ellipse cx="38" cy="30" rx="5" ry="4.3" fill="${K}"/><circle cx="26" cy="29" r="1.9" fill="${K}"/>` },
-    { n: "Amoureux", d: `<path d="M26 33l-4.2-4.2a2.4 2.4 0 0 1 4.2-2.6 2.4 2.4 0 0 1 4.2 2.6zM38 33l-4.2-4.2a2.4 2.4 0 0 1 4.2-2.6 2.4 2.4 0 0 1 4.2 2.6z" fill="#ff4b3e" stroke="${K}" stroke-width=".8"/>` }
+    { n: "Amoureux", d: `<path d="M26 33l-4.2-4.2a2.4 2.4 0 0 1 4.2-2.6 2.4 2.4 0 0 1 4.2 2.6zM38 33l-4.2-4.2a2.4 2.4 0 0 1 4.2-2.6 2.4 2.4 0 0 1 4.2 2.6z" fill="#ff4b3e" stroke="${K}" stroke-width=".8"/>` },
+    { n: "Sharingan", d: `<circle cx="26" cy="29" r="5" fill="#e0201b" stroke="${K}" stroke-width="1.3"/><circle cx="26" cy="29" r="2.9" fill="none" stroke="${K}" stroke-width=".5"/><circle cx="26" cy="29" r="1.3" fill="${K}"/><circle cx="26" cy="26.1" r=".9" fill="${K}"/><circle cx="28.5" cy="30.5" r=".9" fill="${K}"/><circle cx="23.5" cy="30.5" r=".9" fill="${K}"/><circle cx="38" cy="29" r="5" fill="#e0201b" stroke="${K}" stroke-width="1.3"/><circle cx="38" cy="29" r="2.9" fill="none" stroke="${K}" stroke-width=".5"/><circle cx="38" cy="29" r="1.3" fill="${K}"/><circle cx="38" cy="26.1" r=".9" fill="${K}"/><circle cx="40.5" cy="30.5" r=".9" fill="${K}"/><circle cx="35.5" cy="30.5" r=".9" fill="${K}"/>` },
+    { n: "Bandeau de Gojo", d: `<rect x="18" y="24.5" width="28" height="8" fill="${K}"/><path d="M46 26l5-2v6z" fill="${K}"/>` },
+    { n: "Deal with it", d: `<path d="M17 25h30v2h-1v2h-1v2h-7v-2h-2v-2h-4v2h-2v2h-7v-2h-1v-2h-1z" fill="${K}"/><path d="M21 26h2v1h-2zM35 26h2v1h-2z" fill="#fff"/>` },
+    { n: "Regard sigma", d: `${eye(26, 2.3, .3)}${eye(38, 2.3, .3)}<path d="M21 23l8.5 1.5M34.5 20.5l8 3" stroke="${K}" stroke-width="1.9" stroke-linecap="round"/>` },
+    { n: "Il pleure", d: `<path d="M22 28q4-3 8 0M34 28q4-3 8 0" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/><path d="M24 30v13M40 30v13" stroke="#8fd8ff" stroke-width="2.6" stroke-linecap="round"/>` },
+    { n: "Yeux étoiles", d: `<path d="M26 24.5l1.4 3 3.2.4-2.4 2.2.6 3.2-2.8-1.6-2.8 1.6.6-3.2-2.4-2.2 3.2-.4z" fill="#ffd23f" stroke="${K}" stroke-width=".9" stroke-linejoin="round"/><path d="M38 24.5l1.4 3 3.2.4-2.4 2.2.6 3.2-2.8-1.6-2.8 1.6.6-3.2-2.4-2.2 3.2-.4z" fill="#ffd23f" stroke="${K}" stroke-width=".9" stroke-linejoin="round"/>` },
+    { n: "Byakugan", d: `<circle cx="26" cy="29" r="5" fill="#e8e1ff" stroke="${K}" stroke-width="1.3"/><circle cx="38" cy="29" r="5" fill="#e8e1ff" stroke="${K}" stroke-width="1.3"/><path d="M20 25.5l-2.5-2M19.8 28h-3M44 25.5l2.5-2M44.2 28h3" stroke="${K}" stroke-width="1" stroke-linecap="round"/>` }
   ],
   mouth: [
     { n: "Rien", d: "" },
@@ -704,7 +768,14 @@ const PARTS = {
     { n: "Choqué", d: `<ellipse cx="32" cy="37" rx="2.6" ry="3.2" fill="${K}"/>` },
     { n: "Dents", d: `<rect x="26.5" y="34" width="11" height="5" rx="2.2" fill="#fff" stroke="${K}" stroke-width="1.3"/><path d="M32 34v5M26.5 36.5h11" stroke="${K}" stroke-width="1"/>` },
     { n: "Barbe", d: `<path d="M19.5 31c0 13 25 13 25 0-3 4-7 5-12.5 5s-9.5-1-12.5-5z" fill="#5a3b22"/><path d="M29 37.5q3 1.5 6 0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>` },
-    { n: "Sucette", d: `<path d="M32 37l7-6" stroke="#fff" stroke-width="1.4"/><circle cx="40.5" cy="29.5" r="3.6" fill="#ff5fa2" stroke="${K}" stroke-width="1"/><circle cx="32" cy="37" r="1.6" fill="${K}"/>` }
+    { n: "Sucette", d: `<path d="M32 37l7-6" stroke="#fff" stroke-width="1.4"/><circle cx="40.5" cy="29.5" r="3.6" fill="#ff5fa2" stroke="${K}" stroke-width="1"/><circle cx="32" cy="37" r="1.6" fill="${K}"/>` },
+    { n: "Mewing", d: `<path d="M28 36.5h8" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/><path d="M20.5 36l6.5 6h10l6.5-6" fill="none" stroke="${K}" stroke-width="1.3" stroke-linejoin="round"/>` },
+    { n: "Dents de requin", d: `<path d="M26 34.5h12v2l-1.5 2.2-1.5-2.2-1.5 2.2-1.5-2.2-1.5 2.2-1.5-2.2-1.5 2.2-1.5-2.2z" fill="#fff" stroke="${K}" stroke-width="1" stroke-linejoin="round"/>` },
+    { n: "Rizz", d: `<path d="M27 37q6 1.5 10.5-3" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/>` },
+    { n: "Masque de Kakashi", d: `<path d="M19 31.5h26c0 8-5 11.5-13 11.5s-13-3.5-13-11.5z" fill="#3b4a6b"/><path d="M32 33q1.2 2 0 4" fill="none" stroke="${K}" stroke-width=".8"/>` },
+    { n: "Bambou de Nezuko", d: `<rect x="21.5" y="34.5" width="21" height="4" rx="2" fill="#8bbf5a" stroke="${K}" stroke-width="1"/><path d="M28 34.5v4M36 34.5v4" stroke="${K}" stroke-width=".8"/>` },
+    { n: "Chewing-gum", d: `<circle cx="32" cy="38" r="5.2" fill="#ffb3d1" stroke="${K}" stroke-width="1"/><path d="M29.5 35.8q1.2-1.2 3-1" fill="none" stroke="#fff" stroke-width="1"/>` },
+    { n: "Clown", d: `<path d="M25 35.5q7 6 14 0" fill="#fff" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="32.5" r="3.2" fill="#ff4b3e" stroke="${K}" stroke-width="1"/>` }
   ],
   acc: [
     { n: "Rien", d: "" },
@@ -713,7 +784,13 @@ const PARTS = {
     { n: "Chaîne en or", d: `<path d="M21 44q11 11 22 0" fill="none" stroke="#ffd23f" stroke-width="2.4"/><circle cx="32" cy="52.5" r="3.6" fill="#ffd23f" stroke="${K}" stroke-width="1"/>` },
     { n: "Écharpe", d: `<rect x="19" y="40.5" width="26" height="6" rx="3" fill="#ff8a3d" stroke="${K}" stroke-width="1"/><rect x="35" y="44" width="6" height="13" rx="2" fill="#ff8a3d" stroke="${K}" stroke-width="1"/>` },
     { n: "Boucles d'oreilles", d: `<circle cx="19" cy="34.5" r="2.2" fill="#ffd23f" stroke="${K}" stroke-width=".8"/><circle cx="45" cy="34.5" r="2.2" fill="#ffd23f" stroke="${K}" stroke-width=".8"/>` },
-    { n: "Cape", d: `<path d="M12 64l8-20h24l8 20z" fill="#ff4b3e" stroke="${K}" stroke-width="1"/><circle cx="32" cy="44" r="2" fill="#ffd23f"/>` }
+    { n: "Cape", d: `<path d="M12 64l8-20h24l8 20z" fill="#ff4b3e" stroke="${K}" stroke-width="1"/><circle cx="32" cy="44" r="2" fill="#ffd23f"/>` },
+    { n: "Cicatrice de Luffy", d: `<path d="M22.5 34.5h6M24 33.2v2.6M26 33.2v2.6M28 33.2v2.6" stroke="${K}" stroke-width=".9" stroke-linecap="round"/>` },
+    { n: "Croix de Kenshin", d: `<path d="M37 33l5.5 4.5M42 32.5l-4.5 5.5" stroke="#c4291e" stroke-width="1.4" stroke-linecap="round"/>` },
+    { n: "Boucles de Tanjiro", d: `<path d="M19 32v1.5M45 32v1.5" stroke="${K}" stroke-width=".8"/><rect x="16.5" y="33.5" width="5" height="8" rx=".6" fill="#fff" stroke="${K}" stroke-width=".8"/><rect x="42.5" y="33.5" width="5" height="8" rx=".6" fill="#fff" stroke="${K}" stroke-width=".8"/><circle cx="19" cy="37.5" r="1.6" fill="#ff4b3e"/><circle cx="45" cy="37.5" r="1.6" fill="#ff4b3e"/>` },
+    { n: "Manteau Akatsuki", d: `<path d="M7 64c0-15 11-22 25-22s25 7 25 22z" fill="#1d1d1f"/><path d="M14 56q1-4 4.5-2.5 2-3 5 0 3-.5 2 2.5-1 2-3.5 1-3 2-5.5 0-3 .3-2.5-1z" fill="#e0201b" stroke="#fff" stroke-width=".8"/><path d="M37 51q1-4 4.5-2.5 2-3 5 0 3-.5 2 2.5-1 2-3.5 1-3 2-5.5 0-3 .3-2.5-1z" fill="#e0201b" stroke="#fff" stroke-width=".8"/>` },
+    { n: "Sus", d: `<g transform="translate(47 45)"><rect x="-2.4" y="4" width="3" height="6" rx="1.2" fill="#ff4b3e" stroke="${K}" stroke-width=".7"/><rect x="0" y="0" width="9" height="13" rx="4.2" fill="#ff4b3e" stroke="${K}" stroke-width=".9"/><rect x="3" y="2.6" width="6.5" height="3.8" rx="1.9" fill="#8fd8ff" stroke="${K}" stroke-width=".7"/></g>` },
+    { n: "Six-sept", d: `<text x="47" y="15" font-family="Anton,Impact,sans-serif" font-size="13" fill="#ffd23f" stroke="${K}" stroke-width=".7" transform="rotate(12 52 10)">67</text>` }
   ]
 };
 const avatar = a => {
@@ -1751,6 +1828,7 @@ function menuOpen(on) {
   if (G && (home || view === "lobby")) it.push(["resume", "Reprendre la partie"]);
   it.push(["rules", "Règles"]);
   it.push(["theme", document.documentElement.classList.contains("dark") ? "Mode clair" : "Mode sombre"]);
+  it.push(["da", document.documentElement.classList.contains("manga") ? "Ambiance classique" : "Ambiance manga"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
   if (G && !isGuest()) it.push(["stop", "Arrêter la partie", 1]);
   if (online()) it.push(["quit", isHost() ? "Fermer le salon" : "Quitter le salon", 1]);
@@ -1789,6 +1867,7 @@ $("menu").addEventListener("click", e => {
   else if (k === "chat") openChat();
   else if (k === "compte" || k === "rank") openPage(k);
   else if (k === "quit") quit();
+  else if (k === "da") { const d = document.documentElement.classList.toggle("manga"); try { localStorage.setItem("uc-da", d ? "manga" : "classic"); } catch (e) {} }
   else if (k === "theme") { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("uc-theme", d ? "dark" : "light"); } catch (e) {} }
   else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; commit("lobby"); } }
   else {
