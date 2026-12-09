@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Undercover, Spyfall et Enchères : trois jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
+<meta name="description" content="Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Frankenstein : six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
 <title>Undercover</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Cpath d='M12 60c0-14 9-19 20-19s20 5 20 19z' fill='%23ff5fa2'/%3E%3Ccircle cx='32' cy='27' r='12' fill='%23ff5fa2'/%3E%3Crect x='20' y='23' width='24' height='6' rx='3' fill='%23121212'/%3E%3Cpath d='M21 17c0-10 22-10 22 0z' fill='%23121212'/%3E%3Cellipse cx='32' cy='17' rx='17' ry='3' fill='%23121212'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,13 +123,12 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .pair{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .pair .go{font-size:22px;padding:16px 8px}
 .verdict .pion{width:92px;height:92px;margin-bottom:6px}
-.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
-.modes button:nth-child(-n+3){grid-column:span 2}.modes button:nth-child(n+4){grid-column:span 3}
+.modes{display:flex;flex-wrap:wrap;gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:10px 0 12px}
+.modes button{flex:1 1 auto}
 .modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:#c9d0ff;cursor:pointer;min-height:48px}
 .modes button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .mid{display:flex;flex-direction:column;gap:6px}
 .src{font-size:15px;font-weight:600;color:var(--mute)}
-.spyw{color:var(--red)}
 .pill{background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
 .duo .lab+.disp+.lab{margin-top:4px}
 .mini{font:700 15px/1 var(--txt);border:2px solid var(--ink);background:var(--yellow);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
@@ -149,6 +148,9 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .lobby .tag{margin-left:auto;font-size:13px;color:var(--mute);font-weight:400}
 .netMsg{color:var(--red);font-weight:700;margin-top:8px;min-height:1em}
 .netMsg:empty{display:none}
+details.sheet{border-top:0;padding-top:16px}
+details.sheet summary small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px;margin-right:auto}
+details.sheet[open] .seats{margin-top:12px}
 .acForm{display:grid;gap:8px}
 .acForm .duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acForm label{font-weight:700;font-size:14px;margin-top:6px}
@@ -236,6 +238,29 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .judge .go{font-size:20px;padding:14px 6px;overflow-wrap:anywhere}
 .judge .link{grid-column:1/-1;margin-top:0}
+.cols,.colA,.colB{display:contents}
+@media (min-width:1000px){
+main{max-width:1200px;padding-left:32px;padding-right:32px}
+h1{font-size:76px}
+.menu{right:max(16px,calc(50vw - 584px))}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+.colA,.colB{display:block}
+#setup .sub{max-width:60ch}
+#setup .bar{width:calc(50% - 14px);margin-left:auto}
+#pass,#play,#ask,#vote,#last,#grp,#compte,#rank,#salle,#atelier{width:100%;max-width:660px;margin:0 auto}
+#end{width:100%;max-width:900px;margin:0 auto}
+.teams{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#bid,#frk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px;align-content:start}
+#bid>*,#frk>*{grid-column:2}
+#frk>.round{grid-column:1/-1}
+#duel{grid-column:1;grid-row:1/span 5}
+#builds{grid-column:1;grid-row:2/span 4}
+#bid .speaker,#frk .speaker{margin-top:0}
+#bid .bar,#frk .bar{position:static;background:none}
+.chat{background:none;pointer-events:none;justify-content:flex-end;align-items:stretch}
+.chatIn{pointer-events:auto;width:380px;height:auto;margin:84px 16px 16px 0;border-radius:20px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+body:has(#chat:not([hidden])) main{padding-right:420px}
+}
 @media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
 </style>
@@ -263,18 +288,39 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     <button data-m="bid" aria-pressed="false">Enchères</button>
     <button data-m="ind" aria-pressed="false">L'indice</button>
     <button data-m="grp" aria-pressed="false">Groupes</button>
+    <button data-m="frk" aria-pressed="false">Frankenstein</button>
   </div>
   <p class="sub" id="sub"></p>
 
-  <div class="sheet" id="seatSheet">
-    <h3>Autour de la table <small>touche un agent pour le relooker</small></h3>
-    <div class="seats" id="seats"></div>
+
+  <div class="cols"><div class="colA">
+  <div class="sheet" id="netSheet">
+    <h3>Jouer à distance <small>chacun sur son téléphone ou son PC</small></h3>
+    <div id="netOff">
+      <div class="meRow"><button class="face" id="meFace" aria-label="Relooker ton agent"></button><input class="field" id="meName" maxlength="16" placeholder="Ton pseudo" autocomplete="off" aria-label="Ton pseudo"></div>
+      <button class="reset" id="acLink"></button>
+      <button class="mini" id="mkRoom">Créer un salon</button>
+      <p class="or">ou rejoins celui d'un pote</p>
+      <form class="netRow" id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button class="mini">Rejoindre</button></form>
+    </div>
+    <div id="netOn" hidden>
+      <p class="codeLine">Code à donner à tes potes <b class="disp" id="roomCode"></b></p>
+      <ul class="lobby" id="lobbyList"></ul>
+      <label class="tog"><input type="checkbox" id="muteChk"><span>Mode muet<small>Pour jouer sans parler (en classe…) : chacun écrit son indice à son tour, et on débat dans le chat.</small></span></label>
+      <button class="reset" id="leave">Fermer le salon</button>
+    </div>
+    <p class="netMsg" id="netMsg"></p>
   </div>
 
+  <details class="sheet" id="seatSheet">
+    <summary>Sur un seul téléphone <small>on se passe l'appareil autour de la table</small></summary>
+    <div class="seats" id="seats"></div>
+  </details>
+  </div><div class="colB">
   <div class="sheet">
     <h3>Thèmes <small id="themeHelp">coche ce que tout le monde connaît</small></h3>
     <div class="chips" id="themes"></div>
-    <details>
+    <details id="rulesBox">
       <summary>Règles</summary>
       <ol class="rules" id="rulesUc">
         <li>Chacun regarde son perso en secret. Un seul joueur, l'undercover, a un perso proche mais différent. Il ne le sait pas.</li>
@@ -304,6 +350,12 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
         <li>Selon la réponse, il dit « Je le prends » et le perso va dans son équipe, ou « Je te le laisse » et il va dans celle de celui qui a pioché.</li>
         <li>Quand les équipes sont pleines, vous les comparez et votez pour la plus forte, comme aux enchères.</li>
       </ol>
+      <ol class="rules" id="rulesFrk">
+        <li>Deux joueurs, une seule œuvre. Chacun a un perso vide à compléter : par exemple pour One Piece, son physique, son fruit du démon, son haki et son battle IQ.</li>
+        <li>Chacun son tour, tu pioches un perso de l'œuvre et tu choisis quelle partie de lui tu donnes au perso de ton adversaire. Tu pioches Garp ? Mets son fruit du démon à l'autre : il n'en aura pas.</li>
+        <li>Le but : fabriquer le perso le plus nul possible pour l'adversaire.</li>
+        <li>Quand les deux persos sont complets, comparez et votez pour le plus nul : il faut tomber d'accord. Son propriétaire perd, l'autre gagne 2 points.</li>
+      </ol>
       <ol class="rules" id="rulesGrp">
         <li>Deux ou trois joueurs. Chacun reçoit en secret un groupe de persos, toutes œuvres confondues : les chauves, les épéistes, les cheveux roses…</li>
         <li>Chacun son tour, on demande à un adversaire : « Dans ton groupe, il y a Naruto ? ». Il répond oui ou non, sans jamais mentir.</li>
@@ -313,29 +365,12 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
     </details>
   </div>
 
-  <div class="sheet" id="netSheet">
-    <h3>Jouer à distance <small>chacun sur son téléphone ou son PC</small></h3>
-    <div id="netOff">
-      <div class="meRow"><button class="face" id="meFace" aria-label="Relooker ton agent"></button><input class="field" id="meName" maxlength="16" placeholder="Ton pseudo" autocomplete="off" aria-label="Ton pseudo"></div>
-      <button class="reset" id="acLink"></button>
-      <button class="mini" id="mkRoom">Créer un salon</button>
-      <p class="or">ou rejoins celui d'un pote</p>
-      <form class="netRow" id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button class="mini">Rejoindre</button></form>
-    </div>
-    <div id="netOn" hidden>
-      <p class="codeLine">Code à donner à tes potes <b class="disp" id="roomCode"></b></p>
-      <ul class="lobby" id="lobbyList"></ul>
-      <label class="tog"><input type="checkbox" id="muteChk"><span>Mode muet<small>Pour jouer sans parler (en classe…) : chacun écrit son indice à son tour, et on débat dans le chat.</small></span></label>
-      <button class="reset" id="leave">Fermer le salon</button>
-    </div>
-    <p class="netMsg" id="netMsg"></p>
-  </div>
-
   <div class="sheet" id="scoreSheet" hidden>
     <h3>Scores de la soirée</h3>
     <ul class="board" id="board0"></ul>
     <button class="reset" data-reset>Remettre les scores à zéro</button>
   </div>
+  </div></div>
 
   <div class="bar">
     <div class="err" id="err"></div>
@@ -528,6 +563,25 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
   <div class="bar"><button class="go alt" id="rankBack">Retour</button></div>
 </section>
 
+<section id="frk" hidden>
+  <div class="round">
+    <h2 id="frkTitle"></h2>
+    <span class="count" id="frkStep"></span>
+  </div>
+  <div class="duelists" id="builds"></div>
+  <div class="speaker">
+    <span class="pill" id="frkPill"></span>
+    <span id="frkPion"></span>
+    <div class="name" id="frkName"></div>
+    <p id="frkText"></p>
+    <div class="reveal" id="frkCard" hidden></div>
+  </div>
+  <div class="bar">
+    <div class="judge" id="frkSlots" hidden></div>
+    <button class="go" id="frkGo" hidden></button>
+  </div>
+</section>
+
 <section id="salle" hidden>
   <div class="top">
     <h1 id="salleTitle"></h1>
@@ -664,7 +718,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], six: false };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false };
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
 if (!S.me) S.me = { name: "", look: randomLook() };
@@ -673,8 +727,10 @@ S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => !(S.knownBid || [
 S.knownBid = Object.keys(ENCH);
 const WORKS = Object.keys(ENCH).filter(t => new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1);
 if (!S.indThemes.length) S.indThemes = [WORKS[0]];
+const FWORKS = Object.keys(FRANK).filter(t => t in ENCH);
+if (!S.frkThemes.length) S.frkThemes = [FWORKS[0]];
 const TEAM = m => m === "bid" || m === "ind";
-const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : 3;
+const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : m === "frk" ? 2 : 3;
 const MINP = m => m === "uc" || m === "spy" ? 3 : 2;
 const CAP = () => S.six ? 6 : 5;
 const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe" })[m] || "perso";
@@ -716,8 +772,9 @@ const show = id => {
   shown = id;
 };
 
-const themeKey = () => ({ bid: "bidThemes", ind: "indThemes", grp: "" })[S.mode] ?? "themes";
-const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), ind: WORKS })[S.mode] || [];
+const themeKey = () => ({ bid: "bidThemes", ind: "indThemes", frk: "frkThemes", grp: "" })[S.mode] ?? "themes";
+const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), ind: WORKS, frk: FWORKS })[S.mode] || [];
+const ONE = m => m === "ind" || m === "frk";
 const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (ENCH[t] || []).length;
 
 function drawSeats() {
@@ -733,7 +790,7 @@ function drawSeats() {
 
 function drawThemes() {
   const k = themeKey(), list = themeList();
-  $("themeHelp").textContent = S.mode === "ind" ? "choisis une seule œuvre" : k ? "coche ce que tout le monde connaît" : "";
+  $("themeHelp").textContent = ONE(S.mode) ? "choisis une seule œuvre" : k ? "coche ce que tout le monde connaît" : "";
   if (!k) { $("themes").innerHTML = '<p class="hint">Pas de thème à choisir : les groupes mélangent toutes les œuvres.</p>'; return; }
   S[k] = S[k].filter(t => k === "themes" ? (t in PAIRS || t in SPY) : list.includes(t));
   $("themes").innerHTML = list.map(t =>
@@ -751,13 +808,14 @@ function drawBoard(el) {
 
 const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
 
-const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets" };
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Frankenstein" };
 const SUBS = {
   uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
   spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
   bid: "Deux ou trois joueurs, 500 M chacun. Piochez, bluffez, montez la team la plus forte.",
   ind: "Une seule œuvre. Celui qui pioche répond à une question sans mentir, l'autre décide s'il prend le perso.",
-  grp: "Chacun a un groupe secret de persos. Posez vos questions, le premier qui trouve un groupe gagne."
+  grp: "Chacun a un groupe secret de persos. Posez vos questions, le premier qui trouve un groupe gagne.",
+  frk: "À deux. Piochez des persos et fabriquez pièce par pièce le perso le plus nul possible pour l'adversaire."
 };
 
 function drawSetup() {
@@ -766,7 +824,7 @@ function drawSetup() {
   $("sub").textContent = SUBS[S.mode];
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
-  $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes" }[S.mode];
+  $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes", frk: "Lancer la partie" }[S.mode];
   $("resume").hidden = !G;
   $("start").hidden = !!G;
   $("seatSheet").hidden = online();
@@ -864,7 +922,7 @@ $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
   if (!b) return;
   const t = b.dataset.t, k = themeKey();
-  S[k] = S.mode === "ind" ? [t] : S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
+  S[k] = ONE(S.mode) ? [t] : S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
   save(); drawThemes(); $("err").textContent = ""; pushLobby();
 });
 document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
@@ -920,6 +978,13 @@ function deal(flash) {
     if (!pool.length) return fail("Coche au moins un thème.");
     const pick = pickFresh(pool, x => x.t + "|" + x.cat + "|" + x.s, "usedSpy");
     G = { ...base, mode: "spy", theme: pick.t, cat: pick.cat, civil: parse(pick.s), asker: start, prev: -1, q: 0 };
+  } else if (S.mode === "frk") {
+    const w = S.frkThemes.filter(t => FWORKS.includes(t))[0];
+    if (!w) return fail("Choisis une œuvre.");
+    const slots = FRANK[w];
+    const deck = shuffle(ENCH[w].map(s => parseBid(w, s))).slice(0, slots.length * 2);
+    G = { ...base, mode: "frk", work: w, slots, deck, build: [0, 1].map(() => slots.map(() => null)), turn: start, card: null, phase: "draw", judge: {} };
+    return commit("frk");
   } else if (S.mode === "grp") {
     const gs = shuffle(Object.keys(GROUPES)).slice(0, n());
     G = { ...base, mode: "grp", groups: gs, ex: gs.map(g => shuffle(GROUPES[g].slice()).slice(0, 4)), asker: start, q: 0 };
@@ -938,9 +1003,9 @@ function deal(flash) {
 
 const card = $("card");
 function fillCard(i) {
-  let w, src, top, red = false;
+  let w, src, top;
   if (G.mode === "uc") { const x = i === G.spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
-  else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; red = true; }
+  else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; }
   else if (G.mode === "spy") { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
   else if (G.mode === "grp") { w = G.groups[i]; src = "Par exemple : " + G.ex[i].map(s => s.split("|")[0]).join(", "); top = "Groupe secret"; }
   else { const c = G.card; w = c.w; src = c.o; top = "Carte " + G.drawn + " / " + (G.total || 10); }
@@ -950,7 +1015,6 @@ function fillCard(i) {
   $("cardFront").classList.toggle("hasPic", !!u);
   $("cardTheme").textContent = top;
   $("cardWord").textContent = w;
-  $("cardWord").classList.toggle("spyw", red);
   $("cardSrc").textContent = src;
   $("cardWho").textContent = TEAM(G.mode) ? "Carte de " + name(i) : "Agent " + name(i);
   card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + THING(G.mode));
@@ -981,7 +1045,7 @@ function paintPass() {
   $("passNext").hidden = !mine || ready || seenKey !== passKey(i);
   const thing = THING(G.mode);
   $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : G.mode === "ind" ? "C'est retenu, place à la question" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
-  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || TEAM(G.mode) || G.mode === "grp" || (G.mode === "spy" && i === G.spy);
+  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || TEAM(G.mode) || G.mode === "grp";
   $("unknown").textContent = "Je ne connais pas ce " + thing + ", on change";
   $("passFlash").hidden = !G.flash || TEAM(G.mode);
   $("passFlash").textContent = G.flash || "";
@@ -1067,8 +1131,59 @@ function paintAsk() {
     .map(i => `<button class="vote" data-q="${i}" ${can ? "" : "disabled"}>${pion(i)}<span>${esc(name(i))}</span></button>`).join("");
   $("qCount").textContent = (G.q ? G.q + " question" + (G.q > 1 ? "s" : "") + " posée" + (G.q > 1 ? "s" : "") + ". La personne interrogée pose la suivante." : can ? "Touche la personne interrogée : c'est elle qui posera la question suivante." : name(G.asker) + " choisit qui interroger.") + (G.mute ? " Question et réponse s'écrivent dans le chat." : "");
   paintForgot();
-  $("spyReveal").hidden = on && m !== G.spy;
-  $("spyReveal").textContent = on ? "Je suis l'espion, je me dévoile" : "L'espion se dévoile";
+  $("spyReveal").hidden = on && m < 0;
+  $("spyReveal").textContent = "L'espion se dévoile";
+}
+
+const buildHtml = (i, total) => `<div class="team${!total && G.phase !== "judge" && 1 - G.turn === i ? " now" : ""}">
+  <div class="th">${pion(i)}<div><b>Perso de ${esc(name(i))}</b><span>${G.build[i].filter(Boolean).length}/${G.slots.length}</span></div></div>
+  <ul>${G.slots.map((sl, k) => { const c = G.build[i][k]; return c ? `<li>${pic(c.w, c.o, "thumb")}<span>${esc(sl)}<small>${esc(c.w)}</small></span></li>` : `<li class="none"><span>${esc(sl)}<small>à remplir</small></span></li>`; }).join("")}</ul></div>`;
+function paintFrk() {
+  const on = online(), m = me(), t = G.turn, o = 1 - t, mine = !on || t === m;
+  $("frkTitle").textContent = G.work;
+  $("frkStep").textContent = G.phase === "judge" ? "" : "Tour " + (G.build[0].filter(Boolean).length + G.build[1].filter(Boolean).length + 1) + " / " + G.slots.length * 2;
+  $("builds").innerHTML = [0, 1].map(i => buildHtml(i, false)).join("");
+  $("frkSlots").hidden = $("frkGo").hidden = $("frkCard").hidden = true;
+  $("frkSlots").innerHTML = "";
+  if (G.phase === "judge") {
+    const J = G.judge || {}, votes = Object.entries(J), lab = k => k === -1 ? "égalité" : "le perso de " + name(k);
+    $("frkPill").textContent = "Les deux persos sont prêts";
+    $("frkPion").innerHTML = "";
+    $("frkName").textContent = "Qui a le perso le plus nul ?";
+    $("frkText").textContent = !on ? "Comparez, débattez, puis désignez le plus nul." : !votes.length ? "Comparez et débattez. Il faut voter pareil tous les deux." : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === 2 ? ". Pas d'accord, débattez encore." : ". En attente de l'autre.");
+    if (!on || m >= 0) { $("frkSlots").hidden = false; $("frkSlots").innerHTML = [0, 1].map(k => `<button class="go${k ? " alt" : ""}" data-fj="${k}">Celui de ${esc(name(k))}</button>`).join("") + `<button class="link" data-fj="-1">Égalité</button>`; }
+    return;
+  }
+  $("frkPion").innerHTML = pion(t);
+  $("frkName").textContent = name(t);
+  if (G.phase === "draw") {
+    $("frkPill").textContent = "Cartes restantes : " + G.deck.length;
+    $("frkText").textContent = "pioche un perso pour compléter celui de " + name(o) + ".";
+    if (mine) { $("frkGo").hidden = false; $("frkGo").textContent = on ? "Piocher" : "Piocher (" + name(t) + ")"; }
+    return;
+  }
+  const c = G.card;
+  $("frkPill").textContent = "Pioché";
+  $("frkCard").hidden = false;
+  $("frkCard").innerHTML = `${pic(c.w, c.o, "pic")}<span class="mid"><span class="lab">${esc(c.o)}</span><span class="disp">${esc(c.w)}</span></span>`;
+  $("frkText").textContent = mine ? "Quelle partie de " + c.w + " tu donnes au perso de " + name(o) + " ?" : "choisit quelle partie de " + c.w + " va au perso de " + name(o) + "…";
+  if (mine) { $("frkSlots").hidden = false; $("frkSlots").innerHTML = G.slots.map((sl, k) => G.build[o][k] ? "" : `<button class="go alt" data-fs="${k}">${esc(sl)}</button>`).join(""); }
+}
+$("frkGo").onclick = () => act("fdraw");
+$("frkSlots").addEventListener("click", e => {
+  const s = e.target.closest("[data-fs]"), j = e.target.closest("[data-fj]");
+  if (s) act("fplace", +s.dataset.fs);
+  if (j) act("fjudge", +j.dataset.fj);
+});
+function finishFrk(d) {
+  const w = d < 0 ? -1 : 1 - d;
+  if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
+  save();
+  G.gain = w >= 0 ? { [w]: 2 } : {};
+  G.res = w < 0
+    ? { pion: -1, v: "Égalité", sub: "Deux persos aussi nuls l'un que l'autre. Revanche ?", gain: "" }
+    : { pion: w, v: name(w) + " gagne", sub: "Le perso de " + name(d) + " a été jugé le plus nul.", gain: "+2 pour " + name(w) };
+  commit("end");
 }
 
 function paintGrp() {
@@ -1132,14 +1247,15 @@ function paintLast() {
 }
 
 function paintEnd() {
-  const x = G.res, isBid = TEAM(G.mode) || G.mode === "grp";
+  const x = G.res, isBid = TEAM(G.mode) || G.mode === "grp" || G.mode === "frk";
   $("endPion").innerHTML = x.pion >= 0 ? pion(x.pion) : "";
   $("verdict").textContent = x.v;
   $("verdictSub").textContent = x.sub;
   $("gain").textContent = x.gain;
   $("duo").hidden = isBid;
   $("teams").hidden = !isBid;
-  if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small></span></li>`; }).join("")}</ul></div>`).join("");
+  if (G.mode === "frk") $("teams").innerHTML = [0, 1].map(i => buildHtml(i, true)).join("");
+  else if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small></span></li>`; }).join("")}</ul></div>`).join("");
   else if (isBid) $("teams").innerHTML = R.names.map((_, i) => teamHtml(i, true)).join("");
   else {
     const isUc = G.mode === "uc";
@@ -1272,6 +1388,8 @@ function allowed(type, who) {
     case "said": return master || who === G.order[G.k];
     case "qnext": return master || who === G.asker;
     case "take": return who === G.asker;
+    case "fdraw": case "fplace": return who === G.turn;
+    case "fjudge": return who >= 0;
     case "found": return who >= 0;
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
@@ -1339,7 +1457,7 @@ function apply(type, d, who) {
     case "miss": if (view === "last") finish("civils"); return;
     case "again": if (view === "end") deal(); return;
     case "unknown": {
-      if (view !== "pass" || TEAM(G.mode) || G.mode === "grp" || (G.mode === "spy" && who === G.spy)) return;
+      if (view !== "pass" || TEAM(G.mode) || G.mode === "grp") return;
       const nm = name(online() ? who : G.current);
       return deal(nm + " ne connaissait pas son " + THING(G.mode) + " : nouvelle donne, regardez votre nouvelle carte.");
     }
@@ -1361,6 +1479,24 @@ function apply(type, d, who) {
       G.res = { pion: d, v: name(d) + " gagne", sub: online() ? name(d) + " a trouvé le groupe de " + name(who) + " : " + G.groups[who] + "." : name(d) + " a trouvé un groupe adverse en premier.", gain: "+2 pour " + name(d) };
       return commit("end");
     }
+    case "fdraw":
+      if (view !== "frk" || G.phase !== "draw" || !G.deck.length) return;
+      G.card = G.deck.pop(); G.phase = "place";
+      return commit("frk");
+    case "fplace": {
+      const o = 1 - G.turn;
+      if (view !== "frk" || G.phase !== "place" || !Number.isInteger(d) || d < 0 || d >= G.slots.length || G.build[o][d]) return;
+      G.build[o][d] = G.card; G.card = null;
+      if (G.build.every(b => b.every(Boolean))) { G.phase = "judge"; G.judge = {}; return commit("frk"); }
+      G.turn = o; G.phase = "draw";
+      return commit("frk");
+    }
+    case "fjudge":
+      if (view !== "frk" || G.phase !== "judge" || ![-1, 0, 1].includes(d)) return;
+      if (!online()) return finishFrk(d);
+      G.judge = { ...G.judge, [who]: d };
+      if (G.judge[0] === d && G.judge[1] === d) return finishFrk(d);
+      return commit("frk");
     case "take":
       if (view !== "bid" || G.phase !== "ask") return;
       G.bid = 0;
@@ -1451,7 +1587,10 @@ $("said").onclick = () => act("said");
 $("skipVote").onclick = () => act("skipVote");
 $("targets").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) act("ask", +b.dataset.q); });
 $("toVote").onclick = () => act("toVote");
-$("spyReveal").onclick = () => act("reveal");
+$("spyReveal").onclick = () => {
+  if (online() && me() !== G.spy) { $("qCount").textContent = "Seul l'espion peut se dévoiler. Continue l'interrogatoire."; return; }
+  act("reveal");
+};
 $("votes").addEventListener("click", e => { const v = e.target.closest("[data-v]"); if (v) act("vote", +v.dataset.v); });
 $("kill").onclick = () => act("kill");
 $("steal").onclick = () => act("steal");
@@ -1460,7 +1599,7 @@ $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
 
-const PAINT = { compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
+const PAINT = { frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
   if (atelierOn) return;
   drawChat();
@@ -1646,7 +1785,7 @@ $("menu").addEventListener("click", e => {
   else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; commit("lobby"); } }
   else {
     goHome();
-    const t = k === "net" ? $("netSheet") : isGuest() ? $("salleRulesBox") : document.querySelector("#setup details");
+    const t = k === "net" ? $("netSheet") : isGuest() ? $("salleRulesBox") : $("rulesBox");
     if (t.tagName === "DETAILS") t.open = true;
     t.scrollIntoView({ behavior: "smooth", block: "start" });
   }
