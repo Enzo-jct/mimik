@@ -515,7 +515,7 @@ const ENCH = {
     "Kang Jinhyuk|Solo Max-Level Newbie", "Lloyd Frontera|The Greatest Estate Developer",
     "Kim Gigyu|The Player Who Can't Level Up", "Han Seojin|Pick Me Up", "Eugene Lionheart|Damn Reincarnation",
     "Cale Henituse|Trash of the Count's Family", "Jin Runcandel|Swordmaster's Youngest Son",
-    "Jaehwan|The World After the Fall", "Seo Jooheon|Tomb Raider King", "Gong Won-ho|Hardcore Leveling Warrior",
+    "Jaehwan|The World After the Fall", "Han Mino|The World After the Fall", "Chunghuh|The World After the Fall", "Sirwen Armelt|The World After the Fall", "Seo Jooheon|Tomb Raider King", "Gong Won-ho|Hardcore Leveling Warrior",
     "Davey|The Max Level Hero Has Returned", "Shirone|Infinite Mage", "Jo Dyun|Dungeon Reset"
   ],
   "Jeux vidéo": [
@@ -583,4 +583,37 @@ const FRANK = {
   "My Hero Academia": ["Physique", "Alter", "Maîtrise de l'alter", "Battle IQ"],
   "Black Clover": ["Physique", "Attribut magique", "Mana", "Battle IQ"],
   "Fairy Tail": ["Physique", "Magie", "Réserves de magie", "Battle IQ"]
+};
+PAIRS["Manhwa"] = [
+  ["Sung Jinwoo|Solo Leveling", "Yoo Joonghyuk|Omniscient Reader"],
+  ["Kim Dokja|Omniscient Reader", "Han Sooyoung|Omniscient Reader"],
+  ["Igris|Solo Leveling", "Bellion|Solo Leveling"],
+  ["Beru|Solo Leveling", "Tusk|Solo Leveling"],
+  ["Ashborn|Solo Leveling", "Antares|Solo Leveling"],
+  ["Cha Hae-in|Solo Leveling", "Jung Heewon|Omniscient Reader"],
+  ["Thomas Andre|Solo Leveling", "Liu Zhigang|Solo Leveling"],
+  ["Go Gunhee|Solo Leveling", "Woo Jinchul|Solo Leveling"],
+  ["Arthur Leywin|The Beginning After the End", "Eugene Lionheart|Damn Reincarnation"],
+  ["Sylvie|The Beginning After the End", "Ppodong|The Greatest Estate Developer"],
+  ["Agrona|The Beginning After the End", "Kezess|The Beginning After the End"],
+  ["Bam|Tower of God", "Rachel|Tower of God"],
+  ["Khun|Tower of God", "Rak|Tower of God"],
+  ["Urek Mazino|Tower of God", "Phantaminum|Tower of God"],
+  ["Jin Mori|The God of High School", "Han Daewi|The God of High School"],
+  ["Raizel|Noblesse", "Frankenstein|Noblesse"],
+  ["Muzaka|Noblesse", "M-21|Noblesse"],
+  ["Kayden|Eleceed", "Jiwoo|Eleceed"],
+  ["Grid|Overgeared", "Lloyd Frontera|The Greatest Estate Developer"],
+  ["Kim Gong-ja|SSS-Class Revival Hunter", "Enkrid|The Knight Only Lives Today"],
+  ["Cale Henituse|Trash of the Count's Family", "Jin Runcandel|Swordmaster's Youngest Son"],
+  ["Lee Geon|Return of the Disaster-Class Hero", "Kang Jinhyuk|Solo Max-Level Newbie"],
+  ["Jaehwan|The World After the Fall", "Kim Yuwon|Leveling with the Gods"],
+  ["Chung Myung|Return of the Mount Hua Sect", "Jin Muwon|The Legend of the Northern Blade"],
+  ["Shin Yoosung|Omniscient Reader", "Lee Gilyoung|Omniscient Reader"]
+];
+SPY["Manhwa"] = {
+  "Lieu": ["Donjon double|Solo Leveling", "Île de Jeju|Solo Leveling", "Château du démon|Solo Leveling", "Association des chasseurs|Solo Leveling", "Métro ligne 3|Omniscient Reader", "La Tour|Tower of God", "Mont Hua|Return of the Mount Hua Sect", "Dicathen|The Beginning After the End", "Epheotus|The Beginning After the End", "Lukedonia|Noblesse", "Lycée Ye Ran|Noblesse", "Tour des cauchemars|The World After the Fall"],
+  "Objet": ["Fenêtre du Système|Solo Leveling", "Dague de Kasaka|Solo Leveling", "Pierre de mana|Solo Leveling", "Trois façons de survivre dans un monde en ruine|Omniscient Reader", "Noyau de mana|The Beginning After the End", "Nanomachines|Nano Machine"],
+  "Pouvoir": ["Arise|Solo Leveling", "Shinsu|Tower of God", "Charyeok|The God of High School", "Scénarios|Omniscient Reader", "Constellations|Omniscient Reader", "Éveil|Solo Leveling", "Épée des fleurs de prunier|Return of the Mount Hua Sect"],
+  "Personnage": ["Sung Jinwoo|Solo Leveling", "Kim Dokja|Omniscient Reader", "Yoo Joonghyuk|Omniscient Reader", "Bam|Tower of God", "Khun|Tower of God", "Arthur Leywin|The Beginning After the End", "Jin Mori|The God of High School", "Raizel|Noblesse", "Chung Myung|Return of the Mount Hua Sect", "Igris|Solo Leveling", "Beru|Solo Leveling", "Cha Hae-in|Solo Leveling", "Kayden|Eleceed", "Jaehwan|The World After the Fall"]
 };

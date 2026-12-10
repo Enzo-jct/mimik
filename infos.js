@@ -1207,5 +1207,8 @@ const INFO = {
 "Genji|Overwatch": ["Humain", "Cyborg ninja.", ""],
 "Jett|Valorant": ["Humain", "Agente du vent.", ""],
 "Jonesy|Fortnite": ["Humain", "Soldat de Fortnite.", ""],
-"Crewmate|Among Us": ["Humain", "Membre d'équipage.", ""]
+"Crewmate|Among Us": ["Humain", "Membre d'équipage.", ""],
+"Han Mino|The World After the Fall": ["Ville", "Assassin qui a fini la Tour des cauchemars, alliée de Jaehwan.", "Dagues qu'elle contrôle à distance."],
+"Chunghuh|The World After the Fall": ["Planète", "Vieux médecin de la forteresse Gorgone, éveillé comme Jaehwan et vétéran de la première expédition dans l'Abysse.", "Undead Slash : une coupe qui soigne l'esprit de ceux qui se changent en morts-vivants."],
+"Sirwen Armelt|The World After the Fall": ["Pays", "Démone des cauchemars aux cheveux roses, streameuse la plus suivie du Chaos et apprentie de Mulack Armelt.", "Illusions qui replongent les gens dans leurs traumatismes, contrôle du sable et voyage dans les rêves."]
 };
