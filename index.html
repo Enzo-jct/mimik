@@ -945,7 +945,7 @@ function drawSalle() {
   const L = LOBBY;
   $("salleTitle").textContent = TITLES[L.mode] || "Salon";
   $("salleCode").textContent = NET.code;
-  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && !TEAM(L.mode) ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "");
+  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && !TEAM(L.mode) ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "") + (L.cap === 6 ? " Mode débridé." : "");
   $("salleList").innerHTML = lobbyHtml(L.lobby || []);
   const f = document.activeElement;
   if (!(f && f.dataset && f.dataset.tn !== undefined && $("salleDuo").contains(f))) $("salleDuo").innerHTML = L.duo ? duoHtml(L.lobby || [], L.tn || []) : "";
@@ -1813,6 +1813,11 @@ function onAction(m) {
     if (p && (m.d === 0 || m.d === 1)) p.team = m.d;
     return commit(view);
   }
+  if (m.t === "six") {
+    S.six = !S.six;
+    save();
+    return commit(view);
+  }
   if (m.t === "tname") {
     const p = NET.lobby.find(x => x.id === m.from), k = m.d && m.d.k;
     if (p && (k === 0 || k === 1) && p.team === k) NET.tn[k] = String(m.d.name || "").trim().slice(0, 20) || "Team " + (k + 1);
@@ -1911,6 +1916,7 @@ $("home").onclick = () => {
   goHome();
   if (taps.length < 7) return;
   taps = [];
+  if (isGuest()) return lobbyAct("six");
   S.six = !S.six;
   save(); paint();
   $("err").textContent = S.six ? "Mode débridé : 6 places, et 3 joueurs à l'aveugle et au Sabotage." : "Mode débridé retiré.";
