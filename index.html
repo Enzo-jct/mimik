@@ -244,6 +244,10 @@ details.sheet[open] .seats{margin-top:12px}
 .tog{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
 .tog input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
 .tog small{display:block;font-weight:400;color:var(--mute)}
+.tog.sm{font-size:13px;gap:8px}
+.tog.sm input{width:16px;height:16px}
+.tog.sm small{font-size:12px}
+.team li.bonus b{color:var(--mute)}
 .flash{background:var(--yellow);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:8px}
 .clueForm{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin-top:6px}
 .clues{font-weight:700;color:var(--hi);overflow-wrap:anywhere}
@@ -392,6 +396,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
         <li>Le premier qui trouve le groupe d'un adversaire gagne 2 points.</li>
       </ol>
     </details>
+    <label class="tog sm" id="bonusTog"><input type="checkbox" id="bonusChk"><span>Bonus d'argent restant<small>À la fin, chaque tranche de <span id="bonusU">100 M</span> pas dépensée fait piocher un perso en plus.</small></span></label>
   </div>
 
   <div class="sheet" id="scoreSheet" hidden>
@@ -904,6 +909,9 @@ function drawSetup() {
   $("sub").textContent = SUBS[S.mode];
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
+  $("bonusTog").hidden = !PAY(S.mode);
+  $("bonusChk").checked = !!S.bonus;
+  $("bonusU").textContent = S.mode === "bl" ? "4 €" : "100 M";
   $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes", frk: "Lancer la partie", bl: "Lancer les enchères" }[S.mode];
   $("resume").hidden = !G;
   $("start").hidden = !!G;
@@ -1084,9 +1092,9 @@ function deal(flash) {
     const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
     if (!ths.length) return fail(ind ? "Choisis une œuvre." : "Coche au moins un thème.");
     const all = shuffle(ths.flatMap(t => ENCH[t].map(s => parseBid(t, s))));
-    const deck = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k).slice(0, size);
+    const uniq = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k), deck = uniq.slice(0, size);
     if (deck.length < size) return fail("Pas assez de persos pour " + n() + " joueurs : coche plus de thèmes.");
-    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "" };
+    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: !ind && S.bonus ? uniq.slice(size, size * 2) : null };
     return commit("bid");
   }
   commit("pass");
@@ -1368,8 +1376,8 @@ function paintEnd() {
 }
 
 const teamHtml = (i, total) => { const bid = PAY(G.mode), now = G.phase === "ask" ? G.asker : G.turn; return `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && now === i ? " now" : ""}">
-  <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${bid ? M(G.money[i]) + " · " : ""}${G.team[i].length}/${SIZE()}</span></div></div>
-  <ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${bid ? M(G.money[i]) + " · " : ""}${G.team[i].filter(c => !c.bonus).length}/${SIZE()}${G.team[i].some(c => c.bonus) ? " + " + G.team[i].filter(c => c.bonus).length + " bonus" : ""}</span></div></div>
+  <ul>${G.team[i].map(c => `<li${c.bonus ? ' class="bonus"' : ""}>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${c.bonus ? "bonus" : M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
   ${total && bid ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`; };
 
 let amt = 10;
@@ -1392,9 +1400,9 @@ function paintBid() {
     $("bidPill").textContent = "Les équipes sont faites";
     $("bidPion").innerHTML = "";
     $("bidName").textContent = "Qui a la meilleure team ?";
-    $("bidText").textContent = on
+    $("bidText").textContent = (G.note ? G.note + " " : "") + (on
       ? (pick === undefined && !votes.length ? "Comparez, débattez, cherchez si besoin. " + (n() === 2 ? "Il faut voter pareil tous les deux." : "La majorité l'emporte.") : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === n() ? ". Pas d'accord, débattez encore." : ". En attente des autres."))
-      : "Comparez, débattez, cherchez si besoin, puis désignez la gagnante.";
+      : "Comparez, débattez, cherchez si besoin, puis désignez la gagnante.");
     $("judge").innerHTML = m < 0 && on ? "" : R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="-1">Égalité</button>`;
   } else if (G.phase === "draw") {
     box(G.drawer, left, G.note || (G.mode === "bl" ? "retourne une carte." : "pioche une carte."));
@@ -1477,6 +1485,15 @@ function nextTurn(from) {
   }
   award(G.bidder, R.names.map((_, i) => i).filter(i => i !== G.bidder).map(why).join(" "));
 }
+function bonus() {
+  G.note = "";
+  if (!G.spare) return;
+  const u = G.mode === "bl" ? 4 : 100, pool = G.deck.concat(G.spare), got = [];
+  G.team.forEach((t, i) => { let k = Math.floor(G.money[i] / u); for (; k > 0 && pool.length; k--) t.push({ ...pool.pop(), price: 0, bonus: true }); if (t.some(c => c.bonus)) got.push(name(i) + " +" + t.filter(c => c.bonus).length); });
+  G.deck = []; G.spare = null;
+  if (got.length) G.note = "Persos bonus piochés avec l'argent restant : " + got.join(", ") + ".";
+}
+
 function finishBid(w) {
   if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
   G.gain = w >= 0 ? { [w]: 2 } : {};
@@ -1653,7 +1670,7 @@ function apply(type, d, who) {
       return commit("bid");
     case "next": {
       if (view !== "bid" || G.phase !== "won") return;
-      if (done()) { G.phase = "judge"; G.judge = {}; G.note = ""; return commit("bid"); }
+      if (done()) { bonus(); G.phase = "judge"; G.judge = {}; return commit("bid"); }
       const o = after(G.drawer);
       if (o >= 0) G.drawer = o;
       G.turn = G.drawer; G.phase = "draw"; G.note = "";
@@ -1920,6 +1937,7 @@ $("menu").addEventListener("click", e => {
   }
 });
 $("duoChk").onchange = e => { S.duo = e.target.checked; save(); if (isHost()) commit(view); };
+$("bonusChk").onchange = e => { S.bonus = e.target.checked; save(); };
 $("muteChk").onchange = e => { S.mute = e.target.checked; save(); if (isHost()) commit(view); };
 
 const FB = { apiKey: "AIzaSyBuAQM6pHjO9irLbxwDtJ4B6DNg1yhBv8I", authDomain: "undercover-fb5f3.firebaseapp.com", projectId: "undercover-fb5f3", appId: "1:658528759826:web:6327c25e9aa228f047e8cb" };
