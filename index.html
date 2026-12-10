@@ -799,7 +799,7 @@ if (!S.frkThemes.length) S.frkThemes = [FWORKS[0]];
 const TEAM = m => m === "bid" || m === "ind" || m === "bl";
 const DUO = m => ["bid", "ind", "grp", "frk", "bl"].includes(m);
 const PAY = m => m === "bid" || m === "bl";
-const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : m === "frk" || m === "bl" ? 2 : 3;
+const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
 const MINP = m => m === "uc" || m === "spy" ? 3 : 2;
 const CAP = () => S.six ? 6 : 5;
 const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe" })[m] || "perso";
@@ -836,7 +836,7 @@ const n = () => R.names.length;
 const idx = id => R.ids.findIndex(x => x === id || (Array.isArray(x) && x.includes(id)));
 const me = () => online() ? idx(NET.id) : -1;
 const RELAY = ["draw", "raise", "leave", "take", "fdraw", "fplace", "qnext"];
-const relay = k => { const t = R.ids[k]; if (!G || !Array.isArray(t)) return null; const r = G.mode === "frk" ? G.build[1 - k].filter(Boolean).length : G.mode === "grp" ? G.q >> 1 : G.drawn - (G.phase === "draw" ? 0 : 1); return t[Math.max(0, r) % t.length]; };
+const relay = k => { const t = R.ids[k]; if (!G || !Array.isArray(t)) return null; const r = G.mode === "frk" ? G.build[(k + 1) % n()].filter(Boolean).length : G.mode === "grp" ? G.q >> 1 : G.drawn - (G.phase === "draw" ? 0 : 1); return t[Math.max(0, r) % t.length]; };
 const hand = id => { const k = idx(id), a = k < 0 ? null : relay(k); return a === null || a === id; };
 const relayTag = k => { const a = relay(k), p = a && ((LOBBY.lobby || NET.lobby || []).find(x => x.id === a)); return p ? " (" + p.name + ")" : ""; };
 const uc = () => S.mode === "uc";
@@ -1081,8 +1081,9 @@ function deal(flash) {
     const w = S.frkThemes.filter(t => FWORKS.includes(t))[0];
     if (!w) return fail("Choisis une œuvre.");
     const slots = FRANK[w];
-    const deck = shuffle(ENCH[w].map(s => parseBid(w, s))).slice(0, slots.length * 2);
-    G = { ...base, mode: "frk", work: w, slots, deck, build: [0, 1].map(() => slots.map(() => null)), turn: start, card: null, phase: "draw", judge: {} };
+    const deck = shuffle(ENCH[w].map(s => parseBid(w, s))).slice(0, slots.length * n());
+    if (deck.length < slots.length * n()) return fail("Pas assez de persos dans cette œuvre pour " + n() + " joueurs.");
+    G = { ...base, mode: "frk", work: w, slots, deck, build: R.names.map(() => slots.map(() => null)), turn: start, card: null, phase: "draw", judge: {} };
     return commit("frk");
   } else if (S.mode === "grp") {
     const gs = shuffle(Object.keys(GROUPES)).slice(0, n());
@@ -1236,23 +1237,23 @@ function paintAsk() {
   $("spyReveal").textContent = "L'espion se dévoile";
 }
 
-const buildHtml = (i, total) => `<div class="team${!total && G.phase !== "judge" && 1 - G.turn === i ? " now" : ""}">
+const buildHtml = (i, total) => `<div class="team${!total && G.phase !== "judge" && (G.turn + 1) % n() === i ? " now" : ""}">
   <div class="th">${pion(i)}<div><b>Perso de ${esc(name(i))}</b><span>${G.build[i].filter(Boolean).length}/${G.slots.length}</span></div></div>
   <ul>${G.slots.map((sl, k) => { const c = G.build[i][k]; return c ? `<li>${pic(c.w, c.o, "thumb")}<span>${esc(sl)}<small>${esc(c.w)}</small>${info(c.w, c.o)}</span></li>` : `<li class="none"><span>${esc(sl)}<small>à remplir</small></span></li>`; }).join("")}</ul></div>`;
 function paintFrk() {
-  const on = online(), m = me(), t = G.turn, o = 1 - t, mine = !on || (t === m && hand(NET.id));
+  const on = online(), m = me(), t = G.turn, o = (t + 1) % n(), mine = !on || (t === m && hand(NET.id));
   $("frkTitle").textContent = G.work;
-  $("frkStep").textContent = G.phase === "judge" ? "" : "Tour " + (G.build[0].filter(Boolean).length + G.build[1].filter(Boolean).length + 1) + " / " + G.slots.length * 2;
-  $("builds").innerHTML = [0, 1].map(i => buildHtml(i, false)).join("");
+  $("frkStep").textContent = G.phase === "judge" ? "" : "Tour " + (G.build.flat().filter(Boolean).length + 1) + " / " + G.slots.length * n();
+  $("builds").innerHTML = R.names.map((_, i) => buildHtml(i, false)).join("");
   $("frkSlots").hidden = $("frkGo").hidden = $("frkCard").hidden = true;
   $("frkSlots").innerHTML = "";
   if (G.phase === "judge") {
     const J = G.judge || {}, votes = Object.entries(J), lab = k => k === -1 ? "égalité" : "le perso de " + name(k);
-    $("frkPill").textContent = "Les deux persos sont prêts";
+    $("frkPill").textContent = "Les persos sont prêts";
     $("frkPion").innerHTML = "";
     $("frkName").textContent = "Qui a le perso le plus nul ?";
-    $("frkText").textContent = !on ? "Comparez, débattez, puis désignez le plus nul." : !votes.length ? "Comparez et débattez. Il faut voter pareil tous les deux." : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === 2 ? ". Pas d'accord, débattez encore." : ". En attente de l'autre.");
-    if (!on || m >= 0) { $("frkSlots").hidden = false; $("frkSlots").innerHTML = [0, 1].map(k => `<button class="go${k ? " alt" : ""}" data-fj="${k}">Celui de ${esc(name(k))}</button>`).join("") + `<button class="link" data-fj="-1">Égalité</button>`; }
+    $("frkText").textContent = !on ? "Comparez, débattez, puis désignez le plus nul." : !votes.length ? "Comparez et débattez. " + (n() === 2 ? "Il faut voter pareil tous les deux." : "La majorité l'emporte.") : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === n() ? ". Pas d'accord, débattez encore." : ". En attente de l'autre.");
+    if (!on || m >= 0) { $("frkSlots").hidden = false; $("frkSlots").innerHTML = R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-fj="${k}">Celui de ${esc(name(k))}</button>`).join("") + `<button class="link" data-fj="-1">Égalité</button>`; }
     return;
   }
   $("frkPion").innerHTML = pion(t);
@@ -1277,12 +1278,12 @@ $("frkSlots").addEventListener("click", e => {
   if (j) act("fjudge", +j.dataset.fj);
 });
 function finishFrk(d) {
-  const w = d < 0 ? -1 : 1 - d;
+  const w = d < 0 ? -1 : (d + n() - 1) % n();
   if (w >= 0) S.scores[name(w)] = (S.scores[name(w)] || 0) + 2;
   save();
   G.gain = w >= 0 ? { [w]: 2 } : {};
   G.res = w < 0
-    ? { pion: -1, v: "Égalité", sub: "Deux persos aussi nuls l'un que l'autre. Revanche ?", gain: "" }
+    ? { pion: -1, v: "Égalité", sub: "Des persos aussi nuls les uns que les autres. Revanche ?", gain: "" }
     : { pion: w, v: name(w) + " gagne", sub: "Le perso de " + name(d) + " a été jugé le plus nul.", gain: "+2 pour " + name(w) };
   commit("end");
 }
@@ -1355,7 +1356,7 @@ function paintEnd() {
   $("gain").textContent = x.gain;
   $("duo").hidden = isBid;
   $("teams").hidden = !isBid;
-  if (G.mode === "frk") $("teams").innerHTML = [0, 1].map(i => buildHtml(i, true)).join("");
+  if (G.mode === "frk") $("teams").innerHTML = R.names.map((_, i) => buildHtml(i, true)).join("");
   else if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small>${info(w, o)}</span></li>`; }).join("")}</ul></div>`).join("");
   else if (isBid) $("teams").innerHTML = R.names.map((_, i) => teamHtml(i, true)).join("");
   else {
@@ -1608,7 +1609,7 @@ function apply(type, d, who) {
       G.card = G.deck.pop(); G.phase = "place";
       return commit("frk");
     case "fplace": {
-      const o = 1 - G.turn;
+      const o = (G.turn + 1) % n();
       if (view !== "frk" || G.phase !== "place" || !Number.isInteger(d) || d < 0 || d >= G.slots.length || G.build[o][d]) return;
       G.build[o][d] = G.card; G.card = null;
       if (G.build.every(b => b.every(Boolean))) { G.phase = "judge"; G.judge = {}; return commit("frk"); }
@@ -1616,10 +1617,10 @@ function apply(type, d, who) {
       return commit("frk");
     }
     case "fjudge":
-      if (view !== "frk" || G.phase !== "judge" || ![-1, 0, 1].includes(d)) return;
+      if (view !== "frk" || G.phase !== "judge" || !Number.isInteger(d) || d < -1 || d >= n()) return;
       if (!online()) return finishFrk(d);
       G.judge = { ...G.judge, [who]: d };
-      if (G.judge[0] === d && G.judge[1] === d) return finishFrk(d);
+      if (Object.values(G.judge).filter(x => x === d).length * 2 > n()) return finishFrk(d);
       return commit("frk");
     case "take":
       if (view !== "bid" || G.phase !== "ask") return;
@@ -1912,7 +1913,7 @@ $("home").onclick = () => {
   taps = [];
   S.six = !S.six;
   save(); paint();
-  $("err").textContent = S.six ? "6e place débloquée." : "6e place retirée.";
+  $("err").textContent = S.six ? "Mode débridé : 6 places, et 3 joueurs à l'aveugle et au Sabotage." : "Mode débridé retiré.";
   if (isHost()) commit(view);
 };
 $("resume").onclick = resume;
