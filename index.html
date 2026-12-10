@@ -825,7 +825,7 @@ const isGuest = () => NET.role === "guest";
 
 let page = "", R = { names: [], looks: [], ids: [] }, G = null, view = "setup", peekIdx = null, atelierOn = false, seenKey = "", SC = {}, LOBBY = {}, home = false, CHAT = [], unread = 0;
 const name = i => R.names[i] || "";
-const info = (w, o) => { const x = typeof INFO === "object" && INFO[w + "|" + o]; return x ? `<details class="info"><summary>Qui c'est ?</summary><p><b>Niveau :</b> ${esc(x[0])}</p><p>${esc(x[1])}</p>${x[2] ? `<p><b>Capacité spéciale :</b> ${esc(x[2])}</p>` : ""}</details>` : ""; };
+const info = (w, o) => { const x = typeof INFO === "object" && INFO[w + "|" + o]; return x ? `<details class="info"><summary>Qui c'est ?</summary><p><b>Potentiel de destruction :</b> ${esc(x[0])}</p><p>${esc(x[1])}</p>${x[2] ? `<p><b>Capacité spéciale :</b> ${esc(x[2])}</p>` : ""}</details>` : ""; };
 const pion = i => avatar(R.looks[i] || {});
 const n = () => R.names.length;
 const idx = id => R.ids.findIndex(x => x === id || (Array.isArray(x) && x.includes(id)));
