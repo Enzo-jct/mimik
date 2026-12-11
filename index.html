@@ -396,6 +396,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
         <li>Le premier qui trouve le groupe d'un adversaire gagne 2 points.</li>
       </ol>
     </details>
+    <label class="tog sm" id="motsTog"><input type="checkbox" id="motsChk"><span>Deviner avec des mots<small>Au lieu du perso, on ne voit que son œuvre et trois mots. Il est révélé une fois adjugé.</small></span></label>
     <label class="tog sm" id="bonusTog"><input type="checkbox" id="bonusChk"><span>Bonus d'argent restant<small>À la fin, chaque tranche de <span id="bonusU">100 M</span> pas dépensée fait piocher un perso en plus.</small></span></label>
   </div>
 
@@ -697,6 +698,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <script src="mots.js"></script>
 <script src="images.js"></script>
 <script src="infos.js"></script>
+<script src="indices.js"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -910,6 +912,8 @@ function drawSetup() {
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
   $("bonusTog").hidden = !PAY(S.mode);
+  $("motsTog").hidden = S.mode !== "bl";
+  $("motsChk").checked = !!S.mots;
   $("bonusChk").checked = !!S.bonus;
   $("bonusU").textContent = S.mode === "bl" ? "4 €" : "100 M";
   $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes", frk: "Lancer la partie", bl: "Lancer les enchères" }[S.mode];
@@ -1095,7 +1099,7 @@ function deal(flash) {
     const all = shuffle(ths.flatMap(t => ENCH[t].map(s => parseBid(t, s))));
     const uniq = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k), deck = uniq.slice(0, size);
     if (deck.length < size) return fail("Pas assez de persos pour " + n() + " joueurs : coche plus de thèmes.");
-    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: !ind && S.bonus ? uniq.slice(size, size * 2) : null };
+    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: !ind && S.bonus ? uniq.slice(size, size * 2) : null, mots: S.mode === "bl" && !!S.mots };
     return commit("bid");
   }
   commit("pass");
@@ -1437,7 +1441,8 @@ function paintBid() {
     }
     if (bl) {
       $("bidReveal").hidden = false;
-      $("bidReveal").innerHTML = `${pic(G.card.w, G.card.o, "pic")}<span class="mid"><span class="lab">${esc(G.card.o)}</span><span class="disp">${esc(G.card.w)}</span>${info(G.card.w, G.card.o)}</span>`;
+      const mw = G.mots && typeof MOTS === "object" && MOTS[G.card.w + "|" + G.card.o];
+      $("bidReveal").innerHTML = mw ? `<span class="mid"><span class="lab">${esc(G.card.o)} · qui est-ce ?</span><span class="disp">${esc(mw)}</span></span>` : `${pic(G.card.w, G.card.o, "pic")}<span class="mid"><span class="lab">${esc(G.card.o)}</span><span class="disp">${esc(G.card.w)}</span>${info(G.card.w, G.card.o)}</span>`;
       $("bidPill").textContent = (G.phase === "open" ? "Carte " + G.drawn + " / " + G.total : "Sur la table : " + M(G.bid));
       return;
     }
@@ -1944,6 +1949,7 @@ $("menu").addEventListener("click", e => {
   }
 });
 $("duoChk").onchange = e => { S.duo = e.target.checked; save(); if (isHost()) commit(view); };
+$("motsChk").onchange = e => { S.mots = e.target.checked; save(); };
 $("bonusChk").onchange = e => { S.bonus = e.target.checked; save(); };
 $("muteChk").onchange = e => { S.mute = e.target.checked; save(); if (isHost()) commit(view); };
 
