@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, L'indice, Groupes secrets et Sabotage, six jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
+<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux entre potes, sur un seul téléphone ou à distance avec un code de salon.">
 <title>Mimik</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23fff'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23ffd23f' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,6 +128,10 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline
 .modes button{flex:1 1 auto}
 .modes button{font:400 19px/1 var(--disp);letter-spacing:.02em;padding:13px 4px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.78);cursor:pointer;min-height:48px}
 .modes button[aria-pressed=true]{background:var(--paper);color:var(--text)}
+#modes{gap:0 2px;padding:8px}
+#modes b{flex:1 0 100%;font:600 13px/1 var(--txt);color:rgba(255,255,255,.72);padding:8px 8px 2px}
+#modes button{flex:0 0 auto;min-height:42px;padding:9px 8px}
+#modes button[aria-pressed=true]{background:var(--hi);color:var(--ink)}
 .mid{display:flex;flex-direction:column;gap:6px}
 .src{font-size:15px;font-weight:600;color:var(--mute)}
 .pill{background:var(--text);color:var(--paper);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
@@ -202,6 +206,8 @@ details.sheet[open] .seats{margin-top:12px}
 .reveal .disp{font-size:clamp(30px,9vw,42px)}
 .reveal .lab{font-size:14px;font-weight:600;color:#3b3b3b}
 .reveal{flex-direction:row;align-items:center;gap:12px;text-align:left}
+.reveal{flex-wrap:wrap}
+.reveal .mid{flex:1 1 140px}
 .reveal .pic{width:92px;height:116px;flex:none;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:10px;background:var(--paper)}
 .team li{align-items:center;justify-content:flex-start}
 .team li > span{flex:1}
@@ -220,6 +226,10 @@ details.sheet[open] .seats{margin-top:12px}
 .navR{display:flex;gap:8px;align-items:center}
 .ico{position:relative;min-height:42px;min-width:42px;border:2px solid var(--on);border-radius:12px;background:transparent;color:var(--on);font:700 15px/1 var(--txt);padding:0 12px;cursor:pointer}
 .ico b{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:var(--ink);font-size:13px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--ink)}
+.zik{min-width:42px;min-height:42px;border:0;background:none;color:var(--on);font:400 20px/1 var(--txt);opacity:.28;cursor:pointer}
+.zik:hover,.zik:focus-visible{opacity:.8}
+.zik[aria-pressed=true]{opacity:1;color:var(--hi)}
+.zikV{display:block;width:240px;height:200px;border:0;margin:24px auto 120px}
 #burger{display:grid;place-items:center;padding:0}
 #burger span,#burger span::before,#burger span::after{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--on);position:relative}
 #burger span::before,#burger span::after{content:"";position:absolute;left:0}
@@ -244,6 +254,44 @@ details.sheet[open] .seats{margin-top:12px}
 .tog{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;cursor:pointer}
 .tog input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
 .tog small{display:block;font-weight:400;color:var(--mute)}
+#devRow{margin-bottom:18px}
+.chips.sm{gap:6px}
+.chips.sm .chip{font-size:14px;padding:9px 11px;min-height:40px}
+.speaker .name.small{font-size:clamp(28px,8vw,40px);line-height:1.08}
+#funBox{width:100%}
+#funBox:empty,#funBody:empty{display:none}
+#funBody{margin-top:14px;display:grid;gap:12px}
+.scale{display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--text);margin-top:10px}
+.scale span{font:400 24px/1.1 var(--disp);text-align:left;padding-top:6px}
+.scale span+span{text-align:right}
+.scale small{display:block;font:600 13px/1.3 var(--txt);color:var(--mute)}
+.mv{display:flex;gap:6px;flex:none!important}
+.mv .mini{min-height:38px;padding:0 12px}
+.notes,.places{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.notes .vote,.places .vote{font:400 28px/1 var(--disp);padding:14px 0;background:var(--yellow);color:var(--ink);border-color:var(--ink);border-radius:12px}
+.places{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}
+.team li .tag{margin-left:auto;flex:none;font-weight:700;color:var(--hi)}
+.team li .pion{width:28px;height:28px;flex:none}
+.team li.done{opacity:.5;text-decoration:line-through}
+.teams .team li .tag{color:var(--blue)}
+.team>ul:first-child{margin-top:0}
+.duelists.wrap{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.team.big{display:flex;flex-direction:column;gap:6px}
+.team.big .pic{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:10px;background:var(--paper)}
+.team.big .disp{font-size:24px;overflow-wrap:anywhere}
+.team.big .mini{margin-top:auto}
+.defi{font-size:clamp(24px,7vw,34px);margin-top:8px}
+.bombe svg{width:104px;height:104px;display:block;margin:0 auto}
+.bombe.run svg{animation:tic .5s steps(2) infinite}
+.bombe .mk{opacity:0}
+.bombe.run .mk{opacity:1}
+.bombe.boom svg{filter:grayscale(1);opacity:.45}
+@keyframes tic{0%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.zoom{width:min(260px,100%);aspect-ratio:3/4;margin:8px auto 0;overflow:hidden;border:3px solid var(--ink);border-radius:10px;background:var(--soft)}
+.zoom img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .3s}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;font-size:13px;font-weight:600;line-height:1.2}
+.four .pic{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:2px solid var(--ink);border-radius:8px;margin-bottom:4px}
+.reveal .all{flex:1 0 100%}
 .tog.sm{font-size:13px;gap:8px}
 .tog.sm input{width:16px;height:16px}
 .tog.sm small{font-size:12px}
@@ -270,7 +318,7 @@ h1{font-size:76px}
 .colA,.colB{display:block}
 #setup .sub{max-width:60ch}
 #setup .bar{width:calc(50% - 14px);margin-left:auto}
-#pass,#play,#ask,#vote,#last,#grp,#compte,#rank,#salle,#atelier{width:100%;max-width:660px;margin:0 auto}
+#pass,#play,#ask,#vote,#last,#grp,#fun,#compte,#rank,#salle,#atelier{width:100%;max-width:660px;margin:0 auto}
 #end{width:100%;max-width:900px;margin:0 auto}
 .teams{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 #bid,#frk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px;align-content:start}
@@ -284,7 +332,7 @@ h1{font-size:76px}
 .chatIn{pointer-events:auto;width:380px;height:auto;margin:84px 16px 16px 0;border-radius:20px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
 body:has(#chat:not([hidden])) main{padding-right:420px}
 }
-@media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}}
+@media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}.bombe.run svg{animation:none}.zoom img{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
 </style>
 </head>
@@ -294,6 +342,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <header class="nav">
   <button class="brand" id="home" aria-label="Mimik, accueil"><span class="logo" aria-hidden="true">m<i>ı</i>m<i>ı</i>k</span></button>
   <div class="navR">
+    <button class="zik" id="zik" aria-label="Musique" aria-pressed="false">♪</button>
     <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
     <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
@@ -306,13 +355,27 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
     <span class="count" id="nb"></span>
   </div>
   <div class="modes" id="modes">
+    <b>Bluffer</b>
     <button data-m="uc" aria-pressed="true">Undercover</button>
     <button data-m="spy" aria-pressed="false">Spyfall</button>
+    <button data-m="myt" aria-pressed="false">Mytho</button>
+    <b>Monter sa team</b>
     <button data-m="bid" aria-pressed="false">Enchères</button>
-    <button data-m="ind" aria-pressed="false">L'indice</button>
-    <button data-m="grp" aria-pressed="false">Groupes</button>
-    <button data-m="frk" aria-pressed="false">Sabotage</button>
     <button data-m="bl" aria-pressed="false">À l'aveugle</button>
+    <button data-m="ind" aria-pressed="false">L'indice</button>
+    <button data-m="bat" aria-pressed="false">Bataille</button>
+    <button data-m="frk" aria-pressed="false">Sabotage</button>
+    <b>Deviner</b>
+    <button data-m="dev" aria-pressed="false">Perso secret</button>
+    <button data-m="grp" aria-pressed="false">Groupes</button>
+    <button data-m="note" aria-pressed="false">Ma note</button>
+    <button data-m="quiz" aria-pressed="false">Buzzer</button>
+    <b>Débattre et se défier</b>
+    <button data-m="ord" aria-pressed="false">Le bon ordre</button>
+    <button data-m="rang" aria-pressed="false">Top 5</button>
+    <button data-m="mind" aria-pressed="false">Télépathie</button>
+    <button data-m="plaf" aria-pressed="false">Le plafond</button>
+    <button data-m="bomb" aria-pressed="false">La bombe</button>
   </div>
   <p class="sub" id="sub"></p>
 
@@ -344,6 +407,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
   </details>
   </div><div class="colB">
   <div class="sheet">
+    <div id="devRow" hidden><h3>Contrainte <small>comment on parle de son perso</small></h3><div class="chips sm" id="devChips"></div></div>
     <h3>Thèmes <small id="themeHelp">coche ce que tout le monde connaît</small></h3>
     <div class="chips" id="themes"></div>
     <details id="rulesBox">
@@ -395,9 +459,69 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
         <li>Quand tu penses avoir trouvé, annonce le groupe. Si c'est le bon, son propriétaire le confirme.</li>
         <li>Le premier qui trouve le groupe d'un adversaire gagne 2 points.</li>
       </ol>
+      <ol class="rules" id="rulesMyt">
+        <li>Deux ou trois joueurs, une seule œuvre, 5 persos par équipe.</li>
+        <li>Chacun son tour, on pioche une carte en secret et on annonce le perso qu'on a eu. On peut dire la vérité ou mentir complètement.</li>
+        <li>Le joueur suivant décide : « Je le prends » ou « Je te le laisse ». C'est toujours le vrai perso qui va dans l'équipe.</li>
+        <li>Quand les équipes sont pleines, vous les comparez et votez pour la plus forte.</li>
+      </ol>
+      <ol class="rules" id="rulesBat">
+        <li>Sept manches. À chaque manche, tout le monde retourne une carte sans l'avoir regardée.</li>
+        <li>Débattez du plus fort et votez : celui qui l'a tiré ramasse toutes les cartes de la manche.</li>
+        <li>Égalité ? Les cartes restent en jeu pour la manche suivante.</li>
+        <li>Celui qui a ramassé le plus de persos à la fin gagne 2 points.</li>
+      </ol>
+      <ol class="rules" id="rulesDev">
+        <li>Chacun reçoit un perso secret. Il faut trouver celui d'un adversaire avant qu'il trouve le tien.</li>
+        <li>Une contrainte décide comment on parle. Une minute : on demande seulement si le perso tient une minute face à un autre. Fusion : on décrit le sien comme un mélange de deux persos. Lettre imposée : un seul mot, avec la bonne lettre. Le plus… : on affirme que son perso est le plus quelque chose. Point commun : on connaît ce que tous les persos partagent, et on répond par oui ou non.</li>
+        <li>Chacun joue à son tour. Une proposition de nom à la fois, et on ne ment jamais.</li>
+        <li>Le premier qui trouve gagne 2 points.</li>
+      </ol>
+      <ol class="rules" id="rulesNote">
+        <li>Un joueur reçoit une note secrète de 1 à 10.</li>
+        <li>Les autres lui demandent chacun leur tour : « Si ta note était une transformation, un méchant, un plat… ». Il répond par un exemple qui vaut sa note.</li>
+        <li>Après les questions, chacun donne la note qu'il a devinée.</li>
+        <li>Points : 3 pour la note exacte, 1 si tu es à un point près. Celui qui avait la note en gagne 2 si quelqu'un trouve pile.</li>
+      </ol>
+      <ol class="rules" id="rulesQuiz">
+        <li>Dix questions tirées des catégories cochées : trois mots pour trouver un perso, image zoomée, titres inversés, vrai ou faux, culture manga, culture G…</li>
+        <li>En salon, le premier qui touche « Buzz ! » répond à voix haute. Sur un seul téléphone, criez la réponse, puis touchez celui qui a trouvé.</li>
+        <li>Un point par bonne réponse. Le meilleur à la fin gagne 3 points de soirée.</li>
+      </ol>
+      <ol class="rules" id="rulesOrd">
+        <li>Un jeu d'équipe. Un thème est tiré, par exemple la puissance dans Naruto, et chacun reçoit un ou deux nombres secrets entre 1 et 100.</li>
+        <li>Chacun annonce un exemple qui vaut son nombre : à 2, un villageois ; à 95, Madara. On ne dit jamais le chiffre.</li>
+        <li>Ensemble, rangez les exemples du plus petit au plus grand, puis validez.</li>
+        <li>Aucune erreur : 2 points chacun. Une seule : 1 point chacun.</li>
+      </ol>
+      <ol class="rules" id="rulesRang">
+        <li>Cinq cartes arrivent une par une, avec un critère : du plus fort au plus faible, du plus drôle au moins drôle…</li>
+        <li>À chaque carte, tu choisis sa place de 1 à 5 sans savoir ce qui arrive ensuite. Impossible de changer après.</li>
+        <li>À la fin, comparez vos classements et votez pour le meilleur : 2 points.</li>
+      </ol>
+      <ol class="rules" id="rulesMind">
+        <li>Un jeu d'équipe en sept questions. Tout le monde répond en même temps, sans se concerter.</li>
+        <li>« La même réponse » : il faut dire la même chose. « Surtout pas pareil » : aucune réponse en double.</li>
+        <li>En salon, chacun écrit sa réponse en secret. Sur un seul téléphone, on compte jusqu'à trois et on répond à voix haute.</li>
+        <li>5 réussites ou plus : 2 points chacun. 3 ou 4 : 1 point chacun.</li>
+      </ol>
+      <ol class="rules" id="rulesPlaf">
+        <li>À partir de trois. Tout le monde voit un perso, le plancher. Un seul joueur connaît un perso plus fort, le plafond.</li>
+        <li>Chacun son tour, les autres citent un perso plus fort que le plancher mais moins fort que le plafond, sans répéter.</li>
+        <li>Celui qui connaît le plafond dit si ça passe. Trop haut ou trop bas, on est éliminé.</li>
+        <li>Le dernier en jeu gagne 3 points. Si vous arrêtez avant, ceux qui restent gagnent 1 point.</li>
+      </ol>
+      <ol class="rules" id="rulesBomb">
+        <li>Un thème s'affiche : « Cite un membre de l'Akatsuki ». Le premier joueur allume la mèche.</li>
+        <li>Chacun donne une réponse, puis passe la bombe au suivant. Pas de répétition.</li>
+        <li>Personne ne sait quand elle explose. Celui qui la tient perd une vie.</li>
+        <li>Le dernier en vie gagne 2 points.</li>
+      </ol>
     </details>
     <label class="tog sm" id="motsTog"><input type="checkbox" id="motsChk"><span>Deviner avec des mots<small>Au lieu du perso, on ne voit que son œuvre et trois mots. Il est révélé une fois adjugé.</small></span></label>
     <label class="tog sm" id="bonusTog"><input type="checkbox" id="bonusChk"><span>Bonus d'argent restant<small>À la fin, chaque tranche de <span id="bonusU">100 M</span> pas dépensée fait piocher un perso en plus.</small></span></label>
+    <label class="tog sm" id="dblTog"><input type="checkbox" id="dblChk"><span>Deux persos à la fois<small>Chaque enchère porte sur un lot de deux persos : il faut prendre les deux.</small></span></label>
+    <label class="tog sm" id="piegeTog"><input type="checkbox" id="piegeChk"><span>Cartes pièges<small>Des cartes spéciales se cachent dans la pioche : argent en plus ou en moins, vol de perso, échange d'équipes…</small></span></label>
   </div>
 
   <div class="sheet" id="scoreSheet" hidden>
@@ -531,9 +655,32 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
   </div>
 </section>
 
+<section id="fun" hidden>
+  <div class="round">
+    <h2 id="funTitle"></h2>
+    <span class="count" id="funStep"></span>
+  </div>
+  <div class="speaker">
+    <span class="pill" id="funPill"></span>
+    <span id="funPion"></span>
+    <div class="name" id="funName"></div>
+    <p id="funText"></p>
+    <div id="funBox"></div>
+  </div>
+  <div id="funBody"></div>
+  <details class="forgot" id="funForgot">
+    <summary class="forgotSum" data-local="Quelqu'un a oublié sa carte ?">Quelqu'un a oublié sa carte ?</summary>
+    <div class="chips forgotList"></div>
+  </details>
+  <div class="bar">
+    <p class="hint" id="funHint"></p>
+    <div id="funBtns"></div>
+  </div>
+</section>
+
 <section id="grp" hidden>
   <div class="round">
-    <h2>Groupes secrets</h2>
+    <h2 id="grpTitle"></h2>
     <span class="count" id="grpStep"></span>
   </div>
   <div class="speaker">
@@ -543,7 +690,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
     <p id="grpRule"></p>
   </div>
   <details class="forgot">
-    <summary class="forgotSum" data-local="Quelqu'un a oublié son groupe ?">Quelqu'un a oublié son groupe ?</summary>
+    <summary class="forgotSum" data-local="Quelqu'un a oublié sa carte ?">Quelqu'un a oublié sa carte ?</summary>
     <div class="chips forgotList"></div>
   </details>
   <h3 class="sub" style="margin-top:18px" id="grpFoundLab"></h3>
@@ -699,6 +846,7 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 <script src="images.js"></script>
 <script src="infos.js"></script>
 <script src="indices.js"></script>
+<script src="jeux.js"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -787,24 +935,28 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea" };
+const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
 if (!S.me) S.me = { name: "", look: randomLook() };
-if (!S.knownBid) S.bidThemes = Object.keys(ENCH);
-S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => !(S.knownBid || []).includes(t) && !S.bidThemes.includes(t)));
+if (!S.knownBid) S.bidThemes = Object.keys(ENCH).filter(t => t !== SOLO);
+S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => t !== SOLO && !(S.knownBid || []).includes(t) && !S.bidThemes.includes(t)));
 S.knownBid = Object.keys(ENCH);
-const WORKS = Object.keys(ENCH).filter(t => new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1);
+if (!S.quizThemes.length) S.quizThemes = ["En trois mots", "Zoom", "D'où il sort ?", "Point commun", ...Object.keys(QUIZ)];
+const WORKS = Object.keys(ENCH).filter(t => t !== SOLO && new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1);
 if (!S.indThemes.length) S.indThemes = [WORKS[0]];
 const FWORKS = Object.keys(FRANK).filter(t => t in ENCH);
 if (!S.frkThemes.length) S.frkThemes = [FWORKS[0]];
-const TEAM = m => m === "bid" || m === "ind" || m === "bl";
-const DUO = m => ["bid", "ind", "grp", "frk", "bl"].includes(m);
+const ASKS = m => m === "ind" || m === "myt";
+const GRP = m => m === "grp" || m === "dev";
+const TEAM = m => m === "bid" || ASKS(m) || m === "bl";
+const DUO = m => ["bid", "ind", "myt", "grp", "dev", "frk", "bl"].includes(m);
 const PAY = m => m === "bid" || m === "bl";
-const MAXP = m => m === "uc" || m === "spy" ? (S.six ? 6 : 5) : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
-const MINP = m => m === "uc" || m === "spy" ? 3 : 2;
+const MAXP = m => m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
+const MINP = m => m === "uc" || m === "spy" || m === "plaf" ? 3 : 2;
 const CAP = () => S.six ? 6 : 5;
-const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe" })[m] || "perso";
+const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe", ord: "nombre", note: "note" })[m] || "perso";
 const RK = m => "rules" + m[0].toUpperCase() + m.slice(1);
 const save = () => { try { localStorage.setItem("undercover2", JSON.stringify(S)); } catch (e) {} };
 const sname = i => (S.players[i] || "").trim() || "Joueur " + (i + 1);
@@ -814,9 +966,9 @@ const parseBid = (t, s) => { const [w, o] = s.split("|"); return { w, o: o || t 
 const spyWords = t => Object.entries(SPY[t] || {}).flatMap(([cat, list]) => list.map(s => ({ t, cat, s })));
 const M = v => v + (G && G.mode === "bl" ? " €" : " M");
 const STEP = () => G && G.mode === "bl" ? 1 : 10;
-const SIZE = () => G && G.mode === "bl" ? 3 : 5;
+const SIZE = () => { const d = !!(G && G.dbl); return G && G.mode === "bl" ? 3 + d : 5 + d; };
 const IMGS = typeof IMG === "object" ? IMG : {};
-const PFX = { "a:": "https://s4.anilist.co/file/anilistcdn/character/large/", "p:": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/", "f:": "https://static.wikia.nocookie.net/", "w:": "https://upload.wikimedia.org/wikipedia/commons/thumb/" };
+const PFX = { "m:": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/", "a:": "https://s4.anilist.co/file/anilistcdn/character/large/", "p:": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/", "f:": "https://static.wikia.nocookie.net/", "w:": "https://upload.wikimedia.org/wikipedia/commons/thumb/" };
 const picUrl = (w, o) => {
   const u = IMGS[w + "|" + (o || w)] || IMGS[w + "|" + o] || IMGS[w] || "";
   const p = PFX[u.slice(0, 2)];
@@ -838,7 +990,7 @@ const n = () => R.names.length;
 const idx = id => R.ids.findIndex(x => x === id || (Array.isArray(x) && x.includes(id)));
 const me = () => online() ? idx(NET.id) : -1;
 const RELAY = ["draw", "raise", "leave", "take", "fdraw", "fplace", "qnext"];
-const relay = k => { const t = R.ids[k]; if (!G || !Array.isArray(t)) return null; const r = G.mode === "frk" ? G.build[(k + 1) % n()].filter(Boolean).length : G.mode === "grp" ? G.q >> 1 : G.drawn - (G.phase === "draw" ? 0 : 1); return t[Math.max(0, r) % t.length]; };
+const relay = k => { const t = R.ids[k]; if (!G || !Array.isArray(t)) return null; const r = G.mode === "frk" ? G.build[(k + 1) % n()].filter(Boolean).length : GRP(G.mode) ? G.q >> 1 : G.drawn - (G.phase === "draw" ? 0 : 1); return t[Math.max(0, r) % t.length]; };
 const hand = id => { const k = idx(id), a = k < 0 ? null : relay(k); return a === null || a === id; };
 const relayTag = k => { const a = relay(k), p = a && ((LOBBY.lobby || NET.lobby || []).find(x => x.id === a)); return p ? " (" + p.name + ")" : ""; };
 const uc = () => S.mode === "uc";
@@ -851,10 +1003,11 @@ const show = id => {
   shown = id;
 };
 
-const themeKey = () => ({ bid: "bidThemes", bl: "bidThemes", ind: "indThemes", frk: "frkThemes", grp: "" })[S.mode] ?? "themes";
-const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), bl: Object.keys(ENCH), ind: WORKS, frk: FWORKS })[S.mode] || [];
-const ONE = m => m === "ind" || m === "frk";
-const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (ENCH[t] || []).length;
+const themeKey = () => ({ bid: "bidThemes", bl: "bidThemes", bat: "bidThemes", dev: "bidThemes", plaf: "bidThemes", ind: "indThemes", myt: "indThemes", frk: "frkThemes", ord: "ordThemes", quiz: "quizThemes", mind: "mindThemes", bomb: "citeThemes", rang: "topThemes", note: "", grp: "" })[S.mode] ?? "themes";
+const PERSOS = Object.keys(ENCH).filter(t => t !== SOLO);
+const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), bl: Object.keys(ENCH), bat: PERSOS, dev: PERSOS, plaf: PERSOS, ind: WORKS, myt: WORKS, frk: FWORKS, ord: Object.keys(ORDRE), quiz: FUN.quiz.cats(), mind: Object.keys(TELEPATHIE), bomb: Object.keys(CITE), rang: Object.keys(TOPS).concat(PERSOS) })[S.mode] || [];
+const ONE = m => ASKS(m) || m === "frk";
+const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (({ ord: ORDRE, quiz: QUIZ, mind: TELEPATHIE, bomb: CITE, rang: TOPS })[S.mode] || ENCH)[t]?.length || ENCH[t]?.length || "";
 
 function drawSeats() {
   const max = MAXP(S.mode), min = MINP(S.mode);
@@ -870,7 +1023,8 @@ function drawSeats() {
 function drawThemes() {
   const k = themeKey(), list = themeList();
   $("themeHelp").textContent = ONE(S.mode) ? "choisis une seule œuvre" : k ? "coche ce que tout le monde connaît" : "";
-  if (!k) { $("themes").innerHTML = '<p class="hint">Pas de thème à choisir : les groupes mélangent toutes les œuvres.</p>'; return; }
+  if (!k) { $("themes").innerHTML = `<p class="hint">Pas de thème à choisir : ${S.mode === "note" ? "le jeu te souffle les questions" : "les groupes mélangent toutes les œuvres"}.</p>`; return; }
+  if (S[k][0] === SOLO && !list.includes(SOLO)) S[k] = list.slice();
   S[k] = S[k].filter(t => k === "themes" ? (t in PAIRS || t in SPY) : list.includes(t));
   $("themes").innerHTML = list.map(t =>
     `<button class="chip" data-t="${esc(t)}" aria-pressed="${S[k].includes(t)}">${esc(t)}<small>${countOf(t)}</small></button>`).join("");
@@ -894,7 +1048,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-team
 document.addEventListener("change", e => { const f = e.target.closest("[data-tn]"); if (f) lobbyAct("tname", { k: +f.dataset.tn, name: f.value }); });
 const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
 
-const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Sabotage", bl: "Enchères à l'aveugle" };
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Sabotage", bl: "Enchères à l'aveugle", myt: "Mytho", bat: "Bataille", dev: "Perso secret", note: "Ma note", quiz: "Buzzer", ord: "Le bon ordre", rang: "Top 5", mind: "Télépathie", plaf: "Le plafond", bomb: "La bombe" };
 const SUBS = {
   uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
   spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
@@ -902,7 +1056,17 @@ const SUBS = {
   ind: "Une seule œuvre. Celui qui pioche répond à une question sans mentir, l'autre décide s'il prend le perso.",
   grp: "Chacun a un groupe secret de persos. Posez vos questions, le premier qui trouve un groupe gagne.",
   frk: "À deux. Piochez des persos et fabriquez pièce par pièce le perso le plus nul possible pour l'adversaire.",
-  bl: "En duel, 20 € chacun et 3 persos max. Tout le monde voit la carte, surenchérissez jusqu'à ce que l'autre lâche."
+  bl: "En duel, 20 € chacun et 3 persos max. Tout le monde voit la carte, surenchérissez jusqu'à ce que l'autre lâche.",
+  myt: "Tu pioches un perso et tu annonces ce que tu veux, vrai ou faux. L'autre te croit, ou pas.",
+  bat: "Chacun retourne une carte sans la regarder. Le plus fort rafle tout.",
+  dev: "Chacun a un perso secret et une seule façon d'en parler. Trouve celui de l'autre avant lui.",
+  note: "Un joueur a une note secrète sur 10. Il répond par des exemples, à vous de la retrouver.",
+  quiz: "Dix questions, le plus rapide répond. Persos, images zoomées, titres inversés, culture G.",
+  ord: "Chacun a un nombre secret de 1 à 100 et donne un exemple qui le vaut. Rangez tout sans dire les chiffres.",
+  rang: "Cinq cartes, une par une. Tu les classes sans savoir ce qui arrive après.",
+  mind: "Répondez tous en même temps et tombez d'accord sans vous parler.",
+  plaf: "Cite un perso plus fort que celui affiché, mais moins fort que le perso secret.",
+  bomb: "Un thème, une bombe. Réponds et passe-la avant qu'elle explose."
 };
 
 function drawSetup() {
@@ -912,11 +1076,16 @@ function drawSetup() {
   $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
   Object.keys(TITLES).forEach(m => $(RK(m)).hidden = m !== S.mode);
   $("bonusTog").hidden = !PAY(S.mode);
+  $("piegeTog").hidden = $("dblTog").hidden = !PAY(S.mode);
+  $("piegeChk").checked = !!S.piege;
+  $("dblChk").checked = !!S.dbl;
+  $("devRow").hidden = S.mode !== "dev";
+  $("devChips").innerHTML = [["alea", "Au hasard"], ...Object.entries(DEV).map(([k, x]) => [k, x.n])].map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${S.dev === k}">${t}</button>`).join("");
   $("motsTog").hidden = S.mode !== "bl";
   $("motsChk").checked = !!S.mots;
   $("bonusChk").checked = !!S.bonus;
   $("bonusU").textContent = S.mode === "bl" ? "4 €" : "100 M";
-  $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes", frk: "Lancer la partie", bl: "Lancer les enchères" }[S.mode];
+  $("start").textContent = { uc: "Distribuer les persos", spy: "Distribuer les mots", bid: "Lancer les enchères", ind: "Lancer la partie", grp: "Distribuer les groupes", bl: "Lancer les enchères", dev: "Distribuer les persos", ord: "Distribuer les nombres" }[S.mode] || "Lancer la partie";
   $("resume").hidden = !G;
   $("start").hidden = !!G;
   $("seatSheet").hidden = online();
@@ -953,7 +1122,7 @@ function drawSalle() {
   $("salleList").innerHTML = lobbyHtml(L.lobby || []);
   const f = document.activeElement;
   if (!(f && f.dataset && f.dataset.tn !== undefined && $("salleDuo").contains(f))) $("salleDuo").innerHTML = L.duo ? duoHtml(L.lobby || [], L.tn || []) : "";
-  $("salleThemes").textContent = L.mode === "grp" ? "Toutes les œuvres" : (L.themes || []).join(" · ") || "Aucun pour l'instant";
+  $("salleThemes").textContent = L.mode === "grp" || L.mode === "note" ? "Toutes les œuvres" : (L.themes || []).join(" · ") || "Aucun pour l'instant";
   const rules = L.mode && $(RK(L.mode));
   $("salleRules").innerHTML = rules ? rules.innerHTML : "";
   $("salleResume").hidden = !G;
@@ -1020,7 +1189,7 @@ $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
   if (!b) return;
   const t = b.dataset.t, k = themeKey();
-  S[k] = ONE(S.mode) ? [t] : S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].concat(t);
+  S[k] = ONE(S.mode) || (t === SOLO && !S[k].includes(t)) ? [t] : S[k].includes(t) ? S[k].filter(x => x !== t) : S[k].filter(x => x !== SOLO).concat(t);
   save(); drawThemes(); $("err").textContent = ""; pushLobby();
 });
 document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
@@ -1038,6 +1207,7 @@ function fail(msg) {
 }
 
 function pickFresh(pool, key, usedKey) {
+  S[usedKey] = S[usedKey] || [];
   let fresh = pool.filter(x => !S[usedKey].includes(key(x)));
   if (!fresh.length) { S[usedKey] = S[usedKey].filter(k => !pool.some(x => key(x) === k)); fresh = pool; }
   const pick = fresh[rand(fresh.length)];
@@ -1092,14 +1262,27 @@ function deal(flash) {
   } else if (S.mode === "grp") {
     const gs = shuffle(Object.keys(GROUPES)).slice(0, n());
     G = { ...base, mode: "grp", groups: gs, ex: gs.map(g => shuffle(GROUPES[g].slice()).slice(0, 4)), asker: start, q: 0 };
+  } else if (S.mode === "dev") {
+    const rule = DEV[S.dev] ? S.dev : Object.keys(DEV)[rand(Object.keys(DEV).length)], fam = rule === "fam" ? shuffle(Object.keys(GROUPES).filter(g => GROUPES[g].length >= n()))[0] : "";
+    const sec = shuffle(fam ? GROUPES[fam].map(s => parseBid("", s)) : bank()).slice(0, n());
+    if (sec.length < n()) return fail("Coche au moins un thème.");
+    G = { ...base, mode: "dev", rule, fam, let: "ABCDEFGILMNOPRSTV"[rand(17)], sec, groups: sec.map(c => c.w + " (" + c.o + ")"), asker: start, q: 0 };
+  } else if (S.mode in FUN) {
+    const g = FUN[S.mode].deal(start);
+    if (typeof g === "string") return fail(g);
+    G = { ...base, mode: S.mode, ...g };
+    return commit(G.secret ? "pass" : "fun");
   } else {
-    const ind = S.mode === "ind", size = 5 * n();
+    const ind = ASKS(S.mode), dbl = !ind && !!S.dbl, size = (dbl ? 6 : 5) * n();
     const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
     if (!ths.length) return fail(ind ? "Choisis une œuvre." : "Coche au moins un thème.");
     const all = shuffle(ths.flatMap(t => ENCH[t].map(s => parseBid(t, s))));
-    const uniq = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k), deck = uniq.slice(0, size);
+    const uniq = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k);
+    let deck = uniq.slice(0, size);
     if (deck.length < size) return fail("Pas assez de persos pour " + n() + " joueurs : coche plus de thèmes.");
-    G = { ...base, mode: S.mode, deck, total: size, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: !ind && S.bonus ? uniq.slice(size, size * 2) : null, mots: S.mode === "bl" && !!S.mots };
+    if (dbl) deck = deck.slice(0, size / 2).map((c, k) => ({ ...c, b: deck[size / 2 + k] }));
+    if (!ind && S.piege) deck = shuffle(deck.concat(shuffle(Object.keys(TRAPS)).slice(0, n() + 2).map(t => ({ w: TRAPS[t][0], o: "Carte piège", trap: t }))));
+    G = { ...base, mode: S.mode, deck, dbl, total: deck.length, money: ind ? null : R.names.map(() => S.mode === "bl" ? 20 : 500), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: !ind && S.bonus ? uniq.slice(size, size * 2) : null, mots: S.mode === "bl" && !!S.mots };
     return commit("bid");
   }
   commit("pass");
@@ -1111,16 +1294,18 @@ function fillCard(i) {
   if (G.mode === "uc") { const x = i === G.spy ? G.under : G.civil; w = x.w; src = x.o; top = G.theme; }
   else if (G.mode === "spy" && i === G.spy) { w = "Espion"; src = "Aucun mot pour toi. Fais-toi passer pour l'un d'eux."; top = "Thème : " + G.cat; }
   else if (G.mode === "spy") { w = G.civil.w; src = G.civil.o; top = "Thème : " + G.cat; }
+  else if (G.mode === "dev") { w = G.sec[i].w; src = G.sec[i].o; top = G.fam || DEV[G.rule].n; }
+  else if (G.mode in FUN) { const x = FUN[G.mode].card(i); w = x.w; src = x.o; top = x.top; }
   else if (G.mode === "grp") { w = G.groups[i]; src = "Par exemple : " + G.ex[i].map(s => s.split("|")[0]).join(", "); top = "Groupe secret"; }
-  else { const c = G.card; w = c.w; src = c.o; top = "Carte " + G.drawn + " / " + (G.total || 10); }
-  const u = G.mode === "spy" || G.mode === "grp" ? "" : picUrl(w, src);
+  else { const c = G.card; w = c.b ? c.w + " + " + c.b.w : c.w; src = c.trap ? TRAPS[c.trap][1](G.mode === "bl" ? "4 €" : "100 M") : c.b && c.b.o !== c.o ? c.o + " + " + c.b.o : c.o; top = "Carte " + G.drawn + " / " + (G.total || 10); }
+  const plain = ["spy", "grp", "ord", "note"].includes(G.mode), u = plain ? "" : picUrl(w, src);
   $("cardImg").hidden = !u;
   if (u) $("cardImg").src = u; else $("cardImg").removeAttribute("src");
   $("cardFront").classList.toggle("hasPic", !!u);
   $("cardTheme").textContent = top;
   $("cardWord").textContent = w;
   $("cardSrc").textContent = src;
-  $("cardInfo").innerHTML = G.mode === "spy" || G.mode === "grp" ? "" : info(w, src);
+  $("cardInfo").innerHTML = plain ? "" : TEAM(G.mode) && G.card.b ? [G.card, G.card.b].map(c => info(c.w, c.o)).join("") : info(w, src);
   $("cardWho").textContent = TEAM(G.mode) ? "Carte de " + name(i) : "Agent " + name(i);
   card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + THING(G.mode));
 }
@@ -1129,7 +1314,7 @@ const passKey = i => G.id + "-" + G.drawn + "-" + i + "-" + (peekIdx !== null);
 function passIdx() {
   if (peekIdx !== null) return peekIdx;
   if (TEAM(G.mode)) return G.drawer;
-  return online() ? me() : G.current;
+  return online() && G.secret !== "one" ? me() : G.current;
 }
 function paintPass() {
   const on = online(), m = me(), i = passIdx();
@@ -1150,8 +1335,8 @@ function paintPass() {
   $("passHint").textContent = hint;
   $("passNext").hidden = !mine || ready || seenKey !== passKey(i);
   const thing = THING(G.mode);
-  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : G.mode === "ind" ? "C'est retenu, place à la question" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
-  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || TEAM(G.mode) || G.mode === "grp";
+  $("passNext").textContent = peekIdx !== null ? "Retour à la partie" : G.mode === "bid" ? "Lancer l'enchère" : G.mode === "ind" ? "C'est retenu, place à la question" : G.mode === "myt" ? "C'est retenu, j'annonce" : G.secret === "one" ? "C'est retenu, on commence" : on ? "OK, j'ai compris mon " + thing : G.current === n() - 1 ? "Tout le monde est prêt" : "C'est retenu, au suivant";
+  $("unknown").hidden = $("passNext").hidden || peekIdx !== null || TEAM(G.mode) || ["grp", "ord", "note"].includes(G.mode);
   $("unknown").textContent = "Je ne connais pas ce " + thing + ", on change";
   $("passFlash").hidden = !G.flash || TEAM(G.mode);
   $("passFlash").textContent = G.flash || "";
@@ -1182,8 +1367,8 @@ $("passNext").onclick = () => {
 };
 
 const forgotChips = () => online()
-  ? (me() >= 0 ? `<button class="chip" data-f="${me()}">Revoir ma carte</button>` : "")
-  : R.names.map((_, i) => `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
+  ? (me() >= 0 && (G.secret !== "one" || me() === G.current) ? `<button class="chip" data-f="${me()}">Revoir ma carte</button>` : "")
+  : R.names.map((_, i) => G.secret === "one" && i !== G.current ? "" : `<button class="chip" data-f="${i}">${esc(name(i))}</button>`).join("");
 document.querySelectorAll(".forgotList").forEach(el => el.addEventListener("click", e => {
   const f = e.target.closest("[data-f]");
   if (!f) return;
@@ -1298,19 +1483,393 @@ function paintGrp() {
   $("grpLead").textContent = on && a !== m ? "C'est au tour de" : "À toi";
   $("grpPion").innerHTML = pion(a);
   $("grpName").textContent = name(a);
-  $("grpRule").textContent = "Demande à " + (n() === 2 ? name(1 - a) : "un adversaire") + " : « Dans ton groupe, il y a … ? ». Réponse oui ou non, sans mentir." + (G.mute ? " Questions et réponses dans le chat." : "");
+  $("grpTitle").textContent = G.mode === "dev" ? DEV[G.rule].n : "Groupes secrets";
+  const own = G.mode === "dev" && DEV[G.rule].me, thing = G.mode === "dev" ? "perso" : "groupe";
+  $("grpRule").textContent = (G.mode === "dev" ? DEV[G.rule].t(n() === 2 ? name(1 - a) : "un adversaire") : "Demande à " + (n() === 2 ? name(1 - a) : "un adversaire") + " : « Dans ton groupe, il y a … ? ». Réponse oui ou non, sans mentir.") + (G.mute ? " Questions et réponses dans le chat." : "");
   paintForgot();
   const list = R.names.map((_, i) => i).filter(i => !on || i !== m);
-  $("grpFoundLab").textContent = on ? (m >= 0 ? "Quelqu'un a trouvé ton groupe ?" : "") : "Quelqu'un a trouvé un groupe ?";
-  $("grpFound").innerHTML = on && m < 0 ? "" : list.map(i => `<button class="vote" data-g="${i}">${pion(i)}<span>${esc(name(i))} a trouvé${on ? " mon groupe" : ""}</span></button>`).join("");
+  $("grpFoundLab").textContent = on ? (m >= 0 ? "Quelqu'un a trouvé ton " + thing + " ?" : "") : "Quelqu'un a trouvé un " + thing + " ?";
+  $("grpFound").innerHTML = on && m < 0 ? "" : list.map(i => `<button class="vote" data-g="${i}">${pion(i)}<span>${esc(name(i))} a trouvé${on ? " mon " + thing : ""}</span></button>`).join("");
   const can = allowed("qnext", m) && hand(NET.id);
   $("grpNext").hidden = !can;
-  $("grpHint").textContent = can ? "" : name(a) + relayTag(a) + " pose sa question.";
+  $("grpHint").textContent = can ? "" : name(a) + relayTag(a) + " joue son tour.";
+  $("grpNext").textContent = own ? "C'est dit, au suivant" : "Question posée, au suivant";
 }
 $("grpNext").onclick = () => act("qnext");
 $("grpFound").addEventListener("click", e => {
   const b = e.target.closest("[data-g]");
-  if (b && confirm(name(+b.dataset.g) + " a vraiment trouvé " + (online() ? "ton groupe ?" : "un groupe ?"))) act("found", +b.dataset.g);
+  if (b && confirm(name(+b.dataset.g) + " a vraiment trouvé " + (online() ? "ton " : "un ") + THING(G.mode) + " ?")) act("found", +b.dataset.g);
+});
+
+const LV = ["Human level", "Building level", "City level", "Mountain level", "Country level", "Continent level", "Planetary", "Solar System level", "Galactic", "Universal", "Multiversal", "Outerversal"];
+const lvOf = c => { const x = typeof INFO === "object" && INFO[c.w + "|" + c.o]; return x ? LV.indexOf(x[0]) : -1; };
+const uniqBy = (a, key) => { const seen = new Set(); return a.filter(x => !seen.has(key(x)) && seen.add(key(x))); };
+const bank = () => uniqBy(S.bidThemes.filter(t => t in ENCH && t !== SOLO).flatMap(t => ENCH[t].map(s => parseBid(t, s))), c => c.w + "|" + c.o);
+const face = c => [c, c.b].filter(Boolean).map(x => `${pic(x.w, x.o, "pic")}<span class="mid"><span class="lab">${esc(x.o)}</span><span class="disp">${esc(x.w)}</span>${info(x.w, x.o)}</span>`).join("");
+const poll = (who, d) => {
+  if (!online()) return d;
+  G.judge = { ...G.judge, [who]: d };
+  return Object.values(G.judge).filter(x => x === d).length * 2 > n() ? d : null;
+};
+const pollText = lab => {
+  const v = Object.entries(G.judge || {});
+  return !v.length ? (n() === 2 ? "Il faut voter pareil tous les deux." : "La majorité l'emporte.") : "Votes : " + v.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (v.length === n() ? ". Pas d'accord, débattez encore." : ". En attente des autres.");
+};
+function win(g, v, sub, who = -1) {
+  const by = {};
+  Object.entries(g).forEach(([i, p]) => { if (!(p > 0)) return; S.scores[name(+i)] = (S.scores[name(+i)] || 0) + p; (by[p] = by[p] || []).push(name(+i)); });
+  save();
+  G.gain = g;
+  G.res = { pion: who, v, sub, gain: Object.keys(by).sort((a, b) => b - a).map(p => "+" + p + " pour " + by[p].join(", ")).join(" · ") };
+  commit("end");
+}
+const and = l => l.length > 1 ? l.slice(0, -1).join(", ") + " et " + l[l.length - 1] : l[0] || "";
+const best = pts => { const m = Math.max(...pts); return m > 0 ? pts.map((p, i) => p === m ? i : -1).filter(i => i >= 0) : []; };
+const btn = (label, a, d, cls) => `<button class="${cls || "go"}" data-a="${a}"${d === undefined ? "" : ` data-d="${d}"`}>${label}</button>`;
+const box = html => `<div class="team"><ul>${html}</ul></div>`;
+const row = (i, txt, tag, cls) => `<li class="${cls || ""}">${pion(i)}<span>${esc(txt)}</span><span class="tag">${esc(tag)}</span></li>`;
+const next = (i, ok) => { for (let k = 1; k <= n(); k++) { const j = (i + k) % n(); if (ok(j)) return j; } return i; };
+let bombT = 0;
+
+const DEV = {
+  min: { n: "Une minute", t: a => `Demande à ${a} : « Est-ce que ton perso tient une minute face à … ? ». C'est la seule question autorisée.` },
+  fus: { n: "Fusion", t: () => "Décris ton perso comme un mélange de deux autres : « Le mien, c'est une fusion entre … et … ». Les autres tentent un nom.", me: 1 },
+  let: { n: "Lettre imposée", t: () => `Décris ton perso avec un seul mot, qui commence par ${G.let}. Les autres tentent un nom.`, me: 1 },
+  plus: { n: "Le plus…", t: () => "Annonce : « Mon perso, c'est le plus … de tous ». Les autres disent à qui revient le titre, puis tentent un nom.", me: 1 },
+  fam: { n: "Point commun", t: a => `Vos persos ont un point commun : ${G.fam}. Pose à ${a} une question à laquelle on répond par oui ou non.` }
+};
+
+const FUN = {
+  ord: {
+    deal() {
+      const pool = S.ordThemes.filter(t => t in ORDRE).flatMap(t => ORDRE[t].map(x => ({ t, x })));
+      if (!pool.length) return "Coche au moins un thème.";
+      const p = pickFresh(pool, z => z.t + z.x[0], "usedOrd"), per = n() < 4 ? 2 : 1, vals = [];
+      while (vals.length < per * n()) { const v = 1 + rand(100); if (!vals.some(z => Math.abs(z - v) < 4)) vals.push(v); }
+      const seat = shuffle(R.names.map((_, i) => i));
+      return { secret: "all", th: p.x, items: vals.map((v, k) => ({ p: seat[k % n()], v, t: "" })), k: 0, pos: [], phase: "say" };
+    },
+    card(i) { return { w: G.items.filter(z => z.p === i).map(z => z.v).join(" et "), o: "1 = " + G.th[1] + " · 100 = " + G.th[2], top: G.th[0] }; },
+    paint(on, m) {
+      const it = G.items[G.k], all = !it, mine = !all && (!on || it.p === m);
+      const scale = `<div class="scale"><span>1<small>${esc(G.th[1])}</small></span><span>100<small>${esc(G.th[2])}</small></span></div>`;
+      const list = G.pos.map((z, j) => `<li>${pion(G.items[z].p)}<span>${esc(G.items[z].t || "Exemple de " + name(G.items[z].p))}<small>${esc(name(G.items[z].p))}</small></span><span class="mv">${j ? `<button class="mini" data-a="up" data-d="${j}" aria-label="Monter">↑</button>` : ""}${j < G.pos.length - 1 ? `<button class="mini" data-a="up" data-d="${j + 1}" aria-label="Descendre">↓</button>` : ""}</span></li>`).join("");
+      return {
+        title: "Le bon ordre", step: Math.min(G.k + 1, G.items.length) + " / " + G.items.length, pill: G.th[0], who: all ? -1 : it.p, name: all ? "On range tout" : name(it.p),
+        text: all ? "Mettez-vous d'accord : le plus petit nombre en haut, le plus grand en bas. Personne ne dit son chiffre." : (mine ? "Donne un exemple qui vaut ton nombre" + (G.items.filter(z => z.p === it.p).length > 1 ? " (le " + (G.k < n() ? "premier" : "deuxième") + ")" : "") + ", sans dire le chiffre." : "cherche un exemple qui vaut son nombre."),
+        box: scale + (mine ? `<form class="clueForm" data-f="say"><input class="field" maxlength="40" autocomplete="off" placeholder="Ton exemple" aria-label="Ton exemple"><button class="mini">OK</button></form>` : ""),
+        body: list ? box(list) : "", btns: all ? btn("On valide l'ordre", "end") : "", forgot: true
+      };
+    },
+    act(k, d, who) {
+      const it = G.items[G.k];
+      if (k === "say" && it && (!online() || who === it.p)) { it.t = String(d || "").trim().slice(0, 40); G.pos.push(G.k); G.k++; return commit("fun"); }
+      if (k === "up" && Number.isInteger(d) && d > 0 && d < G.pos.length) { [G.pos[d - 1], G.pos[d]] = [G.pos[d], G.pos[d - 1]]; return commit("fun"); }
+      if (k !== "end" || it) return;
+      const v = G.pos.map(z => G.items[z].v), bad = v.filter((x, i) => i && x < v[i - 1]).length, p = bad ? (bad === 1 ? 1 : 0) : 2;
+      win(Object.fromEntries(R.names.map((_, i) => [i, p])), bad ? (bad === 1 ? "Presque !" : "Raté") : "Parfait !", G.th[0] + ". " + (bad ? bad + " erreur" + (bad > 1 ? "s" : "") + " dans l'ordre." : "Tout est dans le bon ordre."));
+    },
+    recap: () => box(G.pos.map((z, j) => { const it = G.items[z], ko = j && it.v < G.items[G.pos[j - 1]].v; return `<li>${pion(it.p)}<span>${esc(it.t || "Exemple de " + name(it.p))}<small>${esc(name(it.p))}${ko ? " · mal placé" : ""}</small></span><b>${it.v}</b></li>`; }).join(""))
+  },
+
+  note: {
+    deal() {
+      const t = rand(n());
+      return { secret: "one", current: t, note: 1 + rand(10), sug: rand(NOTES.length), asker: (t + 1) % n(), q: 0, max: n() === 2 ? 5 : 2 * (n() - 1), guess: {}, phase: "ask" };
+    },
+    card() { return { w: G.note + " / 10", o: "À chaque question, donne un exemple qui vaut cette note. Ne dis jamais le chiffre.", top: "Ta note" }; },
+    left() { return R.names.map((_, i) => i).filter(i => i !== G.current && !(i in G.guess)); },
+    paint(on, m) {
+      const T = name(G.current), a = G.asker, ask = G.phase === "ask", todo = this.left(), g = on ? m : todo[0], can = !ask && todo.includes(g);
+      return {
+        title: "Ma note", step: ask ? (G.q + 1) + " / " + G.max : "", pill: ask ? "La note secrète de " + T : "C'est l'heure de deviner",
+        who: ask ? a : can ? g : G.current, name: ask ? name(a) : can ? name(g) : T,
+        text: ask ? `demande à ${T} : « Si ta note était ${NOTES[G.sug]}, ce serait quoi ? »` : can ? `Alors, quelle est la note de ${T} ?` : "En attente de : " + todo.map(name).join(", ") + ".",
+        body: can ? `<div class="notes">${Array.from({ length: 10 }, (_, k) => btn(k + 1, "g", k + 1, "vote")).join("")}</div>` : "",
+        btns: ask ? btn("Réponse donnée", "next") + btn("Une autre idée", "sug", undefined, "link") : "",
+        hint: ask ? T + " répond par un exemple qui vaut sa note, sans dire le chiffre." : "", forgot: true
+      };
+    },
+    act(k, d, who) {
+      if (k === "sug" && G.phase === "ask") { G.sug = rand(NOTES.length); return commit("fun"); }
+      if (k === "next" && G.phase === "ask") {
+        if (++G.q >= G.max) G.phase = "guess";
+        else { G.asker = next(G.asker, j => j !== G.current); G.sug = rand(NOTES.length); }
+        return commit("fun");
+      }
+      const g = online() ? who : this.left()[0];
+      if (k !== "g" || G.phase !== "guess" || !this.left().includes(g) || !(d >= 1 && d <= 10)) return;
+      G.guess[g] = d;
+      if (this.left().length) return commit("fun");
+      const pts = {}, L = Object.entries(G.guess);
+      L.forEach(([i, x]) => pts[i] = x === G.note ? 3 : Math.abs(x - G.note) === 1 ? 1 : 0);
+      const ok = L.filter(([, x]) => x === G.note).map(([i]) => +i);
+      pts[G.current] = ok.length ? 2 : 0;
+      win(pts, "C'était " + G.note, ok.length ? and(ok.map(name)) + (ok.length > 1 ? " ont" : " a") + " trouvé la note de " + name(G.current) + "." : "Personne n'a trouvé la note exacte de " + name(G.current) + ".", G.current);
+    },
+    recap: () => box(Object.entries(G.guess).map(([i, x]) => `<li>${pion(+i)}<span>${esc(name(+i))}</span><b>${x}</b></li>`).join(""))
+  },
+
+  plaf: {
+    deal() {
+      const by = {};
+      bank().forEach(c => { if (lvOf(c) >= 0) (by[c.o] = by[c.o] || []).push(c); });
+      const works = Object.values(by).filter(l => l.length > 11);
+      let pick = null;
+      for (let k = 0; k < 400 && works.length && !pick; k++) {
+        const l = works[rand(works.length)], a = l[rand(l.length)], b = l[rand(l.length)], x = lvOf(a), y = lvOf(b);
+        if (y > x && l.filter(c => lvOf(c) >= x && lvOf(c) < y).length > 5 && y > 1) pick = [a, b];
+      }
+      if (!pick) return "Coche une grande œuvre : Dragon Ball, One Piece, Naruto…";
+      const boss = rand(n());
+      return { secret: "one", current: boss, low: pick[0], top: pick[1], out2: [], turn: (boss + 1) % n(), said: 0, phase: "run" };
+    },
+    card() { return { w: G.top.w, o: G.top.o, top: "Le plafond", pic: 1 }; },
+    alive() { return R.names.map((_, i) => i).filter(i => i !== G.current && !G.out2.includes(i)); },
+    paint(on, m) {
+      const B = name(G.current), t = G.turn, boss = !on || m === G.current;
+      return {
+        title: "Le plafond", step: this.alive().length + " en jeu", pill: G.low.o, who: t, name: name(t),
+        text: `cite un perso plus fort que ${G.low.w}, mais moins fort que le perso secret de ${B}. Pas deux fois le même.`,
+        box: `<div class="reveal">${face(G.low)}</div>`,
+        body: box(R.names.map((_, i) => row(i, name(i), i === G.current ? "connaît le plafond" : G.out2.includes(i) ? "éliminé" : "en jeu", G.out2.includes(i) ? "done" : "")).join("")),
+        btns: boss ? btn("Ça passe", "ok") + btn("Il sort", "ko", undefined, "go alt") + btn("On arrête, montre le plafond", "stop", undefined, "link") : "", two: boss,
+        hint: boss ? "" : B + " dit si ça passe ou si " + (t === m ? "tu sors" : name(t) + " sort") + ".", forgot: true
+      };
+    },
+    act(k, d, who) {
+      if (online() && who !== G.current) return;
+      const end = (l, v, p) => win(Object.fromEntries(l.map(i => [i, p])), v, "Le plafond de " + name(G.current) + ", c'était " + G.top.w + ".", l.length === 1 ? l[0] : -1);
+      if (k === "stop") return end(this.alive(), "Tout le monde s'en sort", 1);
+      if (k !== "ok" && k !== "ko") return;
+      if (k === "ko") G.out2.push(G.turn);
+      const l = this.alive();
+      if (l.length === 1) return end(l, name(l[0]) + " gagne", 3);
+      G.turn = next(G.turn, j => l.includes(j));
+      commit("fun");
+    },
+    recap: () => [["Le plancher", G.low], ["Le plafond", G.top]].map(([t, c]) => `<div class="team"><div class="th"><div><b>${t}</b></div></div><div class="reveal">${face(c)}</div></div>`).join("")
+  },
+
+  mind: {
+    deal() {
+      const pool = S.mindThemes.filter(t => t in TELEPATHIE).flatMap(t => TELEPATHIE[t]);
+      if (!pool.length) return "Coche au moins un thème.";
+      return { qs: shuffle(pool.slice()).slice(0, 7).map(q => ({ q, inv: !rand(4) })), k: 0, res2: [], ans: {}, phase: "go" };
+    },
+    paint(on, m) {
+      const q = G.qs[G.k], big = n() > 2, wait = R.names.map((_, i) => i).filter(i => !(i in G.ans)), cmp = !on || !wait.length, sent = on && m in G.ans;
+      return {
+        title: "Télépathie", step: (G.k + 1) + " / " + G.qs.length, pill: q.inv ? "Surtout pas pareil" : "La même réponse", who: -1, name: q.q, small: 1,
+        text: !on ? "À trois, vous répondez tous en même temps. " + (q.inv ? "Personne ne doit donner la même réponse." : big ? "Il faut que plus de la moitié dise pareil." : "Il faut dire la même chose.")
+          : cmp ? "Alors ?" : sent ? "En attente de : " + wait.map(name).join(", ") + "." : q.inv ? "Écris une réponse que personne d'autre n'aura." : "Écris ce que les autres vont répondre.",
+        box: on && !cmp && !sent && m >= 0 ? `<form class="clueForm" data-f="w"><input class="field" maxlength="40" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"><button class="mini">OK</button></form>` : "",
+        body: on && cmp ? box(R.names.map((_, i) => `<li>${pion(i)}<span>${esc(G.ans[i])}<small>${esc(name(i))}</small></span></li>`).join("")) : "",
+        btns: cmp ? btn(q.inv ? "Que des différentes" : "Même réponse !", "r", 1) + btn(q.inv ? "Un doublon" : "Raté", "r", 0, "go alt") : "", two: 1,
+        hint: G.res2.length ? "Réussis : " + G.res2.filter(Boolean).length + " sur " + G.res2.length : ""
+      };
+    },
+    act(k, d, who) {
+      if (k === "w" && online() && !(who in G.ans)) { G.ans[who] = String(d || "").trim().slice(0, 40) || "(rien)"; return commit("fun"); }
+      if (k !== "r" || (online() && R.names.some((_, i) => !(i in G.ans)))) return;
+      G.res2.push(d ? 1 : 0); G.ans = {}; G.k++;
+      if (G.k < G.qs.length) return commit("fun");
+      const s = G.res2.filter(Boolean).length, p = s > 4 ? 2 : s > 2 ? 1 : 0;
+      win(Object.fromEntries(R.names.map((_, i) => [i, p])), s + " sur " + G.qs.length, s > 5 ? "Vous partagez le même cerveau." : s > 4 ? "Belle connexion." : s > 2 ? "Ça capte à moitié." : "Aucun réseau entre vous.");
+    },
+    recap: () => box(G.qs.map((q, i) => `<li><span>${esc(q.q)}<small>${q.inv ? "Surtout pas pareil" : "La même réponse"}</small></span><b>${G.res2[i] ? "réussi" : "raté"}</b></li>`).join(""))
+  },
+
+  bomb: {
+    deal(start) {
+      const pool = S.citeThemes.filter(t => t in CITE).flatMap(t => CITE[t]);
+      if (!pool.length) return "Coche au moins un thème.";
+      return { qs: shuffle(pool.slice()), k: 0, lives: R.names.map(() => n() === 2 ? 3 : 2), turn: start, phase: "ready" };
+    },
+    paint(on, m) {
+      const t = G.turn, mine = !on || t === m, p = G.phase;
+      return {
+        title: "La bombe", step: "", pill: p === "run" ? "Tic tac" : p === "boom" ? "Boum" : "Prochain thème", who: t, name: name(t),
+        text: p === "run" ? "" : p === "boom" ? "avait la bombe en main et perd une vie." : "commence. Citez chacun votre tour, sans répéter, jusqu'à ce que ça explose.",
+        box: `<div class="bombe ${p}" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M46 20c4-9 11-12 19-10" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/><path class="mk" d="M66 1l2.500 5.500L75 6l-3.500 5 3 5.500-6-.8L66 21l-2.500-5.300-6 .8 3-5.500L57 6l6.500.5z" fill="#ff5fa2" stroke="#121212" stroke-width="1.600" stroke-linejoin="round"/><path d="M32 16h16v9H32z" fill="#121212"/><circle cx="38" cy="50" r="26" fill="#2340e0" stroke="#121212" stroke-width="4"/><path d="M22 44c2-6 6-9 11-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>` + (p === "boom" ? "" : `<div class="disp defi">${esc(G.qs[G.k])}</div>`),
+        body: box(G.lives.map((l, i) => row(i, name(i), l ? l + (l > 1 ? " vies" : " vie") : "éliminé", l ? "" : "done")).join("")),
+        btns: p === "run" ? (mine ? btn("C'est dit, au suivant", "pass") : "") : p === "boom" ? btn("Bombe suivante", "ready") : btn("Allumer la mèche", "go") + btn("Un autre thème", "skip", undefined, "link"),
+        hint: p === "run" && !mine ? name(t) + " a la bombe en main." : ""
+      };
+    },
+    act(k, d, who) {
+      const alive = i => G.lives[i] > 0, more = () => { G.k = (G.k + 1) % G.qs.length; };
+      if (k === "skip" && G.phase === "ready") { more(); return commit("fun"); }
+      if (k === "go" && G.phase === "ready") {
+        const id = G.id, r = G.k;
+        G.phase = "run";
+        clearTimeout(bombT);
+        bombT = setTimeout(() => { if (G && G.id === id && G.k === r && G.phase === "run") FUN.bomb.boom(); }, 12000 + rand(26000));
+        return commit("fun");
+      }
+      if (k === "pass" && G.phase === "run" && (!online() || who === G.turn)) { G.turn = next(G.turn, alive); return commit("fun"); }
+      if (k === "ready" && G.phase === "boom") { more(); if (!alive(G.turn)) G.turn = next(G.turn, alive); G.phase = "ready"; commit("fun"); }
+    },
+    boom() {
+      G.lives[G.turn]--; G.phase = "boom";
+      const l = G.lives.map((x, i) => x > 0 ? i : -1).filter(i => i >= 0);
+      if (l.length === 1) return win({ [l[0]]: 2 }, name(l[0]) + " gagne", name(G.turn) + " a gardé la bombe une fois de trop.", l[0]);
+      commit("fun");
+    },
+    recap: () => box(G.lives.map((x, i) => row(i, name(i), x > 0 ? x + (x > 1 ? " vies" : " vie") : "éliminé", x > 0 ? "" : "done")).join(""))
+  },
+
+  rang: {
+    deal() {
+      const t = S.topThemes.filter(x => x in TOPS || x in ENCH);
+      if (!t.length) return "Coche au moins un thème.";
+      const x = t[rand(t.length)], top = x in TOPS;
+      return { th: x, crit: top ? "du meilleur au pire" : CRITERES[rand(CRITERES.length)], deck: shuffle(top ? TOPS[x].map(w => ({ w, o: "" })) : ENCH[x].map(s => parseBid(x, s))).slice(0, 5), k: 0, build: R.names.map(() => Array(5).fill(null)), judge: {}, phase: "put" };
+    },
+    todo() { return R.names.map((_, i) => i).filter(i => G.build[i].filter(Boolean).length <= G.k); },
+    list: () => R.names.map((_, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b></div></div><ul>${G.build[i].map((c, k) => c ? `<li><b>${k + 1}</b>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}</span></li>` : `<li class="none"><b>${k + 1}</b><span>libre</span></li>`).join("")}</ul></div>`).join(""),
+    paint(on, m) {
+      const lab = k => k < 0 ? "égalité" : name(k);
+      if (G.phase === "judge") return {
+        title: "Top 5", step: "", pill: "Classez " + G.crit, who: -1, name: "Qui a le meilleur top ?", small: 1, text: on ? pollText(lab) : "Comparez, débattez, puis désignez le meilleur.",
+        body: `<div class="duelists wrap">${this.list()}</div>`, btns: R.names.map((_, i) => btn(esc(name(i)), "v", i, "go" + (i % 2 ? " alt" : ""))).join("") + btn("Égalité", "v", -1, "link"), two: 1
+      };
+      const c = G.deck[G.k], todo = this.todo(), w = on ? m : todo[0], can = todo.includes(w);
+      return {
+        title: "Top 5", step: (G.k + 1) + " / 5", pill: "Classez " + G.crit, who: can ? w : -1, name: can ? name(w) : "Ça réfléchit",
+        text: can ? "À quelle place ? Tu ne sais pas ce qui arrive après, et tu ne pourras plus changer." : "En attente de : " + todo.map(name).join(", ") + ".",
+        box: `<div class="reveal">${c.o ? face(c) : `<span class="mid"><span class="lab">${esc(G.th)}</span><span class="disp">${esc(c.w)}</span></span>`}</div>`,
+        body: (can ? `<div class="places">${G.build[w].map((x, k) => x ? "" : btn(k + 1, "put", k, "vote")).join("")}</div>` : "") + `<div class="duelists wrap">${this.list()}</div>`
+      };
+    },
+    act(k, d, who) {
+      if (k === "v" && G.phase === "judge" && Number.isInteger(d) && d >= -1 && d < n()) {
+        const r = poll(who, d);
+        if (r === null) return commit("fun");
+        return win(r < 0 ? {} : { [r]: 2 }, r < 0 ? "Égalité" : name(r) + " gagne", r < 0 ? "Impossible de vous départager." : "Le top de " + name(r) + " met tout le monde d'accord.", r);
+      }
+      const todo = this.todo(), w = online() ? who : todo[0];
+      if (k !== "put" || G.phase !== "put" || !todo.includes(w) || !(d >= 0 && d < 5) || G.build[w][d]) return;
+      G.build[w][d] = G.deck[G.k];
+      if (!this.todo().length) { if (G.k === 4) G.phase = "judge"; else G.k++; }
+      commit("fun");
+    },
+    recap() { return this.list(); }
+  },
+
+  bat: {
+    deal() {
+      const deck = shuffle(bank()).slice(0, 7 * n());
+      if (deck.length < 7 * n()) return "Pas assez de persos : coche plus de thèmes.";
+      return { deck, k: 0, table: [], pot: [], team: R.names.map(() => []), judge: {}, phase: "flip", note: "" };
+    },
+    paint(on, m) {
+      const flip = G.phase === "flip";
+      return {
+        title: "Bataille", step: "Manche " + Math.min(G.k + 1, 7) + " / 7", pill: G.pot.length ? G.pot.length + " cartes en jeu en plus" : "Le plus fort rafle tout", who: -1, small: 1,
+        name: flip ? "Prêts ?" : "Qui est le plus fort ?", text: flip ? (G.note ? G.note + " " : "") + "On retourne une carte chacun, sans savoir ce qui sort." : on ? pollText(k => k < 0 ? "égalité" : G.table[k].w) : "Débattez, puis touchez le vainqueur.",
+        body: flip ? box(G.team.map((l, i) => row(i, name(i), l.length + " carte" + (l.length > 1 ? "s" : ""))).join("")) : `<div class="duelists wrap">${G.table.map((c, i) => `<div class="team big"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b></div></div>${pic(c.w, c.o, "pic")}<div class="disp">${esc(c.w)}</div><small>${esc(c.o)}</small>${info(c.w, c.o)}${btn("Le plus fort", "v", i, "mini")}</div>`).join("")}</div>`,
+        btns: flip ? btn("Retourner les cartes", "flip") : btn("Égalité, on remet ça", "v", -1, "link")
+      };
+    },
+    act(k, d, who) {
+      if (k === "flip" && G.phase === "flip") { G.table = R.names.map(() => G.deck.pop()); G.phase = "judge"; G.judge = {}; return commit("fun"); }
+      if (k !== "v" || G.phase !== "judge" || !Number.isInteger(d) || d < -1 || d >= n()) return;
+      const r = poll(who, d);
+      if (r === null) return commit("fun");
+      if (r < 0) { G.pot.push(...G.table); G.note = "Égalité : ces cartes restent en jeu."; }
+      else { G.team[r].push(...G.table, ...G.pot); G.note = G.table[r].w + " gagne la manche pour " + name(r) + "."; G.pot = []; }
+      G.table = []; G.phase = "flip"; G.k++;
+      if (G.k < 7) return commit("fun");
+      const b = best(G.team.map(l => l.length));
+      win(b.length === 1 ? { [b[0]]: 2 } : Object.fromEntries(b.map(i => [i, 1])), b.length === 1 ? name(b[0]) + " gagne" : "Égalité", b.length ? "Avec " + G.team[b[0]].length + " persos ramassés en 7 manches." : "Personne n'a rien ramassé.", b.length === 1 ? b[0] : -1);
+    },
+    recap: () => R.names.map((_, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${G.team[i].length} cartes</span></div></div><ul>${G.team[i].map(c => `<li>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small></span></li>`).join("") || '<li class="none">Rien du tout</li>'}</ul></div>`).join("")
+  },
+
+  quiz: {
+    cats: () => ["En trois mots", "Zoom", "D'où il sort ?", "Point commun", ...Object.keys(QUIZ)],
+    make(c, B) {
+      const one = (l, f) => { const ok = l.filter(f); return ok.length ? ok[rand(ok.length)] : null; }, p = (w, o) => picUrl(w, o);
+      if (c === "En trois mots") { const x = one(B, z => MOTS[z.w + "|" + z.o]); return x && { c, q: "Qui est-ce ?", h: MOTS[x.w + "|" + x.o].split(", "), a: x.w, s: x.o, p: p(x.w, x.o) }; }
+      if (c === "Zoom") { const x = one(B, z => p(z.w, z.o)); return x && { c, q: "Qui est-ce ?", z: [32 + rand(36), 12 + rand(30)], a: x.w, s: x.o, p: p(x.w, x.o) }; }
+      if (c === "D'où il sort ?") { const x = one(B, z => p(z.w, z.o)); return x && { c, q: x.w + ", il sort de quelle œuvre ?", a: x.o, s: x.w, p: p(x.w, x.o) }; }
+      if (c === "Point commun") { const k = Object.keys(GROUPES), g = k[rand(k.length)]; return { c, q: "Quel est leur point commun ?", l: shuffle(GROUPES[g].slice()).slice(0, 4), a: g }; }
+      const x = QUIZ[c][rand(QUIZ[c].length)];
+      return { c, q: c === "C'est qui le père ?" ? "Qui est le père de " + x[0] + " ?" : c === "Titres inversés" ? "« " + x[0] + " »" : x[0], a: x[1], s: x[2] || "" };
+    },
+    deal() {
+      const cs = S.quizThemes.filter(c => this.cats().includes(c));
+      if (!cs.length) return "Coche au moins une catégorie.";
+      const B = bank(), qs = [], mix = shuffle(cs.slice());
+      for (let k = 0; qs.length < 10 && k < 80; k++) { const q = this.make(mix[k % mix.length], B); if (q && !qs.some(z => z.q + z.a === q.q + q.a) && !S.usedQuiz.includes(q.q + q.a)) qs.push(q); }
+      if (qs.length < 10) { S.usedQuiz = []; if (!qs.length) return "Coche plus de thèmes."; }
+      S.usedQuiz = S.usedQuiz.concat(qs.map(q => q.q + q.a)).slice(-400);
+      save();
+      return { qs, k: 0, h: 0, buzz: -1, pts: R.names.map(() => 0), phase: "q" };
+    },
+    paint(on, m) {
+      const q = G.qs[G.k], p = G.phase, rep = p === "rep", hinted = (q.h && G.h < 2) || (q.z && G.h < 2);
+      const scale = [4.5, 2.6, 1.6][G.h] || 1;
+      const see = rep ? `<div class="reveal">${q.p ? `<img class="pic" src="${esc(q.p)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="mid"><span class="disp">${esc(q.a)}</span>${q.s ? `<span class="lab">${esc(q.s)}</span>` : ""}</span></div>` : "";
+      const clue = rep ? "" : q.h ? `<div class="disp defi">${esc(q.h.slice(0, G.h + 1).join(" · "))}</div>` : q.z ? `<div class="zoom"><img src="${esc(q.p)}" alt="" referrerpolicy="no-referrer" style="transform-origin:${q.z[0]}% ${q.z[1]}%;transform:scale(${scale})"></div>` : "";
+      const four = q.l ? `<div class="four">${q.l.map(s => { const [w, o] = s.split("|"); return `<div>${pic(w, o, "pic")}<span>${esc(w)}</span></div>`; }).join("")}</div>` : "";
+      const who = R.names.map((_, i) => btn(pion(i) + `<span>${esc(name(i))}</span>`, "ok", i, "vote")).join("");
+      return {
+        title: "Buzzer", step: (G.k + 1) + " / " + G.qs.length, pill: q.c, who: p === "buzz" ? G.buzz : -1, small: 1, name: p === "buzz" ? name(G.buzz) + " a buzzé" : q.q,
+        text: p === "buzz" ? "Donne ta réponse à voix haute, puis regardez." : rep && q.c !== "Ça existe ?" ? "La réponse :" : "", box: (p === "buzz" ? `<p>${esc(q.q)}</p>` : "") + clue + four + see,
+        body: rep && !on ? `<p class="hint">Qui a trouvé ?</p><div class="votes">${who}</div>` : box(R.names.map((_, i) => row(i, name(i), G.pts[i] + " pt" + (G.pts[i] > 1 ? "s" : ""))).join("")),
+        btns: rep ? (on && G.buzz >= 0 ? btn(esc(name(G.buzz)) + " avait bon", "ok", G.buzz) + btn("Raté", "ok", -1, "go alt") : btn(on ? "Question suivante" : "Personne", "ok", -1, on ? "go" : "link"))
+          : p === "buzz" ? btn("Voir la réponse", "rep")
+          : (on ? (m >= 0 ? btn("Buzz !", "buzz") : "") : btn("Voir la réponse", "rep")) + (hinted ? btn("Un indice de plus", "h", undefined, "link") : "") + (on ? btn("Personne ne sait", "rep", undefined, "link") : ""),
+        two: rep && on && G.buzz >= 0
+      };
+    },
+    act(k, d, who) {
+      if (k === "h" && G.phase === "q" && G.h < 2) { G.h++; return commit("fun"); }
+      if (k === "buzz" && G.phase === "q" && online()) { G.buzz = who; G.phase = "buzz"; return commit("fun"); }
+      if (k === "rep" && G.phase !== "rep") { G.phase = "rep"; return commit("fun"); }
+      if (k !== "ok" || G.phase !== "rep" || !Number.isInteger(d) || d >= n()) return;
+      if (d >= 0) G.pts[d]++;
+      G.k++; G.h = 0; G.buzz = -1; G.phase = "q";
+      if (G.k < G.qs.length) return commit("fun");
+      G.k--;
+      const b = best(G.pts);
+      win(Object.fromEntries(b.map(i => [i, b.length === 1 ? 3 : 2])), !b.length ? "Zéro pointé" : b.length === 1 ? name(b[0]) + " gagne" : "Égalité", !b.length ? "Personne n'a trouvé quoi que ce soit." : and(b.map(name)) + " : " + G.pts[b[0]] + " bonne" + (G.pts[b[0]] > 1 ? "s" : "") + " réponse" + (G.pts[b[0]] > 1 ? "s" : "") + ".", b.length === 1 ? b[0] : -1);
+    },
+    recap: () => box(R.names.map((_, i) => row(i, name(i), G.pts[i] + " / " + G.qs.length)).join(""))
+  }
+};
+
+const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
+function paintFun() {
+  const x = FUN[G.mode].paint(online(), me());
+  $("funTitle").textContent = x.title;
+  $("funStep").textContent = x.step || "";
+  $("funPill").textContent = x.pill;
+  put($("funPion"), x.who >= 0 ? pion(x.who) : "");
+  $("funName").textContent = x.name;
+  $("funName").classList.toggle("small", !!x.small);
+  $("funText").textContent = x.text || "";
+  put($("funBox"), x.box || "");
+  put($("funBody"), x.body || "");
+  put($("funBtns"), x.btns || "");
+  $("funBtns").classList.toggle("judge", !!x.two);
+  $("funHint").textContent = x.hint || "";
+  paintForgot();
+  $("funForgot").hidden = !x.forgot || !forgotChips();
+}
+$("fun").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (b) act("f", [b.dataset.a, b.dataset.d === undefined ? null : +b.dataset.d]);
+});
+$("fun").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target.closest("[data-f]"), i = f.querySelector("input");
+  if (!i.value.trim()) return i.focus();
+  const v = i.value;
+  i.value = "";
+  act("f", [f.dataset.f, v]);
 });
 
 const tally = () => { const c = {}; Object.values(G.votes).forEach(t => c[t] = (c[t] || 0) + 1); return c; };
@@ -1353,7 +1912,7 @@ function paintLast() {
 }
 
 function paintEnd() {
-  const x = G.res, isBid = TEAM(G.mode) || G.mode === "grp" || G.mode === "frk";
+  const x = G.res, isBid = TEAM(G.mode) || GRP(G.mode) || G.mode === "frk" || G.mode in FUN;
   $("endPion").innerHTML = x.pion >= 0 ? pion(x.pion) : "";
   $("verdict").textContent = x.v;
   $("verdictSub").textContent = x.sub;
@@ -1361,6 +1920,8 @@ function paintEnd() {
   $("duo").hidden = isBid;
   $("teams").hidden = !isBid;
   if (G.mode === "frk") $("teams").innerHTML = R.names.map((_, i) => buildHtml(i, true)).join("");
+  else if (G.mode in FUN) $("teams").innerHTML = FUN[G.mode].recap();
+  else if (G.mode === "dev") $("teams").innerHTML = G.sec.map((c, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b></div></div><div class="reveal">${face(c)}</div></div>`).join("");
   else if (G.mode === "grp") $("teams").innerHTML = G.groups.map((g, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${esc(g)}</span></div></div><ul>${G.ex[i].map(s => { const [w, o] = s.split("|"); return `<li>${pic(w, o, "thumb")}<span>${esc(w)}<small>${esc(o)}</small>${info(w, o)}</span></li>`; }).join("")}</ul></div>`).join("");
   else if (isBid) $("teams").innerHTML = R.names.map((_, i) => teamHtml(i, true)).join("");
   else {
@@ -1382,7 +1943,7 @@ function paintEnd() {
 
 const teamHtml = (i, total) => { const bid = PAY(G.mode), now = G.phase === "ask" ? G.asker : G.turn; return `<div class="team${!total && G.phase !== "won" && G.phase !== "judge" && now === i ? " now" : ""}">
   <div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${bid ? M(G.money[i]) + " · " : ""}${G.team[i].filter(c => !c.bonus).length}/${SIZE()}${G.team[i].some(c => c.bonus) ? " + " + G.team[i].filter(c => c.bonus).length + " bonus" : ""}</span></div></div>
-  <ul>${G.team[i].map(c => `<li${c.bonus ? ' class="bonus"' : ""}>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${c.bonus ? "bonus" : M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
+  <ul>${G.team[i].map(c => `<li${c.bonus ? ' class="bonus"' : ""}>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${c.bonus ? "bonus" : c.lot ? "lot" : M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
   ${total && bid ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`; };
 
 let amt = 10;
@@ -1415,14 +1976,15 @@ function paintBid() {
   } else if (G.phase === "won") {
     const L = G.last;
     if (L.w < 0) { box(G.drawer, "Défaussée", ""); $("bidPion").innerHTML = ""; $("bidName").textContent = "Personne n'en veut"; }
-    else box(L.w, G.mode === "ind" ? (L.w === G.drawer ? "Gardé" : "Pris !") : "Adjugé !", G.mode === "ind" ? (L.w === G.drawer ? "garde sa carte." : "prend la carte.") : L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
+    else box(L.w, ASKS(G.mode) ? (L.w === G.drawer ? "Gardé" : "Pris !") : "Adjugé !", ASKS(G.mode) ? (L.w === G.drawer ? "garde sa carte." : "prend la carte.") : L.price ? "remporte la carte pour " + M(L.price) + "." : "récupère la carte gratuitement.");
     $("bidReveal").hidden = false;
-    $("bidReveal").innerHTML = `${pic(L.card.w, L.card.o, "pic")}<span class="mid"><span class="lab">${esc(L.card.o)}</span><span class="disp">${esc(L.card.w)}</span>${info(L.card.w, L.card.o)}${G.note ? `<span class="lab">${esc(G.note)}</span>` : ""}</span>`;
+    $("bidReveal").innerHTML = face(L.card) + (G.note ? `<span class="lab all">${esc(G.note)}</span>` : "");
     $("bidGo").hidden = false;
     $("bidGo").textContent = done() ? "Comparer les teams" : "Carte suivante";
   } else if (G.phase === "ask") {
     const a = G.asker, mine = !on || (a === m && hand(NET.id));
-    box(a, "Carte " + G.drawn + " / " + G.total, "pose une seule question à " + name(G.drawer) + " sur sa carte" + (G.mute ? " dans le chat" : "") + ". " + name(G.drawer) + " répond sans mentir." + (mine ? " Ensuite, tu choisis." : ""));
+    if (G.mode === "myt") box(a, "Carte " + G.drawn + " / " + G.total, (mine ? "écoute bien" : "écoute") + " : " + name(G.drawer) + " annonce son perso, en disant la vérité ou en mentant." + (mine ? " Tu le crois ?" : ""));
+    else box(a, "Carte " + G.drawn + " / " + G.total, "pose une seule question à " + name(G.drawer) + " sur sa carte" + (G.mute ? " dans le chat" : "") + ". " + name(G.drawer) + " répond sans mentir." + (mine ? " Ensuite, tu choisis." : ""));
     if (mine) { $("bidGo").hidden = $("bidPass").hidden = false; $("bidGo").textContent = "Je le prends"; $("bidPass").textContent = "Je te le laisse"; }
     $("bidSee").hidden = !(on ? m === G.drawer : true);
     $("bidSee").textContent = on ? "Revoir ma carte" : "Revoir la carte (" + name(G.drawer) + " seulement)";
@@ -1441,8 +2003,8 @@ function paintBid() {
     }
     if (bl) {
       $("bidReveal").hidden = false;
-      const mw = G.mots && typeof MOTS === "object" && MOTS[G.card.w + "|" + G.card.o];
-      $("bidReveal").innerHTML = mw ? `<span class="mid"><span class="lab">${esc(G.card.o)} · qui est-ce ?</span><span class="disp">${esc(mw)}</span></span>` : `${pic(G.card.w, G.card.o, "pic")}<span class="mid"><span class="lab">${esc(G.card.o)}</span><span class="disp">${esc(G.card.w)}</span>${info(G.card.w, G.card.o)}</span>`;
+      const mw = G.card.trap ? "Carte mystère" : G.mots && typeof MOTS === "object" && [G.card, G.card.b].filter(Boolean).map(c => MOTS[c.w + "|" + c.o] || c.w).join(" + ");
+      $("bidReveal").innerHTML = mw ? `<span class="mid"><span class="lab">${G.card.trap ? "Piège ou cadeau ?" : esc(G.card.b && G.card.b.o !== G.card.o ? G.card.o + " + " + G.card.b.o : G.card.o) + " · qui est-ce ?"}</span><span class="disp">${esc(mw)}</span></span>` : face(G.card);
       $("bidPill").textContent = (G.phase === "open" ? "Carte " + G.drawn + " / " + G.total : "Sur la table : " + M(G.bid));
       return;
     }
@@ -1475,11 +2037,27 @@ const done = () => G.team.every((_, i) => full(i) || (G.mode === "bl" && G.money
 const after = d => { for (let k = 1; k < n(); k++) { const i = (d + k) % n(); if (!full(i)) return i; } return -1; };
 function award(w, note) {
   if (G.money) G.money[w] -= G.bid;
-  G.team[w].push({ ...G.card, price: G.bid });
-  G.last = { w, card: G.card, price: G.bid };
+  const c = G.card, hit = c.trap ? spring(w, c.trap) : "";
+  if (!c.trap) [c, c.b].filter(Boolean).forEach((x, k) => G.team[w].push({ w: x.w, o: x.o, price: k ? 0 : G.bid, ...(k ? { lot: true } : {}) }));
+  G.last = { w, card: c, price: G.bid };
   G.card = null;
   G.phase = "won";
-  G.note = note || "";
+  G.note = hit || note || "";
+}
+const TRAPS = {
+  plus: ["Jackpot", u => "Celui qui l'achète gagne " + u + "."],
+  moins: ["Amende", u => "Celui qui l'achète perd " + u + "."],
+  swap: ["Échange", () => "Celui qui l'achète échange son équipe avec un adversaire."],
+  vol: ["Pickpocket", () => "Celui qui l'achète vole un perso au hasard à un adversaire."],
+  perte: ["Fugue", () => "Celui qui l'achète perd un perso au hasard."]
+};
+function spring(w, t) {
+  const u = G.mode === "bl" ? 4 : 100, others = shuffle(R.names.map((_, i) => i).filter(i => i !== w)), A = G.team[w], pull = l => l.splice(rand(l.length), 1)[0];
+  if (t === "plus") { G.money[w] += u; return name(w) + " gagne " + M(u) + "."; }
+  if (t === "moins") { G.money[w] = Math.max(0, G.money[w] - u); return name(w) + " perd " + M(u) + "."; }
+  if (t === "swap") { const j = others[0]; G.team[w] = G.team[j]; G.team[j] = A; return name(w) + " et " + name(j) + " échangent leurs équipes."; }
+  if (t === "vol") { const j = others.find(i => G.team[i].length); if (j === undefined || full(w)) return "Rien à voler."; const c = pull(G.team[j]); A.push({ ...c, price: 0 }); return name(w) + " vole " + c.w + " à " + name(j) + "."; }
+  return A.length ? name(w) + " perd " + pull(A).w + "." : name(w) + " n'avait personne à perdre.";
 }
 const canBid = i => !full(i) && !G.out.includes(i) && G.money[i] >= G.bid + STEP();
 const why = i => name(i) + (full(i) ? " a déjà " + SIZE() + " persos." : G.out.includes(i) ? (n() === 2 ? " lui a laissé." : " a passé.") : " n'avait plus assez pour suivre.");
@@ -1494,7 +2072,7 @@ function nextTurn(from) {
 function bonus() {
   G.note = "";
   if (!G.spare) return;
-  const u = G.mode === "bl" ? 4 : 100, pool = G.deck.concat(G.spare), got = [];
+  const u = G.mode === "bl" ? 4 : 100, pool = G.deck.filter(c => !c.trap).concat(G.spare), got = [];
   G.team.forEach((t, i) => { let k = Math.floor(G.money[i] / u); for (; k > 0 && pool.length; k--) t.push({ ...pool.pop(), price: 0, bonus: true }); if (t.some(c => c.bonus)) got.push(name(i) + " +" + t.filter(c => c.bonus).length); });
   G.deck = []; G.spare = null;
   if (got.length) G.note = "Persos bonus piochés avec l'argent restant : " + got.join(", ") + ".";
@@ -1518,7 +2096,7 @@ function allowed(type, who) {
     case "qnext": return master || who === G.asker;
     case "take": return who === G.asker;
     case "fdraw": case "fplace": return who === G.turn;
-    case "fjudge": return who >= 0;
+    case "fjudge": case "f": return who >= 0;
     case "found": return who >= 0;
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
@@ -1534,18 +2112,20 @@ function allowed(type, who) {
 
 function startPhase() {
   if (G.mode === "uc") return commit("play");
-  commit(G.mode === "grp" ? "grp" : "ask");
+  commit(G.mode in FUN ? "fun" : GRP(G.mode) ? "grp" : "ask");
 }
 
 function apply(type, d, who) {
   if (!G || !allowed(type, who)) return;
   switch (type) {
+    case "f": if (view === "fun" && Array.isArray(d)) FUN[G.mode].act(d[0], d[1], who); return;
     case "passed":
-      if (G.current < n() - 1) { G.current++; return commit("pass"); }
+      if (G.secret !== "one" && G.current < n() - 1) { G.current++; return commit("pass"); }
       return startPhase();
     case "ready":
       if (view !== "pass") return;
       G.ready[who] = true;
+      if (G.secret === "one") return who === G.current ? startPhase() : undefined;
       if (R.names.every((_, i) => G.ready[i])) return startPhase();
       return commit("pass");
     case "said":
@@ -1587,7 +2167,7 @@ function apply(type, d, who) {
     case "miss": if (view === "last") finish("civils"); return;
     case "again": if (view === "end") deal(); return;
     case "unknown": {
-      if (view !== "pass" || TEAM(G.mode) || G.mode === "grp") return;
+      if (view !== "pass" || TEAM(G.mode) || ["grp", "ord", "note"].includes(G.mode)) return;
       const nm = name(online() ? who : G.current);
       return deal(nm + " ne connaissait pas son " + THING(G.mode) + " : nouvelle donne, regardez votre nouvelle carte.");
     }
@@ -1606,7 +2186,7 @@ function apply(type, d, who) {
       S.scores[name(d)] = (S.scores[name(d)] || 0) + 2;
       save();
       G.gain = { [d]: 2 };
-      G.res = { pion: d, v: name(d) + " gagne", sub: online() ? name(d) + " a trouvé le groupe de " + name(who) + " : " + G.groups[who] + "." : name(d) + " a trouvé un groupe adverse en premier.", gain: "+2 pour " + name(d) };
+      G.res = { pion: d, v: name(d) + " gagne", sub: online() ? name(d) + " a trouvé le " + THING(G.mode) + " de " + name(who) + " : " + G.groups[who] + "." : name(d) + " a trouvé un " + THING(G.mode) + " adverse en premier.", gain: "+2 pour " + name(d) };
       return commit("end");
     }
     case "fdraw":
@@ -1649,14 +2229,14 @@ function apply(type, d, who) {
       if (view !== "pass" || G.phase !== "peek") return;
       G.turn = G.drawer; G.bid = 0; G.bidder = -1; G.out = [];
       amt = STEP();
-      if (G.mode === "ind") {
+      if (ASKS(G.mode)) {
         const a = after(G.drawer);
-        if (a < 0) award(G.drawer, "Les autres ont déjà 5 persos.");
+        if (a < 0) award(G.drawer, "Les autres ont déjà " + SIZE() + " persos.");
         else { G.asker = a; G.phase = "ask"; }
         return commit("bid");
       }
       G.phase = "open";
-      if (after(G.drawer) < 0) { G.bid = Math.min(10, G.money[G.drawer]); award(G.drawer, "Les autres ont déjà 5 persos, la carte part au prix minimum."); }
+      if (after(G.drawer) < 0) { G.bid = Math.min(10, G.money[G.drawer]); award(G.drawer, "Les autres ont déjà " + SIZE() + " persos, la carte part au prix minimum."); }
       else if (G.money[G.drawer] < 10) { G.bidder = G.drawer; G.phase = "raise"; nextTurn(G.drawer); }
       return commit("bid");
     case "raise": {
@@ -1738,7 +2318,7 @@ $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
 
-const PAINT = { frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
+const PAINT = { fun: paintFun, frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
   if (atelierOn) return;
   drawChat();
@@ -1761,9 +2341,16 @@ const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
 const BROKER = "wss://broker.emqx.io:8084/mqtt";
 const topic = k => "uc7f3a/" + NET.code + "/" + k;
 const netMsg = t => { $("netMsg").textContent = t; if ($("salleNet")) $("salleNet").textContent = t; };
+let lastS = 0;
 function send(k, obj, keep) {
-  if (!NET.cli) return;
-  NET.cli.publish(topic(k), obj === null ? "" : JSON.stringify(obj), keep ? { retain: true, qos: 1, properties: { messageExpiryInterval: 21600 } } : { qos: 1 });
+  const cli = NET.cli, to = topic(k), txt = obj === null ? "" : JSON.stringify(obj);
+  if (!cli) return;
+  const no = k === "s" ? ++lastS : 0;
+  const go = left => {
+    if (NET.cli !== cli || (no && no !== lastS)) return;
+    cli.publish(to, txt, keep ? { retain: true, qos: 1, properties: { messageExpiryInterval: 21600 } } : { qos: 1 }, e => { if (e && left) setTimeout(go, 300 + rand(400), left - 1); });
+  };
+  go(12);
 }
 const loadLib = () => window.mqtt ? Promise.resolve() : new Promise((ok, ko) => {
   const s = document.createElement("script");
@@ -1835,6 +2422,8 @@ function onAction(m) {
 function onState(m) {
   NET.heard = true;
   if (!m) { leave(); netMsg("Le salon a été fermé."); return; }
+  const lb = m.L && m.L.lobby;
+  if (lb && lb.length < m.L.cap && !lb.some(p => p.id === NET.id)) hello();
   if (m.G && G && m.G.id !== G.id) peekIdx = null;
   if (m.G && (!G || m.G.id !== G.id)) home = false;
   if (m.G && G && m.G.drawn !== G.drawn) peekIdx = null;
@@ -1882,6 +2471,13 @@ function openChat() {
   $("chatTxt").focus();
 }
 $("chatBtn").onclick = openChat;
+$("zik").onclick = () => {
+  const v = document.querySelector(".zikV");
+  $("zik").setAttribute("aria-pressed", !v);
+  if (v) return v.remove();
+  document.querySelector("main").insertAdjacentHTML("beforeend", '<iframe class="zikV" title="Afternoon of Konoha" allow="autoplay" src="https://www.youtube-nocookie.com/embed/We60ZX5C99I?autoplay=1&loop=1&playlist=We60ZX5C99I&playsinline=1"></iframe>');
+  if (/iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector(".zikV").scrollIntoView({ block: "center" });
+};
 $("chatClose").onclick = () => { $("chat").hidden = true; drawChat(); };
 $("chat").addEventListener("click", e => { if (e.target === $("chat")) $("chatClose").click(); });
 $("chatForm").addEventListener("submit", e => {
@@ -1950,6 +2546,9 @@ $("menu").addEventListener("click", e => {
 });
 $("duoChk").onchange = e => { S.duo = e.target.checked; save(); if (isHost()) commit(view); };
 $("motsChk").onchange = e => { S.mots = e.target.checked; save(); };
+$("piegeChk").onchange = e => { S.piege = e.target.checked; save(); };
+$("dblChk").onchange = e => { S.dbl = e.target.checked; save(); };
+$("devChips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { S.dev = b.dataset.c; save(); drawSetup(); } });
 $("bonusChk").onchange = e => { S.bonus = e.target.checked; save(); };
 $("muteChk").onchange = e => { S.mute = e.target.checked; save(); if (isHost()) commit(view); };
 
