@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux entre potes, plus tout un univers Pokémon : défi des stats, duel, deux types, draft. Sur un seul téléphone ou à distance avec un code de salon.">
+<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux entre potes, plus tout un univers Pokémon : défi des stats, Pokémon mystère, grille de types, boosters. Sur un seul téléphone ou à distance avec un code de salon.">
 <title>Mimik</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23fff'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23ffd23f' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@700&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(/^(pst|pdu|p2t|pqui|pnum|pmot|penc)$/.test(JSON.parse(localStorage.getItem("undercover2")||"{}").mode))document.documentElement.classList.add("poke")}catch(e){}</script>
+<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(/^p(?!laf)/.test(JSON.parse(localStorage.getItem("undercover2")||"{}").mode))document.documentElement.classList.add("poke")}catch(e){}</script>
 <style>
 :root{color-scheme:light;--on:#fff;--on2:#dfe4ff;--veil:rgba(255,255,255,.1);--hi:#ffd23f;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -539,6 +539,99 @@ html.poke #fun .bar{position:static;background:none}
 .gs button{min-height:50px}
 }
 @media (prefers-reduced-motion:reduce){.rail i{transition:none}}
+.dex h3{margin:0;padding:9px 12px 7px;font:700 13px/1 var(--txt);background:var(--soft);border-bottom:1px solid var(--line);color:var(--mute)}
+.dex h3 small{float:right;font-weight:400}
+.dex button{min-height:45px}
+.dex button small{min-width:3.4em}
+.dex img{width:40px;height:40px}
+select.field{appearance:auto;min-width:0;padding-left:8px}
+.mys{background:var(--paper);color:var(--text);border:2px solid var(--deep);padding:0 8px 8px;font-size:12px;line-height:1.1}
+html.poke.dark :is(.mys,.gri button,.mg,.ct,.plat){border-color:var(--line)}
+.mh,.ml{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mh{position:sticky;top:0;padding:8px 0 5px;font-weight:700;font-size:11px;text-align:center;color:var(--mute);background:var(--paper)}
+.mh>span:first-child{display:none}
+.ml{padding:3px 0 7px;border-top:1px solid var(--line)}
+.ml .qui{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;min-height:32px;background:none}
+.ml .qui small{font-weight:400;color:var(--mute)}
+.ml .spr{width:34px;height:34px}
+.ml>span:not(.qui){display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:36px;padding:3px 1px;text-align:center;font-weight:700;background:#c9ced6;color:#16181d}
+.ml>span.ok{background:#5fbf6a!important}
+.ml>span.pres{background:#ffcb05!important}
+.ml b{font-size:13px;line-height:1}
+.leg{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.inds{display:grid;gap:8px;margin:4px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inds .gros{margin:0}
+.inds .gros b{font-size:19px;line-height:1.2}
+.inds .gros span{font-size:14px;margin:2px 0 0}
+.inds .ecr{margin:0;border:0;height:130px}
+.plat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.plat button{border:2px solid var(--deep);background:var(--paper);color:var(--text);padding:2px 2px 6px;min-height:78px;font:600 12px/1.1 var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;overflow-wrap:anywhere}
+.plat img{width:52px;height:52px;image-rendering:pixelated}
+.plat .bas{background:var(--rouge);color:transparent;border-color:var(--deep)}
+.plat .bas img{opacity:0}
+.plat.vise button:not(.bas){background:#ffcb05;color:#16181d}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin:6px -14px -14px;border-top:2px solid var(--deep)}
+.vs button{border:0;background:var(--paper);color:var(--text);padding:0 6px 10px;font:700 17px/1.15 var(--disp);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center}
+.vs button+button{border-left:2px solid var(--deep)}
+.vs button:disabled{cursor:default}
+.vs .im{align-self:stretch;margin:0 -6px;background:var(--t);height:min(170px,22vh);display:grid;place-items:center;overflow:hidden}
+.vs img{width:100%;height:min(160px,21vh);object-fit:contain}
+.vs em{font:700 28px/1 var(--disp);font-variant-numeric:tabular-nums}
+.vs .gagne{background:#ffcb05;color:#16181d}
+.vs .perd{color:var(--mute)}
+.vs .pion{width:26px;height:26px}
+@media (hover:hover){.vs button:not(:disabled):hover,.plat button:not(:disabled):not(.bas):hover{background:#ffcb05;color:#16181d}}
+.gri{display:grid;grid-template-columns:minmax(66px,.7fr) repeat(3,1fr);gap:4px}
+.gri .ge{background:var(--t);color:#fff;font:700 14px/1 var(--txt);display:grid;place-items:center;min-height:36px;padding:0 3px}
+.gri .ge.cl{color:#16181d}
+.gri button{min-height:88px;border:2px solid var(--deep);background:var(--paper);color:var(--text);padding:2px;font:600 12px/1.1 var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow-wrap:anywhere}
+.gri button:disabled{cursor:default}
+.gri img{width:58px;height:58px;image-rendering:pixelated}
+.gri .sel{outline:4px solid #ffcb05;outline-offset:-6px}
+.gri .pris{background:var(--j,var(--paper));color:var(--text)}
+.gri .pris[style]{color:#16181d}
+.gri .sol{background:var(--line);color:var(--mute)}
+.gri .or{outline:4px solid var(--rouge);outline-offset:-6px}
+.mg{display:grid;grid-template-columns:repeat(10,1fr);background:var(--paper);color:var(--text);border:2px solid var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;max-width:520px;width:100%;margin:0 auto}
+.mg span{aspect-ratio:1;display:grid;place-items:center;font:700 18px/1 var(--disp)}
+.mg [style]{background:var(--j);color:#16181d}
+.mg .tr{background:#16181d!important;color:#fff}
+html.poke.dark .mg .tr{background:#fff!important;color:#16181d}
+.mm{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 8px}
+.mm li{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600;padding-right:4px}
+.mm img{width:26px;height:26px;image-rendering:pixelated}
+html.poke #fun:has(.mg) .bar{position:static;background:none}
+html.poke #fun:has(.mg) #funText{font-size:14px}
+.mm .vu{background:var(--j);color:#16181d;text-decoration:line-through}
+.cts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cts.choc{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.ct{border:2px solid var(--deep);background:var(--paper);color:var(--text);padding:0 4px 8px;font:600 12px/1.15 var(--txt);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:150px;overflow-wrap:anywhere}
+button.ct{cursor:pointer}
+.ct .im{align-self:stretch;margin:0 -4px;background:var(--t);height:84px;display:grid;place-items:center;overflow:hidden}
+.ct .im img{width:100%;height:80px;object-fit:contain}
+.ct b{font:700 14px/1.1 var(--disp)}
+.ct .tys{flex-wrap:wrap;justify-content:center;gap:3px}
+.ct .ty{font-size:11px;padding:3px 5px}
+.ct small{margin-top:auto;color:var(--mute);font-size:12px}
+.ct.r1{border-color:#7f8794}
+.ct.r2{border-color:#e0a800;border-width:4px}
+.ct.r3{border-color:#9141cb;border-width:4px}
+.ct.pris{opacity:.35}
+.ct.gagne{background:#ffcb05;color:#16181d}
+.ct.gagne small{color:#16181d}
+.ct.dos{padding:0;background:linear-gradient(var(--rouge) 46%,#16181d 46% 54%,#fff 54%);justify-content:center}
+.ct.dos i{width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid #16181d}
+.lot.cl{max-height:320px;overflow:auto;margin-top:10px}
+@media (min-width:1000px){
+.plat{grid-template-columns:repeat(6,1fr)}
+.vs .im,.vs img{height:300px}
+html.poke #fun:has(.vs)>:not(.round){grid-column:1/-1;grid-row:auto}
+html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
+.gri button{min-height:112px}
+.gri img{width:80px;height:80px}
+.ct .im{height:120px}
+.ct .im img{height:114px}
+}
 </style>
 </head>
 <body>
@@ -762,6 +855,42 @@ html.poke #fun .bar{position:static;background:none}
         <li>La première équipe à trois Pokémon gagne 3 points chacun.</li>
         <li>À 2, 3 ou 5, vous êtes tous ensemble : cinq Pokémon, cinq mots maximum pour chacun.</li>
       </ol>
+      <ol class="rules" id="rulesPhau">
+        <li>Deux Pokémon, une question : qui est le plus rapide, le plus lourd, qui a la plus grosse attaque… Touche celui que tu penses.</li>
+        <li>Seul, ou chacun son tour sur un écran : une erreur et la série s'arrête. Plus tu avances, plus les valeurs sont proches.</li>
+        <li>En salon, tout le monde répond en même temps sur dix questions.</li>
+        <li>La plus longue série, ou le plus de bonnes réponses, gagne 3 points.</li>
+      </ol>
+      <ol class="rules" id="rulesPmys">
+        <li>Un Pokémon est caché. Propose un nom : le jeu compare le tien au mystère.</li>
+        <li>Vert, c'est pareil. Jaune, c'est tout près, ou un type mis à la mauvaise place. Les flèches disent si le mystère est au-dessus ou en dessous.</li>
+        <li>Tu peux comparer le profil (types, génération, stade d'évolution, couleur, taille, poids) ou les six stats.</li>
+        <li>Au bout de 4, 7 et 10 essais, un indice arrive : son talent, son cri, sa silhouette.</li>
+        <li>À plusieurs, chacun propose à son tour sur la même liste. Celui qui trouve gagne 3 points.</li>
+      </ol>
+      <ol class="rules" id="rulesPqec">
+        <li>Vingt-quatre Pokémon sur la grille. À deux, chacun en a un secret et doit trouver celui de l'autre.</li>
+        <li>À ton tour, choisis une question dans la liste : le jeu répond et couche les éliminés. Tu peux aussi la poser à voix haute et coucher les cases toi-même.</li>
+        <li>Quand tu es sûr, touche « Je sais qui c'est ». Si tu te trompes, tu perds ton tour.</li>
+        <li>Seul, ou à trois et plus, un seul Pokémon est caché et tout le monde le cherche. Le premier qui trouve gagne 3 points.</li>
+      </ol>
+      <ol class="rules" id="rulesPgri">
+        <li>Neuf cases, un type par ligne et un type par colonne. Chaque case attend un Pokémon qui a les deux.</li>
+        <li>Un Pokémon ne sert qu'une fois, et l'ordre des types ne compte pas.</li>
+        <li>Seul, tu as droit à trois erreurs.</li>
+        <li>À deux, c'est un morpion : trois cases alignées et tu gagnes. À trois ou plus, c'est celui qui remplit le plus de cases. Une erreur passe ton tour.</li>
+      </ol>
+      <ol class="rules" id="rulesPmel">
+        <li>Des noms de Pokémon sont cachés dans la grille. Glisse de la première à la dernière lettre pour en prendre un, ou touche les deux.</li>
+        <li>En salon, le premier qui voit un nom le garde. Sur un seul écran, c'est chacun son tour.</li>
+        <li>Celui qui en trouve le plus gagne 3 points. Seul, tu joues contre ton meilleur temps.</li>
+      </ol>
+      <ol class="rules" id="rulesPboo">
+        <li>Chacun ouvre un booster de six Pokémon. La sixième carte a plus de chances d'être un légendaire, ou une méga si tu les as cochées.</li>
+        <li>Puis six combats : chacun envoie une carte en secret, elles se retournent ensemble. Les types, les stats et la vitesse décident.</li>
+        <li>Chaque combat gagné vaut un point, et le meilleur total gagne 3 points de soirée.</li>
+        <li>Tout ce que tu ouvres va dans ton classeur, gardé sur ton appareil. Seul, tu affrontes un Rival.</li>
+      </ol>
       <ol class="rules" id="rulesPenc">
         <li>Deux ou trois joueurs, 30 € chacun, une équipe de six Pokémon à monter.</li>
         <li>On ne voit pas le Pokémon : seulement son talent, son nom japonais, ou l'indice que vous avez choisi.</li>
@@ -906,6 +1035,7 @@ html.poke #fun .bar{position:static;background:none}
   </div>
 </section>
 
+<datalist id="nomsPk"></datalist>
 <section id="fun" hidden>
   <div class="round">
     <h2 id="funTitle"></h2>
@@ -1098,7 +1228,7 @@ html.poke #fun .bar{position:static;background:none}
 <script src="infos.js"></script>
 <script src="indices.js"></script>
 <script src="jeux.js"></script>
-<script src="pokemon.js"></script>
+<script src="pokemon.js?v=2"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -1187,7 +1317,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pwho: "seul", plog: {} };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {} };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -1232,7 +1362,7 @@ const TY = [["Normal", "#9fa19f"], ["Combat", "#ff8000"], ["Vol", "#81b9ef"], ["
 const TYB = [3, 4, 7, 9, 10, 11, 13, 15, 16];
 const STN = ["PV", "Attaque", "Défense", "Atq. Spé.", "Déf. Spé.", "Vitesse"];
 const FAM = { s: "Starters", l: "Légendaires", f: "Fabuleux", u: "Ultra-Chimères", p: "Paradoxes", r: "Formes régionales", m: "Méga-Évolutions", z: "Méga de Légendes Z-A" };
-const PK = POKEDEX.split("\n").map(r => { const c = r.split("|"); return { id: +c[0], d: +c[1], n: c[2], t: [...c[3]].map(x => parseInt(x, 18)), s: c[4].split(".").map(Number), g: +c[5], c: c[6], a: c[7].split("/").filter(Boolean), jp: c[8], ka: c[9], en: c[10] }; });
+const PK = POKEDEX.split("\n").map(r => { const c = r.split("|"); return { id: +c[0], d: +c[1], n: c[2], t: [...c[3]].map(x => parseInt(x, 18)), s: c[4].split(".").map(Number), g: +c[5], c: c[6], a: c[7].split("/").filter(Boolean), jp: c[8], ka: c[9], en: c[10], st: +c[11].split(".")[0], co: +c[11].split(".")[1], h: +c[11].split(".")[2], w: +c[11].split(".")[3] }; });
 const PKI = new Map(PK.map(p => [p.id, p]));
 const mou = s => String(s).toLowerCase().replace(/♀/g, "f").replace(/♂/g, "m").normalize("NFD").replace(/[^a-z0-9]/g, "");
 const PKN = new Map(PK.map(p => [mou(p.n), p]));
@@ -1243,6 +1373,7 @@ const ecart = (a, b, max) => {
   for (let i = 1; i <= a.length; i++) { const m = [i]; for (let j = 1; j <= b.length; j++) m[j] = Math.min(l[j] + 1, m[j - 1] + 1, l[j - 1] + (a[i - 1] !== b[j - 1])); l = m; }
   return l[b.length];
 };
+$("nomsPk").innerHTML = PK.filter(p => p.id === p.d).map(p => `<option value="${p.n}">`).join("");
 const quiEst = txt => {
   const q = mou(txt), max = q.length < 4 ? 0 : q.length < 8 ? 1 : 2;
   if (NOMS.has(q)) return NOMS.get(q);
@@ -1261,29 +1392,36 @@ const total = p => p.s.reduce((a, b) => a + b, 0);
 const barres = p => `<span class="brs">${p.s.map((v, i) => `<span><span>${STN[i]}</span><b>${v}</b><i style="--w:${Math.min(100, v / 1.8)}%;--c:${ton(v)}"></i></span>`).join("")}<span class="tt"><span>Total</span><b>${total(p)}</b><i></i></span></span>`;
 const ecran = (p, cls, sous) => `<div class="ecr ${cls || ""}" style="--t:${cls === "ombre" ? "#dfe3e8" : TY[p.t[0]][1]}"><img src="${dessin(p.id)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">${sous || ""}</div>`;
 const carteId = p => `<div class="idp"><span>${num(p.d)}</span><span class="tys">${p.t.map(badge).join("")}</span></div>`;
-const nomForm = f => `<form class="clueForm" data-f="${f}" data-nom><input class="field" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Nom du Pokémon" aria-label="Nom du Pokémon"><button class="mini">OK</button></form><p class="ko" role="status"></p>`;
+const nomForm = (f, liste, c) => `<form class="clueForm" data-f="${f}" data-nom${c === undefined ? "" : ` data-c="${c}"`}><input class="field"${liste ? ' list="nomsPk"' : ""} maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Nom du Pokémon" aria-label="Nom du Pokémon"><button class="mini">OK</button></form><p class="ko" role="status"></p>`;
 
 const PINFO = {
-  pst: ["Le défi des stats", 68, "seul ou ensemble"],
-  pdu: ["Duel de stats", 448, "seul ou de 2 à 5"],
-  p2t: ["Deux types", 133, "seul ou de 2 à 5"],
-  pqui: ["Quel Pokémon ?", 132, "seul ou de 2 à 5"],
-  pnum: ["Au plus près", 137, "seul ou de 2 à 5"],
-  pmot: ["En un mot", 441, "de 2 à 5"],
-  penc: ["La draft", 52, "2 ou 3"]
+  pst: ["Le défi des stats", 68, "1 à 5", "Les stats"],
+  pdu: ["Duel de stats", 448, "1 à 5"],
+  phau: ["Qui a le plus ?", 321, "1 à 5"],
+  pqui: ["Quel Pokémon ?", 132, "1 à 5", "Deviner"],
+  pmys: ["Pokémon mystère", 570, "1 à 5"],
+  pqec: ["Qui est-ce ?", 352, "1 à 5"],
+  pmot: ["En un mot", 441, "2 à 5"],
+  p2t: ["Deux types", 133, "1 à 5", "Connaître son Pokédex"],
+  pgri: ["La grille", 493, "1 à 5"],
+  pnum: ["Au plus près", 137, "1 à 5"],
+  pmel: ["Mots mêlés", 201, "1 à 5"],
+  penc: ["La draft", 52, "2 ou 3", "Monter une équipe"],
+  pboo: ["Les boosters", 6, "1 à 5"]
 };
 const PMODES = Object.keys(PINFO);
 const isP = m => PMODES.includes(m);
-const SOLOP = m => ["pst", "pdu", "p2t", "pqui", "pnum"].includes(m);
+const SOLOP = m => isP(m) && m !== "pmot" && m !== "penc";
 const quiJoue = () => online() ? "net" : S.pwho === "seul" && !SOLOP(S.mode) ? "tel" : S.pwho;
 const INDICES = { stats: "Ses stats", ombre: "Sa silhouette", talent: "Son talent", jp: "Son nom japonais", num: "Son numéro", cri: "Son cri", vu: "Rien de caché" };
 const QUI_IND = ["stats", "ombre", "talent", "jp", "cri"], ENC_IND = ["talent", "jp", "stats", "ombre", "num", "vu"];
 
 const dansGen = p => !S.pgen.length || S.pgen.includes(p.g);
 const mega = p => /[mz]/.test(p.c);
-const dansFam = p => mega(p) ? S.pfam.some(k => "mz".includes(k) && p.c.includes(k)) : !S.pfam.length || S.pfam.some(k => p.c.includes(k));
-const reserve = () => ["p2t", "pnum"].includes(S.mode) ? PK.filter(p => p.id === p.d && dansGen(p)) : PK.filter(p => dansGen(p) && dansFam(p) && (!S.ptyp.length || S.ptyp.some(t => p.t.includes(t))));
-const quels = () => [S.pgen.length ? "Gen " + S.pgen.slice().sort().join(", ") : "", ...(["p2t", "pnum"].includes(S.mode) ? [] : [S.ptyp.map(t => TY[t][0]).join(", "), S.pfam.map(k => FAM[k]).join(", ")])].filter(Boolean).join(" · ") || "Tous les Pokémon";
+const fams = () => BASE.includes(S.mode) ? S.pfam.filter(k => !"rmz".includes(k)) : S.pfam;
+const dansFam = p => mega(p) ? fams().some(k => "mz".includes(k) && p.c.includes(k)) : !fams().length || fams().some(k => p.c.includes(k));
+const reserve = () => PK.filter(p => dansGen(p) && (!BASE.includes(S.mode) || p.id === p.d) && (GENS.includes(S.mode) || dansFam(p) && (!S.ptyp.length || S.ptyp.some(t => p.t.includes(t)))));
+const quels = () => [S.pgen.length ? "Gen " + S.pgen.slice().sort().join(", ") : "", ...(GENS.includes(S.mode) ? [] : [S.ptyp.map(t => TY[t][0]).join(", "), fams().map(k => FAM[k]).join(", ")])].filter(Boolean).join(" · ") || "Tous les Pokémon";
 const tire = (l, k) => { const a = shuffle(l.slice()); return Array.from({ length: k }, (_, i) => (a[i] || l[rand(l.length)]).id); };
 const moyennes = l => STN.map((_, i) => l.reduce((a, p) => a + p.s[i], 0) / l.length);
 let viseC = {};
@@ -1338,6 +1476,55 @@ const tableau = pts => n() < 2 ? "" : box(R.names.map((_, i) => row(i, name(i), 
 const quiATrouve = () => `<p class="hint">Qui a trouvé ?</p><div class="votes">${R.names.map((_, i) => btn(pion(i) + `<span>${esc(name(i))}</span>`, "ok", i, "vote")).join("")}</div>`;
 const VIDE = "Aucun Pokémon avec ces filtres : enlève-en un.";
 let chrT = 0, chrK = "";
+const GENS = ["p2t", "pnum", "pgri"], BASE = [...GENS, "pmys", "pmel"];
+const COUL = ["Noir", "Bleu", "Marron", "Gris", "Vert", "Rose", "Violet", "Rouge", "Blanc", "Jaune"];
+const EFF = ["111115105111111111", "215512502111152125", "121115215112511111", "111555150112111112", "110212512215211111", "152151215211112111", "155511155512121125", "011111121111121151", "111112115551512112", "111115212552112511", "111122111255111511", "115522515525111511", "112101111125511511", "121211115111151101", "112121115552115211", "111111115111111210", "151111121111121155", "121511115511111221"];
+const efficace = (a, b) => Math.max(...a.t.map(t => b.t.reduce((m, u) => m * (EFF[t][u] === "5" ? .5 : +EFF[t][u]), 1)));
+const coups = (a, b) => Math.ceil(b.s[0] / (28 * Math.max(a.s[1] / b.s[2], a.s[3] / b.s[4]) * efficace(a, b)));
+const choc = (a, b) => { const x = coups(a, b), y = coups(b, a); return x < y ? 1 : x > y ? -1 : Math.sign(a.s[5] - b.s[5]); };
+const rang = p => mega(p) ? 3 : /[lfup]/.test(p.c) ? 2 : total(p) > 499 ? 1 : 0;
+const RANGS = ["Commun", "Rare", "Légendaire", "Méga"];
+const metres = p => (p.h / 10).toLocaleString("fr") + " m", kilos = p => (p.w / 10).toLocaleString("fr");
+const TEINTES = ["#ffcb05", "#7cc4f5", "#8ac926", "#f7a072", "#c9a7eb", "#f4a3c0"];
+const PLUS = [["Qui a le plus de PV ?", p => p.s[0]], ["Qui a la plus grosse attaque ?", p => p.s[1]], ["Qui a la plus grosse défense ?", p => p.s[2]], ["Qui a la plus grosse attaque spéciale ?", p => p.s[3]], ["Qui a la plus grosse défense spéciale ?", p => p.s[4]], ["Qui est le plus rapide ?", p => p.s[5]], ["Qui a le plus gros total de stats ?", total], ["Qui est le plus lourd ?", p => p.w, p => kilos(p) + " kg"], ["Qui est le plus grand ?", p => p.h, metres]];
+const QEC = [
+  ...TY.map((x, i) => ["Types", "Type " + x[0], p => p.t.includes(i)]), ["Types", "Un seul type", p => p.t.length === 1],
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => ["Générations", "Génération " + g, p => p.g === g]),
+  ...["Pas une évolution", "Première évolution", "Deuxième évolution"].map((t, i) => ["Évolution", t, p => p.st === i + 1]),
+  ...COUL.map((c, i) => ["Couleur", "Plutôt " + c.toLowerCase(), p => p.co === i]),
+  ["Le reste", "Légendaire ou fabuleux", p => /[lf]/.test(p.c)], ["Le reste", "Plus de 1 mètre", p => p.h > 10], ["Le reste", "Plus de 50 kg", p => p.w > 500],
+  ["Le reste", "Plus de 500 au total des stats", p => total(p) > 500], ["Le reste", "Plus de 80 en vitesse", p => p.s[5] > 80], ["Le reste", "Un nom de plus de 8 lettres", p => mou(p.n).length > 8]
+];
+let loc = { id: "", v: null }, ferme = { id: "", l: [] }, trait = null, neufs = { id: "", l: [] };
+const lo = () => G && loc.id === G.id ? loc.v : null;
+const metLo = v => { loc = { id: G.id, v }; paint(); };
+const plusse = lvl => {
+  const l = reserve(), max = Math.max(12, 70 - 7 * lvl);
+  let sec = null;
+  for (let e = 0; e < 300; e++) {
+    const s = rand(PLUS.length), a = l[rand(l.length)], b = l[rand(l.length)], x = PLUS[s][1](a), y = PLUS[s][1](b), d = Math.abs(x - y) / Math.max(x, y) * 100;
+    if (!d || a.d === b.d) continue;
+    sec = { s, a: a.id, b: b.id };
+    if (d <= max) return sec;
+  }
+  return sec;
+};
+const ligneMel = (a, b) => {
+  const x = b % 10 - a % 10, y = Math.floor(b / 10) - Math.floor(a / 10), k = Math.max(Math.abs(x), Math.abs(y));
+  return !k || (x && y && Math.abs(x) !== Math.abs(y)) ? [a] : Array.from({ length: k + 1 }, (_, i) => a + i * (Math.sign(x) + 10 * Math.sign(y)));
+};
+const motMel = l => { const s = l.map(i => G.g[i]).join(""), z = [...s].reverse().join(""); return G.mots.findIndex(x => x.by === null && (x.m === s || x.m === z)); };
+const duree = ms => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? m + " min " + String(s % 60).padStart(2, "0") : s + " secondes"; };
+const range = l => {
+  if (neufs.id !== G.id) neufs = { id: G.id, l: [] };
+  const x = l.filter(i => !S.pcol.includes(i));
+  if (x.length) { S.pcol.push(...x); neufs.l.push(...x); save(); }
+};
+const carte = (id, i, o) => {
+  if (!id) return `<button class="ct dos" data-a="o" data-d="${i}" ${o.act ? "" : "disabled"} aria-label="Retourner la carte"><i></i></button>`;
+  const p = PKI.get(id), g = o.act && !o.pris;
+  return `<${g ? "button" : "div"} class="ct r${rang(p)}${o.pris ? " pris" : ""}${o.gagne ? " gagne" : ""}" style="--t:${TY[p.t[0]][1]}"${g ? ` data-a="${o.act}" data-d="${i}"` : ""}><span class="im"><img src="${dessin(id)}" alt="" referrerpolicy="no-referrer"></span><b>${esc(p.n)}</b><span class="tys">${p.t.map(badge).join("")}</span><small>${o.tag || RANGS[rang(p)] + " · " + total(p)}</small></${g ? "button" : "div"}>`;
+};
 const nomDe = d => { const p = PKI.get(d); return p ? p.n : "ce Pokémon"; };
 
 const NET = { role: null, code: "", id: localStorage.getItem("uc-id") || "", cli: null, lobby: [], heard: false, tn: ["Team 1", "Team 2"] };
@@ -1441,6 +1628,12 @@ const SUBS = {
   pqui: "Ses stats, sa silhouette, son cri : retrouve le Pokémon avec un seul indice.",
   pnum: "Un numéro de Pokédex. Donne le Pokémon qui s'en approche le plus.",
   pmot: "Fais deviner un Pokémon avec un seul mot à la fois. À 4, c'est du deux contre deux.",
+  phau: "Deux Pokémon, une question. Qui est le plus rapide, le plus lourd, le plus fort ?",
+  pmys: "Un Pokémon est caché. Chaque essai te dit si tu te rapproches.",
+  pqec: "Une grille de Pokémon, des questions par oui ou non, et un seul reste debout.",
+  pgri: "Neuf cases à remplir avec des Pokémon à deux types. À deux, ça devient un morpion.",
+  pmel: "Des noms de Pokémon cachés dans une grille de lettres.",
+  pboo: "Ouvre six cartes, puis envoie-les au combat une par une. Tout va dans ton classeur.",
   penc: "30 € et six Pokémon à acheter sans les voir. Les équipes sont révélées à la fin."
 };
 
@@ -1547,7 +1740,7 @@ $("unis").addEventListener("click", e => {
   });
 });
 const drawDex = qui => {
-  $("dex").innerHTML = PMODES.map((m, i) => `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
+  $("dex").innerHTML = PMODES.map((m, i) => (PINFO[m][3] ? `<h3>${PINFO[m][3]}<small>joueurs</small></h3>` : "") + `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
   $("whoSeg").innerHTML = [["seul", "Seul"], ["tel", "Sur un seul écran"], ["net", "À distance"]].filter(([k]) => k !== "seul" || SOLOP(S.mode)).map(([k, t]) => `<button data-w="${k}" aria-pressed="${k === qui}">${t}</button>`).join("");
 };
 $("dex").addEventListener("click", e => {
@@ -1566,13 +1759,16 @@ function drawFiltres() {
   if (m === "pdu") r = "<h3>Qui gagne ?</h3>" + sens + coche("pchr", "Chrono de 10 secondes", "Trop lent, et la stat est prise au hasard.") + voir;
   if (m === "pqui") r = `<h3>Indices <small>coche ceux que tu veux</small></h3><div class="chips sm">${QUI_IND.map(k => `<button class="chip" data-r="pqi" data-v="${k}" aria-pressed="${S.pqi.includes(k)}">${INDICES[k]}</button>`).join("")}</div>`;
   if (m === "penc") r = `<h3>Ce qu'on voit du Pokémon</h3><div class="chips sm">${ENC_IND.map(k => `<button class="chip" data-r="pencl" data-v="${k}" aria-pressed="${S.pencl === k}">${INDICES[k]}</button>`).join("")}</div>`;
+  if (m === "pmys") r = "<h3>On compare</h3>" + seg("pcmp", [["profil", "Son profil"], ["stats", "Ses six stats"]], S.pcmp);
+  if (m === "pmel") r = "<h3>La grille</h3>" + coche("pdiag", "Noms en diagonale et à l'envers", "Sinon, seulement de gauche à droite et de haut en bas.") + coche("pnoms", "Cacher les noms", "Tu vois juste les images : à toi de savoir comment ils s'appellent.");
+  if (m === "pboo") r = `<h3>Ton classeur <small>${S.pcol.length.toLocaleString("fr")} sur ${PK.length.toLocaleString("fr")}</small></h3>` + (S.pcol.length ? `<details class="info"><summary>Voir mes Pokémon</summary><div class="lot cl">${PK.filter(p => S.pcol.includes(p.id)).map(p => `<span><img class="spr" loading="lazy" src="${sprite(p.id)}" alt="">${esc(p.n)}</span>`).join("")}</div></details>` : "");
   $("regl").innerHTML = r;
-  const court = ["p2t", "pnum"].includes(m);
+  const court = GENS.includes(m);
   $("themeH").textContent = "Quels Pokémon ?";
-  $("themeHelp").textContent = l.length ? (S.pgen.length + (court ? 0 : S.ptyp.length + S.pfam.length) ? l.length.toLocaleString("fr") + " dans la sélection" : "tous, " + l.length.toLocaleString("fr")) : "aucun avec ces filtres";
+  $("themeHelp").textContent = l.length ? (S.pgen.length + (court ? 0 : S.ptyp.length + fams().length) ? l.length.toLocaleString("fr") + " dans la sélection" : "tous, " + l.length.toLocaleString("fr")) : "aucun avec ces filtres";
   $("themes").innerHTML = `<div class="filt"><span>Générations</span><div class="gens">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<button class="chip" data-g="${g}" aria-pressed="${S.pgen.includes(g)}" aria-label="Génération ${g}">${g}</button>`).join("")}</div></div>` + (court ? "" :
     `<div class="filt"><span>Types</span><div class="tyf${S.ptyp.length ? " on" : ""}">${TY.map(([t], i) => `<button class="ty${TYB.includes(i) ? "" : " cl"}" style="--t:${TY[i][1]}" data-y="${i}" aria-pressed="${S.ptyp.includes(i)}">${t}</button>`).join("")}</div></div>
-    <div class="filt"><span>Familles</span><div class="chips sm">${Object.entries(FAM).map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${S.pfam.includes(k)}">${t}</button>`).join("")}</div></div>`) +
+    <div class="filt"><span>Familles</span><div class="chips sm">${Object.entries(FAM).filter(([k]) => !BASE.includes(m) || !"rmz".includes(k)).map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${S.pfam.includes(k)}">${t}</button>`).join("")}</div></div>`) +
     (S.pgen.length + S.ptyp.length + S.pfam.length ? '<button class="reset" data-tout>Tout remettre</button>' : "");
 }
 const bascule = (l, x) => l.includes(x) ? l.filter(z => z !== x) : l.concat(x);
@@ -1777,7 +1973,7 @@ function fillCard(i) {
   $("cardTheme").textContent = top;
   $("cardWord").textContent = w;
   $("cardSrc").textContent = src;
-  $("cardInfo").innerHTML = plain || G.seq ? "" : TEAM(G.mode) && G.card.b ? [G.card, G.card.b].map(c => info(c.w, c.o)).join("") : info(w, src);
+  $("cardInfo").innerHTML = plain || isP(G.mode) ? "" : TEAM(G.mode) && G.card.b ? [G.card, G.card.b].map(c => info(c.w, c.o)).join("") : info(w, src);
   $("cardWho").textContent = TEAM(G.mode) ? "Carte de " + name(i) : "Agent " + name(i);
   card.setAttribute("aria-label", "Maintiens appuyé pour voir ton " + THING(G.mode));
 }
@@ -2563,6 +2759,284 @@ Object.assign(FUN, {
       commit("pass");
     },
     recap: () => box(G.fait.map(x => ligneP(PKI.get(x.p), PKI.get(x.p).n, x.v ? x.v + " mot" + (x.v > 1 ? "s" : "") : "raté")).join(""))
+  },
+
+  pmys: {
+    deal(start) {
+      const l = reserve();
+      return l.length ? { p: tire(l, 1)[0], st: S.pcmp === "stats", ess: [], turn: start, quoi: quels(), ok: -1, phase: "run" } : VIDE;
+    },
+    cmp(q, p) {
+      const nb = (x, y, pres, t) => [t ?? x, x === y ? "ok" : Math.abs(x - y) <= pres ? "pres" : "non", x === y ? "" : y > x ? "↑" : "↓"];
+      if (G.st) return [...q.s.map((v, i) => nb(v, p.s[i], 10)), nb(total(q), total(p), 30)];
+      const ty = i => { const t = q.t[i]; return [t === undefined ? "Aucun" : TY[t][0], t === p.t[i] ? "ok" : t !== undefined && p.t.includes(t) ? "pres" : "non", ""]; };
+      return [ty(0), ty(1), nb(q.g, p.g, 1), nb(q.st, p.st, 0), [COUL[q.co], q.co === p.co ? "ok" : "non", ""], nb(q.h, p.h, p.h * .2, metres(q)), nb(q.w, p.w, p.w * .2, kilos(q))];
+    },
+    paint(on, m) {
+      const p = PKI.get(G.p), k = G.ess.length, t = (G.turn + k) % n(), solo = n() === 1, rep = G.phase === "rep", can = !rep && (!on || t === m), A = [[4, "talent"], [7, "cri"], [10, "ombre"]], nx = A.find(x => x[0] > k);
+      const cols = G.st ? ["PV", "Att.", "Déf.", "A. Sp.", "D. Sp.", "Vit.", "Total"] : ["Type 1", "Type 2", "Gén.", "Stade", "Couleur", "Taille", "Poids"];
+      return {
+        title: "Pokémon mystère", step: k ? k + (k > 1 ? " essais" : " essai") : "", pill: G.quoi === "Tous les Pokémon" ? "" : G.quoi, who: solo || (rep && G.ok < 0) ? -1 : rep ? G.ok : t, small: !rep,
+        name: rep ? p.n : can ? (on || solo ? "" : name(t) + ", ") + (on || solo ? "Propose" : "propose") + " un Pokémon" : "C'est à " + name(t),
+        text: rep ? (G.ok < 0 ? "Personne n'a trouvé." : (solo ? "Trouvé" : name(G.ok) + " a trouvé") + " en " + k + " essai" + (k > 1 ? "s." : ".")) : k ? "" : "Chaque essai te dit ce qui correspond au mystère, et ce qui est plus haut ou plus bas.",
+        box: rep ? ecran(p) + carteId(p) : (k > 3 ? `<div class="inds">${A.filter(x => k >= x[0]).map(x => indice(p, x[1])).join("")}</div>` : "") + (can ? nomForm("nom", true) : ""),
+        body: k ? `<div class="mys"><div class="mh"><span></span>${cols.map(c => `<span>${c}</span>`).join("")}</div>${G.ess.slice().reverse().map(x => { const q = PKI.get(x.d); return `<div class="ml"><span class="qui"><img class="spr" src="${sprite(q.id)}" alt="">${esc(q.n)}${solo ? "" : ` <small>${esc(name(x.i))}</small>`}</span>${this.cmp(q, p).map(([v, c, f]) => `<span class="${c}">${v}${f ? `<b>${f}</b>` : ""}</span>`).join("")}</div>`; }).join("")}<p class="leg">Vert : pareil. Jaune : tout près, ou type mal placé. ↑ le mystère a plus, ↓ il a moins.${nx && !rep ? " Un indice arrive à " + nx[0] + " essais." : ""}</p></div>` : "",
+        btns: rep ? btn("Voir le résultat", "next") : k ? btn(solo ? "Je donne ma langue au chat" : "Personne ne trouve", "pass", undefined, "link") : "",
+        hint: ""
+      };
+    },
+    act(k, d, who) {
+      const w = (G.turn + G.ess.length) % n(), p = PKI.get(G.p);
+      if (k === "nom" && G.phase === "run" && PKI.has(d) && (!online() || who === w)) {
+        G.ess.push({ i: w, d });
+        if (d === p.d) { G.ok = w; G.phase = "rep"; }
+        return commit("fun");
+      }
+      if (k === "pass" && G.phase === "run") { G.phase = "rep"; return commit("fun"); }
+      if (k !== "next" || G.phase !== "rep") return;
+      const e = G.ess.length, solo = n() === 1;
+      win(G.ok >= 0 && !solo ? { [G.ok]: 3 } : {}, G.ok < 0 ? "C'était " + p.n : solo ? "Trouvé en " + e + " essai" + (e > 1 ? "s" : "") : name(G.ok) + " gagne", G.ok < 0 ? "Le mystère reste entier." : "C'était " + p.n + ".", G.ok, G.ok >= 0 && solo ? journal(["pmys", G.st ? 1 : 0, G.quoi].join("|"), e, false) : "");
+    },
+    recap: () => box(ligneP(PKI.get(G.p), PKI.get(G.p).n, num(PKI.get(G.p).d)))
+  },
+
+  pqec: {
+    deal(start) {
+      const l = shuffle(reserve().slice()).slice(0, 24).map(p => p.id);
+      if (l.length < 8) return "Il faut au moins 8 Pokémon : enlève un filtre.";
+      const duo = n() === 2;
+      return { plat: l, sec: shuffle(l.slice()).slice(0, duo ? 2 : 1), turn: start, q: [], phase: "run", ...(duo ? { secret: "all" } : {}) };
+    },
+    card: i => ({ w: PKI.get(G.sec[i]).n, o: "Pokémon", top: "Ton Pokémon" }),
+    cible: w => G.sec.length === 2 ? G.sec[1 - w] : G.sec[0],
+    miennes: w => G.q.filter(x => G.sec.length === 1 || x.w === w),
+    dehors(id, w) { return this.miennes(w).some(x => x.g ? x.g === id : x.k !== undefined && QEC[x.k][2](PKI.get(id)) !== x.r); },
+    paint(on, m) {
+      const duo = G.sec.length === 2, solo = n() === 1, vu = G.phase === "vu", t = G.turn, w = on && m >= 0 ? (duo ? m : t) : t, can = !vu && (!on || t === m), dev = can && lo() === 1, L = G.q[G.q.length - 1];
+      if (ferme.id !== G.id) ferme = { id: G.id, l: [] };
+      const reste = G.plat.filter(id => !this.dehors(id, w)), utiles = QEC.map((x, i) => [x, i]).filter(([x]) => { const c = reste.filter(id => x[2](PKI.get(id))).length; return c && c < reste.length; }), G2 = [...new Set(utiles.map(([x]) => x[0]))];
+      return {
+        title: "Qui est-ce ?", step: reste.length + " debout", pill: "", who: solo ? -1 : t, small: 1,
+        name: vu ? "Réponse : " + (L.g ? "ce n'est pas lui" : L.r ? "oui" : "non") : dev ? "Touche celui que tu accuses" : can ? (on || solo ? "Pose une question" : name(t) + ", pose une question") : "C'est à " + name(t),
+        text: L ? (solo ? "" : name(L.w) + " : ") + (L.v ? "question posée à voix haute." : L.g ? PKI.get(L.g).n + " ? Raté." : QEC[L.k][1] + " ? " + (L.r ? "Oui." : "Non.")) : duo ? "Trouve le Pokémon de l'autre avant qu'il trouve le tien." : "Un Pokémon de la grille est caché. Trouve lequel.",
+        box: can && !dev ? `<form class="clueForm" data-f="q"><select class="field" aria-label="Ta question">${G2.map(g => `<optgroup label="${g}">${utiles.filter(([x]) => x[0] === g).map(([x, i]) => `<option value="${i}">${x[1]} ?</option>`).join("")}</optgroup>`).join("") || '<option value="">Plus rien à demander</option>'}</select><button class="mini"${G2.length ? "" : " disabled"}>Demander</button></form>` : "",
+        body: `<div class="plat${dev ? " vise" : ""}">${G.plat.map(id => { const x = this.dehors(id, w); return `<button data-t="${id}" class="${x || ferme.l.includes(w + "-" + id) ? "bas" : ""}"${x ? " disabled" : ""}><img src="${sprite(id)}" alt=""><span>${esc(PKI.get(id).n)}</span></button>`; }).join("")}</div><p class="hint">Les éliminés se couchent tout seuls. Tu peux aussi en coucher un en le touchant.</p>`,
+        btns: vu ? btn("Au tour de " + esc(name(1 - t)), "next") : can ? `<button class="go" data-l="${dev ? 0 : 1}">${dev ? "Non, je pose une question" : "Je sais qui c'est"}</button>` + (duo && !dev ? btn("J'ai posé ma question à voix haute", "v", undefined, "link") : "") : "",
+        hint: "", forgot: duo
+      };
+    },
+    act(k, d, who) {
+      const w = G.turn, duo = G.sec.length === 2;
+      if (k === "next" && G.phase === "vu") { G.phase = "run"; G.turn = 1 - w; return commit("fun"); }
+      if (G.phase !== "run" || (online() && who !== w)) return;
+      if (k === "q" && d !== "" && QEC[+d]) G.q.push({ w, k: +d, r: QEC[+d][2](PKI.get(this.cible(w))) });
+      else if (k === "v" && duo) G.q.push({ w, v: 1 });
+      else if (k === "g" && G.plat.includes(d)) {
+        const x = G.q.length + 1, solo = n() === 1;
+        if (d === this.cible(w)) return win(solo ? {} : { [w]: 3 }, solo ? "Trouvé en " + x + " coups" : name(w) + " gagne", "C'était " + PKI.get(d).n + ".", w, solo ? journal("pqec|" + quels(), x, false) : "");
+        G.q.push({ w, g: d });
+      } else return;
+      if (duo && !online() && k !== "v") G.phase = "vu"; else G.turn = (w + 1) % n();
+      commit("fun");
+    },
+    recap: () => box(G.sec.map((id, i) => ligneP(PKI.get(id), PKI.get(id).n, G.sec.length === 2 ? "à " + name(i) : "le caché")).join(""))
+  },
+
+  phau: {
+    deal() { const q = plusse(0); return q ? { q, k: 0, ans: {}, pts: R.names.map(() => 0), turn: 0, bon: [], phase: "q" } : VIDE; },
+    paint(on, m) {
+      const S2 = on && n() > 1, solo = n() === 1, rep = G.phase === "rep", L = [G.q.a, G.q.b].map(i => PKI.get(i)), [lab, val, dire] = PLUS[G.q.s], w = on ? m : G.turn, can = !rep && w >= 0 && !(w in G.ans), h = val(L[0]) > val(L[1]) ? 0 : 1, att = R.names.map((_, i) => i).filter(i => !(i in G.ans));
+      return {
+        title: "Qui a le plus ?", step: S2 ? (G.k + 1) + " / 10" : "Série : " + G.pts[G.turn], pill: "", who: S2 || solo ? -1 : G.turn, small: 1, name: lab,
+        text: rep ? (S2 ? (G.bon.length ? and(G.bon.map(name)) + (G.bon.length > 1 ? " ont" : " a") + " bon." : "Personne n'a bon.") : G.bon.length ? "Oui !" : "Non, c'était " + L[h].n + ".") : can ? "" : m < 0 ? "" : "En attente de : " + att.map(name).join(", ") + ".",
+        box: `<div class="vs">${L.map((p, i) => `<button data-a="v" data-d="${i}" ${can ? "" : "disabled"} class="${rep ? (i === h ? "gagne" : "perd") : G.ans[w] === i ? "gagne" : ""}" style="--t:${TY[p.t[0]][1]}"><span class="im"><img src="${dessin(p.id)}" alt="" referrerpolicy="no-referrer"></span><b>${esc(p.n)}</b><em>${rep ? (dire || val)(p) : "?"}</em>${rep && S2 ? `<span class="tys">${R.names.map((_, z) => G.ans[z] === i ? pion(z) : "").join("")}</span>` : ""}</button>`).join("")}</div>`,
+        body: n() > 1 ? tableau(G.pts) : "", btns: rep ? btn(S2 ? (G.k < 9 ? "Suivant" : "Voir le résultat") : G.bon.length ? "Suivant" : G.turn < n() - 1 ? "Au tour de " + esc(name(G.turn + 1)) : "Voir le résultat", "next") : ""
+      };
+    },
+    act(k, d, who) {
+      const S2 = online() && n() > 1, w = online() ? who : G.turn;
+      if (k === "v" && G.phase === "q" && (d === 0 || d === 1) && !(w in G.ans)) {
+        G.ans[w] = d;
+        if (S2 && R.names.some((_, i) => !(i in G.ans))) return commit("fun");
+        const v = PLUS[G.q.s][1], h = v(PKI.get(G.q.a)) > v(PKI.get(G.q.b)) ? 0 : 1;
+        G.bon = R.names.map((_, i) => i).filter(i => G.ans[i] === h);
+        G.bon.forEach(i => G.pts[i]++);
+        G.phase = "rep";
+        return commit("fun");
+      }
+      if (k !== "next" || G.phase !== "rep") return;
+      const fini = S2 ? G.k > 8 : !G.bon.length && G.turn === n() - 1;
+      if (fini && n() === 1) return win({}, G.pts[0] + " d'affilée", G.pts[0] > 9 ? "Tu connais ton Pokédex." : "Une erreur et la série s'arrête.", 0, journal("phau|" + quels(), G.pts[0], true));
+      if (fini) return fin(G.pts, "", 10);
+      if (!S2 && !G.bon.length) G.turn++;
+      G.k++; G.ans = {}; G.phase = "q"; G.q = plusse(S2 ? G.k : G.pts[G.turn]) || G.q;
+      commit("fun");
+    },
+    recap: () => n() === 1 ? "" : box(R.names.map((_, i) => row(i, name(i), online() ? G.pts[i] + " / 10" : G.pts[i] + " d'affilée")).join(""))
+  },
+
+  pgri: {
+    deal(start) {
+      const has = new Set(PK.filter(p => dansGen(p) && !mega(p) && p.t.length === 2).map(p => p.t.slice().sort((a, b) => a - b).join())), T = TY.map((_, i) => i);
+      for (let e = 0; e < 20000; e++) {
+        const a = shuffle(T.slice()), r = a.slice(0, 3), c = a.slice(3, 6);
+        if (r.every(x => c.every(y => has.has([x, y].sort((p, q) => p - q).join())))) return { r, c, g: Array(9).fill(null), sols: null, turn: start, vies: 3, pas: 0, ko: "", quoi: quels(), or: null, phase: "run" };
+      }
+      return "Pas assez de Pokémon à deux types : coche une génération de plus.";
+    },
+    q: i => [G.r[Math.floor(i / 3)], G.c[i % 3]],
+    paint(on, m) {
+      const solo = n() === 1, rep = G.phase === "rep", t = G.turn, can = !rep && (!on || t === m), libre = G.g.findIndex(x => !x), v = lo(), c = v !== null && !G.g[v] ? v : libre, q = c < 0 ? [] : this.q(c), ent = (x, k) => `<span class="ge${TYB.includes(x) ? "" : " cl"}" style="--t:${TY[x][1]}">${TY[x][0]}</span>`;
+      return {
+        title: "La grille", step: G.g.filter(Boolean).length + " / 9", pill: "", who: solo || rep ? -1 : t, small: 1,
+        name: rep ? (solo ? "Partie finie" : "Grille finie") : can ? q.map(x => TY[x][0]).join(" + ") : "C'est à " + name(t),
+        text: G.ko || (rep ? "Les réponses en gris étaient possibles." : can ? "Trouve un Pokémon qui a ces deux types, ou touche une autre case." : ""),
+        box: can ? nomForm("nom", false, c) : "",
+        body: `<div class="gri"><span></span>${G.c.map(ent).join("")}${G.r.map((x, l) => ent(x) + [0, 1, 2].map(k => { const i = l * 3 + k, z = G.g[i], s = !z && rep && G.sols[i], p = z || s ? PKI.get(z ? z.id : s) : null; return `<button data-l="${i}" ${z || !can ? "disabled" : ""} class="${z ? "pris" : s ? "sol" : i === c && can ? "sel" : ""}${G.or && G.or.includes(i) ? " or" : ""}"${z && !solo ? ` style="--j:${TEINTES[z.i]}"` : ""}>${p ? `<img src="${sprite(p.id)}" alt=""><span>${esc(p.n)}</span>` : ""}</button>`; }).join("")).join("")}</div>` + (solo || rep ? "" : tableau(R.names.map((_, i) => G.g.filter(x => x && x.i === i).length))),
+        btns: rep ? btn("Voir le résultat", "next") : can ? btn(solo ? "J'arrête là" : "Je passe", "pass", undefined, "link") : "",
+        hint: rep ? "" : solo ? (G.vies > 1 ? "Encore " + G.vies + " erreurs possibles." : "Plus droit à l'erreur.") : n() === 2 ? "Trois cases alignées et c'est gagné." : "Celui qui remplit le plus de cases gagne."
+      };
+    },
+    fin() {
+      const l = PK.filter(p => dansGen(p) && !mega(p));
+      G.sols = G.g.map((x, i) => x ? 0 : (shuffle(l.filter(p => this.q(i).every(t => p.t.includes(t))))[0] || {}).id);
+      G.phase = "rep";
+      commit("fun");
+    },
+    act(k, d, who) {
+      const w = G.turn, solo = n() === 1;
+      if (k === "next" && G.phase === "rep") {
+        const pts = R.names.map((_, i) => G.g.filter(x => x && x.i === i).length);
+        if (solo) return win({}, pts[0] > 8 ? "Grille complète" : pts[0] + " sur 9", pts[0] > 8 ? "Neuf cases, neuf Pokémon." : "Il manquait " + (9 - pts[0]) + " case" + (pts[0] < 8 ? "s." : "."), 0, journal("pgri|" + G.quoi, pts[0], true));
+        if (G.or) return win({ [G.g[G.or[0]].i]: 3 }, name(G.g[G.or[0]].i) + " gagne", "Trois cases alignées.", G.g[G.or[0]].i);
+        return fin(pts, "", 9);
+      }
+      if (G.phase !== "run" || (online() && who !== w)) return;
+      G.ko = "";
+      if (k === "pass") { if (solo || ++G.pas >= n()) return this.fin(); G.turn = (w + 1) % n(); return commit("fun"); }
+      if (k !== "nom" || !Array.isArray(d) || G.g[d[0]] !== null || !PKI.has(d[1])) return;
+      const p = PK.find(p => memeEspece(p.d, d[1]) && this.q(d[0]).every(t => p.t.includes(t))), dit = (solo ? "" : name(w) + " : ") + nomDe(d[1]);
+      if (p && G.g.some(x => x && PKI.get(x.id).d === p.d)) { G.ko = dit + " est déjà dans la grille."; return commit("fun"); }
+      G.pas = 0;
+      if (p) {
+        G.g[d[0]] = { i: w, id: p.id };
+        G.or = n() === 2 && [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]].find(l => l.every(i => G.g[i] && G.g[i].i === w)) || null;
+        if (G.or || G.g.every(Boolean)) return this.fin();
+      } else { G.ko = dit + " n'a pas ces deux types."; if (solo && !--G.vies) return this.fin(); }
+      G.turn = (w + 1) % n();
+      commit("fun");
+    },
+    recap: () => n() === 1 ? "" : box(R.names.map((_, i) => row(i, name(i), G.g.filter(x => x && x.i === i).length + " / 9")).join(""))
+  },
+
+  pmel: {
+    deal(start) {
+      const l = shuffle(reserve().filter(p => /^[a-z]{3,9}$/.test(mou(p.n)))), g = Array(100).fill(""), mots = [], D = S.pdiag ? [1, 10, 11, 9, -1, -10, -11, -9] : [1, 10];
+      for (const p of l) {
+        const m = mou(p.n).toUpperCase();
+        if (mots.length > 11) break;
+        if (mots.some(x => x.m.includes(m) || m.includes(x.m) || [...x.m].reverse().join("").includes(m) || [...m].reverse().join("").includes(x.m))) continue;
+        for (let e = 0; e < 90; e++) {
+          const a = rand(100), v = D[rand(D.length)], dx = [1, 11, -9].includes(v) ? 1 : [-1, -11, 9].includes(v) ? -1 : 0, x = a % 10 + dx * (m.length - 1), c = [...m].map((_, i) => a + v * i);
+          if (x < 0 || x > 9 || c.some(i => i < 0 || i > 99) || c.some((i, k) => g[i] && g[i] !== m[k])) continue;
+          c.forEach((i, k) => g[i] = m[k]);
+          mots.push({ p: p.id, m, c, by: null });
+          break;
+        }
+      }
+      if (mots.length < 4) return "Pas assez de noms à cacher : enlève un filtre.";
+      const t = mots.map(x => x.m).join("");
+      return { g: g.map(x => x || t[rand(t.length)]), mots: mots.sort((a, b) => a.m < b.m ? -1 : 1), turn: start, nom: !S.pnoms, t0: Date.now(), dur: 0, pas: 0, quoi: [quels(), S.pdiag, S.pnoms].join("|"), phase: "run" };
+    },
+    paint(on, m) {
+      const solo = n() === 1, rep = G.phase === "rep", tour = !on && !solo && !rep, f = G.mots.filter(x => x.by !== null).length, col = {};
+      G.mots.forEach(x => { if (x.by !== null || rep) x.c.forEach(i => col[i] = x.by === null ? "#c9ced6" : TEINTES[x.by]); });
+      return {
+        title: "Mots mêlés", step: f + " / " + G.mots.length, pill: "", who: tour ? G.turn : -1, small: 1,
+        name: rep ? (f === G.mots.length ? "Tout est trouvé" : "Il restait ceux en gris") : tour ? name(G.turn) + ", trouve un nom" : "Trouve les " + G.mots.length + " Pokémon", text: rep ? "En " + duree(G.dur) + "." : f ? "" : "Glisse de la première à la dernière lettre, ou touche les deux.",
+        box: `<ul class="mm">${G.mots.map(x => `<li${x.by !== null ? ` class="vu" style="--j:${TEINTES[x.by]}"` : ""}><img src="${sprite(x.p)}" alt="">${G.nom || x.by !== null || rep ? esc(PKI.get(x.p).n) : ""}</li>`).join("")}</ul>`,
+        body: `<div class="mg" data-g>${G.g.map((x, i) => `<span data-i="${i}"${col[i] ? ` style="--j:${col[i]}"` : ""}>${x}</span>`).join("")}</div>` + (solo ? "" : tableau(R.names.map((_, i) => G.mots.filter(x => x.by === i).length))),
+        btns: rep ? btn("Voir le résultat", "next") : (tour ? btn("Je passe", "pass", undefined, "link") : "") + btn("Montrer ceux qui restent", "stop", undefined, "link")
+      };
+    },
+    act(k, d, who) {
+      const w = online() ? who : n() === 1 ? 0 : G.turn, clore = () => { G.dur = Date.now() - G.t0; G.phase = "rep"; commit("fun"); };
+      if (k === "m" && G.phase === "run" && Array.isArray(d) && d.every(x => Number.isInteger(x) && x >= 0 && x < 100)) {
+        const i = motMel(ligneMel(d[0], d[1]));
+        if (i < 0) return;
+        G.mots[i].by = w; G.turn = (G.turn + 1) % n();
+        return G.mots.every(x => x.by !== null) ? clore() : commit("fun");
+      }
+      if (k === "pass" && G.phase === "run" && !online()) { G.turn = (G.turn + 1) % n(); return commit("fun"); }
+      if (k === "stop" && G.phase === "run") return clore();
+      if (k !== "next" || G.phase !== "rep") return;
+      const pts = R.names.map((_, i) => G.mots.filter(x => x.by === i).length), tout = G.mots.every(x => x.by !== null), s = Math.round(G.dur / 1000), K = "pmel|" + G.quoi, avant = (S.plog[K] || {}).r;
+      if (n() > 1) return fin(pts, "", G.mots.length);
+      if (tout) journal(K, s, false);
+      win({}, tout ? "Grille finie" : pts[0] + " sur " + G.mots.length, tout ? "En " + duree(G.dur) + "." : "Il en restait " + (G.mots.length - pts[0]) + ".", 0, tout && avant ? (s < avant ? "Nouveau record, l'ancien était de " : "Ton record : ") + duree(avant * 1000) + "." : "");
+    },
+    recap: () => n() === 1 ? "" : box(R.names.map((_, i) => row(i, name(i), G.mots.filter(x => x.by === i).length + " noms")).join(""))
+  },
+
+  pboo: {
+    deal() {
+      const l = reserve(), rare = l.filter(p => rang(p) > 1), com = l.filter(p => rang(p) < 2), B = com.length ? com : l;
+      if (!l.length) return VIDE;
+      const bot = n() === 1 ? 1 : -1;
+      if (bot > 0) { R.names.push("Rival"); R.looks.push(randomLook()); if (online()) R.ids.push("rival"); }
+      return { m: R.names.map(() => { const five = tire(B, 5); let x = five[0]; for (let e = 0; e < 9 && five.includes(x); e++) x = tire(rare.length && rand(100) < 40 ? rare : B, 1)[0]; return [...five, x]; }), vu: R.names.map((_, i) => i === bot ? [0, 1, 2, 3, 4, 5] : []), ok: R.names.map((_, i) => i === bot), bot, sel: {}, mis: R.names.map(() => []), pts: R.names.map(() => 0), k: 0, gagne: -1, phase: "open" };
+    },
+    todo() { return R.names.map((_, i) => i).filter(i => i !== G.bot && (G.phase === "open" ? !G.ok[i] : !(i in G.sel))); },
+    paint(on, m) {
+      const hum = n() - (G.bot > 0), todo = this.todo(), w = on ? m : todo[0] ?? 0, can = todo.includes(w), att = todo.length ? "En attente de : " + todo.map(name).join(", ") + "." : "";
+      if (G.phase === "open") {
+        const v = G.vu[w] || [], tout = v.length > 5;
+        if (w >= 0) range(v.map(i => G.m[w][i]));
+        const nv = w < 0 ? 0 : new Set(G.m[w].filter(id => neufs.l.includes(id))).size;
+        return {
+          title: "Les boosters", step: v.length + " / 6", pill: "", who: hum > 1 && w >= 0 ? w : -1, small: 1, name: can ? (tout ? "Voilà ton équipe" : (on || hum < 2 ? "Ouvre" : name(w) + ", ouvre") + " ton booster") : "Ça ouvre des boosters",
+          text: can ? (tout ? nv + " nouveau" + (nv > 1 ? "x" : "") + " dans ton classeur, qui en compte " + S.pcol.length + "." : "Touche les cartes pour les retourner.") : att,
+          body: w < 0 ? "" : `<div class="cts">${G.m[w].map((id, i) => carte(v.includes(i) ? id : 0, i, { act: can && !v.includes(i) ? "o" : "", tag: neufs.l.includes(id) ? "Nouveau · " + total(PKI.get(id)) : "" })).join("")}</div>`,
+          btns: !can ? "" : tout ? btn(hum > 1 ? "Je suis prêt" : "Au combat", "pret") : btn("Tout retourner", "oo", undefined, "link")
+        };
+      }
+      const rep = G.phase === "choc", C = rep ? R.names.map((_, i) => PKI.get(G.m[i][G.sel[i]])) : [], g = G.gagne;
+      const pourquoi = () => { const a = C[g], b = C[1 - g]; return n() > 2 ? "bat le plus d'adversaires." : efficace(a, b) > 1 ? "est super efficace contre " + b.n + "." : efficace(b, a) < 1 ? "résiste bien à " + b.n + "." : coups(a, b) === coups(b, a) ? "est plus rapide." : "tape plus fort."; };
+      return {
+        title: "Les boosters", step: "Combat " + (G.k + 1) + " / 6", pill: "", who: rep ? g : hum > 1 && !on ? w : -1, small: 1,
+        name: rep ? (g < 0 ? "Match nul" : C[g].n + " gagne") : can ? (on || hum < 2 ? "Envoie" : name(w) + ", envoie") + " un Pokémon" : "Ça réfléchit",
+        text: rep ? (g < 0 ? "Aucun des deux ne prend le dessus." : C[g].n + " " + pourquoi()) : can ? "En secret : tout le monde se révèle en même temps. Types, stats et vitesse décident." : att,
+        body: `<div class="cts${rep ? " choc" : ""}">${rep ? C.map((p, i) => carte(p.id, i, { gagne: i === g, tag: esc(name(i)) })).join("") : w < 0 ? "" : G.m[w].map((id, i) => carte(id, i, { act: can ? "j" : "", pris: G.mis[w].includes(i) || G.sel[w] === i })).join("")}</div>` + box(R.names.map((_, i) => row(i, name(i), G.pts[i] + " pt" + (G.pts[i] > 1 ? "s" : ""))).join("")),
+        btns: rep ? btn(G.k < 5 ? "Combat suivant" : "Voir le résultat", "next") : ""
+      };
+    },
+    act(k, d, who) {
+      const todo = this.todo(), w = online() ? who : todo[0];
+      if (G.phase === "open" && todo.includes(w)) {
+        if (k === "o" && G.m[w][d] && !G.vu[w].includes(d)) G.vu[w].push(d);
+        else if (k === "oo") G.vu[w] = [0, 1, 2, 3, 4, 5];
+        else if (k === "pret" && G.vu[w].length > 5) { G.ok[w] = true; if (!this.todo().length) G.phase = "sel"; }
+        else return;
+        return commit("fun");
+      }
+      if (k === "j" && G.phase === "sel" && todo.includes(w) && G.m[w][d] && !G.mis[w].includes(d)) {
+        G.sel[w] = d;
+        if (this.todo().length) return commit("fun");
+        if (G.bot > 0) { const l = [0, 1, 2, 3, 4, 5].filter(i => !G.mis[G.bot].includes(i)); G.sel[G.bot] = l[rand(l.length)]; }
+        const C = R.names.map((_, i) => PKI.get(G.m[i][G.sel[i]])), v = C.map((a, i) => C.filter((b, j) => i !== j && choc(a, b) > 0).length), b = best(v);
+        G.gagne = b.length === 1 ? b[0] : -1;
+        if (G.gagne >= 0) G.pts[G.gagne]++;
+        G.phase = "choc";
+        return commit("fun");
+      }
+      if (k !== "next" || G.phase !== "choc") return;
+      R.names.forEach((_, i) => G.mis[i].push(G.sel[i]));
+      G.sel = {}; G.k++; G.phase = "sel";
+      if (G.k < 6) return commit("fun");
+      const b = best(G.pts);
+      win(Object.fromEntries(b.filter(i => i !== G.bot).map(i => [i, b.length === 1 ? 3 : 2])), b.length === 1 ? name(b[0]) + " gagne" : "Égalité", R.names.map((_, i) => name(i) + " : " + G.pts[i]).join(" · "), b.length === 1 ? b[0] : -1);
+    },
+    recap: () => R.names.map((_, i) => `<div class="team"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${G.pts[i]} pt${G.pts[i] > 1 ? "s" : ""}</span></div></div><ul>${G.m[i].map(id => ligneP(PKI.get(id), PKI.get(id).n, total(PKI.get(id)), RANGS[rang(PKI.get(id))])).join("")}</ul></div>`).join("")
   }
 });
 
@@ -2587,20 +3061,46 @@ function paintFun() {
   if (i && i !== document.activeElement && matchMedia("(hover:hover)").matches) i.focus({ preventScroll: true });
 }
 $("fun").addEventListener("click", e => {
+  const l = e.target.closest("[data-l]"), t = e.target.closest("[data-t]");
+  if (l && l.tagName === "BUTTON") return metLo(+l.dataset.l);
+  if (t && t.tagName === "BUTTON") {
+    if (lo() === 1 && t.closest(".vise")) { loc.v = null; return act("f", ["g", +t.dataset.t]); }
+    ferme.l = bascule(ferme.l, (online() && me() >= 0 && G.sec.length === 2 ? me() : G.turn) + "-" + t.dataset.t);
+    return paint();
+  }
   const b = e.target.closest("[data-a]");
   if (b) act("f", [b.dataset.a, b.dataset.d === undefined ? null : +b.dataset.d]);
+});
+const caseMel = e => { const c = document.elementFromPoint(e.clientX, e.clientY); return c && c.dataset.i !== undefined && c.closest("[data-g]") ? +c.dataset.i : null; };
+const traceMel = l => $("fun").querySelectorAll("[data-g] [data-i]").forEach((c, i) => c.classList.toggle("tr", l.includes(i)));
+$("fun").addEventListener("pointerdown", e => {
+  const i = e.target.closest("[data-g]") && G.phase === "run" ? caseMel(e) : null;
+  if (i === null) return;
+  e.preventDefault();
+  trait = trait && trait.tap ? { ...trait, on: true } : { a: i, on: true };
+  traceMel(ligneMel(trait.a, i));
+});
+document.addEventListener("pointermove", e => { const i = trait && trait.on ? caseMel(e) : null; if (i !== null) traceMel(ligneMel(trait.a, i)); });
+document.addEventListener("pointerup", e => {
+  if (!trait || !trait.on) return;
+  const i = caseMel(e), a = trait.a;
+  if (i === a && !trait.tap) { trait = { a, tap: true }; return; }
+  trait = null;
+  traceMel([]);
+  if (i !== null && i !== a && G && G.mots && motMel(ligneMel(a, i)) >= 0) act("f", ["m", [a, i]]);
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-cri]"); if (b) new Audio(b.dataset.cri).play().catch(() => { b.textContent = "Cri indisponible"; }); });
 $("fun").addEventListener("submit", e => {
   e.preventDefault();
-  const f = e.target.closest("[data-f]"), i = f.querySelector("input");
+  const f = e.target.closest("[data-f]"), i = f.querySelector("input,select");
   if (!i.value.trim()) return i.focus();
+  if (i.tagName === "SELECT") return act("f", [f.dataset.f, i.value]);
   if (f.dataset.nom !== undefined) {
     const d = quiEst(i.value), ko = f.nextElementSibling;
     ko.textContent = d ? "" : "« " + i.value.trim() + " » : je ne connais pas ce Pokémon, vérifie l'orthographe.";
     if (!d) return i.select();
     i.value = "";
-    return act("f", [f.dataset.f, d]);
+    return act("f", [f.dataset.f, f.dataset.c === undefined ? d : [+f.dataset.c, d]]);
   }
   const v = i.value;
   i.value = "";
