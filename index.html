@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2340e0">
-<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux entre potes, plus tout un univers Pokémon : défi des stats, Pokémon mystère, grille de types, boosters. Sur un seul téléphone ou à distance avec un code de salon.">
+<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux entre potes, plus tout un univers Pokémon : défi des stats, Pokémon mystère, grille de types, boosters, et un univers Blind test : OST de jeux vidéo, openings et OST d'animés. Sur un seul téléphone ou à distance avec un code de salon.">
 <title>Mimik</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340e0'/%3E%3Ccircle cx='21' cy='33' r='9' fill='%23fff'/%3E%3Crect x='34' y='24' width='17' height='17' rx='2' fill='%23ffd23f' transform='rotate(14 42.5 32.5)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@700&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(/^p(?!laf)/.test(JSON.parse(localStorage.getItem("undercover2")||"{}").mode))document.documentElement.classList.add("poke")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@700&family=Saira+Condensed:wght@700&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("uc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");const m=JSON.parse(localStorage.getItem("undercover2")||"{}").mode;if(/^z/.test(m))document.documentElement.classList.add("poke","bt");else if(/^p(?!laf)/.test(m))document.documentElement.classList.add("poke")}catch(e){}</script>
 <style>
 :root{color-scheme:light;--on:#fff;--on2:#dfe4ff;--veil:rgba(255,255,255,.1);--hi:#ffd23f;--bg:#2340e0;--blue:#2340e0;--deep:#14238f;--paper:#fbfaf6;--text:#121212;--field:#fff;--soft:#f1efe8;--line:#d7d5ce;--rules:#2b2e38;--ink:#121212;--pink:#ff5fa2;--yellow:#ffd23f;--red:#ff4b3e;--mute:#5d6170;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -334,9 +334,6 @@ body:has(#chat:not([hidden])) main{padding-right:420px}
 }
 @media (prefers-reduced-motion:reduce){.front{transition:none}.go{transition:none}.bombe.run svg{animation:none}.zoom img{transition:none}}
 @media (min-width:700px){main{padding-top:36px}}
-.unis{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px;margin:0 0 16px}
-.unis button{font:400 22px/1 var(--disp);letter-spacing:.02em;min-height:48px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.78);cursor:pointer}
-.unis button[aria-pressed=true]{background:var(--paper);color:var(--text)}
 .voile{position:fixed;inset:0;z-index:20;display:grid}
 .voile i{background:#121212;transform-origin:0 0;animation:ferme .26s ease-in both}
 .voile i:nth-child(even){transform-origin:100% 0}
@@ -360,9 +357,6 @@ html.poke .plaque .sub{color:#fff;max-width:46ch}
 html.poke .plaque .count{color:#ffdf6b}
 html.poke .plaque h1{font-size:clamp(34px,9.4vw,52px);display:flex;align-items:center;gap:12px}
 html.poke .plaque h1 img{width:60px;height:60px;flex:none;border-radius:50%;border:4px solid #fff;outline:2px solid #16181d;background:#3aa5dd;image-rendering:pixelated}
-html.poke .unis{border-radius:0;padding:0;gap:0;border:2px solid #16181d;background:#16181d}
-html.poke .unis button{border-radius:0}
-html.poke .unis button[aria-pressed=true]{background:#fff;color:#16181d}
 html.poke .sheet{box-shadow:none;border:2px solid var(--deep);margin-top:14px}
 html.poke.dark .sheet,html.poke.dark .speaker,html.poke.dark .team{border-color:var(--line)}
 html.poke .go{background:var(--rouge);color:#fff;border:2px solid #16181d;box-shadow:none;font-size:23px;padding:16px}
@@ -632,6 +626,137 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
 .ct .im{height:120px}
 .ct .im img{height:114px}
 }
+.unis{display:flex;align-items:flex-end;gap:6px;margin:0 calc(50% - 50vw) 18px;padding:0 calc(50vw - 50%);border-bottom:3px solid #121212}
+.unis button{--c:#2340e0;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 4px;border:3px solid #121212;border-bottom:0;border-radius:12px 12px 0 0;background:var(--c);color:#fff;font:400 17px/1 var(--disp);white-space:nowrap;cursor:pointer}
+.unis [data-u=poke]{--c:#d3202c}
+.unis [data-u=bt]{--c:#0d5c46}
+.unis svg{width:20px;height:20px;flex:none}
+.unis button[aria-pressed=true]{flex-grow:1.35;min-height:60px;margin-bottom:-3px;font-size:22px;background:var(--bg)}
+.unis button[aria-pressed=true] svg{width:28px;height:28px}
+html.dark .unis,html.dark .unis button{border-color:#8b92b3}
+html.poke .unis button{border-radius:0;font-weight:700}
+html.poke .unis button[aria-pressed=true]{background:var(--rouge)}
+html.bt .unis button[aria-pressed=true]{background:var(--bg)}
+@media (hover:hover){.unis button[aria-pressed=false]:hover{min-height:52px}}
+@media (min-width:700px){.unis button{flex:0 0 170px;font-size:20px}.unis svg{width:24px;height:24px}.unis button[aria-pressed=true]{flex:0 0 220px}}
+.voile.bt{grid-auto-flow:column}
+.voile.bt i{background:#0a3a2d;transform-origin:50% 100%;animation:monte .3s ease-out both}
+.voile.bt i:nth-child(3n+1){animation-delay:.1s}
+.voile.bt i:nth-child(4n+2){animation-delay:.05s}
+.voile.bt i:nth-child(5n){animation-delay:.14s}
+.voile.bt.fin i{transform-origin:50% 100%;animation:baisse .3s ease-in both}
+.voile.bt.fin i:nth-child(3n+1){animation-delay:.1s}
+.voile.bt.fin i:nth-child(4n+2){animation-delay:.05s}
+.voile.bt.fin i:nth-child(5n){animation-delay:.14s}
+@keyframes monte{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes baisse{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.voile.poke{display:block;overflow:hidden}
+.ball{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;animation:arrive .52s cubic-bezier(.55,0,.35,1) both}
+.voile .ball i{position:absolute;left:0;right:0;top:0;height:50%;transform-origin:50% 50%;animation:none;border-radius:75vmax 75vmax 0 0;background:radial-gradient(circle at 50% 100%,#fff 7vmin,#16181d 7.2vmin 11vmin,transparent 11.2vmin),linear-gradient(0deg,#16181d 2.6vmin,transparent 2.7vmin),#d3202c}
+.voile .ball i+i{top:50%;border-radius:0 0 75vmax 75vmax;background:radial-gradient(circle at 50% 0,#fff 7vmin,#16181d 7.2vmin 11vmin,transparent 11.2vmin),linear-gradient(180deg,#16181d 2.6vmin,transparent 2.7vmin),#fff}
+.voile.fin .ball i{animation:haut .5s .12s cubic-bezier(.6,0,.4,1) both}
+.voile.fin .ball i+i{animation-name:bas}
+@keyframes arrive{from{transform:scale(.03) rotate(-400deg)}to{transform:none}}
+@keyframes haut{to{transform:translateY(-100%)}}
+@keyframes bas{to{transform:translateY(100%)}}
+html.bt{--rouge:#ff6b2c;--bg:#0d5c46;--blue:#0d5c46;--deep:#10211b;--paper:#f7f3e8;--text:#10211b;--field:#fffdf6;--soft:#ebe5d4;--line:#cfc8b4;--rules:#22332c;--ink:#10211b;--pink:#ff6b2c;--yellow:#ffc93c;--red:#c93a12;--mute:#5b6a62;--on:#fff;--on2:#d3e8dd;--hi:#ffc93c;--veil:#f7f3e8;--disp:"Saira Condensed","Arial Narrow",sans-serif}
+html.bt.dark{--rouge:#ff7d45;--bg:#0b1a15;--blue:#8fd3b7;--deep:#040a08;--paper:#14271f;--text:#efeadb;--field:#1c3329;--soft:#1c3329;--line:#355345;--rules:#d5ddd4;--mute:#a3b5ab;--on:#efeadb;--on2:#b5c9be;--veil:#14271f}
+html.bt .nav{--rouge:var(--bg)}
+html.bt .plaque{padding-bottom:6px;margin-bottom:12px;background:none;clip-path:none}
+html.bt .plaque::before{content:none}
+html.bt .plaque h1{font-size:clamp(42px,12vw,64px);line-height:.95}
+html.bt :is(.go,.go:active){color:#10211b}
+html.bt .go:active{background:var(--yellow)}
+html.bt .go.alt{background:var(--yellow)}
+html.bt .seg button[aria-pressed=true],html.bt.dark .seg button[aria-pressed=true]{background:var(--rouge);color:#10211b}
+html.bt :is(#mkRoom,.chip[aria-pressed=true]){background:var(--ink);color:#fff}
+html.bt.dark :is(#mkRoom,.chip[aria-pressed=true]){background:var(--rouge);color:#10211b;border-color:var(--rouge)}
+html.bt .logo i:last-of-type::after{background:radial-gradient(circle,#0d5c46 26%,#fff 28%)}
+html.bt .dex{background:none;border:0;padding-right:18px;overflow:hidden}
+html.bt .dex button{position:relative;grid-template-columns:auto 1fr auto;gap:12px;min-height:46px;margin-top:3px;padding:0 16px 0 24px;border:0;background:var(--t);color:var(--e,#10211b);font:700 23px/1 var(--disp);transition:transform .18s}
+html.bt .dex button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 2px,transparent 2px 5px)}
+html.bt .dex .no{font:700 13px/1 var(--disp);color:inherit;opacity:.85}
+html.bt .dex button[aria-pressed=true] .no::before{content:none}
+html.bt .dex small{font:600 14px/1 var(--txt);color:inherit}
+html.bt .dex button[aria-pressed=true]{background:var(--t);color:var(--e,#10211b);transform:translateX(18px);box-shadow:inset 0 0 0 3px #10211b}
+html.bt.dark .dex button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+html.bt .dex button[aria-pressed=true] :is(.no,small){color:inherit}
+@media (hover:hover){html.bt .dex button[aria-pressed=false]:hover{transform:translateX(8px)}}
+html.poke #funBox>:is(.cd,.lect,.etat){order:-1}
+.cd{position:relative;height:min(190px,25vh);aspect-ratio:1.5;align-self:center;margin:4px 0 0}
+.cd .boite{position:absolute;inset:0 auto 0 0;aspect-ratio:1;border:2px solid var(--deep);border-left:14px solid var(--deep);background:var(--rouge);color:#10211b;display:grid;place-items:center;overflow:hidden}
+html.dark .cd .boite{border-color:#040a08}
+.cd .boite b{font:700 84px/1 var(--disp)}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.disque{position:absolute;right:0;top:4%;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 7%,#10211b 7.5% 9%,#f7f3e8 9.5% 17%,#10211b 17.5% 18.5%,transparent 19%),conic-gradient(#c9d3ce 0 12%,#eef2ef 0 16%,#b7c4bd 0 38%,#dfe6e2 0 44%,#c9d3ce 0 62%,#eef2ef 0 67%,#b7c4bd 0 88%,#dfe6e2 0 94%,#c9d3ce 0);animation:tourne 2.6s linear infinite paused}
+html.son .disque{animation-play-state:running}
+.cd.ouvert .disque{animation:tourne 2.6s linear infinite paused}
+@keyframes tourne{to{transform:rotate(1turn)}}
+.lect{display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px;align-self:stretch}
+.joue{width:52px;height:52px;border:2px solid var(--deep);background:var(--rouge);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+html.dark .joue{border-color:#040a08}
+.joue::before{content:"";width:18px;height:20px;background:#10211b;clip-path:polygon(8% 0,100% 50%,8% 100%)}
+.joue.on::before{clip-path:none;height:18px}
+.onde{width:100%;height:52px;display:block}
+.lect input{width:100%;accent-color:var(--rouge);margin:0}
+.etat{color:var(--mute);font-size:14px;text-align:center;align-self:center}
+.etat:empty{display:none}
+.choix{display:grid;gap:6px}
+.choix button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;min-height:52px;padding:0 12px 0 0;border:2px solid var(--deep);background:var(--paper);color:var(--text);font:700 18px/1.15 var(--txt);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+html.dark .choix button{border-color:var(--line)}
+.choix i{align-self:stretch;display:grid;place-items:center;margin-right:12px;background:var(--ink);color:#fff;font:700 18px/1 var(--disp)}
+.choix small{font-weight:600;font-size:13px}
+.choix button:disabled{cursor:default}
+.choix .moi{background:var(--yellow);color:#10211b}
+.choix .bon{background:#7fd0a0;color:#10211b}
+.choix .faux{background:#ffb199;color:#10211b}
+@media (hover:hover){.choix button:not(:disabled):hover{background:var(--yellow);color:#10211b}}
+.liens{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.liens a,.pistes a{color:inherit;font-weight:600}
+.pistes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pistes>li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;min-height:56px;background:var(--paper);color:var(--text);border:2px solid var(--deep)}
+html.dark .pistes>li{border-color:var(--line)}
+.pistes .joue{border-width:0 2px 0 0;height:100%;min-height:56px}
+.pistes span{font-weight:700;line-height:1.25;overflow-wrap:anywhere;padding:6px 0}
+.pistes small{display:block;font-weight:400;color:var(--mute)}
+.pistes .mini{margin-right:8px}
+.pistes img{width:56px;height:56px;object-fit:cover;display:block}
+.pistes b{padding-right:12px;font:700 17px/1 var(--disp)}
+.pistes .intrus{background:var(--yellow);color:#10211b}
+.pistes .intrus small{color:inherit}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mem button{position:relative;aspect-ratio:1;border:2px solid var(--deep);border-left-width:9px;background:var(--rouge);color:#10211b;font:700 30px/1 var(--disp);padding:0;cursor:pointer;overflow:hidden}
+.mem button:disabled{cursor:default}
+.mem .vue{background:var(--yellow)}
+.mem .pris{border-color:var(--j,#10211b);background:var(--ink)}
+.mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eg{display:inline-flex;align-items:flex-end;gap:3px;height:28px}
+.eg i{width:5px;height:100%;background:#10211b;transform-origin:50% 100%;animation:eg .5s ease-in-out infinite alternate}
+.eg i:nth-child(2){animation-delay:-.2s}
+.eg i:nth-child(3){animation-delay:-.35s}
+html:not(.son) .eg i{animation-play-state:paused}
+@keyframes eg{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duel>div{display:flex;flex-direction:column;background:var(--paper);color:var(--text);border:2px solid var(--deep)}
+html.dark .duel>div{border-color:var(--line)}
+.duel .im{position:relative;aspect-ratio:1;background:var(--ink)}
+.duel .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duel .joue{position:absolute;left:0;bottom:0;border-width:2px 2px 0 0}
+.duel p{padding:8px 10px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;flex:1}
+.duel p small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.duel .go{font-size:18px;padding:12px 4px;border-width:2px 0 0;margin:0}
+.duel .perdu{opacity:.45}
+.paris{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.paris button{min-height:58px;border:2px solid var(--deep);background:var(--paper);color:var(--text);font:700 24px/1 var(--disp);cursor:pointer}
+.paris button:disabled{opacity:.3;cursor:default}
+html.dark .paris button{border-color:var(--line)}
+@media (min-width:1000px){
+.cd{height:260px}
+html.poke #fun:has(.duel)>:not(.round),html.poke #fun:has(.mem)>:not(.round){grid-column:1/-1;grid-row:auto}
+html.poke #fun:has(.duel){max-width:760px}
+html.poke #fun:has(.mem){max-width:620px}
+}
+@media (prefers-reduced-motion:reduce){.disque,.eg i{animation:none!important}html.bt .dex button{transition:none}}
 </style>
 </head>
 <body>
@@ -649,7 +774,7 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
 
 <section id="setup">
   <div class="plaque">
-  <div class="unis" id="unis"><button data-u="manga">Mangas</button><button data-u="poke">Pokémon</button></div>
+  <div class="unis" id="unis"><button data-u="soir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="13" r="6" fill="#fff"/><rect x="13" y="6" width="9" height="9" fill="#ffd23f" transform="rotate(14 17.5 10.5)"/></svg>Soirée</button><button data-u="poke"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M2 12a10 10 0 0 1 20 0z" fill="#ff4a55"/><path d="M2 12h20" stroke="#121212" stroke-width="2.4"/><circle cx="12" cy="12" r="10" fill="none" stroke="#121212" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#fff" stroke="#121212" stroke-width="2"/></svg>Pokémon</button><button data-u="bt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 12 4.5 5.4A10 10 0 0 1 10 2.2zM12 12l7.5 6.6a10 10 0 0 1-5.5 3.2z" fill="#ffc93c"/><circle cx="12" cy="12" r="3.6" fill="#ff6b2c"/><circle cx="12" cy="12" r="1.4" fill="#121212"/></svg>Blind test</button></div>
   <div class="top">
     <h1 id="title">Undercover</h1>
     <span class="count" id="nb"></span>
@@ -819,6 +944,48 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
         <li>Chacun donne une réponse, puis passe la bombe au suivant. Pas de répétition.</li>
         <li>Personne ne sait quand elle explose. Celui qui la tient perd une vie.</li>
         <li>Le dernier en vie gagne 2 points.</li>
+      </ol>
+      <ol class="rules" id="rulesZcl">
+        <li>Un extrait démarre tout seul. Trouve de quel jeu ou de quel animé il vient.</li>
+        <li>Réponse exacte : 2 points. À plusieurs, le plus rapide à avoir juste prend 1 point de plus.</li>
+        <li>Si tu écris la bonne série mais pas le bon épisode, tu gardes 1 point.</li>
+        <li>Sur un seul écran, vous criez la réponse et vous désignez celui qui a trouvé.</li>
+      </ol>
+      <ol class="rules" id="rulesZsec">
+        <li>Tu n'entends qu'une demi-seconde. Si ça ne suffit pas, demande la suite : 1, 2, 4, 8 puis 16 secondes.</li>
+        <li>Trouvé en une demi-seconde : 6 points. Chaque rallonge en coûte 1.</li>
+        <li>À plusieurs, chacun écoute à son rythme et personne ne voit où en sont les autres.</li>
+      </ol>
+      <ol class="rules" id="rulesZsen">
+        <li>Le morceau est abîmé : à l'envers, au ralenti, en accéléré, étouffé ou sans les basses.</li>
+        <li>Même barème que le Blind test : 2 points, et 1 de plus pour le premier.</li>
+        <li>La version normale se lance à la réponse.</li>
+      </ol>
+      <ol class="rules" id="rulesZspe">
+        <li>Choisis une œuvre que tu connais par cœur. Tous les extraits en viennent.</li>
+        <li>Cette fois il faut trouver le titre du morceau, parmi quatre titres de la même OST.</li>
+        <li>2 points par titre, et 1 de plus pour le plus rapide.</li>
+      </ol>
+      <ol class="rules" id="rulesZint">
+        <li>Quatre extraits : trois viennent de la même œuvre, le quatrième d'ailleurs.</li>
+        <li>Écoute-les dans l'ordre que tu veux et désigne l'intrus.</li>
+        <li>2 points par intrus trouvé, et 1 de plus pour le plus rapide.</li>
+      </ol>
+      <ol class="rules" id="rulesZmem">
+        <li>Un Memory à l'oreille : derrière chaque boîtier, un extrait. Retourne-en deux.</li>
+        <li>Si c'est la même musique, la paire est à toi et tu rejoues. Sinon, au suivant.</li>
+        <li>En version corsée, une paire, c'est deux morceaux différents de la même œuvre.</li>
+        <li>Seul, le but est de finir en le moins de coups possible.</li>
+      </ol>
+      <ol class="rules" id="rulesZsur">
+        <li>Personne n'a encore entendu le morceau. Chacun son tour, vous annoncez en combien de secondes vous le trouvez.</li>
+        <li>À toi d'annoncer moins, ou de dire « Vas-y, prouve-le » au dernier qui a parlé.</li>
+        <li>Il n'entend que ce qu'il a annoncé. S'il trouve, il prend 3 points. S'il se rate, tous les autres prennent 1 point.</li>
+      </ol>
+      <ol class="rules" id="rulesZtou">
+        <li>Des musiques tirées au hasard s'affrontent deux par deux. Vous gardez celle que vous préférez.</li>
+        <li>En salon, tout le monde vote et la majorité l'emporte. S'il y a égalité, le hasard tranche.</li>
+        <li>La dernière debout est la meilleure OST de la soirée.</li>
       </ol>
       <ol class="rules" id="rulesPst">
         <li>Six Pokémon arrivent un par un, tirés parmi ceux que tu as cochés. À chacun, tu prends une seule stat : PV, attaque, défense…</li>
@@ -1035,7 +1202,7 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
   </div>
 </section>
 
-<datalist id="nomsPk"></datalist>
+<datalist id="nomsPk"></datalist><datalist id="nomsOe"></datalist>
 <section id="fun" hidden>
   <div class="round">
     <h2 id="funTitle"></h2>
@@ -1229,6 +1396,7 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
 <script src="indices.js"></script>
 <script src="jeux.js"></script>
 <script src="pokemon.js?v=2"></script>
+<script src="musiques.js?v=1"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -1317,7 +1485,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {} };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80 };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -1411,7 +1579,225 @@ const PINFO = {
 };
 const PMODES = Object.keys(PINFO);
 const isP = m => PMODES.includes(m);
-const SOLOP = m => isP(m) && m !== "pmot" && m !== "penc";
+const ZINFO = {
+  zcl: ["Blind test", "1 à 5", "#ff6b2c"],
+  zsec: ["Une seconde", "1 à 5", "#ffc93c"],
+  zsen: ["Sens dessus dessous", "1 à 5", "#b9a4ff"],
+  zspe: ["Le spécialiste", "1 à 5", "#f7f3e8"],
+  zint: ["L'intrus", "1 à 5", "#ff8fb0"],
+  zmem: ["Memory", "1 à 5", "#6fc7e8"],
+  zsur: ["La surenchère", "2 à 5", "#d9402a", "#fff"],
+  ztou: ["Le tournoi", "1 à 5", "#10211b", "#fff"]
+};
+const ZMODES = Object.keys(ZINFO);
+const isZ = m => ZMODES.includes(m);
+const isU = m => isP(m) || isZ(m);
+const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : "soir";
+const DERN = { soir: "mm", poke: "pm", bt: "zm" };
+const MUS = [], OEU = [];
+MUSIQUES.split("\n").forEach(r => {
+  const c = r.split("|");
+  if (r[0] === "#") return OEU.push({ i: OEU.length, n: c[0].slice(1), lv: +c[1], s: c[2], al: c[3] ? c[3].split("/") : [], m: [] });
+  const o = OEU[OEU.length - 1];
+  o.m.push(MUS.length);
+  MUS.push({ i: MUS.length, o: o.i, n: c[0], a: c[1], k: c[2], u: c[3], c: c[4], sp: c[5], op: c[6] });
+});
+const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
+const plat = s => mou(String(s).toLowerCase().replace(/^the /, "").replace(/\b[ivx]+\b/g, r => ROM[r] || r));
+const NOMSO = new Map();
+const noteNom = (k, o) => { k = plat(k); if (k && !NOMSO.has(k)) NOMSO.set(k, o); };
+OEU.forEach(o => noteNom(o.n, o.i));
+OEU.forEach(o => o.al.forEach(a => noteNom(a, o.i)));
+OEU.forEach(o => { if (o.n.includes(": ")) noteNom(o.n.split(": ")[1], o.i); });
+$("nomsOe").innerHTML = OEU.map(o => `<option value="${esc(o.n)}">`).join("");
+const chiffres = s => s.replace(/\D/g, "");
+const trouve = txt => {
+  const k = plat(txt), s = OEU.find(o => plat(o.s) === k);
+  if (NOMSO.has(k)) return { o: NOMSO.get(k), s: OEU[NOMSO.get(k)].s };
+  if (s) return { o: -1, s: s.s };
+  let d = k.length > 7 ? 3 : k.length > 4 ? 2 : 1, r = null;
+  NOMSO.forEach((o, x) => { if (chiffres(x) !== chiffres(k)) return; const e = ecart(k, x, 2); if (e < d) { d = e; r = o; } });
+  return r === null ? null : { o: r, s: OEU[r].s };
+};
+const LARGE = ["Zelda", "Final Fantasy", "Kingdom Hearts", "Assassin's Creed"];
+const juste = (o, d) => d === o || d >= 0 && LARGE.includes(OEU[o].n) && OEU[d] && OEU[d].s === OEU[o].s;
+
+const ZGEN = { j: "OST de jeux vidéo", o: "Openings d'animés", a: "OST d'animés" };
+const ZNIV = { 1: "Les connus", 2: "Plus pointus", 3: "Les pépites" };
+const FX = { env: "À l'envers", lent: "Au ralenti", vite: "En accéléré", etouf: "Étouffé", aigu: "Sans les basses" };
+const mus = () => MUS.filter(m => (!S.zgen.length || S.zgen.includes(m.k)) && (!S.zniv.length || S.zniv.includes(OEU[m.o].lv)));
+const quelSon = () => S.mode === "zspe" ? OEU[specia()].n : [(S.zgen.length ? S.zgen : Object.keys(ZGEN)).map(k => ZGEN[k]).join(", "), S.zniv.length && S.zniv.length < 3 ? S.zniv.slice().sort().map(k => ZNIV[k]).join(", ") : ""].filter(Boolean).join(" · ");
+const SPECIA = OEU.filter(o => o.m.length >= 8);
+const specia = () => (SPECIA.find(o => o.n === S.zspec) || SPECIA.find(o => o.n === "NieR: Automata") || SPECIA[0]).i;
+const pioche = (k, l) => {
+  const par = new Map(), r = [];
+  l.forEach(m => par.set(m.o, (par.get(m.o) || []).concat(m.i)));
+  while (r.length < k && par.size) {
+    const tour = [...par].map(([o, t]) => [Math.random() ** (1 / Math.sqrt(t.length)), o]).sort((a, b) => b[0] - a[0]);
+    for (const [, o] of tour) {
+      if (r.length >= k) break;
+      const t = par.get(o), neuf = t.filter(i => !S.zvus.includes(MUS[i].u)), c = neuf.length ? neuf : t, i = c[rand(c.length)];
+      r.push(i);
+      t.splice(t.indexOf(i), 1);
+      if (!t.length) par.delete(o);
+    }
+  }
+  S.zvus = S.zvus.concat(r.map(i => MUS[i].u)).slice(-500);
+  save();
+  return r;
+};
+const leurres = i => {
+  const m = MUS[i], o = OEU[m.o], pris = [o.s], r = [o.i];
+  shuffle(OEU.filter(x => x.m.some(j => MUS[j].k === m.k) && (x.lv === o.lv || S.zniv.includes(x.lv)))).forEach(x => { if (r.length < 4 && !pris.includes(x.s)) { r.push(x.i); pris.push(x.s); } });
+  return shuffle(r);
+};
+const VIDE_S = "Pas assez de musiques avec ces filtres : enlève-en un.";
+
+const SON = { ctx: null, buf: new Map(), src: null, no: 0, cle: "", spec: "", x: null, debut: 0, etat: "" };
+const sonUrl = m => m.sp ? "https://p.scdn.co/mp3-preview/" + m.u : "https://audio-ssl.itunes.apple.com/itunes-assets/" + m.u;
+const pochette = m => m.sp ? "https://i.scdn.co/image/ab67616d00001e02" + m.c : "https://is1-ssl.mzstatic.com/image/thumb/" + m.c + "/300x300bb.jpg";
+const spotify = m => m.sp ? "https://open.spotify.com/track/" + m.sp : "https://www.youtube.com/results?search_query=" + encodeURIComponent(OEU[m.o].n + " " + m.n);
+const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4; };
+const ctxSon = () => {
+  if (SON.ctx) return SON.ctx;
+  const c = SON.ctx = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor();
+  try { navigator.audioSession.type = "playback"; } catch (e) {}
+  SON.vol = c.createGain();
+  SON.vol.connect(lim).connect(c.destination);
+  volume();
+  return c;
+};
+const pese = (b, plafond = 4) => {
+  const d = b.getChannelData(0), N = 90, p = Math.floor(d.length / N), o = [];
+  for (let i = 0; i < N; i++) { let s = 0; for (let j = i * p; j < (i + 1) * p; j += 8) s += d[j] * d[j]; o.push(Math.sqrt(s * 8 / p)); }
+  const max = Math.max(...o) || 1;
+  return { b, g: Math.min(plafond, .15 / Math.sqrt(o.reduce((a, x) => a + x * x, 0) / N) || 1), o: o.map(x => x / max) };
+};
+const charge = i => {
+  if (!SON.buf.has(i)) {
+    const p = fetch(sonUrl(MUS[i])).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctxSon().decodeAudioData(b)).then(pese).catch(() => { SON.buf.delete(i); return null; });
+    SON.buf.set(i, p);
+    if (SON.buf.size > 8) SON.buf.delete(SON.buf.keys().next().value);
+  }
+  return SON.buf.get(i);
+};
+const envers = x => {
+  if (x.r) return x.r;
+  const r = x.r = ctxSon().createBuffer(x.b.numberOfChannels, x.b.length, x.b.sampleRate);
+  for (let c = 0; c < x.b.numberOfChannels; c++) r.copyToChannel(x.b.getChannelData(c).slice().reverse(), c);
+  return r;
+};
+const filtre = async (x, fx) => {
+  if (x[fx]) return x[fx];
+  const c = new OfflineAudioContext(x.b.numberOfChannels, x.b.length, x.b.sampleRate), s = c.createBufferSource();
+  s.buffer = x.b;
+  let bout = s;
+  [0, 1].forEach(() => { const f = c.createBiquadFilter(); f.type = fx === "aigu" ? "highpass" : "lowpass"; f.frequency.value = fx === "aigu" ? 2600 : 330; bout.connect(f); bout = f; });
+  bout.connect(c.destination);
+  s.start();
+  return x[fx] = pese(await c.startRendering(), 25);
+};
+const coupe = () => {
+  SON.no++;
+  if (SON.src) { SON.src.onended = null; SON.src.stop(); SON.src = null; }
+  SON.etat = "";
+};
+const lance = async spec => {
+  coupe();
+  const no = SON.no, [i, de, dur, fx] = spec.split("|"), c = ctxSon();
+  SON.spec = spec; SON.x = null; SON.etat = "charge";
+  if (document.querySelector(".zikV")) $("zik").click();
+  onde();
+  if (c.state !== "running") c.resume();
+  let x = await charge(+i);
+  if (x && (fx === "etouf" || fx === "aigu")) x = await filtre(x, fx);
+  if (no !== SON.no) return;
+  SON.x = x;
+  if (x && c.state !== "running") await Promise.race([c.resume(), new Promise(ok => setTimeout(ok, 400))]);
+  if (no !== SON.no) return;
+  if (!x || c.state !== "running") { SON.etat = x ? "bloque" : "ko"; return onde(); }
+  const s = c.createBufferSource(), g = c.createGain();
+  s.buffer = fx === "env" ? envers(x) : x.b;
+  s.playbackRate.value = SON.v = fx === "lent" ? .55 : fx === "vite" ? 1.9 : 1;
+  g.gain.value = x.g;
+  s.connect(g).connect(SON.vol);
+  s.start(0, +de, +dur);
+  SON.src = s; SON.t0 = c.currentTime; SON.de = +de; SON.etat = "";
+  if (!SON.debut) SON.debut = performance.now();
+  s.onended = () => { SON.src = null; onde(); };
+  onde();
+};
+const auto = (cle, spec, garde) => {
+  if (SON.cle === cle) return;
+  SON.cle = cle; SON.debut = 0;
+  if (garde && SON.src && SON.spec === spec) return;
+  lance(spec);
+};
+const ecoute = () => ({ t: SON.debut ? Math.round(performance.now() - SON.debut) : 99999, h: etape() });
+const ETATS = { charge: "Chargement…", bloque: "Appuie sur ▶ pour lancer le son.", ko: "Cet extrait ne se charge pas : passe au suivant." };
+let ondeR = 0;
+const onde = () => {
+  cancelAnimationFrame(ondeR);
+  document.documentElement.classList.toggle("son", !!SON.src);
+  $("fun").querySelectorAll("[data-son]").forEach(b => b.classList.toggle("on", !!SON.src && b.dataset.son === SON.spec));
+  const e = $("fun").querySelector(".etat"), c = $("fun").querySelector(".onde");
+  if (e) e.textContent = ETATS[SON.etat] || "";
+  if (c && c.clientWidth) {
+    const r = Math.min(2, devicePixelRatio || 1), w = c.width = c.clientWidth * r, h = c.height = c.clientHeight * r, k = c.getContext("2d"), st = getComputedStyle(document.documentElement), o = SON.x ? SON.x.o : Array(90).fill(0), pas = w / o.length, [, , dur, fx] = SON.spec.split("|"), tot = SON.x ? SON.x.b.duration : 30;
+    const t = SON.src ? (SON.ctx.currentTime - SON.t0) * SON.v + SON.de : 0;
+    o.forEach((_, i) => {
+      const v = Math.max(.06, o[fx === "env" ? o.length - 1 - i : i] ** 1.8), s = i / o.length * tot;
+      k.fillStyle = st.getPropertyValue(s <= t && SON.src ? "--rouge" : s < +dur ? "--text" : "--line");
+      k.fillRect(i * pas, (h - v * h) / 2, Math.max(1, pas * .62), v * h);
+    });
+  }
+  if (SON.src) ondeR = requestAnimationFrame(onde);
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-son]");
+  if (b) return SON.src && SON.spec === b.dataset.son ? (coupe(), onde()) : lance(b.dataset.son);
+  if (SON.etat === "bloque") return lance(SON.spec);
+  if (document.documentElement.classList.contains("bt") && ctxSon().state !== "running") ctxSon().resume();
+});
+document.addEventListener("input", e => { if (e.target.dataset.vol === undefined) return; S.zvol = +e.target.value; ctxSon(); volume(); save(); });
+document.addEventListener("keydown", e => {
+  if (view !== "fun" || !G || !isZ(G.mode) || /INPUT|SELECT|BUTTON/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const b = e.key === " " ? $("fun").querySelector(".joue") : /^[1-4]$/.test(e.key) ? $("fun").querySelectorAll(".choix button")[e.key - 1] : null;
+  if (b) { e.preventDefault(); b.click(); }
+});
+
+const lecteur = spec => `<div class="lect"><button class="joue" data-son="${spec}" aria-label="Écouter ou arrêter"></button><canvas class="onde"></canvas><input type="range" data-vol min="0" max="100" value="${S.zvol}" aria-label="Volume"></div><p class="etat" role="status"></p>`;
+const cd = m => `<div class="cd${m ? " ouvert" : ""}"><span class="disque"></span><span class="boite">${m ? `<img src="${pochette(m)}" alt="" onerror="this.remove()">` : ""}<b>${m ? "" : "?"}</b></span></div>`;
+const cartel = m => m.n + " · " + m.a;
+const deQui = m => OEU[m.o].n + (m.op ? ", opening " + m.op : "");
+const lienS = m => `<a href="${esc(spotify(m))}" target="_blank" rel="noopener">Écouter en entier sur ${m.sp ? "Spotify" : "YouTube"}</a>`;
+const oeuForm = `<form class="clueForm" data-f="r" data-oeu><input class="field" list="nomsOe" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Nom du jeu ou de l'animé" aria-label="Nom du jeu ou de l'animé"><button class="mini">OK</button></form><p class="ko" role="status"></p>`;
+const ETAPES = [.5, 1, 2, 4, 8, 16];
+const etape = () => lo() !== null && Math.floor(lo() / 10) === G.k ? lo() % 10 : 0;
+const enS = s => String(s).replace(".", ",") + " s";
+
+function drawSons() {
+  const m = S.mode, tel = quiJoue() === "tel", nb = "<h3>Combien de morceaux</h3>" + seg("znb", [[10, "10"], [20, "20"], [30, "30"]], S.znb), rep = tel ? "" : "<h3>Pour répondre</h3>" + seg("zrep", [["choix", "4 choix"], ["ecrit", "Écrire le nom"]], S.zrep);
+  let r = "";
+  if (m === "zcl" || m === "zsec") r = rep + nb;
+  if (m === "zsen") r = rep + `<h3>Ce qu'on lui fait</h3><div class="chips sm">${Object.entries(FX).map(([k, t]) => `<button class="chip" data-r="zfx" data-v="${k}" aria-pressed="${S.zfx.includes(k)}">${t}</button>`).join("")}</div>` + nb;
+  if (m === "zspe") r = `<h3>Ton œuvre</h3><select class="field" data-r="zspec" aria-label="Ton œuvre">${SPECIA.map(o => `<option${o.i === specia() ? " selected" : ""} value="${esc(o.n)}">${esc(o.n)} (${o.m.length})</option>`).join("")}</select>` + nb;
+  if (m === "zmem") r = "<h3>Combien de paires</h3>" + seg("zpai", [[6, "6"], [8, "8"], [10, "10"]], S.zpai) + coche("zcor", "Version corsée", "Une paire, c'est deux morceaux différents de la même œuvre.");
+  if (m === "ztou") r = "<h3>Combien de musiques</h3>" + seg("ztai", [[8, "8"], [16, "16"], [32, "32"]], S.ztai);
+  $("regl").innerHTML = r;
+  $("themeH").textContent = m === "zspe" ? "" : "Quelle musique ?";
+  $("themeHelp").textContent = m === "zspe" ? "" : mus().length.toLocaleString("fr") + " morceaux de " + new Set(mus().map(x => x.o)).size + " œuvres";
+  const puces = (T, k, l) => `<div class="chips sm">${Object.entries(T).map(([v, t]) => `<button class="chip" data-z="${k}" data-v="${v}" aria-pressed="${l.map(String).includes(v)}">${t}</button>`).join("")}</div>`;
+  $("themes").innerHTML = m === "zspe" ? "" : `<div class="filt"><span>Ce qu'on écoute</span>${puces(ZGEN, "zgen", S.zgen)}</div><div class="filt"><span>Niveau</span>${puces(ZNIV, "zniv", S.zniv)}</div>`;
+}
+$("themes").addEventListener("click", e => {
+  const b = e.target.closest("[data-z]");
+  if (!b) return;
+  const k = b.dataset.z;
+  S[k] = bascule(S[k], k === "zniv" ? +b.dataset.v : b.dataset.v);
+  save(); drawSetup(); pushLobby();
+});
+const SOLOP = m => isU(m) && !["pmot", "penc", "zsur"].includes(m);
 const quiJoue = () => online() ? "net" : S.pwho === "seul" && !SOLOP(S.mode) ? "tel" : S.pwho;
 const INDICES = { stats: "Ses stats", ombre: "Sa silhouette", talent: "Son talent", jp: "Son nom japonais", num: "Son numéro", cri: "Son cri", vu: "Rien de caché" };
 const QUI_IND = ["stats", "ombre", "talent", "jp", "cri"], ENC_IND = ["talent", "jp", "stats", "ombre", "num", "vu"];
@@ -1555,7 +1941,7 @@ const show = id => {
   shown = id;
 };
 
-const themeKey = () => ({ bid: "bidThemes", bl: "bidThemes", bat: "bidThemes", dev: "bidThemes", plaf: "bidThemes", ind: "indThemes", myt: "indThemes", frk: "frkThemes", ord: "ordThemes", quiz: "quizThemes", mind: "mindThemes", bomb: "citeThemes", rang: "topThemes", note: "", grp: "" })[S.mode] ?? (isP(S.mode) ? "" : "themes");
+const themeKey = () => ({ bid: "bidThemes", bl: "bidThemes", bat: "bidThemes", dev: "bidThemes", plaf: "bidThemes", ind: "indThemes", myt: "indThemes", frk: "frkThemes", ord: "ordThemes", quiz: "quizThemes", mind: "mindThemes", bomb: "citeThemes", rang: "topThemes", note: "", grp: "" })[S.mode] ?? (isU(S.mode) ? "" : "themes");
 const PERSOS = Object.keys(ENCH).filter(t => t !== SOLO);
 const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), bl: Object.keys(ENCH), bat: PERSOS, dev: PERSOS, plaf: PERSOS, ind: WORKS, myt: WORKS, frk: FWORKS, ord: Object.keys(ORDRE), quiz: FUN.quiz.cats(), mind: Object.keys(TELEPATHIE), bomb: Object.keys(CITE), rang: Object.keys(TOPS).concat(PERSOS) })[S.mode] || [];
 const ONE = m => ASKS(m) || m === "frk";
@@ -1574,6 +1960,7 @@ function drawSeats() {
 
 function drawThemes() {
   if (isP(S.mode)) return drawFiltres();
+  if (isZ(S.mode)) return drawSons();
   $("themeH").textContent = "Thèmes";
   $("regl").innerHTML = "";
   const k = themeKey(), list = themeList();
@@ -1603,7 +1990,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-team
 document.addEventListener("change", e => { const f = e.target.closest("[data-tn]"); if (f) lobbyAct("tname", { k: +f.dataset.tn, name: f.value }); });
 const lobbyHtml = list => list.map((p, i) => `<li>${avatar(p.look)}<span>${esc(p.name)}</span>${i === 0 ? '<span class="tag">crée le salon</span>' : p.id === NET.id ? '<span class="tag">toi</span>' : ""}</li>`).join("");
 
-const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Sabotage", bl: "Enchères à l'aveugle", myt: "Mytho", bat: "Bataille", dev: "Perso secret", note: "Ma note", quiz: "Buzzer", ord: "Le bon ordre", rang: "Top 5", mind: "Télépathie", plaf: "Le plafond", bomb: "La bombe", ...Object.fromEntries(PMODES.map(m => [m, PINFO[m][0]])) };
+const TITLES = { uc: "Undercover", spy: "Spyfall", bid: "Enchères", ind: "L'indice", grp: "Groupes secrets", frk: "Sabotage", bl: "Enchères à l'aveugle", myt: "Mytho", bat: "Bataille", dev: "Perso secret", note: "Ma note", quiz: "Buzzer", ord: "Le bon ordre", rang: "Top 5", mind: "Télépathie", plaf: "Le plafond", bomb: "La bombe", ...Object.fromEntries(PMODES.map(m => [m, PINFO[m][0]])), ...Object.fromEntries(ZMODES.map(m => [m, ZINFO[m][0]])) };
 const SUBS = {
   uc: "Tout le monde a le même perso, sauf un. Personne ne sait qui.",
   spy: "Tout le monde a le même mot, sauf l'espion qui n'a rien. Questionnez-vous pour le démasquer.",
@@ -1634,13 +2021,21 @@ const SUBS = {
   pgri: "Neuf cases à remplir avec des Pokémon à deux types. À deux, ça devient un morpion.",
   pmel: "Des noms de Pokémon cachés dans une grille de lettres.",
   pboo: "Ouvre six cartes, puis envoie-les au combat une par une. Tout va dans ton classeur.",
-  penc: "30 € et six Pokémon à acheter sans les voir. Les équipes sont révélées à la fin."
+  penc: "30 € et six Pokémon à acheter sans les voir. Les équipes sont révélées à la fin.",
+  zcl: "Un extrait, une réponse. OST de jeux, openings, OST d'animés : tu règles ce qu'on écoute.",
+  zsec: "Une demi-seconde de musique. Moins tu en écoutes, plus tu marques.",
+  zsen: "La musique passe à l'envers, au ralenti ou étouffée. Tu la reconnais quand même ?",
+  zspe: "Une seule œuvre, celle que tu connais par cœur. Trouve le titre exact de chaque morceau.",
+  zint: "Quatre extraits, trois de la même œuvre. Lequel n'a rien à faire là ?",
+  zmem: "Un Memory sans images : retrouve les paires à l'oreille.",
+  zsur: "« Je la trouve en 3 secondes. » Prouve-le, ou laisse l'autre annoncer moins.",
+  ztou: "Les OST s'affrontent deux par deux. Laquelle reste à la fin ?"
 };
 
 function drawSetup() {
-  const pk = isP(S.mode), qui = quiJoue();
-  $("title").innerHTML = (pk ? `<img src="${sprite(PINFO[S.mode][1])}" alt="">` : "") + esc(TITLES[S.mode]);
-  $("unis").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.u === "poke") === pk));
+  const pk = isU(S.mode), qui = quiJoue();
+  $("title").innerHTML = (isP(S.mode) ? `<img src="${sprite(PINFO[S.mode][1])}" alt="">` : "") + esc(TITLES[S.mode]);
+  $("unis").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.u === uni(S.mode)));
   $("modes").hidden = pk;
   $("dex").hidden = !pk;
   $("whoSheet").hidden = !pk || online();
@@ -1684,7 +2079,7 @@ function drawNet() {
     $("roomCode").textContent = NET.code;
     $("lobbyList").innerHTML = lobbyHtml(NET.lobby);
     $("muteChk").checked = !!S.mute;
-    $("muteChk").parentElement.hidden = isP(S.mode);
+    $("muteChk").parentElement.hidden = isU(S.mode);
     $("duoTog").hidden = !DUO(S.mode);
     $("duoChk").checked = !!S.duo;
     const on = !!S.duo && DUO(S.mode), f = document.activeElement;
@@ -1696,12 +2091,12 @@ function drawSalle() {
   const L = LOBBY;
   $("salleTitle").textContent = TITLES[L.mode] || "Salon";
   $("salleCode").textContent = NET.code;
-  $("salleThH").textContent = isP(L.mode) ? "Quels Pokémon" : "Thèmes choisis";
-  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && !TEAM(L.mode) && !isP(L.mode) ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "") + (L.cap === 6 ? " Mode débridé." : "");
+  $("salleThH").textContent = isP(L.mode) ? "Quels Pokémon" : isZ(L.mode) ? "Quelle musique" : "Thèmes choisis";
+  $("salleSub").textContent = (SUBS[L.mode] || "") + (L.mute && !TEAM(L.mode) && !isU(L.mode) ? " Mode muet : chacun écrit son indice, on débat dans le chat." : "") + (L.cap === 6 ? " Mode débridé." : "");
   $("salleList").innerHTML = lobbyHtml(L.lobby || []);
   const f = document.activeElement;
   if (!(f && f.dataset && f.dataset.tn !== undefined && $("salleDuo").contains(f))) $("salleDuo").innerHTML = L.duo ? duoHtml(L.lobby || [], L.tn || []) : "";
-  $("salleThemes").textContent = isP(L.mode) ? (L.themes || []).join("") : L.mode === "grp" || L.mode === "note" ? "Toutes les œuvres" : (L.themes || []).join(" · ") || "Aucun pour l'instant";
+  $("salleThemes").textContent = isU(L.mode) ? (L.themes || []).join("") : L.mode === "grp" || L.mode === "note" ? "Toutes les œuvres" : (L.themes || []).join(" · ") || "Aucun pour l'instant";
   const rules = L.mode && $(RK(L.mode));
   $("salleRules").innerHTML = rules ? rules.innerHTML : "";
   $("salleResume").hidden = !G;
@@ -1716,31 +2111,33 @@ $("modes").addEventListener("click", e => {
   save(); drawSetup(); pushLobby();
 });
 
-const habille = pk => {
-  document.documentElement.classList.toggle("poke", pk);
-  document.querySelector('meta[name="theme-color"]').content = pk ? "#d3202c" : "#2340e0";
+const habille = u => {
+  const c = document.documentElement.classList;
+  c.toggle("poke", u !== "soir");
+  c.toggle("bt", u === "bt");
+  document.querySelector('meta[name="theme-color"]').content = { soir: "#2340e0", poke: "#d3202c", bt: "#0d5c46" }[u];
 };
-const rencontre = cb => {
+const rencontre = (u, cb) => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return cb();
-  const v = document.createElement("div");
-  v.className = "voile";
-  v.innerHTML = "<i></i>".repeat(8);
+  const v = document.createElement("div"), [ferme, fin] = { soir: [280, 600], poke: [600, 1250], bt: [460, 920] }[u];
+  v.className = "voile " + u;
+  v.innerHTML = u === "poke" ? '<div class="ball"><i></i><i></i></div>' : "<i></i>".repeat(u === "bt" ? 16 : 8);
   document.body.append(v);
-  setTimeout(() => { cb(); v.classList.add("fin"); }, 280);
-  setTimeout(() => v.remove(), 600);
+  setTimeout(() => { cb(); v.classList.add("fin"); }, ferme);
+  setTimeout(() => v.remove(), fin);
 };
 $("unis").addEventListener("click", e => {
-  const b = e.target.closest("[data-u]"), pk = b && b.dataset.u === "poke";
-  if (!b || pk === isP(S.mode)) return;
-  rencontre(() => {
-    S[pk ? "mm" : "pm"] = S.mode;
-    S.mode = pk ? S.pm : S.mm;
+  const b = e.target.closest("[data-u]"), u = b && b.dataset.u;
+  if (!b || u === uni(S.mode) || document.querySelector(".voile")) return;
+  rencontre(u, () => {
+    S[DERN[uni(S.mode)]] = S.mode;
+    S.mode = S[DERN[u]];
     save(); paint(); pushLobby();
     window.scrollTo(0, 0);
   });
 });
 const drawDex = qui => {
-  $("dex").innerHTML = PMODES.map((m, i) => (PINFO[m][3] ? `<h3>${PINFO[m][3]}<small>joueurs</small></h3>` : "") + `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
+  $("dex").innerHTML = isZ(S.mode) ? ZMODES.map((m, i) => `<button data-m="${m}" aria-pressed="${m === S.mode}" style="--t:${ZINFO[m][2]}${ZINFO[m][3] ? ";--e:" + ZINFO[m][3] : ""}"><span class="no">MMK-${String(i + 1).padStart(3, "0")}</span><span>${ZINFO[m][0]}</span><small>${ZINFO[m][1]}</small></button>`).join("") : PMODES.map((m, i) => (PINFO[m][3] ? `<h3>${PINFO[m][3]}<small>joueurs</small></h3>` : "") + `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
   $("whoSeg").innerHTML = [["seul", "Seul"], ["tel", "Sur un seul écran"], ["net", "À distance"]].filter(([k]) => k !== "seul" || SOLOP(S.mode)).map(([k, t]) => `<button data-w="${k}" aria-pressed="${k === qui}">${t}</button>`).join("");
 };
 $("dex").addEventListener("click", e => {
@@ -1779,11 +2176,11 @@ $("regl").addEventListener("click", e => {
   if (k === "moins" || k === "plus") S.pcible = Math.min(1200, Math.max(60, but() + (k === "plus" ? 10 : -10)));
   else if (k === "pup") { S.pup = v === "1"; S.pcible = null; }
   else if (k === "pdif") { S.pdif = +v; S.pcible = null; }
-  else if (k === "pqi") S.pqi = bascule(S.pqi, v);
+  else if (k === "pqi" || k === "zfx") S[k] = bascule(S[k], v);
   else S[k] = v;
-  save(); drawFiltres();
+  save(); drawThemes();
 });
-$("regl").addEventListener("change", e => { const c = e.target.closest("input[data-r]"); if (c) { S[c.dataset.r] = c.checked; save(); } });
+$("regl").addEventListener("change", e => { const c = e.target.closest("input[data-r],select[data-r]"); if (c) { S[c.dataset.r] = c.type === "checkbox" ? c.checked : c.value; save(); pushLobby(); } });
 $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-g],[data-y],[data-k],[data-tout]");
   if (!b || !isP(S.mode)) return;
@@ -1892,10 +2289,11 @@ function deal(flash) {
     const k = Math.min(S.players.length, max);
     R = { names: S.players.slice(0, k).map((_, i) => sname(i)), looks: S.looks.slice(0, k), ids: [] };
   }
-  if (isP(S.mode) && !online()) {
+  if (isU(S.mode) && !online()) {
     if (quiJoue() === "net") return fail("Crée un salon ou rejoins celui d'un pote d'abord.");
     if (quiJoue() === "seul") R = { names: [S.me.name.trim() || "Toi"], looks: [S.me.look], ids: [] };
   }
+  if (isZ(S.mode)) ctxSon().resume();
   if (n() < min) return fail("Il faut au moins " + min + " joueurs pour " + TITLES[S.mode] + ".");
   if (n() > max) return fail(TITLES[S.mode] + " : " + max + " joueurs maximum, vous êtes " + n() + " dans le salon.");
   const id = rand(1e9);
@@ -3040,6 +3438,204 @@ Object.assign(FUN, {
   }
 });
 
+const devine = z => ({
+  bon(q, d) { return z.int ? d === q.x : z.spe ? d === q.m : juste(MUS[q.m].o, d); },
+  deal() {
+    const l = z.spe ? OEU[specia()].m.map(i => MUS[i]) : mus(), voix = !online() && n() > 1, fx = shuffle(Object.keys(FX).filter(k => S.zfx.includes(k)));
+    if (z.fx && !fx.length) return "Choisis au moins un effet.";
+    let qs;
+    if (z.int) {
+      const g = {};
+      l.forEach(m => { const k = m.o + m.k; (g[k] = g[k] || []).push(m.i); });
+      const ok = Object.values(g).filter(t => t.length >= 3);
+      const un = ok.length ? pioche(8, ok.map(t => MUS[t[0]])) : [];
+      qs = un.map(i => {
+        const m = MUS[i], aut = l.filter(x => x.k === m.k && OEU[x.o].s !== OEU[m.o].s);
+        if (!aut.length) return null;
+        const x = pioche(1, aut)[0], t = shuffle(shuffle(g[m.o + m.k].slice()).slice(0, 3).concat(x));
+        return { l: t, x: t.indexOf(x), m: x };
+      }).filter(Boolean);
+      if (qs.length < 3) return VIDE_S;
+    } else {
+      if (l.length < 4) return VIDE_S;
+      qs = pioche(Math.min(+S.znb, l.length), l).map((m, k) => ({ m, fx: z.fx ? fx[k % fx.length] : "", c: z.spe ? shuffle([m, ...shuffle(OEU[MUS[m].o].m.filter(i => i !== m)).slice(0, 3)]) : S.zrep === "choix" ? leurres(m) : null }));
+    }
+    return { qs, k: 0, pts: R.names.map(() => 0), rep: {}, eu: [], bons: [], quoi: quelSon(), voix, phase: "q" };
+  },
+  paint(on, m) {
+    const q = G.qs[G.k], M = MUS[q.m], rep = G.phase === "rep", solo = n() === 1, h = z.sec ? rep ? 9 : etape() : 9, A = G.rep[on ? m : 0], joueur = !on || m >= 0, fait = !rep && (on ? m in G.rep : false);
+    const spec = z.int ? q.l[0] + "|0|99|" : [q.m, 0, z.sec && !rep ? ETAPES[h] : 99, rep ? "" : q.fx || ""].join("|");
+    if (!(z.int && rep)) auto([G.id, G.k, rep, h].join("-"), spec, rep);
+    if (rep && G.k + 1 < G.qs.length) (z.int ? G.qs[G.k + 1].l : [G.qs[G.k + 1].m]).forEach(charge);
+    const peut = !rep && !G.voix && joueur && !fait, plus = z.sec && !rep && !fait && h < 5 ? `<button class="go" data-l="${G.k * 10 + h + 1}">Écouter ${enS(ETAPES[h + 1])} <small>(−1 point)</small></button>` : "";
+    const nomC = i => z.spe ? MUS[i].n : OEU[i].n;
+    let body = "";
+    if (z.int) body = `<ul class="pistes">${q.l.map((i, k) => { const x = MUS[i]; return rep ? `<li class="${k === q.x ? "intrus" : ""}"><img src="${pochette(x)}" alt=""><span>${esc(deQui(x))}<small>${esc(cartel(x))}</small></span><button class="joue" data-son="${i}|0|99|" aria-label="Écouter"></button></li>` : `<li><button class="joue" data-son="${i}|0|99|" aria-label="Écouter l'extrait ${k + 1}"></button><span>Extrait ${k + 1}</span>${peut ? `<button class="mini" data-a="r" data-d="${k}">C'est l'intrus</button>` : A && on && A.d === k ? "<b>Ton choix</b>" : ""}</li>`; }).join("")}</ul>`;
+    else if (q.c && !G.voix) body = `<div class="choix">${q.c.map((i, k) => { const moi = A && A.d === i, ok = rep && this.bon(q, i); return `<button data-a="r" data-d="${i}" class="${ok ? "bon" : rep && moi ? "faux" : moi ? "moi" : ""}"${peut ? "" : " disabled"}><i>${k + 1}</i>${esc(nomC(i))}<small>${rep && !solo ? R.names.map((x, j) => G.rep[j] && G.rep[j].d === i ? esc(name(j)) : "").filter(Boolean).join(", ") : ""}</small></button>`; }).join("")}</div>`;
+    else if (peut) body = oeuForm;
+    if (rep && G.voix) body += quiATrouve();
+    else if (rep && !solo) body += box(R.names.map((_, i) => row(i, name(i) + (G.gain1[i] && G.rep[i] ? " · " + enS((G.rep[i].t / 1000).toFixed(1)) : ""), (G.gain1[i] ? "+" + G.gain1[i] + " · " : "") + G.pts[i] + " pt" + (G.pts[i] > 1 ? "s" : ""))).join(""));
+    else if (!solo && !peut) body += tableau(G.pts);
+    const gagne = rep && A && G.gain1[on ? m : 0], reste = G.k < G.qs.length - 1;
+    return {
+      title: TITLES[G.mode], step: (G.k + 1) + " / " + G.qs.length, who: -1, small: rep,
+      pill: rep ? (G.voix || !A ? "" : gagne ? (A.d === -2 ? "Bonne série" : "Trouvé en " + enS(z.sec ? ETAPES[A.h] : (A.t / 1000).toFixed(1))) : A.d >= 0 && !z.int ? "Raté, tu as dit « " + nomC(A.d) + " »" : "Raté") : z.fx ? FX[q.fx] : z.sec ? enS(ETAPES[h]) + " pour " + (6 - h) + " point" + (h < 5 ? "s" : "") : z.spe ? OEU[M.o].n : ZGEN[M.k],
+      name: rep ? (z.int ? "L'intrus, c'était l'extrait " + (q.x + 1) : z.spe ? M.n : deQui(M)) : z.int ? "Trois viennent du même endroit" : z.spe ? "Quel est ce morceau ?" : M.k === "j" ? "C'est quel jeu ?" : "C'est quel animé ?",
+      text: rep ? (z.int ? "" : z.spe ? M.a : cartel(M)) : z.int ? "Trouve celui qui vient d'ailleurs." : G.voix ? "Criez la réponse." : "",
+      box: z.int ? "" : cd(rep && M) + lecteur(spec) + (rep ? `<p class="liens">${lienS(M)}</p>` : ""),
+      body,
+      btns: rep ? (G.voix ? btn("Personne", "ok", -1, "link") : btn(reste ? "Suivant" : "Voir le résultat", "next")) : plus + (G.voix ? btn("Voir la réponse", "voir") : peut ? btn("Je passe", "r", -1, "link") : isHost() ? btn("Voir la réponse sans attendre", "voir", undefined, "link") : ""),
+      hint: rep || G.voix || solo ? (solo && G.k + rep ? G.pts[0] + " point" + (G.pts[0] > 1 ? "s" : "") : "") : fait || !joueur ? "En attente de : " + R.names.map((x, i) => i in G.rep ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
+    };
+  },
+  act(k, d, who, x) {
+    const w = online() ? who : 0, h = Math.min(5, Math.max(0, x && x.h | 0));
+    if (k === "r" && G.phase === "q" && !G.voix && w >= 0 && !(w in G.rep) && Number.isInteger(d)) {
+      G.rep[w] = { d, h, t: Math.max(0, x && +x.t || 0) };
+      return Object.keys(G.rep).length === n() ? this.voir(h) : commit("fun");
+    }
+    if (k === "voir" && G.phase === "q" && (G.voix || who === 0)) return this.voir(h);
+    if (G.phase !== "rep") return;
+    if (k === "ok" && G.voix) { if (d >= 0 && d < n()) { G.pts[d] += z.sec ? 6 - G.h : 2; G.bons[G.k] = [d]; } return this.suite(); }
+    if (k === "next" && !G.voix) this.suite();
+  },
+  voir(h) {
+    const q = G.qs[G.k], ok = R.names.map((_, i) => i).filter(i => G.rep[i] && this.bon(q, G.rep[i].d)), vite = Math.min(...ok.map(i => G.rep[i].t));
+    G.h = h;
+    G.gain1 = R.names.map((_, i) => ok.includes(i) ? (z.sec ? 6 - G.rep[i].h : 2 + (n() > 1 && G.rep[i].t === vite)) : G.rep[i] && G.rep[i].d === -2 ? 1 : 0);
+    G.gain1.forEach((g, i) => G.pts[i] += g);
+    G.bons[G.k] = ok;
+    G.phase = "rep";
+    commit("fun");
+  },
+  suite() {
+    G.rep = {}; G.phase = "q"; G.k++;
+    if (G.k < G.qs.length) return commit("fun");
+    G.k--;
+    fin(G.pts, G.quoi + (z.int ? "" : "|" + S.zrep + G.qs.length), G.qs.length * (z.sec ? 6 : 2));
+  },
+  recap: () => `<ul class="pistes">${G.qs.map((q, k) => { const m = MUS[q.m], b = G.bons[k] || []; return `<li><img src="${pochette(m)}" alt="" loading="lazy"><span>${esc(deQui(m))}<small><a href="${esc(spotify(m))}" target="_blank" rel="noopener">${esc(cartel(m))}</a></small></span><b>${b.length ? n() === 1 ? "Trouvé" : esc(b.map(name).join(", ")) : "Raté"}</b></li>`; }).join("")}</ul>`
+});
+const SUR = [15, 10, 7, 5, 3, 2, 1, .5];
+const paire = i => { const l = G.c[i]; return MUS[l.m]; };
+const TOURS = { 32: "16es de finale", 16: "8es de finale", 8: "Quarts de finale", 4: "Demi-finales", 2: "Finale" };
+
+Object.assign(FUN, {
+  zcl: devine({}),
+  zsec: devine({ sec: 1 }),
+  zsen: devine({ fx: 1 }),
+  zspe: devine({ spe: 1 }),
+  zint: devine({ int: 1 }),
+
+  zmem: {
+    deal(start) {
+      const k = +S.zpai, l = mus();
+      let p;
+      if (S.zcor) {
+        const g = {};
+        l.forEach(m => (g[m.o] = g[m.o] || []).push(m.i));
+        p = pioche(k, Object.values(g).filter(t => t.length > 1).map(t => MUS[t[0]])).map(i => shuffle(g[MUS[i].o].slice()).slice(0, 2));
+      } else p = pioche(k, l).map(i => [i, i]);
+      if (p.length < k || new Set(p.map(t => MUS[t[0]].o)).size < k) return VIDE_S;
+      return { c: shuffle(p.flatMap((t, j) => t.map(m => ({ m, p: j })))), sel: [], pris: {}, turn: start, coups: 0, pts: R.names.map(() => 0), vu: 0, corse: !!S.zcor, der: "" };
+    },
+    paint(on, m) {
+      const fini = Object.keys(G.pris).length === G.c.length, solo = n() === 1, moi = !fini && (!on || m === G.turn), d = G.sel[G.sel.length - 1];
+      if (G.vu) auto(G.id + "-" + G.vu, G.c[G.son].m + "|0|6|");
+      return {
+        title: "Memory", step: G.coups + " coup" + (G.coups > 1 ? "s" : ""), pill: "", who: solo || fini ? -1 : G.turn, small: 1,
+        name: fini ? "Tout est trouvé" : solo ? "Retrouve les paires" : name(G.turn) + " retourne", text: G.der, box: `<p class="etat" role="status"></p>`,
+        body: `<div class="mem">${G.c.map((c, i) => { const x = i in G.pris, v = G.sel.includes(i); return `<button data-a="c" data-d="${i}" aria-label="Boîtier ${i + 1}" class="${x ? "pris" : v ? "vue" : ""}"${x ? ` style="--j:${COLORS[(R.looks[G.pris[i]] || {}).c || 0]}"` : ""}${x || v || !moi ? " disabled" : ""}>${x ? `<img src="${pochette(MUS[c.m])}" alt="${esc(OEU[MUS[c.m].o].n)}">` : i === d ? '<span class="eg"><i></i><i></i><i></i></span>' : i + 1}</button>`; }).join("")}</div>` + tableau(G.pts),
+        btns: fini ? btn("Voir le résultat", "next") : "", hint: fini || moi ? "" : "Au tour de " + name(G.turn) + "."
+      };
+    },
+    act(k, d, who) {
+      const w = online() ? who : G.turn, fini = Object.keys(G.pris).length === G.c.length;
+      if (k === "next" && fini) return n() === 1 ? win({}, "Fini en " + G.coups + " coups", journal(["zmem", G.c.length, G.corse].join("|"), G.coups, false), 0) : fin(G.pts);
+      if (k !== "c" || fini || w !== G.turn || !G.c[d] || d in G.pris || G.sel.length < 2 && G.sel.includes(d)) return;
+      if (G.sel.length === 2) { G.sel = []; }
+      G.sel.push(d); G.son = d; G.vu++; G.der = "";
+      if (G.sel.length < 2) return commit("fun");
+      G.coups++;
+      const [a, b] = G.sel, A = G.c[a], B = G.c[b];
+      if (A.p === B.p) {
+        G.pris[a] = G.pris[b] = w; G.pts[w]++; G.sel = [];
+        G.der = deQui(MUS[A.m]) + (G.corse ? "" : ", « " + MUS[A.m].n + " »") + (n() === 1 ? "." : " : la paire est pour " + name(w) + ".");
+      } else if (n() > 1) { G.der = "Raté pour " + name(w) + "."; G.turn = (w + 1) % n(); }
+      commit("fun");
+    },
+    recap: () => `<ul class="pistes">${G.c.filter((c, i) => G.c.findIndex(x => x.p === c.p) === i).map(c => { const m = MUS[c.m]; return `<li><img src="${pochette(m)}" alt="" loading="lazy"><span>${esc(deQui(m))}<small><a href="${esc(spotify(m))}" target="_blank" rel="noopener">${esc(cartel(m))}</a></small></span><b></b></li>`; }).join("")}</ul>`
+  },
+
+  zsur: {
+    deal(start) {
+      const l = mus();
+      if (l.length < 8) return VIDE_S;
+      return { qs: pioche(8, l), k: 0, turn: start, dep: start, b: -1, par: -1, pts: R.names.map(() => 0), bons: [], essai: "", phase: "mise" };
+    },
+    paint(on, m) {
+      const M = MUS[G.qs[G.k]], O = OEU[M.o], mise = G.phase === "mise", rep = G.phase === "rep", moi = !on || m === (mise ? G.turn : G.par), sec = enS(SUR[G.b]), spec = [M.i, 0, rep ? 99 : SUR[G.b], ""].join("|");
+      if (mise) charge(M.i); else auto([G.id, G.k, G.phase].join("-"), spec);
+      return {
+        title: "La surenchère", step: (G.k + 1) + " / " + G.qs.length, pill: rep ? "" : { j: "OST de jeu vidéo", o: "Opening d'animé", a: "OST d'animé" }[M.k], who: mise ? G.turn : G.par, small: rep,
+        name: rep ? deQui(M) : name(mise ? G.turn : G.par),
+        text: rep ? cartel(M) + ". " + (G.ok ? name(G.par) + " l'a trouvé en " + sec + "." : name(G.par) + " s'est raté" + (G.essai ? " en disant « " + G.essai + " »" : "") + ".") : mise ? "Son nom commence par « " + O.n.replace(/^(Le |La |L'|Les |The )/, "")[0] + " ». " + (G.par >= 0 ? name(G.par) + " dit le trouver en " + sec + "." : "En combien de secondes tu le trouves ?") : "À toi de prouver que tu le trouves en " + sec + ".",
+        box: mise ? "" : cd(rep && M) + lecteur(spec) + (rep ? `<p class="liens">${lienS(M)}</p>` : ""),
+        body: (mise ? `<div class="paris">${SUR.map((s, i) => `<button data-a="b" data-d="${i}"${moi && i > G.b ? "" : " disabled"}>${enS(s)}</button>`).join("")}</div>` : !rep && on && moi ? oeuForm : "") + tableau(G.pts),
+        btns: rep ? btn(G.k < G.qs.length - 1 ? "Morceau suivant" : "Voir le résultat", "next") : mise ? (moi && G.par >= 0 ? btn("Vas-y " + esc(name(G.par)) + ", prouve-le", "go") : "") : !on ? btn("Trouvé", "j", 1) + btn("Raté", "j", 0, "go alt") : moi ? btn("Je sèche", "r", -1, "link") : "",
+        two: !rep && !mise && !on, hint: moi || rep ? (!rep && !mise && !on ? "Il répond à voix haute, les autres jugent." : "") : "Au tour de " + name(mise ? G.turn : G.par) + "."
+      };
+    },
+    act(k, d, who) {
+      const w = online() ? who : G.phase === "mise" ? G.turn : G.par, fini = ok => { G.ok = ok; R.names.forEach((_, i) => { if (ok ? i === G.par : i !== G.par) G.pts[i] += ok ? 3 : 1; }); G.bons[G.k] = ok ? [G.par] : []; G.phase = "rep"; commit("fun"); };
+      if (k === "b" && G.phase === "mise" && w === G.turn && SUR[d] && d > G.b) {
+        G.b = d; G.par = w; G.turn = (w + 1) % n();
+        if (d === SUR.length - 1) G.phase = "joue";
+        return commit("fun");
+      }
+      if (k === "go" && G.phase === "mise" && w === G.turn && G.par >= 0) { G.phase = "joue"; return commit("fun"); }
+      if (k === "j" && G.phase === "joue" && !online()) return fini(d === 1);
+      if (k === "r" && G.phase === "joue" && online() && w === G.par) { G.essai = OEU[d] ? OEU[d].n : ""; return fini(d >= 0 && juste(MUS[G.qs[G.k]].o, d)); }
+      if (k !== "next" || G.phase !== "rep") return;
+      if (G.k === G.qs.length - 1) return fin(G.pts);
+      G.k++; G.dep = G.turn = (G.dep + 1) % n(); G.b = G.par = -1; G.essai = ""; G.phase = "mise";
+      commit("fun");
+    },
+    recap: () => `<ul class="pistes">${G.qs.map((i, k) => { const m = MUS[i], b = G.bons[k] || []; return `<li><img src="${pochette(m)}" alt="" loading="lazy"><span>${esc(deQui(m))}<small><a href="${esc(spotify(m))}" target="_blank" rel="noopener">${esc(cartel(m))}</a></small></span><b>${b.length ? esc(name(b[0])) : "Raté"}</b></li>`; }).join("")}</ul>`
+  },
+
+  ztou: {
+    deal() {
+      const l = mus();
+      if (l.length < 8) return VIDE_S;
+      const nb = [32, 16, 8].find(x => x <= +S.ztai && x <= l.length);
+      return { tour: pioche(nb, l), suiv: [], sortis: [], v: {}, no: 0, der: "" };
+    },
+    paint(on, m) {
+      const k = G.suiv.length * 2, p = [G.tour[k], G.tour[k + 1]], vote = on ? m >= 0 && !(m in G.v) : true;
+      auto(G.id + "-" + G.no, p[0] + "|0|99|");
+      charge(p[1]);
+      return {
+        title: TOURS[G.tour.length], step: "Duel " + (G.suiv.length + 1) + " / " + G.tour.length / 2, pill: "", who: -1, small: 1, name: "Laquelle tu gardes ?", text: G.der, box: `<p class="etat" role="status"></p>`,
+        body: `<div class="duel">${p.map((i, c) => { const x = MUS[i]; return `<div class="${on && m in G.v && G.v[m] !== c ? "perdu" : ""}"><div class="im"><img src="${pochette(x)}" alt=""><button class="joue" data-son="${i}|0|99|" aria-label="Écouter ${esc(x.n)}"></button></div><p>${esc(deQui(x))}<small>${esc(cartel(x))}</small></p>${btn("Je la garde", "v", c)}</div>`; }).join("")}</div>`.replace(/<button class="go"/g, vote ? "$&" : "$& disabled"),
+        btns: on && isHost() && !vote ? btn("Trancher sans attendre", "tranche", undefined, "link") : "", hint: on && !vote ? "En attente de : " + R.names.map((x, i) => i in G.v ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
+      };
+    },
+    act(k, d, who) {
+      const w = online() ? who : 0;
+      if (k === "v" && (d === 0 || d === 1) && w >= 0) { G.v[w] = d; if (online() && Object.keys(G.v).length < n()) return commit("fun"); }
+      else if (k !== "tranche" || who !== 0 || !Object.keys(G.v).length) return;
+      const i = G.suiv.length * 2, un = Object.values(G.v).filter(x => x === 1).length, ze = Object.values(G.v).length - un, g = un === ze ? rand(2) : +(un > ze), a = G.tour[i + g], b = G.tour[i + 1 - g];
+      G.der = online() && n() > 1 ? deQui(MUS[a]) + (un === ze ? " passe au tirage au sort, " : " passe, ") + Math.max(un, ze) + " à " + Math.min(un, ze) + "." : "";
+      G.suiv.push(a); G.sortis.unshift(b); G.v = {}; G.no++;
+      if (G.suiv.length * 2 === G.tour.length) { G.tour = G.suiv; G.suiv = []; }
+      if (G.tour.length > 1) return commit("fun");
+      win({}, deQui(MUS[a]), cartel(MUS[a]) + " remporte le tournoi.", -1);
+    },
+    recap: () => `<ul class="pistes">${[G.tour[0], ...G.sortis].slice(0, 8).map((i, k) => { const m = MUS[i]; return `<li class="${k ? "" : "intrus"}"><img src="${pochette(m)}" alt=""><span>${esc(deQui(m))}<small><a href="${esc(spotify(m))}" target="_blank" rel="noopener">${esc(cartel(m))}</a></small></span><b>${["Gagnante", "Finaliste", "Demie", "Demie"][k] || "Quart"}</b></li>`; }).join("")}</ul>`
+  }
+});
+
 const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
 function paintFun() {
   const x = FUN[G.mode].paint(online(), me());
@@ -3057,9 +3653,12 @@ function paintFun() {
   $("funHint").textContent = x.hint || "";
   paintForgot();
   $("funForgot").hidden = !x.forgot || !forgotChips();
-  const i = $("fun").querySelector("[data-nom] input");
+  const i = $("fun").querySelector("[data-nom] input,[data-oeu] input");
   if (i && i !== document.activeElement && matchMedia("(hover:hover)").matches) i.focus({ preventScroll: true });
+  if (isZ(G.mode)) onde();
 }
+let presque = "";
+const cleQ = () => G.id + "-" + G.k;
 $("fun").addEventListener("click", e => {
   const l = e.target.closest("[data-l]"), t = e.target.closest("[data-t]");
   if (l && l.tagName === "BUTTON") return metLo(+l.dataset.l);
@@ -3069,7 +3668,7 @@ $("fun").addEventListener("click", e => {
     return paint();
   }
   const b = e.target.closest("[data-a]");
-  if (b) act("f", [b.dataset.a, b.dataset.d === undefined ? null : +b.dataset.d]);
+  if (b) act("f", [b.dataset.a, b.dataset.d === undefined ? null : b.dataset.d === "-1" && presque === cleQ() ? -2 : +b.dataset.d, isZ(G.mode) ? ecoute() : null]);
 });
 const caseMel = e => { const c = document.elementFromPoint(e.clientX, e.clientY); return c && c.dataset.i !== undefined && c.closest("[data-g]") ? +c.dataset.i : null; };
 const traceMel = l => $("fun").querySelectorAll("[data-g] [data-i]").forEach((c, i) => c.classList.toggle("tr", l.includes(i)));
@@ -3095,6 +3694,16 @@ $("fun").addEventListener("submit", e => {
   const f = e.target.closest("[data-f]"), i = f.querySelector("input,select");
   if (!i.value.trim()) return i.focus();
   if (i.tagName === "SELECT") return act("f", [f.dataset.f, i.value]);
+  if (f.dataset.oeu !== undefined) {
+    const r = trouve(i.value), ko = f.nextElementSibling, q = G.qs[G.k], o = MUS[q.m === undefined ? q : q.m].o;
+    if (!r) { ko.textContent = "« " + i.value.trim() + " » : je ne connais pas, choisis dans la liste."; return i.select(); }
+    i.value = "";
+    if (G.mode === "zsur" ? r.o >= 0 : juste(o, r.o) || r.s === OEU[o].s && LARGE.includes(OEU[o].n)) return act("f", [f.dataset.f, G.mode === "zsur" ? r.o : o, ecoute()]);
+    if (r.s === OEU[o].s && G.mode !== "zsur") presque = cleQ();
+    ko.textContent = r.o < 0 && G.mode === "zsur" ? "Quel épisode ?" : r.s === OEU[o].s ? "Bonne série, mais pas le bon épisode." : "Non, pas " + (r.o < 0 ? r.s : OEU[r.o].n) + ".";
+    if (G.mode === "zsec" && etape() < 5) { const t = ko.textContent; metLo(G.k * 10 + etape() + 1); $("fun").querySelector(".ko").textContent = t; }
+    return;
+  }
   if (f.dataset.nom !== undefined) {
     const d = quiEst(i.value), ko = f.nextElementSibling;
     ko.textContent = d ? "" : "« " + i.value.trim() + " » : je ne connais pas ce Pokémon, vérifie l'orthographe.";
@@ -3171,7 +3780,7 @@ function paintEnd() {
   }
   drawBoard($("board"));
   $("board").closest(".sheet").hidden = n() === 1 || (G.bot > 0 && n() === 2);
-  $("again").textContent = isP(S.mode) && n() === 1 ? "Réessayer" : "Nouvelle manche";
+  $("again").textContent = isU(S.mode) && n() === 1 ? "Réessayer" : "Nouvelle manche";
   $("settings").textContent = enPoke() ? "Changer de jeu ou de réglages" : "Changer les joueurs ou les thèmes";
   countEnd();
   const can = allowed("again", me());
@@ -3360,7 +3969,7 @@ function startPhase() {
 function apply(type, d, who) {
   if (!G || !allowed(type, who)) return;
   switch (type) {
-    case "f": if (view === "fun" && Array.isArray(d)) FUN[G.mode].act(d[0], d[1], who); return;
+    case "f": if (view === "fun" && Array.isArray(d)) FUN[G.mode].act(d[0], d[1], who, d[2]); return;
     case "passed":
       if (G.seq) { const k = G.seq.indexOf(G.current); if (k < G.seq.length - 1) { G.current = G.seq[k + 1]; return commit("pass"); } return startPhase(); }
       if (G.secret !== "one" && G.current < n() - 1) { G.current++; return commit("pass"); }
@@ -3572,14 +4181,15 @@ function paint() {
   if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
   if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
   const v = atHome ? (isGuest() ? "salle" : "setup") : view;
-  habille(atHome || !G ? isP(isGuest() ? LOBBY.mode || S.mode : S.mode) : !!G.pk || isP(G.mode));
+  habille(atHome || !G ? uni(isGuest() ? LOBBY.mode || S.mode : S.mode) : G.pk ? "poke" : uni(G.mode));
+  if ((SON.src || SON.etat) && !(v === "fun" && isZ(G.mode))) { coupe(); SON.cle = ""; }
   PAINT[v]();
   show(v);
 }
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
