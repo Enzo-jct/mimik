@@ -38,7 +38,7 @@ window.COMBAT = X => {
   const nC = id => (C.get(toID(id)) || {}).n || (/^hiddenpower./.test(toID(id)) ? "Puissance Cachée" : String(id)), nT = id => (T.get(toID(id)) || {}).n || (/^embodyaspect/.test(toID(id)) ? "Force Mémorielle" : String(id)), nO = id => (O.get(toID(id)) || {}).n || PLUS[toID(id)] || (/memory$/.test(toID(id)) ? "ROM" : /iumz$/.test(toID(id)) ? "Cristal Z" : String(id));
   const de = x => /^Le /.test(x) ? "du " + x.slice(3) : /^[aeiouyhéèêëîïôûàâ]/i.test(x) ? "d'" + x : "de " + x;
   const image = id => { const s = Dex.species.get(id); return toID(s.baseSpecies) + (s.forme ? "-" + toID(s.forme) : ""); };
-  const src = (m, dos) => SD + "sprites/ani" + (dos ? "-back" : "") + (m.shiny ? "-shiny" : "") + "/" + image(m.sp) + ".gif", cleDe = sp => SC.cle(Dex.species.get(sp)), brillant = m => !!m.shiny && CB.b.gen > 1;
+  const src = (m, dos) => SD + "sprites/ani" + (dos ? "-back" : "") + (m.shiny ? "-shiny" : "") + "/" + image(m.sp) + ".gif", cleDe = sp => SC.cle(Dex.species.get(sp)), brillant = m => !!m.shiny && CB.b.gen > 1, vu = (m, sp) => ({ k: cleDe(sp || m.sp), mod: SC.modele(Dex.species.get(sp || m.sp)), k2: m.fu ? cleDe(P.get(m.fu).vrai) : "", dos: pres().includes(m.s), chro: brillant(m), pix: !!S.ppix });
   const icone = o => { const k = o ? Dex.items.get(o).spritenum || 0 : 0; return o ? `<i class="ob" style="background-position:-${k % 16 * 24}px -${(k >> 4) * 24}px" title="${esc(nO(o))}"></i>` : `<i class="ob nu"></i>`; };
 
   const REPS = [["Équilibrée", [84, 84, 84, 84, 84, 84], "Serious"], ["Attaque et Vitesse", [4, 252, 0, 0, 0, 252], "Jolly"], ["Attaque Spéciale et Vitesse", [4, 0, 0, 252, 0, 252], "Timid"], ["PV et Attaque", [252, 252, 4, 0, 0, 0], "Adamant"], ["PV et Attaque Spéciale", [252, 0, 4, 252, 0, 0], "Modest"], ["Mur physique", [252, 0, 252, 0, 4, 0], "Bold", "Impish"], ["Mur spécial", [252, 0, 4, 0, 252, 0], "Calm", "Careful"]];
@@ -111,7 +111,7 @@ window.COMBAT = X => {
   const ennemis = i => { const l = G().ordre.map((_, k) => k).filter(k => !ami(i, k)); return G().fmt === "chasse" ? [proie(i, k => CB.b.sides[k].pokemonLeft)] : l; };
   const score = () => CB.b.sides.slice(0, G().ordre.length).map((s, i) => ({ i, ko: s.mkko || 0, viv: s.pokemonLeft, pv: s.pokemon.reduce((a, p) => a + p.hp / p.maxhp, 0) })).sort((a, b) => b.ko + b.viv - a.ko - a.viv || b.ko - a.ko || b.pv - a.pv);
 
-  let CB = null, E = { j: -1, i: -1, c: -1 }, choix = null, dessus = "", etatG = "", sac = false, garde = {}, neufs = null, partie = "";
+  let CB = null, E = { j: -1, i: -1, c: -1 }, choix = null, dernier = null, ecran = "", dessus = "", etatG = "", sac = false, garde = {}, neufs = null, partie = "";
 
   const propre = (k, d) => {
     const p = P.get(k), r = {};
@@ -391,23 +391,23 @@ window.COMBAT = X => {
   const actif = (s, c) => { const z = CB.c[s].act[c || 0]; return z === undefined || z === null ? null : CB.c[s].eq[z]; };
   const placeDe = m => { const c = CB.c[m.s].act.indexOf(m.i); return c < 0 ? null : c; };
 
-  const TX = `<button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
+  const TX = `<button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="pix" class="ic">Pokémon en pixels</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
   const teinte = s => { const p = pres(); return p.includes(s) ? "#2a7de1" : !foule() && p[0] !== 3 ? "#d3202c" : ["#d3202c", "#7b3fb5", "#23803f"][G().ordre.map((_, i) => i).filter(i => !p.includes(i)).indexOf(s)]; };
   [["vm", 45], ["vb", 70], ["vc", 60]].forEach(([k, v]) => { if (!(S[k] >= 0)) S[k] = v; });
   const reglo = () => `<div class="jk"><label><span>Musique</span><select class="field" data-juk><option value="">Au hasard</option>${[...new Set(ZIK.map(z => z.j))].map(j => `<optgroup label="${esc(j)}">${ZIK.filter(z => z.j === j).map(z => `<option value="${z.id}"${S.pjuk === z.id ? " selected" : ""}>${esc(z.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>${[["vm", "Musique"], ["vb", "Bruitages"], ["vc", "Cris"]].map(([k, t]) => `<label class="vol"><span>${t}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S[k]}" style="--v:${S[k]}%"><b>${S[k]}</b></label>`).join("")}`;
   const dresse = () => {
     const pl = places(), g = G(), hud = (k, l) => `<div class="hud ${k}"><div class="dr ${k}"></div><div class="pls ${k}">${l.map(p => `<button class="pl" data-pl="${p.s}-${p.c}" data-c="fi" style="--k:${teinte(p.s)}" hidden></button>`).join("")}</div></div>`;
     sac = false;
-    $("arene").innerHTML = `<div class="cb f-${foule() ? "tous" : g.fmt} g-${g.fmt} n${g.ordre.length}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${["sol", "mon", "mur"].map(z => pl.map(p => `<div class="mon ${z === "mon" ? "" : z + " "}${p.dos ? "dos" : "face"} r${p.xy[1]}" data-${z}="${p.s}-${p.c}" style="left:${p.xy[0]}%;--x:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="opt"><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><p class="gpx">${GP}Le gros plan sort la première fois qu'un Pokémon lance une très grosse attaque : elle porte ce signe. Il sort aussi à chaque Méga-Évolution, Téracristal et attaque Z. « Passer » le saute.</p><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Sprites, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
+    $("arene").innerHTML = `<div class="cb f-${foule() ? "tous" : g.fmt} g-${g.fmt} n${g.ordre.length}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${["sol", "mon", "mur"].map(z => pl.map(p => `<div class="mon ${z === "mon" ? "" : z + " "}${p.dos ? "dos" : "face"} r${p.xy[1]}" data-${z}="${p.s}-${p.c}" style="left:${p.xy[0]}%;--x:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><i class="cur" aria-hidden="true"></i><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="lien" aria-hidden="true"></div><div class="opt"><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><p class="gpx">${GP}Le gros plan sort la première fois qu'un Pokémon lance une très grosse attaque : elle porte ce signe. Il sort aussi à chaque Méga-Évolution, Téracristal et attaque Z. « Passer » le saute.</p><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Pokémon animés : <a href="https://github.com/smogon/sprites" target="_blank" rel="noopener">Smogon Sprite Project</a>. Pixels, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
     CB.journal.forEach(ecrit);
     informe(); bandeau(); outils(); sols();
     pl.forEach(p => pose(p.s, p.c));
     meteo();
     SC.decor($("arene").querySelector(".scn"), lieu());
-    CB.c.forEach(c => c.eq.forEach(m => { SC.atlas(cleDe(m.sp), pres().includes(m.s), brillant(m)).catch(() => {}); [pkDe(m.sp).id].concat(m.fu || []).forEach(i => SC.affine(i).then(() => $("arene").querySelectorAll(`[data-pm="${i}"]`).forEach(x => { x.src = SC.portrait(i); }), () => {})); }));
+    CB.c.forEach(c => c.eq.forEach(m => { SC.charge(vu(m)).catch(() => {}); [pkDe(m.sp).id].concat(m.fu || []).forEach(i => SC.affine(i).then(() => $("arene").querySelectorAll(`[data-pm="${i}"]`).forEach(x => { x.src = SC.portrait(i); }), () => {})); }));
     FX.prepare(["coup", "fort", "faible", "ko", "monte", "baisse", "ball", "jette", "soin", "fissure", "clic"]);
   };
-  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("vit")) return; $("arene").querySelector(".mu").setAttribute("aria-pressed", !!S.pmu); [["vit", "pvit"], ["det", "pdet"]].forEach(([k, z]) => q(k).setAttribute("aria-pressed", !!S[z])); q("ff").hidden = CB.b.ended || !G().ordre.some((_, i) => aMoi(i)); };
+  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("vit")) return; $("arene").querySelector(".mu").setAttribute("aria-pressed", !!S.pmu); [["vit", "pvit"], ["det", "pdet"], ["pix", "ppix"]].forEach(([k, z]) => q(k).setAttribute("aria-pressed", !!S[z])); q("ff").hidden = CB.b.ended || !G().ordre.some((_, i) => aMoi(i)); };
   const titre = () => { const h = $("arene").querySelector(".cbT h2"); if (h) h.innerHTML = CB.tour ? `Tour <b>${CB.tour}</b>` : ""; };
   const bandeau = () => {
     const p = pres(), g = G();
@@ -453,13 +453,13 @@ window.COMBAT = X => {
     const d = el("mon", s, c), m = actif(s, c), dos = pres().includes(s);
     if (!d) return;
     if (!m || m.ko) { d.innerHTML = ""; d._sp = ""; plaque(s, c); return; }
-    const u = src(m, dos), cle = u + m.i;
+    const u = src(m, dos), cle = u + m.i + !!S.ppix;
     if (d._sp !== cle) {
       d._sp = cle;
       const cv = document.createElement("canvas"), om = document.createElement("canvas"), et = document.createElement("canvas");
       cv.className = "sp"; om.className = "om"; et.className = "et"; d._e = { st: "", vol: [], maj() {} }; cv.width = cv.height = om.width = om.height = 160; cv.style.width = om.style.width = "80px";
       cv.setAttribute("role", "img"); cv.setAttribute("aria-label", nP(m));
-      SC.sprite(cv, om, { k: cleDe(m.sp), k2: m.fu ? cleDe(P.get(m.fu).vrai) : "", dos, chro: brillant(m), teinte: SC.LIEUX[lieu()][3], et, etat: d._e }).catch(() => { const im = new Image(), aut = [SD + "sprites/gen5" + (dos ? "-back" : "") + "/" + image(m.sp) + ".png", sprite(m.k)]; im.className = "sp"; im.alt = nP(m); im.onerror = () => { im.classList.add("px"); if (aut.length) im.src = aut.shift(); }; im.src = u; cv.replaceWith(im); om.remove(); et.remove(); });
+      SC.sprite(cv, om, { ...vu(m), teinte: SC.LIEUX[lieu()][3], et, etat: d._e }).catch(() => { const im = new Image(), aut = [SD + "sprites/gen5" + (dos ? "-back" : "") + "/" + image(m.sp) + ".png", sprite(m.k)]; im.className = "sp"; im.alt = nP(m); im.onerror = () => { im.classList.add("px"); if (aut.length) im.src = aut.shift(); }; im.src = u; cv.replaceWith(im); om.remove(); et.remove(); });
       d.style.setProperty("--tb", (regle("tail") ? Math.max(.6, Math.min(1.55, m.lv / 95)) : 1) * (G().fmt === "raid" && s === 3 ? 1.6 : 1));
       d.innerHTML = '<i class="pi"></i><span class="bu"></span>';
       d.insertBefore(om, d.lastChild); d.insertBefore(cv, d.lastChild); d.insertBefore(et, d.lastChild);
@@ -521,7 +521,17 @@ window.COMBAT = X => {
   const ecrit = x => { const l = $("arene").querySelector(".jrl"); if (!l) return; const [t, k] = x, bas = l.scrollTop + l.clientHeight > l.scrollHeight - 30; l.insertAdjacentHTML("beforeend", k === "t" ? `<h4>${esc(t)}</h4>` : `<p${k ? ` class="${k}"` : ""}>${esc(t)}</p>`); if (bas) l.scrollTop = l.scrollHeight; };
   const dit = (t, k) => { if (!t) return; t = (t[0].toUpperCase() + t.slice(1)).replace(/ ([!?:…])/g, "\u00a0$1"); CB.journal.push([t, k]); ecrit([t, k]); const m = $("arene").querySelector(".msg"); if (m && k !== "t" && !CB.vite) ligneMsg(m, t); };
   const ligneMsg = (m, t) => { if (!CB.joue) m.replaceChildren(); m.insertAdjacentHTML("beforeend", `<span>${esc(t)}</span>`); while (m.children.length > 5) m.firstChild.remove(); };
-  const annonce = (m, id, y) => { const d = $("arene").querySelector(".ann"); if (d) d.innerHTML = m && !CB.vite ? `<div style="--t:${TYX[y][1]};--k:${teinte(m.s)};--n:${nC(id).length}">${rond(y)}<small>${esc(nomM(m))}</small>${gros(nC(id))}</div>` : ""; };
+  const annonce = (m, id, y) => {
+    const d = $("arene").querySelector(".ann"), a = d && d.firstElementChild, bon = !fige();
+    if (!d) return;
+    if (a && bon) passeV(double(a, { ...ou(a), r: "-2deg" }), [{ clipPath: "inset(-10px -20px -10px -20px)" }, { clipPath: "inset(-10px -20px -10px 110%)", translate: "50px 0" }], 170, 0, FUITE);
+    d.innerHTML = m && !CB.vite ? `<div style="--t:${TYX[y][1]};--k:${teinte(m.s)};--n:${nC(id).length}">${rond(y)}<small>${esc(nomM(m))}</small>${gros(nC(id))}</div>` : "";
+    const x = d.firstElementChild, c = m && placeDe(m), p = x && c !== null && el("pl", m.s, c);
+    if (!p || !bon) return;
+    const o = ou(x), t = ou(p);
+    an(p, [{ transform: "none" }, { transform: "scale(1.08)", offset: .3 }, { transform: "none" }], 260);
+    an(x, [{ translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: ".22", opacity: 0 }, { opacity: 1, offset: .2 }, { translate: "0 0", scale: "1", opacity: 1 }], 330);
+  };
   const tampon = (t, k, ms) => { const d = $("arene").querySelector(".tp"); if (!d || CB.vite || calme.matches) return; const b = document.createElement("div"); b.className = k; b.innerHTML = t; b.style.animationDuration = ms * (S.pvit ? .5 : 1) + "ms"; d.replaceChildren(b); setTimeout(() => b.remove(), ms * (S.pvit ? .5 : 1)); };
   const coupe = async (m, t, sp, k) => {
     const d = $("arene").querySelector(".tp"), id = pkDe(sp || m.sp).id;
@@ -595,7 +605,7 @@ window.COMBAT = X => {
   };
   const mue = async (m, sp) => {
     const B = centre(m), mg = D().species.get(sp).isMega || D().species.get(sp).isPrimal || toID(sp) === "necrozmaultra";
-    SC.atlas(cleDe(sp), pres().includes(m.s), brillant(m)).catch(() => {});
+    SC.charge(vu(m, sp)).catch(() => {});
     if (mg) { FX.prepare(["mega"]); dit(pkDe(sp).n + " !"); await coupe(m, pkDe(sp).n, sp); }
     if (B && mg) { bruit("mega"); FX.voile("rgba(6,6,16,.6)", 1300); fx(18, B.x, B.y, 260, 260, 860, FX.VIF); fx(19, B.x, B.y, 260, 260, 900, PAL[13]); }
     if (B && !CB.vite) { if (mg) for (let i = 0; i < 26; i++) { const a = al(0, 6.28); grain({ x: B.x + Math.cos(a) * 90, y: B.y + Math.sin(a) * 90, vx: -Math.cos(a) * 180, vy: -Math.sin(a) * 180, dl: i * 12, d: 480, s: 6, s2: 2, f: "losange", c: TYX[[9, 10, 11, 12, 13, 17][i % 6]][1] }); } bouge(B.i, [{ filter: "none" }, { filter: "brightness(0) invert(1)" }], mg ? 860 : 200); await dodo(mg ? 850 : 200); }
@@ -766,6 +776,7 @@ window.COMBAT = X => {
     c.joue = true; sac = false;
     $("arene").querySelector(".msg").replaceChildren();
     if (c.q.some(l => l[1] === "switch" || l[1] === "move")) panneau();
+    if (calque() && calque().childElementCount) await dodo(300);
     while (c.q.length && !c.mort) { try { await ligne(c.q.shift()); } catch (e) { if (!c.mort) window.CBERR = (window.CBERR || []).concat(String(e.stack || e).slice(0, 300)); } }
     c.joue = false; c.vite = false;
     if (c.mort) return;
@@ -825,7 +836,7 @@ window.COMBAT = X => {
     const nm = esc(nP(CB.c[i].eq[+p.name])), en = ennemis(i).flatMap(z => b.sides[z].active.map(q => [q, z])).filter(x => x[0] && !x[0].fainted);
     if (choix.m !== null) {
       const m = a.moves[choix.m];
-      return `<p class="q">${nC(m.id)} : sur qui ?</p><div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${esc(nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
+      return `${verrou(nC(m.id), "sur qui ?", ti(D().moves.get(m.id).type))}<div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" data-m="${si}-${G().fmt === "double" ? q.position : 0}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${esc(nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
     }
     const f = formules(a), Z = choix.g === "zmove" ? a.canZMove : null;
     return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?${G().fmt === "chasse" && G().ordre.length > 2 ? ` Ta proie : <b>${esc(maitre(ennemis(i)[0]))}</b>.` : ""}</p>${non}<div class="cps">${a.moves.map((m, z) => {
@@ -838,7 +849,7 @@ window.COMBAT = X => {
   const ficheTer = () => {
     const l = terrain().map(([k, t, d]) => effetL(TERX[k] || ["", "#4a4d58"], t, duree(d), (TERX[k] || [])[2] || "")).join(""), q = G().ordre.map((_, i) => [i, Object.entries(CB.c[i].cond)]).filter(z => z[1].length);
     if (!l && !q.length) { dessus = ""; return ""; }
-    return `<div class="fic" style="--k:#ffcb05"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros("Le terrain")}</h3>${l ? `<ul class="efs">${l}</ul>` : ""}${q.map(([i, z]) => `<h4 style="--k:${teinte(i)}">Du côté ${esc(de(maitre(i)))}</h4><ul class="efs">${z.map(([k, n]) => effetL(TERX[k] || ["", "#4a4d58"], (COTES[k] ? COTES[k][0] : nomEff(k)) + (n > 1 ? " ×" + n : ""), duree(CB.b.sides[i].sideConditions[k]), (TERX[k] || [])[2] || "")).join("")}</ul>`).join("")}</div>`;
+    return `<div class="fic" data-o="ter" style="--k:#ffcb05"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros("Le terrain")}</h3>${l ? `<ul class="efs">${l}</ul>` : ""}${q.map(([i, z]) => `<h4 style="--k:${teinte(i)}">Du côté ${esc(de(maitre(i)))}</h4><ul class="efs">${z.map(([k, n]) => effetL(TERX[k] || ["", "#4a4d58"], (COTES[k] ? COTES[k][0] : nomEff(k)) + (n > 1 ? " ×" + n : ""), duree(CB.b.sides[i].sideConditions[k]), (TERX[k] || [])[2] || "")).join("")}</ul>`).join("")}</div>`;
   };
   const fiche = () => {
     if (dessus === "ter") return ficheTer();
@@ -849,7 +860,7 @@ window.COMBAT = X => {
     const v = Object.keys(m.cp), sp = b => Math.floor(Math.floor((2 * b + 31 + 63) * m.lv / 100 + 5) * 1.1), bp = pk.s[5];
     const ef = (m.st ? effetL([STX[m.st][1], STA[m.st][1]], STX[m.st][0], "", STX[m.st][3]) : "") + m.vol.filter(w => VOL[w]).map(w => effetL(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(p.volatiles[w]) : "", VOX[w][2])).join("");
     const bs = Object.keys(BO).filter((k, i) => i < 5 || m.bo[k]).map(k => { const w = m.bo[k] || 0; return `<span class="${w > 0 ? "up" : w < 0 ? "dn" : ""}"><small>${BO[k][0].replace(/^(L'|La )/, "")}</small><em>${[1, 2, 3, 4, 5, 6].map(z => `<i${z <= Math.abs(w) ? ' class="on"' : ""}></i>`).join("")}</em><b>${w ? mult(k, w) : "—"}</b></span>`; }).join("");
-    return `<div class="fic" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(nP(m))}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${ef ? `<ul class="efs">${ef}</ul>` : ""}<div class="bst">${bs}</div>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
+    return `<div class="fic" data-o="${s}-${c}" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(nP(m))}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${ef ? `<ul class="efs">${ef}</ul>` : ""}<div class="bst">${bs}</div>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
   };
   const finHtml = () => {
     const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : (c < 0 ? w.some(i => humain(g.ordre[i])) : w.includes(c)) ? "Victoire" : "Défaite", tr = m && joueur(m).transformed;
@@ -861,6 +872,79 @@ window.COMBAT = X => {
     d.hidden = !av;
     if (av && !d.innerHTML) { const p = pres(), l = i => `<div style="--k:${teinte(i)};--n:${maitre(i).length}">${gros(maitre(i))}<p>${CB.c[i].eq.map(m => `<span>${mug(m)}${tyr(tyM(m))}</span>`).join("")}</p></div>`; d.innerHTML = `<div class="hau">${G().ordre.map((_, i) => i).filter(i => !p.includes(i)).map(l).join("")}</div><div class="cb2">${p.map(l).join("")}</div><b class="duv">VS</b>${G().mode === "pfou" ? `<p class="rgl"><b>${MO.COUPES[G().cou][0]}</b>${G().reg.map(k => `<i>${MO.REGLES[k][0]}</i>`).join("")}</p>` : ""}`; }
   };
+  const VIVE = "cubic-bezier(.16,1.25,.3,1)", FUITE = "cubic-bezier(.55,0,.85,.4)";
+  const fige = () => !CB || CB.vite || calme.matches || document.hidden || !$("arene").animate;
+  const an = (d, kf, ms, dl, ea, fi) => d.animate(kf, { duration: ms * (S.pvit ? .65 : 1), delay: (dl || 0) * (S.pvit ? .65 : 1), easing: ea || VIVE, fill: fi || "backwards" });
+  const ou = d => { const a = $("arene").querySelector(".cb").getBoundingClientRect(), r = d.getBoundingClientRect(); return { x: r.left + r.width / 2 - a.left, y: r.top + r.height / 2 - a.top, w: d.offsetWidth, h: d.offsetHeight }; };
+  const calque = () => $("arene").querySelector(".lien");
+  const double = (d, o) => {
+    const v = document.createElement("div"), n = d.cloneNode(true);
+    v.className = "lo"; v.style.cssText = `left:${o.x - o.w / 2}px;top:${o.y - o.h / 2}px;width:${o.w}px;height:${o.h}px;rotate:${o.r}`;
+    n.removeAttribute("data-c"); n.tabIndex = -1; v.append(n);
+    return v;
+  };
+  const passeV = (v, kf, ms, dl, ea) => { calque().append(v); const a = an(v, kf, ms, dl, ea, "both"); a.finished.catch(() => {}).then(() => v.remove()); return a; };
+  const nappe = (o, sens) => {
+    const c = $("arene").querySelector(".ctl"), z = ou(c), H = Math.max(z.h, 300), g = z.x - z.w / 2 - 40, b = z.y + z.h / 2 + 30, t = b - H - 60, W = z.w + 120;
+    ["", "rg"].forEach((k, i) => {
+      const v = document.createElement("div"); v.className = "nap " + k; v.style.cssText = `left:${g}px;top:${t}px;width:${W}px;height:${b - t}px`; if (i) v.innerHTML = gros("Équipe");
+      const X = o.x - g, Y = o.y - t, w = o.w / 2, h = o.h / 2, P = (...l) => "polygon(" + l.map(([x, y]) => x + "px " + y + "px").join(",") + ")", HH = b - t;
+      const f = [P([X - w, Y - h], [X + w, Y - h], [X + w, Y + h], [X - w, Y + h]), P([i ? 34 : 0, HH * .16 + i * 9], [W, i * 9 - 20], [W + 60, HH], [i ? -30 : -60, HH + 20]), P([W * .95 + i * 14, -20], [W + 40, -20], [W + 60, HH], [W * .84 + i * 14, HH + 20])];
+      passeV(v, (sens < 0 ? [f[2], f[1], f[0]] : f).map((clipPath, z) => ({ clipPath, offset: [0, .46, 1][z], easing: z ? "cubic-bezier(.6,0,.3,1)" : "cubic-bezier(.2,.8,.3,1)" })), 380, i * 45, "linear");
+    });
+  };
+  const vise = x => {
+    const c = $("arene").querySelector(".cur"), a = $("arene").querySelector(".vise"), q = $("arene").querySelector(".cible");
+    if (a && a !== x) a.classList.remove("vise");
+    if (q) q.classList.remove("cible");
+    if (!c) return;
+    c.classList.toggle("on", !!x);
+    if (!x) return;
+    x.classList.add("vise");
+    let X = 0, Y = 0; for (let d = x; d && !d.classList.contains("ctl"); d = d.offsetParent) { X += d.offsetLeft; Y += d.offsetTop; }
+    const at = x.classList.contains("atk"), g = at ? [6, 5] : [9, 7], st = getComputedStyle(x), o = st.transformOrigin.split(" ").map(parseFloat);
+    if (at && innerWidth >= 700) X -= 16;
+    c.style.cssText = `width:${x.offsetWidth + g[0] * 2}px;height:${x.offsetHeight + g[1] * 2}px;transform-origin:${o[0] + g[0]}px ${o[1] + g[1]}px;transform:translate(${X - g[0]}px,${Y - g[1]}px) rotate(${st.rotate.replace("none", "0deg")})`;
+    if (x.dataset.m) { const m = $("arene").querySelector(`[data-mon="${x.dataset.m}"]`); const b = m && m.querySelector(".sp"); if (m) m.classList.add("cible"); if (b) m.style.setProperty("--c", Math.max(64, Math.min(240, Math.max(b.getBoundingClientRect().width, b.getBoundingClientRect().height))) + "px"); }
+  };
+  const lie = (d, h, cle, e) => {
+    const cb = d.closest(".cb"), av = d._m || "", [ka, ia, pa] = av.split(":"), kb = cle.split(":")[0], suite = av !== cle, bon = !fige() && av && cb.querySelector(".prv").hidden && kb !== "fin", clic = dernier && d.contains(dernier) ? dernier : null, k = clic ? clic.dataset.c : "";
+    const vieux = bon && suite ? [...d.querySelectorAll(ka === "fiche" ? ".fic" : ".atk,.sw,.act>.bt,.ver")].filter(x => x.offsetWidth).map(x => ({ n: x, o: { ...ou(x), r: getComputedStyle(x).rotate }, elu: x === clic })) : [];
+    d.innerHTML = h; d._m = cle; dernier = null; cb.dataset.m = kb; cb.dataset.e = e;
+    vise(null);
+    if (!bon) return void (kb === "atk" && souris.matches && vise(d.querySelector(".atk:not(:disabled)")));
+    const eq = d.querySelector(".eqb"), mien = (t, i, c) => { const x = el(t, i, c); return x && !x.hidden ? x : null; };
+    if (!suite) { if (k === "gim") { d.querySelectorAll(".atk").forEach((x, i) => an(x, [{ transform: "scaleY(.06)" }, { transform: "none" }], 230, i * 34)); const g = d.querySelector(".gim[aria-pressed=true]"), p = mien("mon", ia, pa), a = p && actif(+ia, +pa), B = a && centre(a); if (g) an(g, [{ transform: "scale(1.22) rotate(-4deg)" }, { transform: "none" }], 320); if (g && B) gerbe(B.x, B.y, 18, 260, [g.style.getPropertyValue("--t"), "#fff"], "losange", { g: -120 }); } return; }
+    const elu = vieux.find(z => z.elu), pl = mien("pl", ia, pa), oPl = pl && ou(pl), oEq = eq && ou(eq), nx = [...d.querySelectorAll(".atk,.sw")], oNx = nx.map(ou), sv = $("arene").querySelector(`[data-mon="${cle.split(":").slice(1).join("-")}"] .sp`), oSv = sv && ou(sv);
+    vieux.forEach((z, i) => {
+      const v = double(z.n, z.o), o = z.o;
+      if (ka === "fiche") { const q = $("arene").querySelector(`[data-pl="${z.n.dataset.o}"]`), t = q && ou(q); return passeV(v, [{ opacity: 1 }, t ? { translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: String(Math.min(.4, t.w / o.w)), opacity: 0 } : { opacity: 0 }], 200, 0, FUITE); }
+      if (k === "sac" && z.n === clic && kb === "sws") return nappe(o, 1);
+      if (z.elu && (k === "cp" || k === "sw" || k === "prem") && kb !== "cib") {
+        const t = oPl;
+        v.classList.add("elu");
+        const fini = passeV(v, [{ scale: "1" }, { scale: "1.1", translate: "-14px 0", offset: .3, easing: FUITE }, t ? { translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: ".3", rotate: "0deg", opacity: .9, offset: .94 } : { translate: "-40px 0", scale: "1.2", opacity: 0, offset: .94 }, { translate: t ? `${t.x - o.x}px ${t.y - o.y}px` : "-40px 0", scale: ".3", opacity: 0 }], 330, 0, "linear");
+        if (t) fini.finished.then(() => { an(pl, [{ transform: "none" }, { transform: "scale(1.09) skewX(-4deg)", offset: .35 }, { transform: "none" }], 240); }).catch(() => {});
+        return;
+      }
+      if (z.elu && k === "cib") { const m = $("arene").querySelector(`[data-mon="${z.n.dataset.m}"] .sp`), t = m && ou(m); v.classList.add("elu"); return passeV(v, [{ scale: "1.08", offset: .25, easing: FUITE }, t ? { translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: ".12", opacity: .2 } : { scale: "1.3", opacity: 0 }], 300, 0, "linear"); }
+      if (z.elu && kb === "cib") { const t = d.querySelector(".ver"), q = t && ou(t); if (q) an(t, [{ translate: `${o.x - q.x}px ${o.y - q.y}px`, scale: `${o.w / q.w} ${o.h / q.h}` }, { translate: "0 0", scale: "1" }], 320); return; }
+      if (ka === "sws" && kb === "atk" && eq && z.n.classList.contains("sw")) { const t = oEq; return passeV(v, [{ opacity: 1 }, { translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: ".16", rotate: (i % 2 ? 14 : -14) + "deg", opacity: .4 }], 210, (vieux.length - i) * 16, FUITE); }
+      passeV(v, [{ opacity: 1 }, { translate: `${o.w * .5 + 120}px ${(i - 2) * 14}px`, rotate: (i % 2 ? 7 : -5) + "deg", opacity: 0 }], 200, i * 22, FUITE);
+    });
+    const bas = [...d.querySelectorAll(".act>.bt")], Q = d.querySelector(".q"), src = kb === "sws" ? elu ? elu.o : oPl : kb === "cib" ? elu && elu.o : ["sws", "cib", "fiche"].includes(ka) ? null : oSv;
+    if (kb === "fiche") { const f = d.querySelector(".fic"), q = $("arene").querySelector(`[data-pl="${f.dataset.o}"]`), t = q && ou(q), o = ou(f); if (t) an(f, [{ translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: `${t.w / o.w} ${t.h / o.h}`, opacity: .4 }, { translate: "0 0", scale: "1", opacity: 1 }], 280); return; }
+    nx.forEach((x, i) => { const o = oNx[i]; an(x, src ? [{ translate: `${src.x - o.x}px ${src.y - o.y}px`, scale: ".14", transform: `rotate(${kb === "sws" ? (i % 2 ? 24 : -24) : -10}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { translate: "0 0", scale: "1", transform: "none", opacity: 1 }] : [{ translate: "60% 0", transform: "rotate(5deg)", opacity: 0 }, { translate: "0 0", transform: "none", opacity: 1 }], kb === "sws" ? 340 : 320, (k === "sac" && kb === "sws" ? 90 : 30) + i * 36); });
+    bas.forEach((x, i) => an(x, [{ translate: "0 70px", opacity: 0 }, { translate: "0 0", opacity: 1 }], 260, 110 + i * 40));
+    if (Q) an(Q, [{ clipPath: "inset(0 100% 0 0)", translate: "-30px 0" }, { clipPath: "inset(0 -20px 0 0)", translate: "0 0" }], 240, 40);
+    if (eq && ka === "sws") an(eq, [{ transform: "scale(1)" }, { transform: "scale(1.25) rotate(-5deg)", offset: .5 }, { transform: "none" }], 260, 190);
+    if (nx.length && souris.matches) vise(nx.find(x => !x.disabled) || null);
+  };
+  const verrou = (id, t, y) => `<div class="ver" style="--t:${y === undefined ? "#2a7de1" : TYX[y][1]};--n:${id.length}">${y === undefined ? "" : rond(y)}${gros(id)}${t ? `<small>${t}</small>` : ""}</div>`;
+  const promis = i => (G().att[i] || "").split(", ").map((t, k) => {
+    const m = /^(move|switch) (\d+)/.exec(t), s = CB.b.sides[i], a = m && m[1] === "move" && s.activeRequest && s.activeRequest.active && s.activeRequest.active[k].moves[m[2] - 1], q = m && m[1] === "switch" && s.pokemon[m[2] - 1];
+    return a ? verrou(nC(a.id), "", ti(D().moves.get(a.id).type)) : q ? verrou(nP(CB.c[i].eq[+q.name]), "entre en jeu") : "";
+  }).join("");
   const panneau = () => {
     const d = $("arene").querySelector(".pan");
     if (!d) return;
@@ -875,10 +959,11 @@ window.COMBAT = X => {
       e = i === undefined ? "att" : "choix";
       if (dessus) h = fiche();
       if (i !== undefined) h += actions(i);
-      else h += `<p class="q">${att.length ? "En attente de " + esc(X.and(att.map(maitre))) + "…" : online() ? "C'est parti…" : "L'ordi réfléchit…"}</p>${c >= 0 && G().att[c] ? `<button class="bt" data-c="annule"><b>Changer mon choix</b></button>` : ""}${online() && hote(me()) && att.length ? `<button class="lk" data-c="auto" data-d="${att[0]}">${esc(maitre(att[0]))} ne répond plus ? Laisser l'ordi jouer</button>` : ""}`;
+      else h += `<p class="q">${att.length ? "En attente de " + esc(X.and(att.map(maitre))) + "…" : online() ? "C'est parti…" : "L'ordi réfléchit…"}</p>${c >= 0 && G().att[c] ? promis(c) : ""}${c >= 0 && G().att[c] ? `<button class="bt" data-c="annule"><b>Changer mon choix</b></button>` : ""}${online() && hote(me()) && att.length ? `<button class="lk" data-c="auto" data-d="${att[0]}">${esc(maitre(att[0]))} ne répond plus ? Laisser l'ordi jouer</button>` : ""}`;
     }
-    if (d._h !== h) { d.innerHTML = h; d._h = h; }
-    d.closest(".cb").dataset.e = d.closest(".cb").querySelector(".prv").hidden ? e : "prv";
+    if (!d.closest(".cb").querySelector(".prv").hidden) e = "prv";
+    if (d._h !== h) { const i = choix ? choix.i : cote(); lie(d, h, (/^<div class="fic"/.test(h) ? "fiche" : !/choix|prv/.test(e) ? e : h.includes('class="cib"') ? "cib" : h.includes('class="sws"') ? "sws" : h.includes('class="cps"') ? "atk" : "main") + ":" + i + ":" + (choix ? Math.min(choix.l.length, CB.b.activePerHalf - 1) : 0), e); d._h = h; }
+    d.closest(".cb").dataset.e = e;
   };
 
   const exporte = eq => eq.map(e => { const x = plein(e), sp = Dex.species.get(x.p.ps); return `${sp.name}${x.o ? " @ " + Dex.items.get(x.o).name : ""}\nAbility: ${Dex.abilities.get(x.a).name}\nTera Type: ${TYE[x.t]}\nEVs: ${REPS[x.r][1].map((v, i) => v ? v + " " + ["HP", "Atk", "Def", "SpA", "SpD", "Spe"][i] : "").filter(Boolean).join(" / ")}\n${nature(x)} Nature\n${x.m.map(m => "- " + Dex.moves.get(m).name).join("\n")}`; }).join("\n\n");
@@ -958,7 +1043,8 @@ window.COMBAT = X => {
     const b = e.target.closest("[data-c]"), g = G();
     if (!b || !g) { const cb = $("arene").querySelector(".cb.ouv"); if (cb && !e.target.closest(".opt")) return volet(cb); if (CB && CB.joue && e.target.closest(".ar,.ctl") && CB.reveil) CB.reveil(); return; }
     const k = b.dataset.c, d = b.dataset.d;
-    bruit({ recu: "retour", opt: "retour", fi: "retour", roule: "crante" }[k] || "clic");
+    dernier = b;
+    bruit({ sac: "retour", recu: "retour", opt: "retour", fi: "retour", roule: "crante" }[k] || "clic");
     if (g.phase === "nuz") return MO.clicNuz(b);
     if (g.phase === "equipe") {
       if (["cou", "reg", "roue"].includes(k)) return act("f", [k, d]);
@@ -989,7 +1075,7 @@ window.COMBAT = X => {
     if (k === "opt") return volet(b.closest(".cb"));
     if (k === "site") return X.accueil();
     if (k === "suiv") { S.pjuk = ""; CB.zi = (CB.zi || 0) + 1 + rand(ZIK.length - 1); $("arene").querySelectorAll("[data-juk]").forEach(x => x.value = ""); save(); return musique(); }
-    if (["muet", "vit", "det"].includes(k)) { const z = { muet: "pmu", vit: "pvit", det: "pdet" }[k]; S[z] = !S[z]; save(); outils(); if (k === "det" && !CB.joue) panneau(); return musique(); }
+    if (["muet", "vit", "det", "pix"].includes(k)) { const z = { muet: "pmu", vit: "pvit", det: "pdet", pix: "ppix" }[k]; S[z] = !S[z]; save(); outils(); if (k === "pix") return places().forEach(p => pose(p.s, p.c)); if (k === "det" && !CB.joue) panneau(); return musique(); }
     if (k === "passe") { CB.vite = true; if (CB.reveil) CB.reveil(); return; }
     if (k === "fi") { const z = b.dataset.pl || ""; dessus = dessus === z ? "" : z; return panneau(); }
     if (k === "ff") { const z = online() ? cote() : tour(); if (z !== undefined && z >= 0 && confirm(G().fmt === "multi" ? "Abandonner ? Ton duo perd le combat." : "Abandonner le combat ?")) act("f", ["ff", null, z]); return; }
@@ -1025,7 +1111,16 @@ window.COMBAT = X => {
     if (!d && !ex) { e.target.nextElementSibling.textContent = "« " + i.value.trim() + " » : je ne connais pas ce Pokémon."; return i.select(); }
     act("f", ["pk", [monJ(), E.i, ex ? ex.id : d]]);
   });
+  const souris = matchMedia("(hover:hover) and (min-width:700px)");
+  const CHOIX = ".pan .atk:not(:disabled),.pan .sw:not(:disabled),.pan .act>.bt:not(:disabled)";
+  ["pointerover", "pointerdown", "focusin"].forEach(t => $("arene").addEventListener(t, e => { if (t === "pointerover" && e.pointerType !== "mouse") return; const x = CB && e.target.closest(CHOIX); if (x && !x.classList.contains("vise")) vise(x); }));
+  addEventListener("resize", () => { const x = CB && $("arene").querySelector(".vise"); if (x) vise(x); });
   document.addEventListener("keydown", e => {
+    if (X.vue() === "arene" && CB && !CB.joue && /^Arrow/.test(e.key) && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
+      const l = [...$("arene").querySelectorAll(CHOIX)], i = l.findIndex(x => x.classList.contains("vise")), g = l[i] && l[i].classList.contains("sw") ? 2 : 1, z = l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + { ArrowDown: g, ArrowUp: -g, ArrowRight: 1, ArrowLeft: -1 }[e.key]))];
+      if (z) { e.preventDefault(); if (z !== l[i]) bruit("clic"); z.focus({ preventScroll: true }); vise(z); }
+      return;
+    }
     if (X.vue() === "arene" && CB && e.key === "Escape") { const cb = $("arene").querySelector(".cb.ouv"); if (cb) return volet(cb); if (sac) { sac = false; return panneau(); } }
     if (X.vue() !== "arene" || !CB || CB.joue || !/^[1-4]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     const b = $("arene").querySelectorAll('.pan [data-c="cp"]')[e.key - 1];
@@ -1034,10 +1129,35 @@ window.COMBAT = X => {
 
   const MO = MODES({ X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr, formats: () => formats(), affiche: c => affiche(c) });
   const cbtPeint = () => api.peint();
+  const rideau = () => {
+    const a = $("arene"), v = document.createElement("div"), p = document.createElement("div"), q = document.createElement("div"), z = a.getBoundingClientRect();
+    v.className = "rid"; v.inert = true; q.id = a.id; q.className = a.className; q.style.cssText = `position:absolute;left:${z.left}px;top:${z.top}px;width:${z.width}px;max-width:none;margin:0`;
+    p.style.background = getComputedStyle(document.body).backgroundColor; q.append(...a.childNodes); p.append(q); v.append(p);
+    return () => {
+      const H = innerHeight * .34, W = innerWidth, P = (g, d) => t => { const X = -W * .2 + t * (W * 1.5 + H); return `polygon(${X + g}px 0,${X + d}px 0,${X + d - H}px 100%,${X + g - H}px 100%)`; };
+      document.body.append(v);
+      const l = [[p, 0, W * 4]].concat([["#d3202c", -.3, -.12], ["#0d0d11", -.14, .05], ["#ffcb05", .07, .095], ["#ffffff", -.33, -.315]].map(([k, g, d]) => { const i = document.createElement("i"); i.style.background = k; v.append(i); return [i, g * W, d * W]; }));
+      Promise.all(l.map(([d, g, e]) => { const f = P(g, e); return d.animate([{ clipPath: f(0) }, { clipPath: f(1) }], { duration: 640, easing: "cubic-bezier(.65,0,.3,1)", fill: "both" }).finished; })).catch(() => {}).then(() => v.remove());
+    };
+  };
+  const glisse = f => {
+    const Z = ".eqp>li,.lig,.at .sheet,.fip .tet,.nzl>*", l = () => [...$("arene").querySelectorAll(Z)], a = l().map(x => x.getBoundingClientRect().top), o = $("arene").querySelector(".edi") && E.i;
+    f();
+    if (!a.length || !$("arene").animate) return;
+    l().forEach((x, i) => { const d = a[i] - x.getBoundingClientRect().top; if (a[i] !== undefined && Math.abs(d) > 2 && Math.abs(d) < 1500) x.animate([{ translate: `0 ${d}px` }, { translate: "0 0" }], { duration: 280, easing: VIVE }); });
+    const e = $("arene").querySelector(".edi");
+    if (e && o !== E.i) { e.animate([{ clipPath: "polygon(0 0,100% 0,100% 0,0 0)" }, { clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); e.querySelectorAll(".cp").forEach((x, i) => x.animate([{ translate: "-40px 0", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 260, delay: 40 + i * 35, easing: VIVE, fill: "backwards" })); }
+  };
   const api = {
     agit,
     calme: musique,
     peint() {
+      const g = G(), a = $("arene"), k = g.phase + (g.phase === "combat" ? g.cid : ""), r = ecran && ecran !== k && !calme.matches && !document.hidden && a.offsetParent ? rideau() : null;
+      ecran = k;
+      if (r || a.querySelector(".cb") || calme.matches) api.peins(); else glisse(() => api.peins());
+      if (r) r();
+    },
+    peins() {
       const g = G();
       if (g.phase === "nuz") { etatG = ""; if (CB) CB.mort = true; CB = null; musique(); return MO.ecranNuz(); }
       if (manque()) { $("arene").innerHTML = '<p class="attente"><i></i>On remonte le temps…</p>'; remonte().then(() => PSIM.auHasard && G() && X.vue() === "arene" && cbtPeint()); return; }

@@ -12,36 +12,69 @@ window.SCENE = ({ calme }) => {
   const ime = u => new Promise((ok, non) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = non; i.src = u; });
   const deux = (p, f) => f(PR + p).catch(() => f(PR2 + p));
 
-  const mmpx = (src, w, h) => {
-    const o = new Uint32Array(w * h * 4), g = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : src[y * w + x], lu = c => ((c & 255) + (c >> 8 & 255) + (c >> 16 & 255) + 1) * (256 - (c >>> 24));
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const A = g(x - 1, y - 1), B = g(x, y - 1), C = g(x + 1, y - 1), D = g(x - 1, y), E = g(x, y), F = g(x + 1, y), G = g(x - 1, y + 1), H = g(x, y + 1), I = g(x + 1, y + 1); let J = E, K = E, L = E, M = E;
-      if (A !== E || B !== E || C !== E || D !== E || F !== E || G !== E || H !== E || I !== E) {
-        const P = g(x, y - 2), S = g(x, y + 2), Q = g(x - 2, y), R = g(x + 2, y), b = lu(B), d = lu(D), e = lu(E), f = lu(F), k = lu(H);
-        if (D === B && D !== H && D !== F && (e >= d || E === A) && (E === A || E === C || E === G) && (e < d || A !== D || E !== P || E !== Q)) J = D;
-        if (B === F && B !== D && B !== H && (e >= b || E === C) && (E === A || E === C || E === I) && (e < b || C !== B || E !== P || E !== R)) K = B;
-        if (H === D && H !== F && H !== B && (e >= k || E === G) && (E === A || E === G || E === I) && (e < k || G !== H || E !== S || E !== Q)) L = H;
-        if (F === H && F !== B && F !== D && (e >= f || E === I) && (E === C || E === G || E === I) && (e < f || I !== H || E !== R || E !== S)) M = F;
-        if (E !== F && E === C && E === I && E === D && E === Q && F === B && F === H && F !== g(x + 3, y)) K = M = F;
-        if (E !== D && E === A && E === G && E === F && E === R && D === B && D === H && D !== g(x - 3, y)) J = L = D;
-        if (E !== H && E === G && E === I && E === B && E === P && H === D && H === F && H !== g(x, y + 3)) L = M = H;
-        if (E !== B && E === A && E === C && E === H && E === S && B === D && B === F && B !== g(x, y - 3)) J = K = B;
-        if (b < e && E === G && E === H && E === I && E === S && E !== A && E !== D && E !== C && E !== F) J = K = B;
-        if (k < e && E === A && E === B && E === C && E === P && E !== D && E !== G && E !== I && E !== F) L = M = H;
-        if (f < e && E === A && E === D && E === G && E === Q && E !== B && E !== C && E !== I && E !== H) K = M = F;
-        if (d < e && E === C && E === F && E === I && E === R && E !== B && E !== A && E !== G && E !== H) J = L = D;
-        if (H !== B) {
-          if (H !== A && H !== E && H !== C) { if (H === G && H === F && H === R && H !== D && H !== g(x + 2, y - 1)) L = M; if (H === I && H === D && H === Q && H !== F && H !== g(x - 2, y - 1)) M = L; }
-          if (B !== I && B !== G && B !== E) { if (B === A && B === F && B === R && B !== D && B !== g(x + 2, y + 1)) J = K; if (B === C && B === D && B === Q && B !== F && B !== g(x - 2, y + 1)) K = J; }
-        }
-        if (F !== D) {
-          if (D !== I && D !== E && D !== C) { if (D === A && D === H && D === S && D !== B && D !== g(x + 1, y + 2)) J = L; if (D === G && D === B && D === P && D !== H && D !== g(x + 1, y - 2)) L = J; }
-          if (F !== E && F !== A && F !== G) { if (F === C && F === H && F === S && F !== B && F !== g(x - 1, y + 2)) K = M; if (F === I && F === B && F === P && F !== H && F !== g(x - 1, y - 2)) M = K; }
-        }
-      }
-      const q = y * 2 * w * 2 + x * 2; o[q] = J; o[q + 1] = K; o[q + w * 2] = L; o[q + w * 2 + 1] = M;
+  const VL = "#version 300 es\nout vec2 v;void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*2.;v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}";
+  const FA = "#version 300 es\nprecision highp float;uniform sampler2D T;uniform vec2 n;uniform float a;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=ivec2(n)-1;vec4 c=texelFetch(T,p,0);vec3 s=vec3(0);float w=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 d=texelFetch(T,clamp(p+ivec2(x,y),ivec2(0),m),0);vec3 e=d.rgb-c.rgb;float k=d.a*(c.a>.5?exp(-dot(e,e)*60.)*(x*y!=0?.5:1.):1.);s+=d.rgb*k;w+=k;}s=w>0.?s/w:c.rgb;s=mix(vec3(dot(s,vec3(.3,.59,.11))),s,a);o=vec4(clamp(mix(s,s*s*(3.-2.*s),(a-1.)*.9),0.,1.),c.a);}";
+  const FB = "#version 300 es\nprecision highp float;uniform sampler2D T;uniform vec2 n;uniform float e,q;in vec2 v;out vec4 o;vec4 g(ivec2 p){return texelFetch(T,clamp(p,ivec2(0),ivec2(n)-1),0);}float l(vec3 c){return c.g+.5*(c.r+c.b);}void S(inout vec2 d,inout float k,float w,float a,float b,float c,float f,float h){float x=f-b,y=h-a;d+=vec2(x,y)*w;x=clamp(abs(x)/max(max(abs(f-c),abs(c-b)),1e-4),0.,1.);y=clamp(abs(y)/max(max(abs(h-c),abs(c-a)),1e-4),0.,1.);k+=(x*x+y*y)*w;}void main(){vec2 P=v*n-.5,F=floor(P),r=P-F;ivec2 i=ivec2(F);if(q>.5){vec2 u=clamp((r-.5)*e+.5,0.,1.);vec4 a=g(i),b=g(i+ivec2(1,0)),c=g(i+ivec2(0,1)),d=g(i+1);vec4 z=mix(mix(vec4(a.rgb*a.a,a.a),vec4(b.rgb*b.a,b.a),u.x),mix(vec4(c.rgb*c.a,c.a),vec4(d.rgb*d.a,d.a),u.x),u.y);o=z;return;}vec3 b=g(i+ivec2(0,-1)).rgb,c=g(i+ivec2(1,-1)).rgb,E=g(i+ivec2(-1,0)).rgb,f=g(i).rgb,G=g(i+ivec2(1,0)).rgb,h=g(i+ivec2(2,0)).rgb,I=g(i+ivec2(-1,1)).rgb,j=g(i+ivec2(0,1)).rgb,k=g(i+1).rgb,L=g(i+ivec2(2,1)).rgb,N=g(i+ivec2(0,2)).rgb,O=g(i+ivec2(1,2)).rgb;vec2 d=vec2(0);float m=0.;S(d,m,(1.-r.x)*(1.-r.y),l(b),l(E),l(f),l(G),l(j));S(d,m,r.x*(1.-r.y),l(c),l(f),l(G),l(h),l(k));S(d,m,(1.-r.x)*r.y,l(f),l(I),l(j),l(k),l(N));S(d,m,r.x*r.y,l(G),l(j),l(k),l(L),l(O));float R=dot(d,d);d=R<3e-5?vec2(1,0):d*inversesqrt(R);m*=.5;m*=m;vec2 t=vec2(1.+(1./max(abs(d.x),abs(d.y))-1.)*m,1.-.5*m);float lo=.5-.29*m,cl=1./lo,W=0.;vec3 s=vec3(0);vec3 K[12]=vec3[12](b,c,E,f,G,h,I,j,k,L,N,O);vec2 Q[12]=vec2[12](vec2(0,-1),vec2(1,-1),vec2(-1,0),vec2(0,0),vec2(1,0),vec2(2,0),vec2(-1,1),vec2(0,1),vec2(1,1),vec2(2,1),vec2(0,2),vec2(1,2));for(int z=0;z<12;z++){vec2 a=Q[z]-r;a=vec2(dot(a,d),dot(a,vec2(-d.y,d.x)))*t;float y=min(dot(a,a),cl),p=.4*y-1.,w=lo*y-1.;p*=p;w*=w;w*=1.5625*p-.5625;s+=K[z]*w;W+=w;}s=clamp(s/W,min(min(f,G),min(j,k)),max(max(f,G),max(j,k)));float al=0.,sw=0.;for(int y=-2;y<4;y++)for(int x=-2;x<4;x++){vec2 a=vec2(x,y)-r;float w=exp(-dot(a,a)*1.25);al+=g(i+ivec2(x,y)).a*w;sw+=w;}al=smoothstep(.44-.42/e,.44+.42/e,al/sw);o=vec4(s*al,al);}";
+  const toile = document.createElement("canvas"), petit = document.createElement("canvas"); let gl = null;
+  const lisse = (px, w, h, W, H, net, vif) => {
+    if (gl === null) {
+      const x = toile.getContext("webgl2", { antialias: false, preserveDrawingBuffer: true }), mk = f => { const p = x.createProgram(); [[x.VERTEX_SHADER, VL], [x.FRAGMENT_SHADER, f]].forEach(([t, z]) => { const o = x.createShader(t); x.shaderSource(o, z); x.compileShader(o); x.attachShader(p, o); }); x.linkProgram(p); return { p, n: x.getUniformLocation(p, "n"), a: x.getUniformLocation(p, "a"), e: x.getUniformLocation(p, "e"), q: x.getUniformLocation(p, "q") }; };
+      const tex = () => { const t = x.createTexture(); x.bindTexture(x.TEXTURE_2D, t); [["MIN_FILTER", x.NEAREST], ["MAG_FILTER", x.NEAREST], ["WRAP_S", x.CLAMP_TO_EDGE], ["WRAP_T", x.CLAMP_TO_EDGE]].forEach(([k, v]) => x.texParameteri(x.TEXTURE_2D, x["TEXTURE_" + k], v)); return t; };
+      gl = x ? { x, A: mk(FA), B: mk(FB), t: tex(), u: tex(), f: x.createFramebuffer() } : false;
     }
-    return o;
+    if (!gl || gl.x.isContextLost()) {
+      petit.width = w; petit.height = h; petit.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(px.buffer, px.byteOffset, w * h * 4), w, h), 0, 0);
+      return [petit, 0, 0, w, h];
+    }
+    const { x, A, B, t, u, f } = gl, im = d => x.texImage2D(x.TEXTURE_2D, 0, x.RGBA, w, h, 0, x.RGBA, x.UNSIGNED_BYTE, d);
+    if (toile.width < W || toile.height < H) { toile.width = Math.max(toile.width, W); toile.height = Math.max(toile.height, H); }
+    x.bindTexture(x.TEXTURE_2D, u); im(null); x.bindTexture(x.TEXTURE_2D, t); im(new Uint8Array(px.buffer, px.byteOffset, w * h * 4));
+    x.bindFramebuffer(x.FRAMEBUFFER, f); x.framebufferTexture2D(x.FRAMEBUFFER, x.COLOR_ATTACHMENT0, x.TEXTURE_2D, u, 0);
+    x.viewport(0, 0, w, h); x.useProgram(A.p); x.uniform2f(A.n, w, h); x.uniform1f(A.a, vif || 1); if (!net) x.drawArrays(x.TRIANGLES, 0, 3);
+    x.bindFramebuffer(x.FRAMEBUFFER, null); if (!net) x.bindTexture(x.TEXTURE_2D, u);
+    x.clear(x.COLOR_BUFFER_BIT); x.viewport(0, 0, W, H); x.useProgram(B.p); x.uniform2f(B.n, w, h); x.uniform1f(B.e, W / w); x.uniform1f(B.q, net ? 1 : 0); x.drawArrays(x.TRIANGLES, 0, 3);
+    return [toile, 0, toile.height - H, W, H];
+  };
+
+  const gif = b => {
+    const L = p => b[p] | b[p + 1] << 8, W = L(6), H = L(8), pal = (p, n) => { const o = new Uint32Array(256); for (let i = 0; i < n; i++) o[i] = (255 << 24 | b[p + i * 3 + 2] << 16 | b[p + i * 3 + 1] << 8 | b[p + i * 3]) >>> 0; return o; };
+    const ng = b[10] & 128 ? 2 << (b[10] & 7) : 0, G = pal(13, ng), px = new Uint32Array(W * H), l = [];
+    let p = 13 + ng * 3, d = 100, tr = -1, dis = 0;
+    while (p < b.length && b[p] !== 59) {
+      if (b[p] === 33) { if (b[p + 1] === 249) { dis = b[p + 3] >> 2 & 7; d = L(p + 4) * 10; tr = b[p + 3] & 1 ? b[p + 6] : -1; } p += 2; while (b[p]) p += b[p] + 1; p++; }
+      else if (b[p] === 44) {
+        const f = b[p + 9], n = f & 128 ? 2 << (f & 7) : 0;
+        l.push({ x: L(p + 1), y: L(p + 3), w: L(p + 5), h: L(p + 7), d: d < 20 ? 100 : d, tr, dis, ent: f & 64, pal: n ? pal(p + 10, n) : G, p: p + 10 + n * 3 });
+        p += 11 + n * 3; while (b[p]) p += b[p] + 1; p++;
+      } else p++;
+    }
+    const pre = new Uint16Array(4096), suf = new Uint8Array(4096), pile = new Uint8Array(4097);
+    let i = -1, av = null, sauve = null;
+    const pas = () => {
+      if (av && av.dis === 2) for (let y = 0; y < av.h; y++) px.fill(0, (av.y + y) * W + av.x, (av.y + y) * W + av.x + av.w);
+      if (av && av.dis === 3 && sauve) px.set(sauve);
+      i = (i + 1) % l.length; if (!i) px.fill(0);
+      const f = l[i]; if (f.dis === 3) sauve = px.slice();
+      let q = f.p; const m = b[q++], cl = 1 << m, fin = cl + 1, N = f.w * f.h;
+      let bloc = b[q++], c = 0, nb = 0, t = m + 1, li = cl + 2, vieux = -1, prem = 0, k = 0, x = 0, y = 0, passe = 0;
+      for (let z = 0; z < cl; z++) { pre[z] = 0; suf[z] = z; }
+      const met = v => { if (k++ >= N) return; if (v !== f.tr) px[(f.y + y) * W + f.x + x] = f.pal[v]; if (++x === f.w) { x = 0; if (!f.ent) y++; else { y += [8, 8, 4, 2][passe]; while (y >= f.h && passe < 3) y = [4, 2, 1][passe++]; } } };
+      while (k < N) {
+        while (nb < t && bloc) { c |= b[q++] << nb; nb += 8; if (!--bloc) bloc = b[q++]; }
+        if (nb < t) break;
+        let v = c & (1 << t) - 1; c >>>= t; nb -= t;
+        if (v === cl) { t = m + 1; li = cl + 2; vieux = -1; continue; }
+        if (v === fin || v > li) break;
+        if (vieux < 0) { met(suf[v]); vieux = v; prem = v; continue; }
+        let s = 0; const e = v; if (v === li) { pile[s++] = prem; v = vieux; }
+        while (v >= cl) { pile[s++] = suf[v]; v = pre[v]; }
+        pile[s++] = prem = suf[v]; while (s) met(pile[--s]);
+        if (li < 4096) { pre[li] = vieux; suf[li++] = prem; if (!(li & li - 1) && li < 4096 && li === 1 << t) t++; }
+        vieux = e;
+      }
+      av = f; return f.d;
+    };
+    return { W, H, px, pas, n: l.length, duree: l.reduce((a, f) => a + f.d, 0) };
   };
 
   const TETES = "ntJKsspwpmiApgpwedqeqpppzakqlEqqEnynqlEwlEthnggwmmgQtiywijmpGisfFmiiAsgpirAikkokwFjptenzowCdphKnsCpnnnqlEkkweisEiigwpBqEznmoCskyqytJsmpttJqqEssspyimrAytJmmdIgpmmgqhnrrAytJEknwEnkkwrrAzmpzmpBmmxkkwpit9jwrdriAqwErrAsowzosrwpsBgjwpnhnCfkfJkngqwwwwwEynnwjzCgixQejppssstqqqyCqwEtyJAwAAAidumsgpslswzsuBpEtJtyJEiiswsAmAkzwrjdCgpolsvqznrwiJkgjpsgwaskzagwmAkhqHwwmrAizkmDgsjpxljttnnnnzjpwwsbynjswhqntensgwosswkwlisgwplqEzDwtEnttJsisnlezlslnesoeJBjLkwxikpfkBcgwkwrAippkzkkJrAxkkpdkwzphqnwnnwisCeswlsqknwqEttntyJsDwBsgAAiqsglwEBqEtnJntJwCsoowsesClsmgpufkslsEtJwrAuikBqEtyJwspswpErAEAAmcgjwpwLpvdslosNmgimAsowzgpgowwlEmbiynJntJRfkynJgegBIezmpGlssikBwnwosskwwowuakglesowrmAnEJLMslCswgppjpktigogleskensjprmAzzwDkwmkgsosoqeiGssswaEkskwogwHeidikgdpennossBwEl9mjmdEnjlGsoisDCdpbirrAzikzcgmAADqgospimAdjpdCkdwjErAgEigzwwDgCzpwLzwossnkwwEriAoswkowdiknuksjptnJwgwKbnwowcugqsCogwkBnkwgCsetusjCplqEttJwwAkwnwoswjpriAonzErAsoswppEtJnnJiyqpdotnJxkglwspmpossnyJwmApmpwlsqACsiwqqEntJmmgeusjaekwwkqmwosqlEsswBnCtCiwigsswwgppwppikoiskswxxkrwAdwmkwwLIpoowpwptnJqlEswpswsnhnwBElmjqxzqogtnJtnJwzspmpFmmsesyknwsprrAttJllsEkkgjpttJ6LdfukirAttJpnwntJeqnbBqwgqBqEriAwiAynJage9FdgwgOkkuzkwwEqeewwwiHpizswowpppnnnynJsfkzggrmAskwkhnnyJCjpwmAwlszspjmpbpiwwEpgpBnnKnnntJmrAtrqnukpspowsyenkwwesgpeiHwimwAkkwGesytnmjpynJqgethnriAxjdjppwmplBEhBnfzkqwExxkwosswwsnkpppswgkowkenscgsosoistgintJrrApDsppkqlEunkoogtyJqwEgCprrAwmAsmpNugriAqnnsCppmpnfkjppkEnjppHpkwhnytJsisyiiwmzunksistnnggpwgpwlsPigpmpppptknsegKnekwwossnpklosoggowsr9iNenidkGwEskwufkwlEwmAkiiskwpgpqqEimAennzowaggwrApskrrAwkwArAwls9CezIpwknpjpkfkFmphknyyJttJslsswpwtitnJEnnsgwznkxqgxikwlErmApjpArizgpttJrwAwkniwAwqEomgttJszpqwEtnnpmplwEpdpwlEoowCskwwwkswpCpfikslsytnsowCpkmCpmggpmpgogrwAzswttJfnkntJfkktnJzkwwestnJytJuukFjpjddwzpwmpmugpikFkgknnsukyrimJpUKevgqCgwuRkwwArwAwoswAsqqEoowoswggposwossIspvpwzCptnJwCsowwmgpiiswmAuaeqwEowsNoswwEzispikjppzessfwFmpwdpqwCmmpeEewmpyenkjpnwnmmAckgesglBEnpkmegkiiEbixceBeeLeiFdpCaeazggspwhomjpwoswismqgwwwqknkkgynJieswsgzwpwnnkwwissgvmzwweostAisowGlssistBnqkggkweiswlEkkikkiinkDkwpspmmguzgttJzmpwlEwqEzzpwmijzpwkimmAekivBssCpCisgjentJimAsjdciglosnknEwAwkwqqEClszfkBueskwukgwrArkivGwiEspppllezigQtngspwmgGzskyiwqEkkwEnewCppspsnkDowKqnqigmspzmpsisfskLjpzwwjspwtsAwiCukwxdlwsmspokwkxmmspwwwuzkmmpNhpsmpCwswwwtiiwwsscghIpD9jzsswjpttJwlswgikggnnkisgIzpmmoswssppkwwCspksdwyCuqwOgiBwEsNsjwpeugsisoowxiknjewwetkixpkyriAEAsspEenBqevdwpmpwgmsgpvemsqgzwpwodwkitnJwowCskxiCwbndfkClsunkArAwistkiwosDowwmgkxkrkqwddCCpBtnHowinkzisswsGwEowgKwncigwwEqDgFmpHnksjpgwpCoselskwnHynsmpwrAmspAgdoswHwwzggjwqguqlsswneQsmioszswoosBwEwiiszswssxigoswwissigEhnBlEwupuGesjpqnnArAwssLwwrwAytJGxezoswrAwmpppkwspzisbrdsigjmpmmAtfpeqgmmADmgTigfjpauksmprkiBqnqspzwpkhpbgmxypzogElpyyngugtiipskujewlsukkuegtnJpmpiwswowzgpwggmwAGispEiqqnrwAwgpnEJwssBnniCkwwAirAimArAAAmAulezjpszwokwthnoowwggugewqEwkwllsjCeiukrrADswqtnwwOwwOzskwiAszwwlEMkkEHnyJiwqEc8gsswjjpgFpsmpBemoddnqnnqnwsslzsJfkgkwwgwLuplCsszpp8jBwEpppqsgjzpFFpttniwADgdwwixugjzpzBggswgCpvkwunkiwszsksnkhqnqsgpeipspkqntbiBxgtlpnnnLemOskfFprAdkggKlexhd9piraoBBnfxkqpCsikpmpq9eBknwieq9phBnmegHfkBcgjmpszwxegzagigiwwssspwki7sesmpsppBqnzwszwwttJrrAwzwzwsgjpwogpodHiijwpKynizkDoglxeJHgwrAwrAwrArkirkirkipzpSiiskgpwpuugpspDcgqzggwwqpkx9esejhenwggwynxleossmkgi9igspoowqmggyihBneoesggsegvysvkwDeg7nekBoOgiwwwoagpiippqwmAwbngsgbyiwwEwegywnizgTmgbwmKqnzswoswprisuggowowsdsphhniwjrmikwwkqnkqnnnJoowwGsArAwmAwjpzmpHqnFsgukkxqgttJwrAwrAosswwwBtnjzpsswsspxgdpwpwsgkpinikgspmggLjppzpnseCnkkqnmCpemitiipIpwzCwzCwzCwzCwzCwzCttJlqELzpntJ7IenyJqqEsHwsNssHwnjewjpmrApwpmspvkwzspCwsBwE6nmowdxfjGwErtwGissosknksikhEnwlsjspjNexikw9eFgggzgwiAEEivkwPzgzossspzFpwlsszsnikBleznktOiwkiymizowNssixkpxkBggEukwjwriikzksIpqBezBeuFwA8jDgwwspEnJndmzukyyJzIpmpdCudwknwdpltmwsCsgssmwxfpxfpCgpfCkxFgGkmudmwogGjewswwspslsfCkmppakkEtJFzIHkkntJBqnsmptgimEAoxghumBqnOCipIwwggmbdHggjwpaCpfskbwiBmg9piwqEkkwwqnwjpEBnwwwTAdwnnwmptnnolsvkwQknvkwCzpvkwmwpvkwtynkqgbenhengeiouewCswwnytiBqnnkkgjppwi9xeA9dupdHukwtngmpexgxEellExjewzguxkwxppdpvkwJkklieGxecggxugzhdlsswsdJjmgsgkgdngepkiIzemppCgipwptxpAiiAjdGsszlsuwwEtnJCkHwnmFpCgi", FORMES = new Map("1:386/0001,2:386/0002,3:386/0003,4:413,5:413/0002,6:492/0001,7:487/0001,8:479/0001,9:479/0002,10:479/0003,11:479/0004,12:479/0005,13:351/0001,14:351/0002,15:351/0003,16:550/0001,17:555/0001,18:648/0001,19:641/0001,20:642/0001,21:645/0001,22:646/0001,23:646/0002,24:647/0001,25:678,26:681/0001,27:710,28:710,29:710,30:711,31:711,32:711,33:3/0001,34:6/0001,35:6/0002,36:9/0001,37:65/0001,38:94/0001,39:115,40:127/0001,41:130/0001,42:142/0001,43:150/0001,44:150/0002,45:181/0001,46:212/0001,47:214/0001,48:229/0001,49:248/0001,50:257/0001,51:282/0001,52:303/0001,53:306/0001,54:308/0001,55:310/0001,56:354/0001,57:359/0001,58:445/0001,59:448/0001,60:460/0001,61:670/0005,62:380/0001,63:381/0001,64:260/0001,65:254/0001,66:302/0001,67:334/0001,68:475/0001,69:531/0001,70:319/0001,71:80/0002,72:208/0001,73:18/0001,74:362/0001,75:719/0001,76:376/0001,77:382/0001,78:383/0001,79:384/0001,80:25/0002,81:25/0003,82:25/0004,83:25,84:25/0006,85:25,86:720/0001,87:323/0001,88:428/0001,89:373/0001,90:15/0001,91:19/0001,92:20/0001,93:20/0001,94:25/0008,95:25/0009,96:25/0010,97:25/0011,98:25/0012,99:25/0013,100:26/0001,101:27/0001,102:28/0001,103:37/0001,104:38/0001,105:50/0001,106:51/0001,107:52/0001,108:53/0001,109:74/0001,110:75/0001,111:76/0001,112:88/0001,113:89/0001,114:103/0001,115:105/0001,116:658,117:658/0001,118:718/0001,119:718,120:718/0002,121:735,122:738,123:741/0001,124:741,125:741/0003,126:745/0001,127:746/0001,128:754,129:758,130:774/0002,131:774/0003,132:774/0004,133:774/0005,134:774/0006,135:774/0007,136:774/0001,137:774/0002,138:774/0003,139:774/0004,140:774/0005,141:774/0006,142:774/0007,143:778/0001,144:778,145:778/0001,146:784,147:801/0001,148:25/0014,149:105,150:743,151:744,152:745/0002,153:752,154:777,155:800,156:800,157:800/0003,158:25,159:133,160:25/0015,161:52/0002,162:77/0001,163:78/0001,164:79/0001,165:80/0001,166:83/0001,167:110/0001,168:122/0001,169:144/0001,170:145/0001,171:146/0001,172:199/0001,173:222/0001,174:263/0001,175:264/0001,176:554/0001,177:555/0002,178:555/0003,179:562/0001,180:618/0001,181:718/0001,182:845,183:845,184:849,185:875/0001,186:876,187:877/0001,188:888,189:889,190:890/0001,191:892/0001,192:893/0001,193:898,194:898,195:3/0002,196:6/0003,197:9/0002,198:12/0001,199:25/0001,200:52/0003,201:68/0001,202:94/0002,203:99,204:131/0001,205:133/0001,206:143/0001,207:569,208:809/0001,209:812,210:815,211:818,212:823,213:826,214:834,215:839,216:841/0001,217:842,218:844/0001,219:849/0002,220:851,221:858,222:861/0001,223:869/0063,224:879,225:884/0001,226:892,227:892/0001,228:849/0002,229:58/0001,230:59/0001,231:100/0001,232:101/0001,233:157/0001,234:211/0001,235:215/0001,236:503/0001,237:549/0001,238:570/0001,239:571/0001,240:628/0001,241:705/0001,242:706/0001,243:713/0001,244:724/0001,245:483/0001,246:484/0001,247:550/0002,248:902,249:905/0001,250:128/0001,251:128/0002,252:128/0003,253:194/0002,254:916,255:982/0001,256:964/0001,257:925/0001,258:978/0002,259:978/0001,260:931/0001,261:931/0002,262:931/0003,263:999/0001,264:1007/0001,265:1007,266:1007,267:1007,268:1008/0001,269:1008,270:1008,271:1008,272:901/0001,273:1017/0005,274:1017/0006,275:1017/0007,276:1024/0001,277:1024/0002,278:36/0001,279:71/0001,280:121/0001,281:149/0001,282:154/0001,283:160/0001,284:227/0001,285:478/0001,286:500/0001,287:530/0001,288:545/0001,289:560/0001,290:604/0001,291:609/0001,292:652/0001,293:655/0001,294:658/0002,295:668/0001,296:670/0006,297:687/0001,298:689/0001,299:691/0001,300:701/0001,301:718/0005,302:780/0001,303:870/0001,304:26/0002,305:26/0003,306:358/0001,307:359/0002,308:398/0001,309:445/0002,310:448/0002,311:485/0001,312:491/0002,313:623/0001,314:678/0001,315:740/0001,316:768/0001,317:801/0002,318:801/0003,319:807/0001,320:952/0001,321:970/0001,322:978/0003,323:978/0005,324:978/0004,325:998/0001,326:678/0001".split(",").map(x => { const [i, p] = x.split(":"); return [1e4 + +i, p]; })), A64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
@@ -52,10 +85,27 @@ window.SCENE = ({ calme }) => {
     if (FINS.has(id)) return;
     const i = await ime(portrait(id)), c = document.createElement("canvas"), x = c.getContext("2d");
     c.width = c.height = 40; x.drawImage(i, 0, 0);
-    const o = mmpx(new Uint32Array(x.getImageData(0, 0, 40, 40).data.buffer), 40, 40);
-    c.width = c.height = 80; x.putImageData(new ImageData(new Uint8ClampedArray(o.buffer), 80, 80), 0, 0);
+    const z = lisse(new Uint32Array(x.getImageData(0, 0, 40, 40).data.buffer), 40, 40, 160, 160);
+    c.width = c.height = 160; x.drawImage(...z, 0, 0, 160, 160);
     FINS.set(id, c.toDataURL());
   };
+
+  const MOD = "smogon/sprites@8d636d89123353cbb88ce23739f129889dcbe802/src/models/", SANS = /^s(iron_|miraidon|ogerpon|terapagos|pecharunt)/, OCTETS = new Map();
+  const net = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’.:%]/g, "").replace(/[^a-z0-9]+/g, "_");
+  const modele = s => "s" + net(s.baseSpecies) + (s.forme === "Gmax" ? "-g" : s.forme ? "-o" + net(s.forme) : "");
+  const octets = n => {
+    if (!OCTETS.has(n)) {
+      const u = MOD + n + ".gif", b = () => fetch("https://raw.githubusercontent.com/" + u.replace("@", "/")), z = SANS.test(n) ? Promise.reject(n) : fetch("https://cdn.jsdelivr.net/gh/" + u).then(r => r.ok || r.status === 404 ? r : b(), b).then(r => r.ok ? r.arrayBuffer() : Promise.reject(n)).then(x => new Uint8Array(x));
+      z.catch(() => {});
+      OCTETS.set(n, z); if (OCTETS.size > 60) OCTETS.delete(OCTETS.keys().next().value);
+    }
+    return OCTETS.get(n);
+  };
+  const anime = async o => {
+    if (!o.pix && !o.k2) try { const g = gif(await octets(o.mod + (o.dos ? "-b" : "") + (o.chro ? "-s" : ""))); if (g.n) return [{ w: Math.round(g.W * .76), h: Math.round(g.H * .76), W: g.W, H: g.H, vif: 1.22, px: () => g.px, pas: g.pas, vide() {} }]; } catch (e) {}
+    return Promise.all([o.k, o.k2].filter(Boolean).map((k, i) => atlas(k, o.dos, !i && o.chro).then(a => { let n = Math.floor(Math.random() * 40); return { w: a.w, h: a.bas, W: a.w, H: a.bas, net: o.pix, px: () => a.vue(n), pas: () => (n++, 100), vide: a.vide }; })));
+  };
+  const charge = o => o.pix || o.k2 ? atlas(o.k, o.dos, o.chro) : octets(o.mod + (o.dos ? "-b" : "") + (o.chro ? "-s" : "")).catch(() => atlas(o.k, o.dos, o.chro));
 
   const ATLAS = new Map();
   const atlas = (k, dos, chro) => {
@@ -72,7 +122,7 @@ window.SCENE = ({ calme }) => {
         if (!vu.has(e)) {
           const b = new Uint32Array(w * h);
           for (let y = 0; y < q.h && y + o.y < h; y++) b.set(pix.subarray((q.y + y) * W + q.x, (q.y + y) * W + q.x + Math.min(q.w, w - o.x)), (y + o.y) * w + o.x);
-          vu.set(e, new ImageData(new Uint8ClampedArray(mmpx(b, w, h).buffer), w * 2, h * 2));
+          vu.set(e, b);
         }
         return vu.get(e);
       };
@@ -98,9 +148,9 @@ window.SCENE = ({ calme }) => {
   const icone = n => { const id = "u" + n; return BITS[id] = BITS[id] || bit(n, 0).toDataURL(); };
   const FILTRES = { brn: "255,84,16", psn: "150,64,214", tox: "104,16,170", par: "255,216,40", slp: "18,22,64", frz: "120,214,255" };
   const contour = (c, w, h) => {
-    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, col = [];
+    const p = document.createElement("canvas"); p.width = w; p.height = h; const z = p.getContext("2d", { willReadFrequently: true }); z.drawImage(c, 0, 0, w, h); const d = z.getImageData(0, 0, w, h).data, col = [];
     let g = w, dr = 0, ht = h, b = 0;
-    for (let x = 0; x < w; x++) { let a = -1, z = -1; for (let y = 0; y < h; y++) if (d[(y * 2 * c.width + x * 2) * 4 + 3] > 90) { if (a < 0) a = y; z = y; } col.push([a, z]); if (a >= 0) { g = Math.min(g, x); dr = Math.max(dr, x); ht = Math.min(ht, a); b = Math.max(b, z); } }
+    for (let x = 0; x < w; x++) { let a = -1, z = -1; for (let y = 0; y < h; y++) if (d[(y * w + x) * 4 + 3] > 90) { if (a < 0) a = y; z = y; } col.push([a, z]); if (a >= 0) { g = Math.min(g, x); dr = Math.max(dr, x); ht = Math.min(ht, a); b = Math.max(b, z); } }
     if (dr <= g) return null;
     const pts = [.5, .16, .84, .32, .68, .06, .94, .42, .6].map((f, i) => { const x = Math.round(g + (dr - g) * f), [a, z] = col[x]; return a < 0 ? null : [x, Math.round(a + (z - a) * [.62, .8, .86, .42, .5, .95, .6, .97, .2][i])]; }).filter(Boolean);
     return { g, dr, ht, b, w: dr - g, h: b - ht, cx: (g + dr) / 2, pts };
@@ -160,35 +210,43 @@ window.SCENE = ({ calme }) => {
   };
   const roche = i => bit("roc", i % 2);
   const ACTIFS = new Set(); let rythme = 0;
-  const tourne = () => { ACTIFS.forEach(a => { if (a.vu && !a.c.isConnected) { ACTIFS.delete(a); a.vide(); return; } a.vu = a.vu || a.c.isConnected; if (!document.hidden) { a.t++; a.trace(); } }); if (!ACTIFS.size) { clearInterval(rythme); rythme = 0; } };
+  const tourne = T => {
+    ACTIFS.forEach(a => { if (a.vu && !a.c.isConnected) { ACTIFS.delete(a); a.l.forEach(z => z.vide()); return; } a.vu = a.vu || a.c.isConnected; a.bat(T); });
+    rythme = ACTIFS.size ? requestAnimationFrame(tourne) : 0;
+  };
   const sprite = async (c, om, o) => {
-    const [a, b] = await Promise.all([atlas(o.k, o.dos, o.chro), o.k2 ? atlas(o.k2, o.dos) : null]), base = b || a, tb = b ? Math.max(.65, Math.min(1.5, b.w / a.w)) : 1, coupe = b ? Math.round(b.bas * .5) : 0, haut = b ? Math.round(a.bas * .52 * tb) : 0;
-    const w = b ? Math.max(b.w, Math.ceil(a.w * tb)) : a.w, h = b ? b.bas - coupe + haut : a.bas, x = c.getContext("2d"), y = om.getContext("2d");
-    c.width = om.width = w * 2; c.height = om.height = h * 2; c.style.width = om.style.width = w + "px";
-    const cs = b ? [document.createElement("canvas"), document.createElement("canvas")] : [];
-    if (b) { cs[0].width = a.w * 2; cs[0].height = a.h * 2; cs[1].width = b.w * 2; cs[1].height = b.h * 2; }
+    const l = await anime(o), [a, b] = l, tb = b ? Math.max(.65, Math.min(1.5, b.w / a.w)) : 1, coupe = b ? Math.round(b.h * .5) : 0, haut = b ? Math.round(a.h * .52 * tb) : 0;
+    const w = b ? Math.max(b.w, Math.ceil(a.w * tb)) : a.w, h = b ? b.h - coupe + haut : a.h, x = c.getContext("2d"), y = om.getContext("2d"), e = Math.max(1.5, Math.min(4, (parseFloat(getComputedStyle(c).zoom) || 2) * (devicePixelRatio || 1)));
+    const parts = b ? [[b, coupe / b.h, 1, (w - b.w) / 2, haut, b.w, b.h - coupe], [a, 0, .52, (w - a.w * tb) / 2, 0, a.w * tb, haut]] : [[a, 0, 1, 0, 0, w, h]];
+    c.width = Math.round(w * e); c.height = Math.round(h * e); om.width = w; om.height = h; c.style.width = om.style.width = w + "px";
     if (o.et) { o.et.width = w + MX * 2; o.et.height = h + MY + 8; o.et.style.width = w + MX * 2 + "px"; }
-    const f = { c, vide() { a.vide(); if (b) b.vide(); }, t: Math.floor(Math.random() * 40), n: 0, der: null, trace() {
-      const st = o.etat ? o.etat.st : "", T = f.t;
-      if (!(st === "frz" || st === "slp" && T % 3 || st === "par" && T % 16 < 7)) f.n++;
-      const eclat = st === "par" && T % 16 < 2, vac = st === "brn" ? T % 3 : 0, cle = st + eclat + vac, i = a.vue(f.n), j = b && b.vue(f.n);
-      if (o.et && f.con !== undefined) effets(f, o, c, w, h);
-      if (f.der === i && f.der2 === j && f.cle === cle && !b) return; f.der = i; f.der2 = j; f.cle = cle;
-      if (b) {
-        cs[0].getContext("2d").putImageData(i, 0, 0); cs[1].getContext("2d").putImageData(j, 0, 0); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
-        x.drawImage(cs[1], 0, coupe * 2, b.w * 2, (b.bas - coupe) * 2, (w - b.w), haut * 2, b.w * 2, (b.bas - coupe) * 2);
-        x.drawImage(cs[0], 0, 0, a.w * 2, a.bas * 1.04, w - a.w * tb, 0, a.w * 2 * tb, haut * 2);
-      } else x.putImageData(i, 0, 0);
-      if (o.et && f.con === undefined) { f.con = null; effets(f, o, c, w, h); }
+    l.forEach(z => z.pas());
+    const f = { c, l, t: Math.floor(Math.random() * 40), tic: 0, proch: 0, cle: "", bat(T) {
+      const st = o.etat ? o.etat.st : "", tic = T - f.tic >= 100;
+      if (tic) { f.tic = T; f.t++; }
+      let neuf = 0;
+      if (st === "frz" || st === "par" && f.t % 16 < 7) f.proch = T;
+      else for (let k = 0; k < 3 && T >= f.proch; k++) { let d = 0; l.forEach(z => { d = z.pas(); }); f.proch = Math.max(f.proch, T - 60) + d * (st === "slp" ? 3 : 1); neuf = 1; }
+      f.trace(neuf);
+      if (tic && o.et) effets(f, o, c, w, h);
+    }, trace(neuf) {
+      const st = o.etat ? o.etat.st : "", eclat = st === "par" && f.t % 16 < 2, vac = st === "brn" ? f.t % 3 : 0, cle = st + eclat + vac;
+      if (!neuf && f.cle === cle) return;
+      f.cle = cle;
+      x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, c.width, c.height);
+      parts.forEach(([z, d, q, X, Y, W, H]) => { const [i, g, t, m, n] = lisse(z.px(), z.W, z.H, Math.round(z.w * e), Math.round(z.h * e), z.net, z.vif); x.drawImage(i, g, t + n * d, m, n * (q - d), Math.round(X * e), Math.round(Y * e), Math.round(W * e), Math.round(H * e)); });
       if (FILTRES[st]) {
         x.globalCompositeOperation = "source-atop";
         if (st === "brn") { const g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(.1, "rgba(255,120,20,.12)"); g.addColorStop(1, `rgba(255,60,0,${.56 + vac * .06})`); x.fillStyle = g; } else x.fillStyle = `rgba(${FILTRES[st]},${st === "par" ? eclat ? .8 : .2 : { psn: .4, tox: .54, slp: .5, frz: .5 }[st]})`;
-        x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-over";
+        x.fillRect(0, 0, c.width, c.height);
       }
-      if (o.teinte) { x.globalCompositeOperation = "source-atop"; x.fillStyle = o.teinte; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-over"; }
-      y.globalCompositeOperation = "copy"; y.drawImage(c, 0, 0); y.globalCompositeOperation = "source-in"; y.fillStyle = "#060816"; y.fillRect(0, 0, c.width, c.height);
+      if (o.teinte) { x.globalCompositeOperation = "source-atop"; x.fillStyle = o.teinte; x.fillRect(0, 0, c.width, c.height); }
+      y.globalCompositeOperation = "copy"; y.drawImage(c, 0, 0, w, h); y.globalCompositeOperation = "source-in"; y.fillStyle = "#060816"; y.fillRect(0, 0, w, h);
     } };
-    f.trace(); if (o.etat) o.etat.maj = () => { f.cle = ""; f.trace(); }; ACTIFS.add(f); if (!calme.matches && !rythme) rythme = setInterval(tourne, 100);
+    f.trace(1); if (o.et) effets(f, o, c, w, h);
+    if (o.etat) o.etat.maj = () => { f.trace(1); if (o.et) effets(f, o, c, w, h); };
+    if (calme.matches) return;
+    ACTIFS.add(f); if (!rythme) rythme = requestAnimationFrame(tourne);
   };
 
   const AIR = { neige: [46, 0, "#ffffff", 3], braise: [34, 1, "#ffa640", 3], sable: [30, 2, "#ffe0a8", 2], eclat: [26, 1, "#d9b4ff", 3], petale: [40, 0, "#ffc2d8", 4], bulle: [30, 1, "#d6fbff", 4], pluie: [90, 3, "#bcd0ff", 11], pollen: [26, 4, "#fff6c8", 2] };
@@ -245,5 +303,5 @@ window.SCENE = ({ calme }) => {
     c.querySelector(".gr").animate([{ transform: "translateX(40%) skewX(-12deg)", opacity: 0 }, { transform: "translateX(40%) skewX(-12deg)", opacity: 0, offset: .2, easing: "cubic-bezier(.1,.9,.2,1)" }, { transform: "none", opacity: 1, offset: .32 }, { transform: "translateX(-2%)", opacity: 1, offset: .84 }, { transform: "translateX(-60%)", opacity: 0 }], t);
     setTimeout(() => c.remove(), o.ms);
   };
-  return { cle, atlas, sprite, icone, sol, roche, decor, deux, PR, vise, portrait, affine, entaille, LIEUX };
+  return { cle, modele, charge, sprite, icone, sol, roche, decor, deux, PR, vise, portrait, affine, entaille, LIEUX };
 };

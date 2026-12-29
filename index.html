@@ -3708,7 +3708,7 @@ FUN.pnuz = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=2"), script("effets.js?v=2"), script("modes.js?v=3"), script("combat.js?v=5"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=5"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=3"), script("effets.js?v=3"), script("modes.js?v=3"), script("combat.js?v=6"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=6"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, boss, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));

@@ -296,7 +296,6 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
 };
 EFFETS.zik = `GIn8_Q27WFY|Amaryllis|Rubis Oméga, Saphir Alpha|3|celeste
 UDFWznA_L2k|Pierre Rochard|Rubis Oméga, Saphir Alpha|3|cimes|hoenn_champion_g6|11.762
-LaAGsbtETIg|Pierre Rochard|Rubis, Saphir, Émeraude|3|cimes
 rXefFHRgyE0|Cynthia|Diamant, Perle, Platine|4|cimes
 O0ajBL15Knk|N, dernier combat|Noir, Blanc|5||rival_3|17.586
 LEbLAFHo5Ts|Ghetis|Noir, Blanc|5||final|16.453

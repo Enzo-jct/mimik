@@ -718,3 +718,48 @@ canvas.dec{opacity:0}canvas.dec.la{opacity:1}
 @media (prefers-reduced-motion:reduce){.mon.sol .rc{animation:none}}
 @media (orientation:landscape) and (max-height:500px){.chx{margin:0 8px 0 auto}.cb.f-raid{--zf:.72;--zd:.95}.cb.f-raid .mon.dos{top:62%}.cb.f-raid .mon.dos.r0{top:59%}.f-raid .prv>div{gap:3px}.f-raid .prv>div>div{padding:3px 8px}.f-raid .prv .gr{font-size:14px}.f-raid .prv img{width:32px}.f-raid .prv p{margin-top:2px}}
 .f-raid .pres .stt{padding-right:6px}.f-raid .pres .stt>b{font-size:14px;white-space:nowrap}
+.lien{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.lo,.nap{position:absolute;will-change:transform}
+.lo>*{margin:0!important;rotate:none!important;width:100%!important;height:100%!important;max-height:none!important;animation:none!important;translate:none!important}
+.lo .atk,.lo .sw{position:relative}
+.lo.elu .atk::after,.lo.elu .sw::after{background:#fff!important}
+.lo.elu .atk .gr,.lo.elu .atk :is(em,.nf),.lo.elu .sw{color:var(--n0)!important}
+.lo.elu .gr i.v{background:var(--n0);color:#fff}
+.lo .fic{position:relative;inset:auto}
+.atk,.sw,.ann div{animation:none}
+.cur{position:absolute;left:0;top:0;z-index:0;opacity:0;pointer-events:none;transition:transform .2s cubic-bezier(.2,1.3,.4,1),width .2s cubic-bezier(.2,1.3,.4,1),height .2s cubic-bezier(.2,1.3,.4,1),opacity .12s}
+.cur.on{opacity:1}
+.cur::before,.cur::after{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 22%,3% 0,46% 8%,99% 2%,100% 70%,97% 100%,50% 93%,1.5% 100%);animation:cbpapier .5s steps(1) infinite}
+.cur::before{inset:4px -9px -8px 9px;background:#d3202c;animation-delay:-.25s}
+@keyframes cbpapier{50%{clip-path:polygon(.8% 6%,44% 3%,97% 0,100% 30%,98% 96%,55% 100%,2.5% 94%,0 64%)}}
+.atk.vise::after{background:var(--t)}.atk.vise .nf{color:#fff}
+.atk.vise .gr i,.ann .gr i{animation:cblettre .34s cubic-bezier(.2,1.6,.4,1) both}
+.gr i:nth-child(2){animation-delay:.022s!important}.gr i:nth-child(3){animation-delay:.044s!important}.gr i:nth-child(4){animation-delay:.066s!important}.gr i:nth-child(5){animation-delay:.088s!important}.gr i:nth-child(6){animation-delay:.11s!important}.gr i:nth-child(7){animation-delay:.132s!important}.gr i:nth-child(8){animation-delay:.154s!important}.gr i:nth-child(n+9){animation-delay:.176s!important}
+@keyframes cblettre{0%{transform:translateY(.5em) rotate(14deg) scale(.6)}45%{transform:translateY(-.22em) rotate(-6deg) scale(1.12)}100%{transform:none}}
+.atk.vise .rd{animation:cbpion .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cbpion{0%{transform:scale(.7) rotate(-50deg)}60%{transform:scale(1.18) rotate(8deg)}}
+.sw.vise::after{background:#2a2c37}.sw.vise .mug{animation:cbpion .4s cubic-bezier(.2,1.5,.4,1)}
+.ver{position:relative;isolation:isolate;align-self:flex-start;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 10px;min-height:44px;padding:5px 24px 7px 10px;margin:4px 0 4px;rotate:-1.5deg;transform-origin:50% 50%}
+.ver::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--t);clip-path:polygon(0 8%,99% 0,100% 84%,2% 100%)}
+.ver .gr{font-size:min(26px,calc((100vw - 190px)/var(--n)/.68));color:#fff;white-space:nowrap}
+.ver .rd{font-size:18px;outline:3px solid #fff}
+.ver small{grid-column:1/3;font-size:14px;font-weight:700;color:#fff}
+.tre{transition:scale .55s cubic-bezier(.2,.8,.2,1),translate .55s cubic-bezier(.2,.8,.2,1),transform-origin .55s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}
+[data-m=atk] .tre{scale:1.045;transform-origin:26% 86%}
+[data-m=sws] .tre{scale:1.09;transform-origin:22% 92%}
+[data-m=cib] .tre{scale:1.08;transform-origin:72% 38%}
+[data-m=fiche] .tre{scale:1.03;transform-origin:50% 50%}
+.mon.cible::before{content:"";position:absolute;left:0;bottom:-6px;width:var(--c,150px);height:var(--c,150px);translate:-50% 0;background:linear-gradient(#fff,#fff) 0 0/34px 6px,linear-gradient(#fff,#fff) 0 0/6px 34px,linear-gradient(#fff,#fff) 100% 0/34px 6px,linear-gradient(#fff,#fff) 100% 0/6px 34px,linear-gradient(#fff,#fff) 0 100%/34px 6px,linear-gradient(#fff,#fff) 0 100%/6px 34px,linear-gradient(#fff,#fff) 100% 100%/34px 6px,linear-gradient(#fff,#fff) 100% 100%/6px 34px;background-repeat:no-repeat;filter:drop-shadow(3px 3px 0 #d3202c);z-index:3;pointer-events:none;animation:cbvise .3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes cbvise{from{scale:1.9;rotate:40deg;opacity:0}}
+.ouv .tre{scale:1.06;translate:-3% 0}
+.ouv .opt>*{animation:cbopt .32s cubic-bezier(.2,1.2,.3,1) both}
+.ouv .opt>:nth-child(2){animation-delay:.03s}.ouv .opt>:nth-child(3){animation-delay:.06s}.ouv .opt>:nth-child(4){animation-delay:.09s}.ouv .opt>:nth-child(5){animation-delay:.12s}.ouv .opt>:nth-child(n+6){animation-delay:.15s}
+@keyframes cbopt{from{transform:translateX(70px);opacity:0}}
+.rid{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.rid>div,.rid>i{position:absolute;inset:0;overflow:hidden}
+@media (min-width:700px){.ver{margin:0 0 0 46px;padding:9px 34px 11px 16px}.ver .gr{font-size:min(40px,calc((56vw - 260px)/var(--n)/.7))}.ver .rd{font-size:26px}.ver small{font-size:17px}.atk.vise{translate:-16px 0}}
+@media (prefers-reduced-motion:reduce){.tre,.cur{transition:none}.cur::before,.cur::after,.mon.cible::before{animation:none}}
+.nap{background:#fff;z-index:2}
+.nap.rg{background:#d3202c radial-gradient(circle,#a3121d 32%,transparent 34%) 0 0/16px 16px;display:grid;place-items:center}
+.nap .gr{font-size:min(24vw,150px);color:#fff;rotate:-7deg}
+@media (min-width:700px){.nap .gr{font-size:min(13vw,170px)}}
