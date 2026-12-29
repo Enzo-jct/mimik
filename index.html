@@ -1077,6 +1077,21 @@ html.poke #fun:has(.mem){max-width:620px}
         <li>Touche un Pokémon sur le terrain pour voir ses faiblesses et ce qu'on sait de lui.</li>
         <li>Le dernier qui a encore un Pokémon debout gagne : 3 points, ou 2 chacun en duo.</li>
       </ol>
+      <ol class="rules" id="rulesPfou">
+        <li>Tu ne choisis pas ton équipe : elle est tirée au hasard au lancement, avec ses attaques, ses talents et ses objets.</li>
+        <li>Choisis d'abord la coupe : tout le monde, légendaires, six Magicarpe, tous méga… ou une génération, de 1 à 9, avec les sprites et les règles de l'époque.</li>
+        <li>Empile ensuite les règles folles que tu veux : fusions, Métronome, un seul PV, types inversés, roulette à chaque tour.</li>
+        <li>Pas d'idée ? « Tirer au sort » choisit la coupe et les règles à ta place.</li>
+        <li>Le reste marche comme un combat normal, à un, deux, trois ou quatre. À chaque revanche, les équipes changent.</li>
+      </ol>
+      <ol class="rules" id="rulesPnuz">
+        <li>Treize dresseurs t'attendent, de Pierre à Red. Tu pars avec un seul Pokémon.</li>
+        <li>Entre deux combats, tu fouilles un coin de hautes herbes. Le premier Pokémon qui sort est le seul que tu peux attraper, avec trois Balls.</li>
+        <li>Chaque Pokémon a un surnom. S'il tombe K.O., il est mort : il part au cimetière et tu ne le revois plus.</li>
+        <li>Chaque victoire rapporte une récompense, et ton équipe monte de niveau et évolue.</li>
+        <li>À plusieurs, vous partagez la même équipe et vous jouez un dresseur chacun votre tour. À la fin, on voit qui en a perdu le plus.</li>
+        <li>Seul, ta partie est gardée : tu peux la reprendre plus tard.</li>
+      </ol>
     </details>
     <label class="tog sm" id="motsTog"><input type="checkbox" id="motsChk"><span>Deviner avec des mots<small>Au lieu du perso, on ne voit que son œuvre et trois mots. Il est révélé une fois adjugé.</small></span></label>
     <label class="tog sm" id="bonusTog"><input type="checkbox" id="bonusChk"><span>Bonus d'argent restant<small>À la fin, chaque tranche de <span id="bonusU">100 M</span> pas dépensée fait piocher un perso en plus.</small></span></label>
@@ -1518,7 +1533,8 @@ const GRP = m => m === "grp" || m === "dev";
 const TEAM = m => m === "bid" || ASKS(m) || m === "bl";
 const DUO = m => ["bid", "ind", "myt", "grp", "dev", "frk", "bl"].includes(m);
 const PAY = m => m === "bid" || m === "bl";
-const MAXP = m => m === "penc" || m === "pcom" ? 4 : m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
+const CBT = m => ["pcom", "pfou", "pnuz"].includes(m);
+const MAXP = m => m === "penc" || CBT(m) ? 4 : m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
 const MINP = m => m === "uc" || m === "spy" || m === "plaf" ? 3 : SOLOP(m) && quiJoue() !== "tel" ? 1 : 2;
 const CAP = () => S.six ? 6 : 5;
 const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe", ord: "nombre", note: "note", pmot: "Pokémon" })[m] || "perso";
@@ -1590,8 +1606,10 @@ const PINFO = {
   pnum: ["Au plus près", 137, "1 à 5"],
   pmel: ["Mots mêlés", 201, "1 à 5"],
   penc: ["La draft", 52, "2 à 4", "Monter une équipe"],
-  pcom: ["Le combat", 6, "1 à 4"],
-  pboo: ["Les boosters", 6, "1 à 5"]
+  pboo: ["Les boosters", 6, "1 à 5"],
+  pcom: ["Le combat", 6, "1 à 4", "Se battre"],
+  pfou: ["Combats délirants", 474, "1 à 4"],
+  pnuz: ["Nuzlocke", 104, "1 à 4"],
 };
 const PMODES = Object.keys(PINFO);
 const isP = m => PMODES.includes(m);
@@ -2037,6 +2055,8 @@ const SUBS = {
   pgri: "Neuf cases à remplir avec des Pokémon à deux types. À deux, ça devient un morpion.",
   pmel: "Des noms de Pokémon cachés dans une grille de lettres.",
   pboo: "Ouvre six cartes, puis envoie-les au combat une par une. Tout va dans ton classeur.",
+  pfou: "Équipes au hasard, règles stupides : fusions, Métronome, un seul PV, et les vieilles générations avec leurs sprites.",
+  pnuz: "Treize dresseurs, de Pierre à Red. Tu attrapes, tu donnes un surnom, et un K.O. c'est une mort.",
   penc: "30 € et six Pokémon à acheter sans les voir. À la fin, vos équipes se battent pour de vrai.",
   pcom: "Un vrai combat Pokémon, comme sur Showdown : attaques, talents, objets, Méga et Téracristal.",
   zcl: "Un extrait, une réponse. OST de jeux, openings, OST d'animés : tu règles ce qu'on écoute.",
@@ -2050,6 +2070,7 @@ const SUBS = {
 };
 
 function drawSetup() {
+  $("themeH").parentElement.hidden = $("themes").hidden = ["pfou", "pnuz"].includes(S.mode);
   const pk = isU(S.mode), qui = quiJoue();
   $("title").innerHTML = (isP(S.mode) ? `<img src="${sprite(PINFO[S.mode][1])}" alt="">` : "") + esc(TITLES[S.mode]);
   $("unis").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.u === uni(S.mode)));
@@ -2354,7 +2375,7 @@ function deal(flash) {
     const g = FUN[S.mode].deal(start);
     if (typeof g === "string") return fail(g);
     G = { ...base, mode: S.mode, ...g };
-    return commit(G.secret ? "pass" : G.mode === "pcom" ? "arene" : "fun");
+    return commit(G.secret ? "pass" : CBT(G.mode) ? "arene" : "fun");
   } else {
     const ind = ASKS(S.mode), dbl = !ind && !!S.dbl, size = (dbl ? 6 : 5) * n();
     const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
@@ -3672,11 +3693,19 @@ FUN.pcom = {
   act(k, d, who, x) { if (cbt) cbt.agit(k, d, who, x); },
   recap() { if (!cbt) combat(); return cbt ? cbt.bilan() : ""; }
 };
+FUN.pfou = {
+  deal: () => camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "", cou: "tout", reg: ["roul"], gen: 9 }, n() > 2 ? "multi" : "solo"),
+  act: FUN.pcom.act, recap: FUN.pcom.recap
+};
+FUN.pnuz = {
+  deal: () => ({ phase: "nuz", h: n(), eq: [], ordre: [0], fmt: "solo", bot: -1, nuz: { e: 0, t: [], m: [], ph: "depart", r: 0, j: 0, mb: 0, msg: "", ch: [[1, 152, 252, 387, 495, 650, 722, 810, 906], [4, 155, 255, 390, 498, 653, 725, 813, 909], [7, 158, 258, 393, 501, 656, 728, 816, 912]].map(l => l[rand(9)]), per: R.names.map(() => 0) } }),
+  act: FUN.pcom.act, recap: FUN.pcom.recap
+};
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=1"), script("equipes.js?v=1"), script("combat.js?v=2"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=2"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
-  cbt = COMBAT({ get G() { return G; }, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
-  if (G && G.mode === "pcom") paint();
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("effets.js?v=1"), script("modes.js?v=1"), script("combat.js?v=3"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=3"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+  cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
+  if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
 function paintArene() {
   if (cbt) return cbt.peint();

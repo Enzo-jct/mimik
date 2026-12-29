@@ -12,7 +12,8 @@ window.COMBAT = X => {
   const art = id => sprite(id).replace("pokemon/", "pokemon/other/official-artwork/");
   const FMT = { solo: "1 contre 1", double: "1 contre 1, en double", multi: "2 contre 2", tous: "Chacun pour soi" };
   const REG = ["Team Preview", "Cancel Mod", "HP Percentage Mod", "Sleep Clause Mod", "Endless Battle Clause", "Max Team Size = 24", "Max Move Count = 24", "Max Level = 9999", "Default Level = 100", "+Past"];
-  Dex.formats.extend([["solo", "singles"], ["double", "doubles"], ["multi", "multi"], ["tous", "freeforall"]].flatMap(([k, g]) => ["", " st"].map(z => ({ name: "[Gen 9] Mimik " + k + z, mod: "gen9", gameType: g, ruleset: z ? REG.concat("Terastal Clause") : REG, section: "Mimik" }))));
+  const D = () => CB ? CB.b.dex : Dex, regle = k => (G().reg || []).includes(k);
+  const immu = (y, ty) => regle("inv") || D().getImmunity(y, ty), effi = (y, ty) => regle("inv") ? ty.reduce((a, t) => a + (D().getImmunity(y, t) ? -D().getEffectiveness(y, t) : 1), 0) : D().getEffectiveness(y, ty);
 
   const table = t => new Map(t.split("\n").map(r => { const [i, n, d] = r.split("|"); return [i, { i, n, d }]; }));
   const C = table(EQUIPES.c), T = table(EQUIPES.t), O = table(EQUIPES.o), CI = [...C.keys()], TI = [...T.keys()], OI = [...O.keys()];
@@ -25,10 +26,13 @@ window.COMBAT = X => {
   const NPS = new Map();
   PK.forEach(p => { const v = P.get(p.id).vrai; if (!NPS.has(v)) NPS.set(v, p); });
   const pkDe = id => NPS.get(id) || NPS.get(toID(Dex.species.get(id).baseSpecies)) || PK[0];
-  const nC = id => (C.get(toID(id)) || {}).n || String(id), nT = id => (T.get(toID(id)) || {}).n || String(id), nO = id => (O.get(toID(id)) || {}).n || String(id);
+  const PLUS = { miracleberry: "Baie Miracle", mintberry: "Baie Menthe", pinkbow: "Ruban Rose", metalpowder: "Poudre Métal", stick: "Bâton", lustrousorb: "Orbe Perlé", flyinggem: "Joyau Vol", fightinggem: "Joyau Combat" };
+  const nC = id => (C.get(toID(id)) || {}).n || (/^hiddenpower./.test(toID(id)) ? "Puissance Cachée" : String(id)), nT = id => (T.get(toID(id)) || {}).n || (/^embodyaspect/.test(toID(id)) ? "Force Mémorielle" : String(id)), nO = id => (O.get(toID(id)) || {}).n || PLUS[toID(id)] || (/memory$/.test(toID(id)) ? "ROM" : /iumz$/.test(toID(id)) ? "Cristal Z" : String(id));
   const de = x => /^[aeiouyhéèêëîïôûàâ]/i.test(x) ? "d'" + x : "de " + x;
   const image = id => { const s = Dex.species.get(id); return toID(s.baseSpecies) + (s.forme ? "-" + toID(s.forme) : ""); };
-  const src = (m, dos) => SD + "sprites/ani" + (dos ? "-back" : "") + (m.shiny ? "-shiny" : "") + "/" + image(m.sp) + ".gif";
+  const PIED = { "1": "toksoktpkstnstlsokuosmslslwosoksqkuoskspwksolsmtlypslsnpkslsolsokskktuktosqoplskuoroksptlypsvnnpkskxtlktokpnrppkrrktoslxsokoookmrkkytooquupxokmkkktokkw", "2": "wqmuoktokzumttkuqktquouktlsoupkuoktpqktoskxqpwlslzsskskslsktposokskksqksovopoktmzpqskoksmtkooplolsmzumktplopxonkqpkuppkrpokqoollpklwsoopssoxokmkkktokktsoksoksokooskqozqmqrvwsykzpsrkpskoltulusoovopookpvokuopokrptktoptkspzopsqokkslluqrpnslspppmkklsokkku", "3": "uqksphtokvzqytptohwrvgsinkupvrjspivosjvnmjvqmvooiyssopjunrizqoslkrmhvrlokxklohqozoplgpnslvlmlminksizungtrkkooipjpngvnqkqmogljkkgmksxqlpptvnxjglilgumggttlguogumgkntjrkzlgvotzxzpznvqluupmmqvnkwoqxnonrisvmiqpxkgtmqgpjluhtpzosuqoggrliwougmpluqtlmgggqoggguokgojgrmgskuiuvowsxpgtohxmzkungtiwlxgpysqtjhshtrsoqozshshyksrppovoliuovnjoknwrhwguilmphrprhukngogrgwmssplglgsrpvpiukpowspkvopjijhhligrh", "4": "uperm8tlfvvmvtkslcsksaqgnfrnvoesnfumqfujpkurmumkmzrnkpipjncvqlqiflgasqimhwqknbxizknl9nfrgvhppmelhqkxptbtkkimobpdqsfumslqmlgmfhhii8hxrqomwvnyffhchcpd9foqharoaujcgkqeojynfqpuzxzqykrpftvjnkqvlkworxmlmseqvkespqhbskvfpgoserkzlsupnjepegvovcnpmtssokhedqqda8srjfqhcslgsjsiptpsqxrfuoisfrhtocsdviyfhyqqthgoeopskqoxpesfwgsspqptkndpdrjiojmvofvdvlhgpgyqqiuhpdogqbwnsmrf8littnupgtkinvppdsmnfkigb9b8rbrk9pkeuiasmeskojumftii9sipnnumnqeworkdkljhfkjitpjviokrtkmh8qqltqrhrgmtimmchiiabbbmgnljfmdeflnpnl89jd9hutfx8" };
+  const pied = (k, dos) => { const g = CB.b.gen; return g > 4 ? 0 : dos ? [0, 24, 24, 16, 16][g] : parseInt(PIED[g][PKI.get(k).d - 1] || 0, 36); };
+  const src = (m, dos) => { const g = CB ? CB.b.gen : 9; return SD + "sprites/" + (g > 5 ? "ani" : g > 4 ? "gen5ani" : "gen" + g) + (dos ? "-back" : "") + (m.shiny && g > 1 ? "-shiny" : "") + "/" + image(m.sp) + (g > 4 ? ".gif" : ".png"); };
   const icone = o => { const k = o ? Dex.items.get(o).spritenum || 0 : 0; return o ? `<i class="ob" style="background-position:-${k % 16 * 24}px -${(k >> 4) * 24}px" title="${esc(nO(o))}"></i>` : `<i class="ob nu"></i>`; };
 
   const REPS = [["Équilibrée", [84, 84, 84, 84, 84, 84], "Serious"], ["Attaque et Vitesse", [4, 252, 0, 0, 0, 252], "Jolly"], ["Attaque Spéciale et Vitesse", [4, 0, 0, 252, 0, 252], "Timid"], ["PV et Attaque", [252, 252, 4, 0, 0, 0], "Adamant"], ["PV et Attaque Spéciale", [252, 0, 4, 252, 0, 0], "Modest"], ["Mur physique", [252, 0, 252, 0, 4, 0], "Bold", "Impish"], ["Mur spécial", [252, 0, 4, 0, 252, 0], "Calm", "Careful"]];
@@ -41,15 +45,16 @@ window.COMBAT = X => {
     return !f.length || f.length < 2 && s[0] + s[2] + s[4] > 250 ? mur : (physique(m) ? 1 : 2) + (s[5] < 70 ? 2 : 0);
   };
   const plein = e => {
+    if (e.z) { const s = D().species.get(e.z.species), a = toID(e.z.ability); return { k: e.k, p: { ps: s.id, vrai: s.id, tal: [...new Set([a, ...Object.values(s.abilities).map(toID)])], req: [], sets: [] }, a, o: toID(e.z.item), m: e.z.moves.map(toID), t: Math.max(0, ti(e.z.teraType)), r: 0, c: e.z.shiny, lv: e.z.level, n: e.nom || PKI.get(e.k).n }; }
     const p = P.get(e.k), dbl = G().fmt !== "solo", sol = p.sets.map((_, i) => i).filter(i => !p.sets[i].d), d = p.sets.findIndex(x => x.d), si = p.sets[e.s] ? e.s : dbl && d >= 0 ? d : sol[(e.v || 0) % sol.length], s = p.sets[si], m = e.m || s.m;
-    return { k: e.k, p, si, a: e.a || s.a, o: p.req.length ? (p.req.includes(e.o) ? e.o : s.o) : e.o === undefined ? s.o : e.o, m, t: e.t === undefined ? s.t : e.t, r: e.r === undefined ? repDef(e.k, m) : e.r, c: !!e.c, lv: G().niv ? p.lv : 100, n: PKI.get(e.k).n };
+    return { k: e.k, p, si, a: e.a || s.a, o: p.req.length ? (p.req.includes(e.o) ? e.o : s.o) : e.o === undefined ? s.o : e.o, m, t: e.t === undefined ? s.t : e.t, r: e.r === undefined ? repDef(e.k, m) : e.r, c: !!e.c, lv: e.lv || (G().niv ? p.lv : 100), n: PKI.get(e.k).n };
   };
   const nature = x => REPS[x.r][physique(x.m) && REPS[x.r][3] ? 3 : 2];
   const stats = x => {
     const N = Dex.natures.get(nature(x));
     return PKI.get(x.k).s.map((b, i) => { const v = Math.floor((2 * b + 31 + Math.floor(REPS[x.r][1][i] / 4)) * x.lv / 100); return i ? Math.floor((v + 5) * (N.plus === EV[i] ? 1.1 : N.minus === EV[i] ? .9 : 1)) : b === 1 ? 1 : v + x.lv + 10; });
   };
-  const moteurMon = (e, i) => { const x = plein(e); return { name: String(i), species: x.p.ps, item: x.o, ability: x.a, moves: x.m, nature: nature(x), evs: Object.fromEntries(EV.map((k, z) => [k, REPS[x.r][1][z]])), ivs: Object.fromEntries(EV.map(k => [k, 31])), level: x.lv, shiny: x.c, teraType: TYE[x.t], gender: "" }; };
+  const moteurMon = (e, i) => { if (e.z) return { ...e.z, name: String(i) }; const x = plein(e); return { name: String(i), species: x.p.ps, item: x.o, ability: x.a, moves: x.m, nature: nature(x), evs: Object.fromEntries(EV.map((k, z) => [k, REPS[x.r][1][z]])), ivs: Object.fromEntries(EV.map(k => [k, 31])), level: x.lv, shiny: x.c, teraType: TYE[x.t], gender: "" }; };
 
   const SACO = "leftovers lifeorb choiceband choicespecs choicescarf focussash assaultvest rockyhelmet heavydutyboots expertbelt sitrusberry lumberry airballoon weaknesspolicy scopelens redcard ejectbutton muscleband wiseglasses throatspray whiteherb shellbell widelens clearamulet covertcloak safetygoggles ejectpack salacberry liechiberry petayaberry".split(" ").filter(o => O.has(o));
   const LIGNES = ["a", "o", "r", "t", 0, 1, 2, 3], de1 = l => l[rand(l.length)], vraie = M => M.category !== "Status" && (M.basePower >= 60 || M.multihit || M.basePowerCallback);
@@ -97,7 +102,7 @@ window.COMBAT = X => {
   const pres = () => { const b = bas(), g = G().ordre.map((_, i) => i); return G().fmt === "multi" ? g.filter(i => i % 2 === b % 2) : [b]; };
   const ennemis = i => G().ordre.map((_, k) => k).filter(k => G().fmt === "multi" ? k % 2 !== i % 2 : k !== i);
 
-  let CB = null, E = { j: -1, i: -1, c: -1 }, choix = null, dessus = "", zik = null, etatG = "", sac = false, garde = {}, neufs = null, partie = "";
+  let CB = null, E = { j: -1, i: -1, c: -1 }, choix = null, dessus = "", etatG = "", sac = false, garde = {}, neufs = null, partie = "";
 
   const propre = (k, d) => {
     const p = P.get(k), r = {};
@@ -110,7 +115,14 @@ window.COMBAT = X => {
     if (typeof d.c === "boolean") r.c = d.c;
     return r;
   };
+  let charge = null;
+  const remonte = () => charge = charge || X.script("gens.js?v=1").catch(() => { charge = null; });
+  const manque = () => { const g = G(); return g.phase === "combat" && g.gen < 9 && !PSIM.auHasard; };
   const demarre = () => {
+    if (G().mode === "pfou") {
+      if (MO.vieux(G().cou) && !PSIM.auHasard) { $("arene").innerHTML = '<p class="attente"><i></i>On remonte le temps…</p>'; return remonte().then(() => { if (PSIM.auHasard) return demarre(); G().note = "Les vieilles générations ne se chargent pas. Vérifie ta connexion."; commit("arene"); }); }
+      G().note = ""; MO.equipes();
+    }
     if (G().fmt === "double") G().ordre.forEach(j => { if (G().eq[j].length < 2) G().eq[j].push({ k: 129 }); });
     Object.assign(G(), { phase: "combat", cid: rand(1e9), graine: [0, 0, 0, 0].map(() => 1 + rand(65534)), coups: [], att: {}, auto: [] });
     avance();
@@ -129,7 +141,10 @@ window.COMBAT = X => {
   };
   const agit = (k, d, who, x) => {
     const g = G(), j = online() ? who : Array.isArray(d) ? d[0] : d;
+    if (g.mode === "pnuz" && k === "nz") return MO.agitNuz(d, who);
+    if (manque()) return;
     if (g.phase === "equipe") {
+      if (["cou", "reg", "roue"].includes(k) && g.mode === "pfou") return MO.agitFou(k, d, who);
       if (k === "fmt" && hote(who) && FMT[d]) { X.camps(g, d); return commit("arene"); }
       if (k === "opt" && hote(who) && d && typeof d === "object") { ["niv", "tera"].forEach(z => { if (typeof d[z] === "boolean") g[z] = d[z]; }); if ([0, 1, 2].includes(d.lvl)) g.lvl = d.lvl; if (typeof d.tir === "boolean") { g.tir = d.tir; g.ok = {}; g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); } return commit("arene"); }
       if (k === "paire" && hote(who)) {
@@ -162,6 +177,7 @@ window.COMBAT = X => {
     if (g.phase !== "combat") return;
     if (k === "rev" || k === "ret" || k === "fini") {
       if (!CB || !CB.b.ended || !hote(who)) return;
+      if (g.mode === "pnuz") return k === "fini" ? MO.apresNuz() : undefined;
       if (k === "rev") return demarre();
       if (k === "ret") { Object.assign(g, { phase: "equipe", ok: {}, coups: [], att: {} }); if (g.tir) g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); return commit("arene"); }
       const w = gagnants(), h = w.map(i => g.ordre[i]).filter(humain);
@@ -181,9 +197,9 @@ window.COMBAT = X => {
     avance();
   };
 
-  const neuf = i => ({ act: [], cond: {}, eq: CB.b.sides[i].pokemon.map((p, z) => ({ i: z, s: i, k: G().eq[G().ordre[i]][z].k, sp: p.species.id, lv: p.level, g: p.gender, hp: 100, pv: p.maxhp + "/" + p.maxhp, st: "", ko: false, bo: {}, vol: [], item: null, tal: null, cp: {}, tera: "", ty: null, shiny: p.set.shiny })) });
+  const neuf = i => ({ act: [], cond: {}, eq: CB.b.sides[i].pokemon.map((p, z) => ({ i: z, s: i, k: G().eq[G().ordre[i]][z].k, sp: p.species.id, lv: p.level, g: p.gender, fu: G().eq[G().ordre[i]][z].fu, nom: G().eq[G().ordre[i]][z].nom, mt: p.set.mo && p.set.mo.t, hp: 100, pv: p.maxhp + "/" + p.maxhp, st: "", ko: false, bo: {}, vol: [], item: null, tal: null, cp: {}, tera: "", ty: null, shiny: p.set.shiny })) });
   const cree = () => {
-    const g = G(), o = { formatid: "gen9mimik" + g.fmt + (g.tera ? "" : "st"), seed: g.graine };
+    const g = G(), o = { formatid: MO.formate(g), seed: g.graine };
     g.ordre.forEach((j, i) => o["p" + (i + 1)] = { name: String(i), team: g.eq[j].map(moteurMon) });
     if (CB) CB.mort = true;
     CB = { cid: g.cid, b: new Battle(o), fait: 0, lu: 0, q: [], meteo: "", champs: {}, tour: 0, kos: {}, journal: [], vite: g.coups.length > 0, dern: null };
@@ -233,7 +249,7 @@ window.COMBAT = X => {
     const a = r.active[k], o = [], f = formules(a);
     a.moves.forEach((m, i) => {
       if (m.disabled || m.pp === 0) return;
-      const c = cibles(b, s.active[k], m.target), dg = Dex.moves.get(m.id).category !== "Status";
+      const c = cibles(b, s.active[k], m.target), dg = D().moves.get(m.id).category !== "Status";
       (c.length ? c.map(z => " " + (z > 0 ? "+" + z : z)) : [""]).forEach(z => {
         if (dg && z && !ennemis(s.n).includes(s.active[k].getAtLoc(+z).side.n)) return;
         const mg = f.find(q => /mega|ultra/.test(q));
@@ -259,10 +275,10 @@ window.COMBAT = X => {
     if (!p || !q || p.fainted || q.fainted) return 0;
     const ty = q.getTypes();
     return Math.min(1.3, Math.max(0, ...p.moveSlots.map(z => {
-      const m = Dex.moves.get(z.id);
-      if (m.category === "Status" || !Dex.getImmunity(m.type, ty)) return 0;
+      const m = D().moves.get(z.id);
+      if (m.category === "Status" || !immu(m.type, ty)) return 0;
       const ph = m.category === "Physical";
-      return .84 * (m.basePower || 60) * p.storedStats[ph ? "atk" : "spa"] / q.storedStats[ph ? "def" : "spd"] * (p.hasType(m.type) ? 1.5 : 1) * 2 ** Dex.getEffectiveness(m.type, ty) / q.maxhp * p.level / 100;
+      return .84 * (m.basePower || 60) * p.storedStats[ph ? "atk" : "spa"] / q.storedStats[ph ? "def" : "spd"] * (p.hasType(m.type) ? 1.5 : 1) * 2 ** effi(m.type, ty) / q.maxhp * p.level / 100;
     })));
   };
   const note = (b, i) => {
@@ -319,23 +335,19 @@ window.COMBAT = X => {
   const COTES = { stealthrock: ["Piège de Roc", "Des pierres pointues flottent"], spikes: ["Picots", "Des picots s'éparpillent"], toxicspikes: ["Pics Toxik", "Des pics empoisonnés s'éparpillent"], stickyweb: ["Toile Gluante", "Une toile gluante s'étend"], reflect: ["Protection", "Un mur contre les attaques physiques se dresse"], lightscreen: ["Mur Lumière", "Un mur contre les attaques spéciales se dresse"], auroraveil: ["Voile Aurore", "Un voile d'aurore descend"], tailwind: ["Vent Arrière", "Le vent souffle dans le dos"], safeguard: ["Rune Protect", "Un voile protège des statuts"], mist: ["Brume", "Une brume protège"] };
   const VOL = { confusion: ["Confus", "devient confus !", "n'est plus confus."], leechseed: ["Vampigraine", "se fait planter une Vampigraine !", "n'a plus de Vampigraine."], substitute: ["Clone", "crée un clone !", "perd son clone !"], taunt: ["Provoc", "répond à la provocation !", "n'est plus provoqué."], encore: ["Encore", "est obligé de recommencer !", "n'est plus obligé de recommencer."], disable: ["Entrave", "a une attaque bloquée !", "retrouve son attaque."], yawn: ["Bâillement", "commence à s'endormir…", ""], curse: ["Maudit", "est maudit !", ""], attract: ["Amoureux", "tombe amoureux !", "n'est plus amoureux."], torment: ["Tourmente", "ne peut plus répéter la même attaque !", ""], focusenergy: ["Puissance", "se concentre à fond !", ""], aquaring: ["Anneau Hydro", "s'entoure d'un anneau d'eau !", ""], ingrain: ["Racines", "plante ses racines !", ""], magnetrise: ["Vol Magnétik", "lévite !", "ne lévite plus."], perishsong: ["Requiem", "", ""], saltcure: ["Salaison", "est couvert de sel !", ""], syrupbomb: ["Sirop", "est couvert de sirop !", ""], healblock: ["Anti-Soin", "ne peut plus se soigner !", "peut à nouveau se soigner."], throatchop: ["Muet", "ne peut plus utiliser de son !", "retrouve sa voix."], partiallytrapped: ["Piégé", "", ""], trapped: ["Coincé", "", ""], protosynthesis: ["Paléosynthèse", "", ""], quarkdrive: ["Charge Quantique", "", ""], flashfire: ["Torche", "alimente son feu !", ""], charge: ["Chargé", "se charge d'électricité !", ""], embargo: ["Embargo", "ne peut plus utiliser d'objet !", ""], imprison: ["Possessif", "verrouille ses attaques chez l'adversaire !", ""], nightmare: ["Cauchemar", "fait des cauchemars !", ""], smackdown: ["À terre", "tombe au sol !", ""], glaiverush: ["À découvert", "", ""] };
   const CANT = { flinch: "a peur et n'attaque pas !", par: "est paralysé, il ne peut pas attaquer !", slp: "dort profondément.", frz: "est gelé, il ne peut pas bouger !", recharge: "doit se reposer.", attract: "est trop amoureux pour attaquer !", truant: "paresse…", focuspunch: "perd sa concentration !", nopp: "n'a plus de PP !", taunt: "est provoqué, impossible d'utiliser cette attaque !", disable: "ne peut pas utiliser cette attaque !", gravity: "est cloué au sol par la gravité !", imprison: "a cette attaque verrouillée !", healblock: "ne peut pas se soigner !", throatchop: "ne peut pas utiliser de son !", shelltrap: "n'a pas déclenché son piège." };
-  const CAUSES = { recoil: "subit le contrecoup.", brn: "souffre de sa brûlure.", psn: "souffre du poison.", tox: "souffre du poison.", leechseed: "se fait aspirer par la Vampigraine.", confusion: "est si confus qu'il se blesse !", sandstorm: "est fouetté par la tempête de sable.", hail: "est frappé par la grêle.", stealthrock: "est transpercé par le Piège de Roc !", spikes: "se blesse sur les Picots !", lifeorb: "perd des PV à cause de son Orbe Vie.", rockyhelmet: "se blesse sur le Casque Brut !", curse: "souffre de la malédiction.", nightmare: "fait un cauchemar.", saltcure: "souffre de la Salaison.", highjumpkick: "s'écrase au sol !", jumpkick: "s'écrase au sol !", supercellslam: "s'écrase au sol !", strugglerecoil: "subit le contrecoup." };
+  const CAUSES = { mimikbombe: "est pris dans l'explosion !", mimikmeteorite: "est percuté par la météorite !", recoil: "subit le contrecoup.", brn: "souffre de sa brûlure.", psn: "souffre du poison.", tox: "souffre du poison.", leechseed: "se fait aspirer par la Vampigraine.", confusion: "est si confus qu'il se blesse !", sandstorm: "est fouetté par la tempête de sable.", hail: "est frappé par la grêle.", stealthrock: "est transpercé par le Piège de Roc !", spikes: "se blesse sur les Picots !", lifeorb: "perd des PV à cause de son Orbe Vie.", rockyhelmet: "se blesse sur le Casque Brut !", curse: "souffre de la malédiction.", nightmare: "fait un cauchemar.", saltcure: "souffre de la Salaison.", highjumpkick: "s'écrase au sol !", jumpkick: "s'écrase au sol !", supercellslam: "s'écrase au sol !", strugglerecoil: "subit le contrecoup." };
   const nomEff = x => { const s = String(x).replace(/^(move|ability|item): ?/, ""), i = toID(s); return /^item:/.test(x) ? nO(i) : /^ability:/.test(x) ? nT(i) : C.has(i) ? nC(i) : T.has(i) ? nT(i) : O.has(i) ? nO(i) : METEO[i] ? METEO[i][0] : CHAMP[i] ? CHAMP[i][0] : VOL[i] ? VOL[i][0] : s; };
   const qui = s => { const m = /^p(\d)([a-d])?: (\d+)$/.exec(s || ""); if (!m || !CB.c[m[1] - 1]) return null; const z = +m[1] - 1; return { m: CB.c[z].eq[+m[3]], s: z, p: G().fmt === "double" && m[2] ? m[2].charCodeAt(0) - 97 : 0 }; };
+  const nP = m => m.nom || pkDe(m.sp).n, tyM = m => m.mt || D().species.get(m.sp).types;
+  const mug = m => `<span class="mug${m.fu ? " fus" : ""}"><img src="${sprite(pkDe(m.sp).id)}" alt="">${m.fu ? `<img src="${sprite(m.fu)}" alt="">` : ""}</span>`;
   const maitre = s => name(G().ordre[s]).replace(" (ordi)", "");
-  const nomM = m => { const n = pkDe(m.sp).n, c = cote(), autre = G().ordre.length === 2; return m.s === c ? n : c >= 0 && autre ? n + " adverse" : n + " " + de(maitre(m.s)).replace(/^de /, "de "); };
+  const nomM = m => { const n = nP(m), c = cote(), autre = G().ordre.length === 2; return m.s === c ? n : c >= 0 && autre ? n + " adverse" : n + " " + de(maitre(m.s)).replace(/^de /, "de "); };
 
-  const DECOR = [
-    ["#bfe3f2", "#a5d378", "#93c566", '<path fill="#8fc58a" d="M0 118 60 70l50 38 70-52 80 58 60-40 80 44v40H0z"/><path fill="#6fae62" d="M0 128 40 104l60 20 80-24 90 26 60-18 70 18v24H0z"/>'],
-    ["#a9dcf0", "#ecd9a0", "#dfc684", '<path fill="#3f9fd0" d="M0 92h400v52H0z"/><path fill="#6fbbe0" d="M0 104h150v5H0zM210 116h190v5H210zM60 128h170v4H60z"/><path fill="#fff" d="M280 40h60v8h-60zM300 32h30v8h-30zM60 54h70v8H60z"/>'],
-    ["#4d4350", "#85705f", "#74604f", '<path fill="#3a323e" d="M0 0h400v40l-30 26-20-22-34 44-26-40-40 30-30-34-46 52-34-46-44 36-36-50-28 34L0 48z"/><path fill="#5f5364" d="M0 140 36 96l30 44 44-30 40 30h110l30-36 40 36 34-24 36 24v10H0z"/>'],
-    ["#d3e4f0", "#eef5fa", "#d5e4ee", '<path fill="#a9c3d8" d="M0 140 80 44l70 80 60-70 90 86 50-50 50 50v10H0z"/><path fill="#fff" d="M80 44l24 28-14-2-10 10-12-12-12 6zM210 54l22 24-14 0-10 10-10-12-14 6z"/>'],
-    ["#1f2a4d", "#3f6a5c", "#36594e", '<path fill="#f3efd2" d="M330 22h16v4h4v16h-4v4h-16v-4h-4V26h4z"/><path fill="#fff" d="M40 30h2v2h-2zM90 60h2v2h-2zM150 24h2v2h-2zM210 50h2v2h-2zM260 28h2v2h-2zM290 74h2v2h-2zM120 84h2v2h-2z"/><path fill="#172038" d="M0 140V96l30 14 34-34 40 40 50-30 60 34 44-40 52 44 40-24 50 30v14z"/>'],
-    ["#2b2e38", "#c7ccd4", "#b4bac4", '<path fill="#4a4f5e" d="M0 40h400v100H0z"/><path fill="#3a3e4b" d="M0 64h400v4H0zM0 92h400v4H0zM0 120h400v4H0z"/><path fill="#d3202c" d="M0 128h400v14H0z"/><path fill="#fff" d="M0 134h400v2H0z"/>'],
-    ["#5a2a2c", "#6b4a45", "#5b3d39", '<path fill="#3a1a1d" d="M66 140 158 60h36l92 80z"/><path fill="#ff7a2b" d="M158 60h36l-7 14-9-5-7 28-8-19-8 7z"/><path fill="#45201f" d="M0 140 40 100l40 40zM280 140l60-50 60 50z"/>'],
-    ["#f0c987", "#dcb06a", "#cfa05a", '<path fill="#e3a861" d="M0 140V110l80-24 60 20 90-34 80 30 90-18v56z"/><path fill="#c98a49" d="M40 140V86h40v-14h30v68zM300 140V76h24V62h40v78z"/>']
-  ];
-  const decor = k => { const [c, a, b, d] = DECOR[k % DECOR.length]; return `<svg class="dec" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path fill="${c}" d="M0-200h400v340H0z"/>${d}</svg><div class="sol" style="--s:${a}" data-p="${b}"><svg class="pt" aria-hidden="true"></svg><div class="cha"></div></div>`; };
+  const DECOR = { cimes: ["neige", 16], plage: ["pollen", 8], volcan: ["braise", 26], desert: ["sable", 20], aurore: ["neige", 26], celeste: ["eclat", 18], cerisiers: ["petale", 24], canyon: ["sable", 14], abysses: ["bulle", 22], neon: ["goutte", 30], prairie: ["pollen", 20], distorsion: ["eclat", 24] };
+  const ZIK = EFFETS.zik, AIR = { neige: [-60, 420, 9], braise: [70, -420, 6], sable: [900, 40, 5], eclat: [30, -300, 11], petale: [-340, 420, 8], bulle: [20, -420, 9], goutte: [-60, 900, 1.1], pollen: [120, -90, 12] };
+  const theme = () => { const g = G(), z = CB.zi || 0, l = g.zik && !z ? ZIK.filter(x => x.id === g.zik) : g.gen && !z ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[(g.graine[1] + z) % l.length]; };
+  const lieu = () => { const g = G(), l = Object.keys(DECOR); return g.lieu || theme().d || l[g.graine[0] % l.length]; };
+  const decor = k => { const [a, n] = DECOR[k], [x, y, d] = AIR[a]; return `<img class="dec" src="decors/${k}.webp" alt=""><div class="cha"></div><div class="air ${a}" style="--dx:${x}px;--dy:${y}px" aria-hidden="true">${Array.from({ length: n }, () => `<i style="left:${rand(110) - 5}%;top:${rand(100)}%;--z:${(.6 + Math.random()).toFixed(2)};animation-duration:${(d * (.7 + Math.random() * .6)).toFixed(2)}s;animation-delay:-${(Math.random() * d).toFixed(2)}s"></i>`).join("")}</div><div class="vo"></div>`; };
   const POS = { solo: [[[72, 1]], [[29, 1]]], double: [[[57, 0], [83, 1]], [[17, 0], [41, 1]]], tous: [[[20, 1], [50, 0], [80, 1]], [[30, 1]]] };
   POS.multi = POS.double;
   const places = () => {
@@ -346,44 +358,35 @@ window.COMBAT = X => {
   const actif = (s, c) => { const z = CB.c[s].act[c || 0]; return z === undefined || z === null ? null : CB.c[s].eq[z]; };
   const placeDe = m => { const c = CB.c[m.s].act.indexOf(m.i); return c < 0 ? null : c; };
 
-  const TX = `<button data-c="zik" class="ic">Musique</button><button data-c="son" class="ic">Bruitages</button><button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
+  const TX = `<button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
   const teinte = s => { const p = pres(); return p.includes(s) ? "#2a7de1" : G().fmt !== "tous" ? "#d3202c" : ["#d3202c", "#7b3fb5", "#23803f"][G().ordre.map((_, i) => i).filter(i => !p.includes(i)).indexOf(s)]; };
-  const sol = d => {
-    const W = d.clientWidth, H = d.clientHeight, L = Math.max(W, H * 1.5), z = [...d.parentNode.querySelectorAll(".mon")].map(m => ({ x: m.offsetLeft, y: m.offsetTop - d.offsetTop, r: L * (m.classList.contains("dos") ? .19 : .125), c: m.style.getPropertyValue("--k") })), t = {};
-    if (!W) return;
-    for (let y = H * 1.06; y > H * .02; y *= .885) {
-      const e = H * .045 + y * .1, a = e * .35, b = a * (.26 + .4 * y / H), n = Math.ceil(W / 2 / e);
-      for (let k = -n; k <= n; k++) { const x = W / 2 + k * e, q = z.find(v => ((x - v.x) / v.r) ** 2 + ((y - v.y) / v.r / .3) ** 2 < 1), c = q ? q.c : d.dataset.p; t[c] = (t[c] || "") + `M${(x - a).toFixed(1)} ${y.toFixed(1)}a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(2 * a).toFixed(1)} 0a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(-2 * a).toFixed(1)} 0`; }
-    }
-    d.firstChild.innerHTML = Object.entries(t).map(([c, p]) => `<path fill="${c}" d="${p}"/>`).join("");
-  };
-  const oeil = new ResizeObserver(l => l.forEach(x => sol(x.target)));
+  [["vm", 45], ["vb", 70], ["vc", 60]].forEach(([k, v]) => { if (!(S[k] >= 0)) S[k] = v; });
+  const reglo = () => `<div class="jk"><label><span>Musique</span><select class="field" data-juk><option value="">Au hasard</option>${[...new Set(ZIK.map(z => z.j))].map(j => `<optgroup label="${esc(j)}">${ZIK.filter(z => z.j === j).map(z => `<option value="${z.id}"${S.pjuk === z.id ? " selected" : ""}>${esc(z.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>${[["vm", "Musique"], ["vb", "Bruitages"], ["vc", "Cris"]].map(([k, t]) => `<label class="vol"><span>${t}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S[k]}" style="--v:${S[k]}%"><b>${S[k]}</b></label>`).join("")}`;
   const dresse = () => {
     const pl = places(), g = G(), hud = (k, l) => `<div class="hud ${k}"><div class="dr ${k}"></div><div class="pls ${k}">${l.map(p => `<button class="pl" data-pl="${p.s}-${p.c}" data-c="fi" style="--k:${teinte(p.s)}" hidden></button>`).join("")}</div></div>`;
     sac = false;
-    $("arene").innerHTML = `<div class="cb f-${g.fmt}"><div class="ar">${decor(g.graine[0])}${pl.map(p => `<div class="mon ${p.dos ? "dos" : "face"} r${p.xy[1]}" data-mon="${p.s}-${p.c}" style="left:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")}<canvas></canvas><div class="met"></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="opt"><div class="cbB">${TX}</div><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details></div></div>`;
-    oeil.disconnect(); oeil.observe($("arene").querySelector(".sol"));
+    $("arene").innerHTML = `<div class="cb f-${g.fmt}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${pl.map(p => `<div class="mon ${p.dos ? "dos" : "face"} r${p.xy[1]}" data-mon="${p.s}-${p.c}" style="left:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="opt"><div class="yt"></div><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details></div></div>`;
     CB.journal.forEach(ecrit);
     bandeau(); outils();
     pl.forEach(p => pose(p.s, p.c));
     meteo();
     PK.length && CB.c.forEach(c => c.eq.forEach(m => { new Image().src = src(m, pres().includes(m.s)); }));
   };
-  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("zik")) return; [["zik", "pzik"], ["son", "pson"], ["vit", "pvit"], ["det", "pdet"]].forEach(([k, z]) => q(k).setAttribute("aria-pressed", !!S[z])); q("ff").hidden = CB.b.ended || !G().ordre.some((_, i) => aMoi(i)); };
+  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("vit")) return; $("arene").querySelector(".mu").setAttribute("aria-pressed", !!S.pmu); [["vit", "pvit"], ["det", "pdet"]].forEach(([k, z]) => q(k).setAttribute("aria-pressed", !!S[z])); q("ff").hidden = CB.b.ended || !G().ordre.some((_, i) => aMoi(i)); };
   const titre = () => { const h = $("arene").querySelector(".cbT h2"); if (h) h.innerHTML = CB.tour ? `Tour <b>${CB.tour}</b>` : ""; };
   const bandeau = () => {
     const p = pres(), g = G();
     titre();
     [["loin", g.ordre.map((_, i) => i).filter(i => !p.includes(i))], ["pres", p]].forEach(([k, l]) => {
       const d = $("arene").querySelector(".dr." + k);
-      if (d) d.innerHTML = l.map(s => `<div class="dre" style="--k:${teinte(s)}"><b>${esc(maitre(s))}</b><span class="eqi">${CB.c[s].eq.map(m => `<img src="${sprite(m.k)}" alt="${esc(pkDe(m.sp).n)}"${m.ko ? ' class="hs"' : placeDe(m) !== null ? ' class="la"' : ""}>`).join("")}</span><span class="pg">${Object.entries(CB.c[s].cond).map(([c, n]) => `<i>${COTES[c] ? COTES[c][0] : esc(nomEff(c))}${n > 1 ? " ×" + n : ""}${duree(CB.b.sides[s].sideConditions[c])}</i>`).join("")}</span></div>`).join("");
+      if (d) d.innerHTML = l.map(s => `<div class="dre" style="--k:${teinte(s)}"><b>${esc(maitre(s))}</b><span class="eqi">${CB.c[s].eq.map(m => `<img src="${sprite(m.k)}" alt="${esc(nP(m))}"${m.ko ? ' class="hs"' : placeDe(m) !== null ? ' class="la"' : ""}>`).join("")}</span><span class="pg">${Object.entries(CB.c[s].cond).map(([c, n]) => `<i>${COTES[c] ? COTES[c][0] : esc(nomEff(c))}${n > 1 ? " ×" + n : ""}${duree(CB.b.sides[s].sideConditions[c])}</i>`).join("")}</span></div>`).join("");
     });
   };
   const duree = x => !CB.joue && x && x.duration ? " " + x.duration : "";
   const meteo = () => {
     const c = Object.keys(CB.champs), t = c.find(x => /terrain/.test(x)), m = $("arene").querySelector(".met"), h = $("arene").querySelector(".cha");
     if (!m) return;
-    h.style.background = t ? CHAMP[t][1] : c.includes("trickroom") ? CHAMP.trickroom[1] : "";
+    h.style.setProperty("--c", t ? CHAMP[t][1] : c.includes("trickroom") ? CHAMP.trickroom[1] : "transparent");
     h.classList.toggle("on", !!(t || c.includes("trickroom")));
     m.className = "met " + ({ raindance: "pluie", primordialsea: "pluie", sunnyday: "soleil", desolateland: "soleil", sandstorm: "sable", hail: "neige", snow: "neige", snowscape: "neige", deltastream: "vent" }[CB.meteo] || "");
     $("arene").querySelector(".chx").innerHTML = (CB.meteo ? [`<i>${METEO[CB.meteo][0]}${duree(CB.b.field.weatherState)}</i>`] : []).concat(c.map(x => `<i>${CHAMP[x] ? CHAMP[x][0] : esc(nomEff(x))}${duree(CB.b.field.terrain === x ? CB.b.field.terrainState : CB.b.field.pseudoWeather[x])}</i>`)).join("");
@@ -396,11 +399,17 @@ window.COMBAT = X => {
     if (d._sp !== cle) {
       d._sp = cle;
       const im = new Image(), b = "/" + image(m.sp) + ".png", aut = [SD + "sprites/gen5" + (dos ? "-back" : "") + b, sprite(m.k)];
-      im.className = "sp"; im.alt = pkDe(m.sp).n; im.draggable = false;
-      im.onerror = () => { im.classList.add("px"); if (aut.length) im.src = aut.shift(); };
+      im.className = "sp"; im.alt = nP(m); im.draggable = false;
+      im.onerror = () => { im.classList.add("px"); im.style.bottom = ""; if (aut.length) im.src = aut.shift(); };
       im.src = u;
+      im.style.bottom = -pied(m.k, dos) + "px";
+      im.classList.toggle("px", CB.b.gen < 6);
+      const tb = regle("tail") ? Math.max(.6, Math.min(1.55, m.lv / 95)) : 1;
+      d.style.setProperty("--tb", tb);
+      d.style.setProperty("--ta", ([0, 1.7, 1.7, 1.5, 1.2][CB.b.gen] || 1) * tb);
       d.innerHTML = '<i class="om"></i><span class="bu"></span>';
-      d.insertBefore(im, d.lastChild);
+      if (m.fu) { const f = document.createElement("span"), bas = new Image(); f.className = "sp fus"; f.style.bottom = -pied(m.fu, dos) + "px"; im.style.bottom = ""; bas.src = src({ sp: P.get(m.fu).vrai }, dos); bas.onerror = () => { bas.onerror = null; bas.src = sprite(m.fu); }; bas.alt = ""; im.className = ""; im.onload = bas.onload = () => { if (im.naturalWidth && bas.naturalWidth) im.style.width = Math.max(.65, Math.min(1.5, bas.naturalWidth / im.naturalWidth)) * im.naturalWidth + "px"; }; f.append(bas, im); d.insertBefore(f, d.lastChild); }
+      else d.insertBefore(im, d.lastChild);
     }
     d.classList.toggle("clo", m.vol.includes("substitute"));
     d.style.setProperty("--te", m.tera ? TYX[ti(m.tera)][1] : "transparent");
@@ -418,10 +427,10 @@ window.COMBAT = X => {
     d.hidden = !m || m.ko;
     if (!m) return;
     const pk = pkDe(m.sp), cle = m.i + "-" + pk.id;
-    if (d._i !== cle) { d._i = cle; d.innerHTML = `<span class="mug"><img src="${sprite(pk.id)}" alt=""></span><span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i></span><span class="ch"></span><span class="bs"></span>`; }
-    const [, a, b, n, z] = d.children, [v, mx] = m.pv && s === cote() ? m.pv.split("/").map(Number) : [Math.ceil(m.hp), 0], ty = m.tera ? [m.tera] : m.ty || Dex.species.get(m.sp).types;
-    d.style.setProperty("--n", pk.n.length);
-    a.innerHTML = `<b>${esc(pk.n)}</b>${SEXE[m.g] || ""}${m.lv < 100 ? `<small>N.${m.lv}</small>` : ""}`;
+    if (d._i !== cle) { d._i = cle; d.innerHTML = `${mug(m)}<span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i></span><span class="ch"></span><span class="bs"></span>`; }
+    const [, a, b, n, z] = d.children, [v, mx] = m.pv && s === cote() ? m.pv.split("/").map(Number) : [Math.ceil(m.hp), 0], ty = m.tera ? [m.tera] : m.ty || tyM(m);
+    d.style.setProperty("--n", nP(m).length);
+    a.innerHTML = `<b>${esc(nP(m))}</b>${SEXE[m.g] || ""}${m.lv !== 100 ? `<small>N.${m.lv}</small>` : ""}`;
     d.classList.toggle("bas", m.hp <= 20);
     [...b.children].forEach(x => { x.style.width = m.hp + "%"; });
     b.lastChild.style.background = coulPv(m.hp);
@@ -447,122 +456,30 @@ window.COMBAT = X => {
   const bulle = (m, t, k) => { const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c); if (!d || CB.vite || !d.querySelector(".bu")) return; const b = document.createElement("b"); b.textContent = t; b.className = k || ""; d.querySelector(".bu").append(b); setTimeout(() => b.remove(), S.pvit ? 800 : 1300); };
   const bouge = (d, kf, ms) => d && !CB.vite && !calme.matches ? d.animate(kf, { duration: ms * (S.pvit ? .5 : 1), easing: "ease-out" }).finished.catch(() => {}) : null;
 
-  let ctx = null;
-  const son = (f, d, v, brut) => {
-    if (!S.pson || CB.vite) return;
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const t = ctx.currentTime, g = ctx.createGain();
-      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(ctx.destination);
-      if (brut) {
-        const b = ctx.createBuffer(1, ctx.sampleRate * d, ctx.sampleRate), x = b.getChannelData(0), s = ctx.createBufferSource(), q = ctx.createBiquadFilter();
-        for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
-        q.type = "lowpass"; q.frequency.setValueAtTime(f * 6, t); q.frequency.exponentialRampToValueAtTime(f, t + d);
-        s.buffer = b; s.connect(q).connect(g); s.start(t);
-      } else { const o = ctx.createOscillator(); o.type = "square"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (brut === 0 ? 2 : .5), t + d); o.connect(g); o.start(t); o.stop(t + d); }
-    } catch (e) {}
-  };
-  const crie = (m, bas) => { if (!S.pson || CB.vite) return; const a = new Audio(cri(pkDe(m.sp))); a.volume = .35; if (bas) { a.preservesPitch = false; a.playbackRate = .72; } a.play().catch(() => {}); };
+  const FX = EFFETS({ S, scene: () => $("arene").querySelector(".scn"), vite: () => !!CB && CB.vite, calme, dodo, bouge }), { fx, grain, gerbe, al, bruit, PAL } = FX;
+  const crie = (m, bas) => { if (S.pmu || !S.vc || CB.vite) return; const a = new Audio(cri(pkDe(m.sp))); a.volume = (S.vc / 100) ** 1.4 * .75; if (bas) { a.preservesPitch = false; a.playbackRate = .72; } a.play().catch(() => {}); };
   const PISTES = ["bw-rival", "bw-subway-trainer", "bw-trainer", "bw2-kanto-gym-leader", "bw2-rival", "dpp-rival", "dpp-trainer", "hgss-johto-trainer", "hgss-kanto-trainer", "oras-rival", "oras-trainer", "sm-rival", "sm-trainer", "xy-rival", "xy-trainer"];
   const musique = () => {
-    const on = S.pzik && X.vue() === "arene" && CB && G() && G().phase === "combat" && !CB.b.ended;
-    if (!on) { if (zik) zik.pause(); return; }
-    const u = SD + "audio/" + PISTES[G().graine[1] % PISTES.length] + ".mp3";
-    if (!zik) { zik = new Audio(); zik.loop = true; zik.volume = .28; }
-    if (zik._u !== u) { zik._u = u; zik.src = u; }
-    if (zik.paused) { silence(); zik.play().catch(() => {}); }
+    const h = $("arene").querySelector(".yt");
+    if (!h || S.pmu || !S.vm || X.vue() !== "arene" || !CB || !G() || G().phase !== "combat" || CB.b.ended) return FX.stop();
+    const z = ZIK.find(x => x.id === S.pjuk) || theme(), n = $("arene").querySelector(".jkn");
+    n.firstChild.textContent = z.n; n.children[1].textContent = "Pokémon " + z.j;
+    if (FX.etat().joue !== z.id) silence();
+    FX.piste(z.id, h, PISTES.map((_, i) => SD + "audio/" + PISTES[(G().graine[1] + i) % PISTES.length] + ".mp3"));
   };
-
-  const CF = [["#ffffff", "#d8d8d2", "#9fa19f"], ["#ff8000", "#ffd08a", "#7a3300"], ["#ffffff", "#cfe6fb", "#81b9ef"], ["#9141cb", "#c79be6", "#5c2488"], ["#915121", "#c98f55", "#5e3312"], ["#9a9468", "#6d6948", "#cdc8a4"], ["#91a119", "#c9d66a", "#5d680c"], ["#704170", "#2d1a2e", "#b48ab4"], ["#60a1b8", "#d3e4ea", "#ffffff"], ["#e62829", "#ff8a1f", "#ffd23f"], ["#2980ef", "#8fc1ff", "#ffffff"], ["#3fa129", "#9bdb7c", "#1f6b10"], ["#fac000", "#fff3b0", "#ffffff"], ["#ef4179", "#ffb0c8", "#8f2bb0"], ["#3dcef3", "#d8f7ff", "#ffffff"], ["#5060e1", "#a9b3ff", "#ffffff"], ["#3a2c2d", "#8c7475", "#1c1516"], ["#ef70ef", "#ffd9ff", "#ffffff"], ["#3f9f9a", "#ffcb05", "#ef4179"]];
-  const GENRE = ["onde", "choc", "vent", "jet", "seisme", "chute", "jet", "orbe", "jet", "jet", "jet", "jet", "foudre", "onde", "jet", "rayon", "orbe", "jet", "rayon"];
-  const FORME = ["anneau", "etoile", "lame", "rond", "carre", "roc", "rond", "rond", "carre", "flamme", "goutte", "feuille", "eclair", "anneau", "losange", "rond", "lame", "etoile", "losange"];
-  const parts = [];
-  let raf = 0;
-  const dessine = () => {
-    const c = $("arene").querySelector("canvas"), t = performance.now();
-    for (let i = parts.length - 1; i >= 0; i--) if (t > parts[i].t + parts[i].d) parts.splice(i, 1);
-    raf = parts.length && c ? requestAnimationFrame(dessine) : 0;
-    if (!c) return;
-    const r = Math.min(2, devicePixelRatio || 1), w = c.clientWidth * r, h = c.clientHeight * r, k = c.getContext("2d");
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    k.setTransform(r, 0, 0, r, 0, 0);
-    k.clearRect(0, 0, w, h);
-    parts.forEach(p => {
-      if (t < p.t) return;
-      const u = (t - p.t) / p.d, s = (t - p.t) / 1000, x = p.x + p.vx * s, y = p.y + p.vy * s + p.g * s * s / 2, z = p.s + (p.s2 - p.s) * u;
-      k.save();
-      k.globalAlpha = u > .7 ? (1 - u) / .3 : 1;
-      k.fillStyle = k.strokeStyle = p.c;
-      k.translate(x, y);
-      k.rotate(p.r + p.vr * s);
-      k.beginPath();
-      if (p.f === "anneau") { k.lineWidth = Math.max(1.5, 7 * (1 - u)); k.ellipse(0, 0, z, z * (p.pl || 1), 0, 0, 7); k.stroke(); }
-      else if (p.f === "eclair") { k.lineWidth = 5; k.lineJoin = "miter"; k.moveTo(0, 0); for (let i = 1; i <= 7; i++) k.lineTo(i === 7 ? 0 : (i % 2 ? 1 : -1) * p.s, p.l * i / 7); k.stroke(); k.strokeStyle = "#fff"; k.lineWidth = 2; k.stroke(); }
-      else if (p.f === "trait") { k.lineWidth = z; k.moveTo(0, 0); k.lineTo(p.l * Math.min(1, u * 3), 0); k.stroke(); }
-      else if (p.f === "rond") { k.arc(0, 0, z, 0, 7); k.fill(); }
-      else if (p.f === "carre") k.fillRect(-z, -z, z * 2, z * 2);
-      else if (p.f === "croix") { k.fillRect(-z, -z / 3, z * 2, z / 1.5); k.fillRect(-z / 3, -z, z / 1.5, z * 2); }
-      else if (p.f === "fleche") { k.moveTo(0, -z); k.lineTo(z, 0); k.lineTo(z / 2.4, 0); k.lineTo(z / 2.4, z); k.lineTo(-z / 2.4, z); k.lineTo(-z / 2.4, 0); k.lineTo(-z, 0); k.fill(); }
-      else {
-        const n = { losange: 4, etoile: 10, roc: 7, flamme: 5, goutte: 5, feuille: 2, lame: 2 }[p.f];
-        if (n === 2) { k.moveTo(-z * 1.6, 0); k.quadraticCurveTo(0, -z * 1.3, z * 1.6, 0); k.quadraticCurveTo(0, p.f === "lame" ? -z * .3 : z * 1.3, -z * 1.6, 0); }
-        else if (n === 5) { k.moveTo(0, -z * 1.7); k.quadraticCurveTo(z * 1.3, z * .2, 0, z); k.quadraticCurveTo(-z * 1.3, z * .2, 0, -z * 1.7); }
-        else for (let i = 0; i < n; i++) { const a = i / n * 6.283, q = p.f === "etoile" && i % 2 ? z * .45 : p.f === "roc" ? z * (.75 + (i * 37 % 10) / 28) : z; k.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
-        k.fill();
-      }
-      k.restore();
-    });
-  };
-  const grain = o => { parts.push({ x: 0, y: 0, vx: 0, vy: 0, g: 0, d: 500, s: 5, s2: o.s === undefined ? 5 : o.s, f: "rond", c: "#fff", r: 0, vr: 0, ...o, t: performance.now() + (o.dl || 0) }); if (!raf) raf = requestAnimationFrame(dessine); };
-  const al = (a, b) => a + Math.random() * (b - a);
   const centre = m => {
     const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c), a = $("arene").querySelector(".ar");
     if (!d || !a) return null;
     const i = d.querySelector(".sp"), h = Math.min(i && i.clientHeight || 90, 170);
     return { x: d.offsetLeft, b: d.offsetTop, y: d.offsetTop - h / 2, h, d, i, W: a.clientWidth, H: a.clientHeight };
   };
-  const secoue = f => bouge($("arene").querySelector(".ar"), [0, 1, -1, .7, -.6, .3, 0].map(x => ({ transform: `translate(${x * f}px,${-x * f / 2}px)` })), 380);
-  const impact = (B, t, gros) => {
-    const c = CF[t] || CF[0];
-    for (let i = 0; i < (gros ? 16 : 10); i++) { const a = al(0, 6.28), v = al(90, gros ? 330 : 220); grain({ x: B.x, y: B.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, d: al(260, 460), s: al(4, 8), s2: 1, f: ["anneau", "eclair"].includes(FORME[t]) ? "etoile" : FORME[t], c: c[i % 3], r: a, vr: al(-8, 8) }); }
-    grain({ x: B.x, y: B.y, d: 300, s: 8, s2: gros ? 74 : 48, f: "anneau", c: c[0] });
-  };
-  const lance = async (M, t, A, B, foule) => {
-    if (CB.vite || calme.matches || !A) return dodo(250);
-    const c = CF[t], g = GENRE[t], f = FORME[t], vit = S.pvit ? .5 : 1;
-    if (M.category === "Status") {
-      if (B && B !== A && M.target !== "self") { for (let i = 0; i < 12; i++) grain({ x: A.x + al(-14, 14), y: A.y + al(-14, 14), vx: (B.x - A.x) / .5, vy: (B.y - A.y) / .5, dl: i * 24, d: 500, s: al(3, 7), f: ["anneau", "eclair"].includes(f) ? "rond" : f, c: c[i % 3], vr: 6 }); son(420, .25, .05, 0); await dodo(520); grain({ x: B.x, y: B.y, d: 420, s: 60, s2: 10, f: "anneau", c: c[0] }); return dodo(150); }
-      for (let i = 0; i < 3; i++) grain({ x: A.x, y: A.b - 6, vy: -A.h * 1.6, dl: i * 110, d: 520, s: A.h * .45, s2: A.h * .3, f: "anneau", pl: .32, c: c[i] });
-      son(330, .3, .05, 0);
-      return dodo(480);
-    }
-    if (!B || B === A) return dodo(200);
-    const dx = B.x - A.x, dy = B.y - A.y;
-    if (M.category === "Physical" && M.flags.contact) {
-      const q = bouge(A.i, [{ transform: "translate(0,0)" }, { transform: `translate(${-dx * .06}px,${-dy * .06}px)`, offset: .25 }, { transform: `translate(${dx * .62}px,${dy * .62}px)`, offset: .6 }, { transform: "translate(0,0)" }], 460);
-      son(160, .12, .04);
-      await dodo(270);
-      foule.forEach(b => impact(b, t, 1));
-      if (g === "foudre") foule.forEach(b => grain({ x: b.x, y: 0, l: b.y, d: 260, s: 14, f: "eclair", c: c[0] }));
-      return q && dodo(60);
-    }
-    if (g === "seisme") { secoue(9); son(60, .5, .22, 1); foule.forEach(b => { for (let i = 0; i < 16; i++) grain({ x: b.x + al(-46, 46), y: b.b, vx: al(-30, 30), vy: al(-330, -140), g: 700, d: al(420, 760), s: al(3, 8), f: "carre", c: c[i % 3], vr: al(-6, 6) }); }); return dodo(380); }
-    if (g === "chute") { foule.forEach(b => { for (let i = 0; i < 7; i++) { const s = al(10, 19); grain({ x: b.x + al(-40, 40), y: -20, vy: (b.y + 30) / .42, dl: i * 55, d: 430, s, f: "roc", c: c[i % 3], vr: al(-5, 5) }); } }); await dodo(420); secoue(5); son(90, .3, .2, 1); return; }
-    if (g === "foudre") { foule.forEach(b => { for (let i = 0; i < 3; i++) grain({ x: b.x + al(-18, 18), y: 0, l: b.y + 20, dl: i * 90, d: 190, s: al(10, 22), f: "eclair", c: c[0] }); }); son(1400, .3, .06); await dodo(300); foule.forEach(b => impact(b, t)); return; }
-    if (g === "rayon") { foule.forEach(b => { const L = Math.hypot(b.x - A.x, b.y - A.y), r = Math.atan2(b.y - A.y, b.x - A.x); [22, 14, 6].forEach((s, i) => grain({ x: A.x, y: A.y, l: L, d: 460, s, s2: s, r, f: "trait", c: c[i] })); }); son(240, .45, .07); await dodo(360); foule.forEach(b => impact(b, t, 1)); return; }
-    if (g === "onde") { for (let i = 0; i < 4; i++) foule.forEach(b => grain({ x: A.x, y: A.y, vx: (b.x - A.x) / .45, vy: (b.y - A.y) / .45, dl: i * 80, d: 450, s: 8, s2: 40, f: "anneau", c: c[i % 3] })); son(520, .35, .05); await dodo(450); foule.forEach(b => impact(b, t)); return; }
-    if (g === "orbe") { foule.forEach(b => { [20, 13].forEach((s, i) => grain({ x: A.x, y: A.y, vx: (b.x - A.x) / .5, vy: (b.y - A.y) / .5, d: 500, s: s * .5, s2: s, c: c[i ? 2 : 0] })); for (let i = 0; i < 9; i++) grain({ x: A.x + (b.x - A.x) * i / 10, y: A.y + (b.y - A.y) * i / 10, dl: i * 48, d: 280, s: al(4, 9), s2: 1, c: c[1] }); }); son(140, .4, .07); await dodo(480); foule.forEach(b => impact(b, t, 1)); return; }
-    foule.forEach(b => { const ex = b.x - A.x, ey = b.y - A.y; for (let i = 0; i < 24; i++) { const dv = al(.34, .5); grain({ x: A.x, y: A.y, vx: (ex + al(-26, 26)) / dv, vy: (ey + al(-26, 26)) / dv - (f === "goutte" ? 60 : 0), g: f === "goutte" ? 260 : 0, dl: i * 15, d: dv * 1000, s: al(3, 6), s2: al(6, 12), f, c: c[i % 3], r: ["flamme", "goutte", "lame"].includes(f) ? Math.atan2(ey, ex) + 1.57 : al(0, 6), vr: ["feuille", "carre", "etoile", "losange"].includes(f) ? al(-9, 9) : 0 }); } });
-    son(t === 9 ? 300 : 500, .4, .1, 1);
-    await dodo(430);
-    foule.forEach(b => impact(b, t));
-  };
   const touche = async (m, avant) => {
     const B = centre(m), pt = Math.round(avant - m.hp);
     if (pt > 0) bulle(m, "−" + pt + " %", "dg");
     maj(m);
-    if (B) bouge(B.i, [{ opacity: 1 }, { opacity: .15 }, { opacity: 1 }, { opacity: .15 }, { opacity: 1 }], 320);
-    return dodo(420);
+    if (B) { const d = B.d.classList.contains("dos") ? -1 : 1, f = 6 + Math.min(26, pt * .5); bouge(B.i, [{ transform: "none" }, { transform: `translate(${d * f}px,${-d * f * .3}px) rotate(${d * f * .3}deg)`, offset: .18 }, { transform: "none" }], 420); bouge(B.i, [{ opacity: 1 }, { opacity: .2 }, { opacity: 1 }, { opacity: .2 }, { opacity: 1 }], 340); }
+    if (m.hp > 0 && m.hp <= 20 && avant > 20 && aMoi(m.s)) bruit("alerte", { dl: 420 });
+    return dodo(460);
   };
 
   const FXT = { "-supereffective": ["Super efficace !", "se", "C'est super efficace !"], "-resisted": ["Peu efficace", "re", "Ce n'est pas très efficace."], "-crit": ["Critique !", "se", "Coup critique !"] };
@@ -570,29 +487,35 @@ window.COMBAT = X => {
   const entre = async (q, d, c, mode) => {
     const m = q.m, [sp, ...r] = d.split(", "), av = actif(q.s, q.p);
     if (av && av !== m) {
-      if (!av.ko && mode === "switch") { dit(maitre(q.s) + " rappelle " + pkDe(av.sp).n + "."); const A = centre(av); if (A) { bouge(A.i, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(.1)", opacity: 0 }], 240); await dodo(240); } }
+      if (!av.ko && mode === "switch") { dit(maitre(q.s) + " rappelle " + nP(av) + "."); const A = centre(av); if (A) { bruit("rappel"); fx(6, A.x, A.y, 170, 170, 300, PAL[9]); bouge(A.i, [{ transform: "scale(1)", opacity: 1, filter: "none" }, { transform: "scale(1)", filter: "brightness(6)", offset: .3 }, { transform: "scale(.1)", opacity: 0, filter: "brightness(6)" }], 300); await dodo(290); } }
       av.bo = {}; av.vol = []; av.ty = null;
-      if (!av.ko && !Dex.species.get(av.sp).isMega) av.sp = CB.b.sides[q.s].pokemon.find(p => +p.name === av.i).baseSpecies.id;
+      if (!av.ko && !D().species.get(av.sp).isMega) av.sp = CB.b.sides[q.s].pokemon.find(p => +p.name === av.i).baseSpecies.id;
     }
     m.sp = toID(sp); m.g = r.includes("M") ? "M" : r.includes("F") ? "F" : ""; m.vol = []; m.bo = {}; m.vu = true;
     lire(m, c);
     CB.c[q.s].act[q.p] = m.i;
-    dit(mode === "drag" ? nomM(m) + " est traîné sur le terrain !" : mode === "replace" ? "L'illusion se dissipe : c'était " + pkDe(m.sp).n + " !" : maitre(q.s) + " envoie " + pkDe(m.sp).n + " !");
+    dit(mode === "drag" ? nomM(m) + " est traîné sur le terrain !" : mode === "replace" ? "L'illusion se dissipe : c'était " + nP(m) + " !" : maitre(q.s) + " envoie " + nP(m) + " !");
     pose(q.s, q.p);
     bandeau();
-    crie(m);
     const B = centre(m);
-    if (B && !CB.vite) { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; grain({ x: B.x, y: B.b - 30, vx: Math.cos(a) * 190, vy: Math.sin(a) * 130, d: 340, s: 6, s2: 2, f: "carre", c: i % 2 ? "#fff" : "#d3202c" }); } bouge(B.i, [{ transform: "scale(.1)", filter: "brightness(6)" }, { transform: "scale(1.06)", filter: "brightness(2)", offset: .7 }, { transform: "scale(1)", filter: "none" }], 360); }
-    return dodo(620);
+    if (!B || CB.vite || calme.matches) { crie(m); return dodo(620); }
+    const g = B.d.classList.contains("dos") ? -30 : B.W + 30, y0 = B.H * .5, y1 = B.b - 34;
+    grain({ f: "ball", s: 13, d: 380, vr: 16, v: u => [g + (B.x - g) * u, y0 + (y1 - y0) * u - Math.sin(u * 3.14) * B.H * .24] });
+    bouge(B.i, [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(0)", opacity: 0, offset: .46 }, { transform: "scale(.2)", opacity: 1, filter: "brightness(8)", offset: .47 }, { transform: "scale(1.1)", filter: "brightness(4)", offset: .72 }, { transform: "scale(1)", opacity: 1, filter: "none" }], 800);
+    await dodo(375);
+    bruit("ball"); crie(m);
+    fx(14, B.x, B.y, 210, 210, 300, FX.VIF, { z: 12 }); fx(6, B.x, B.b - 10, 260, 110, 420, PAL[9]); gerbe(B.x, B.b - 30, 14, 300, ["#fff", "#d3202c", "#ffcb05"], "carre", { g: 500 });
+    return dodo(520);
   };
   const mue = async (m, sp) => {
-    const B = centre(m), mg = Dex.species.get(sp).isMega || Dex.species.get(sp).isPrimal;
-    if (B && !CB.vite) { if (mg) for (let i = 0; i < 26; i++) { const a = al(0, 6.28); grain({ x: B.x + Math.cos(a) * 90, y: B.y + Math.sin(a) * 90, vx: -Math.cos(a) * 180, vy: -Math.sin(a) * 180, dl: i * 12, d: 480, s: 6, s2: 2, f: "losange", c: TYX[[9, 10, 11, 12, 13, 17][i % 6]][1] }); } bouge(B.i, [{ filter: "none" }, { filter: "brightness(0) invert(1)" }], mg ? 520 : 200); await dodo(mg ? 520 : 200); }
+    const B = centre(m), mg = D().species.get(sp).isMega || D().species.get(sp).isPrimal;
+    if (B && mg) { bruit("mega"); FX.voile("rgba(6,6,16,.6)", 1300); fx(18, B.x, B.y, 260, 260, 860, FX.VIF); fx(19, B.x, B.y, 260, 260, 900, PAL[13]); }
+    if (B && !CB.vite) { if (mg) for (let i = 0; i < 26; i++) { const a = al(0, 6.28); grain({ x: B.x + Math.cos(a) * 90, y: B.y + Math.sin(a) * 90, vx: -Math.cos(a) * 180, vy: -Math.sin(a) * 180, dl: i * 12, d: 480, s: 6, s2: 2, f: "losange", c: TYX[[9, 10, 11, 12, 13, 17][i % 6]][1] }); } bouge(B.i, [{ filter: "none" }, { filter: "brightness(0) invert(1)" }], mg ? 860 : 200); await dodo(mg ? 850 : 200); }
     m.sp = toID(sp);
     const c = placeDe(m);
     if (c !== null) pose(m.s, c);
-    if (mg) crie(m);
-    return dodo(mg ? 500 : 200);
+    if (mg) { crie(m); if (B) { FX.image(80); FX.secoue(16); fx(14, B.x, B.y, 430, 430, 420, FX.VIF, { z: 15 }); fx(6, B.x, B.y, 560, 560, 620, PAL[13]); fx(13, B.W / 2, B.H / 2, B.W, B.H, 380, ["#ffffff", "#ffffff", "#ffffff"]); gerbe(B.x, B.y, 34, 520, ["#ff4f95", "#ffcb05", "#7fe0ff"], "losange"); } }
+    return dodo(mg ? 700 : 200);
   };
   const ligne = async l => {
     const t = l[1], kw = {}, a = l.slice(2).filter(x => { const m = /^\[(\w+)\] ?(.*)$/.exec(x); if (m) kw[m[1]] = m[2] || true; return !m; });
@@ -604,32 +527,38 @@ window.COMBAT = X => {
       case "turn": annonce(); CB.tour = +a[0]; titre(); return dit("Tour " + a[0], "t");
       case "ff": return dit(maitre(+a[0]) + " abandonne.");
       case "move": {
-        const M = Dex.moves.get(a[1]), T2 = qui(a[2]);
+        const M = D().moves.get(a[1]), T2 = qui(a[2]);
         if (!kw.from || !/ability|lockedmove/.test(kw.from)) m.cp[M.id] = (m.cp[M.id] || 0) + 1;
         CB.dern = m;
         annonce(m, M.id, ["terablast", "terastarstorm"].includes(M.id) && m.tera ? ti(m.tera) : ti(M.type));
         dit(nm + " utilise " + (kw.zeffect ? "la puissance Z sur " : "") + nC(M.id) + " !");
         if (kw.still) return dodo(300);
         const foule = kw.spread ? String(kw.spread).split(",").filter(z => /^p\d/.test(z)).map(z => { const x = CB.c[+z[1] - 1], c = G().fmt === "double" ? z.charCodeAt(2) - 97 : 0; return x && actif(+z[1] - 1, c); }).filter(Boolean) : T2 ? [T2.m] : [], ty = ["terablast", "terastarstorm"].includes(M.id) && m.tera ? ti(m.tera) : ti(M.type), A = centre(m), F = foule.map(centre).filter(Boolean);
-        await lance(M, ty, A, F[0], F);
+        CB.ty = ty; CB.ef = {};
+        await FX.lance(M, ty, A, F);
         return dodo(M.category === "Status" ? 120 : 40);
       }
       case "cant": dit(nm + " " + (CANT[eff] || "ne peut pas attaquer !")); return dodo(700);
-      case "faint": { const B = centre(m); m.ko = true; m.hp = 0; m.st = ""; dit(nm + " est K.O. !", "ko"); if (CB.dern && CB.dern !== m && ennemis(CB.dern.s).includes(m.s)) { const k = CB.dern.s + "-" + CB.dern.i; CB.kos[k] = (CB.kos[k] || 0) + 1; } crie(m, 1); maj(m); tampon(`<small>${esc(pkDe(m.sp).n)}</small>${gros("K.O.")}`, "kos", 1100); if (B) { bouge(B.i, [{ transform: "translateY(0)", opacity: 1, clipPath: "inset(0 0 0 0)" }, { transform: "translateY(60%)", opacity: .6, clipPath: "inset(0 0 60% 0)" }], 480); await dodo(470); } pose(q.s, q.p); bandeau(); return dodo(350); }
+      case "faint": { const B = centre(m); m.ko = true; m.hp = 0; m.st = ""; dit(nm + " est K.O. !", "ko"); if (CB.dern && CB.dern !== m && ennemis(CB.dern.s).includes(m.s)) { const k = CB.dern.s + "-" + CB.dern.i; CB.kos[k] = (CB.kos[k] || 0) + 1; } crie(m, 1); bruit("ko"); maj(m); tampon(`<small>${esc(nP(m))}</small>${gros("K.O.")}`, "kos", 1100); if (B) { bouge(B.i, [{ transform: "translateY(0)", opacity: 1, clipPath: "inset(0 0 0 0)" }, { transform: "translateY(60%)", opacity: .6, clipPath: "inset(0 0 60% 0)" }], 480); await dodo(470); } pose(q.s, q.p); bandeau(); return dodo(350); }
       case "-damage": {
         const av = m.hp;
         lire(m, a[1]);
-        if (kw.from) dit(CAUSES[fr] ? nm + " " + CAUSES[fr] : kw.partiallytrapped || VOL[fr] ? nm + " souffre : " + nomEff(kw.from) + "." : nm + " est blessé par " + nomEff(kw.from) + (of && of.m !== m ? " (" + nomM(of.m) + ")" : "") + "."); else son(CB.eff === 1 ? 150 : CB.eff === -1 ? 70 : 105, CB.eff === 1 ? .32 : .2, CB.eff === -1 ? .1 : .2, 1);
-        CB.eff = 0;
+        if (kw.from) dit(CAUSES[fr] ? nm + " " + CAUSES[fr] : kw.partiallytrapped || VOL[fr] ? nm + " souffre : " + nomEff(kw.from) + "." : nm + " est blessé par " + nomEff(kw.from) + (of && of.m !== m ? " (" + nomM(of.m) + ")" : "") + "."); else {
+          const B = centre(m), z = (CB.ef || {})[m.s + "-" + m.i] || {}, f = Math.min(1, (av - m.hp) / 70);
+          bruit("coup", { f, e: z.e || 0 });
+          if (z.c) bruit("crit");
+          if (B) FX.choc(B, CB.ty || 0, f, z.e || 0, z.c);
+          z.c = 0;
+        }
         return touche(m, av);
       }
       case "-heal": {
         const av = m.hp, B = centre(m);
         lire(m, a[1]);
-        if (!kw.silent) dit(fr === "drain" ? nm + " aspire de l'énergie !" : kw.from ? nm + " récupère des PV : " + nomEff(kw.from) + "." : nm + " récupère des PV !");
-        if (B && !CB.vite) for (let i = 0; i < 8; i++) grain({ x: B.x + al(-34, 34), y: B.b - al(0, 30), vy: al(-120, -70), dl: i * 40, d: 620, s: 6, f: "croix", c: "#2a9d4b" });
+        if (!kw.silent) dit(fr === "drain" ? nm + " aspire de l'énergie !" : kw.from && !/^mimik/.test(kw.from) ? nm + " récupère des PV : " + nomEff(kw.from) + "." : nm + " récupère des PV !");
+        if (B) { fx(20, B.x, B.y - 8, B.h * 1.4, B.h * 1.8, 700, FX.VERT); for (let i = 0; i < 9; i++) grain({ x: B.x + al(-38, 38), y: B.b - al(0, 30), vy: al(-150, -80), dl: i * 40, d: 620, s: 7, f: "croix", c: i % 2 ? "#4fd06a" : "#fff" }); }
         if (m.hp - av > .5) bulle(m, "+" + Math.round(m.hp - av) + " %", "so");
-        son(620, .3, .04, 0); maj(m);
+        bruit("soin"); maj(m);
         return dodo(480);
       }
       case "-sethp": lire(m, a[1]); maj(m); return dodo(300);
@@ -641,7 +570,7 @@ window.COMBAT = X => {
         if (!n) return;
         m.bo[a[1]] = Math.max(-6, Math.min(6, (m.bo[a[1]] || 0) + (up ? v : -v)));
         dit(n[0] + " " + de(nm) + " " + (!v ? "ne peut pas " + (up ? "monter plus haut" : "descendre plus bas") : up ? ["augmente", "augmente beaucoup", "monte en flèche"][Math.min(2, v - 1)] : ["baisse", "baisse beaucoup", "s'effondre"][Math.min(2, v - 1)]) + " !");
-        if (v) { bulle(m, (up ? "+" : "−") + v + " " + n[1], up ? "so" : "dg"); son(up ? 440 : 520, .22, .04, up ? 0 : undefined); if (B && !CB.vite) for (let i = 0; i < 6; i++) grain({ x: B.x + al(-34, 34), y: up ? B.b - 10 : B.y - B.h / 3, vy: up ? -150 : 150, dl: i * 40, d: 480, s: 8, r: up ? 0 : Math.PI, f: "fleche", c: up ? "#e0532b" : "#2980ef" }); }
+        if (v) { bulle(m, (up ? "+" : "−") + v + " " + n[1], up ? "so" : "dg"); bruit(up ? "monte" : "baisse"); if (B) fx(20, B.x, B.y, B.h * 1.3, B.h * 1.7, 620, PAL[up ? 9 : 10], { r: up ? 0 : Math.PI }); if (B && !CB.vite) for (let i = 0; i < 6; i++) grain({ x: B.x + al(-34, 34), y: up ? B.b - 10 : B.y - B.h / 3, vy: up ? -150 : 150, dl: i * 40, d: 480, s: 8, r: up ? 0 : Math.PI, f: "fleche", c: up ? "#e0532b" : "#2980ef" }); }
         maj(m);
         return dodo(v ? 420 : 200);
       }
@@ -656,7 +585,7 @@ window.COMBAT = X => {
         if (kw.upkeep) return;
         const av = METEO[CB.meteo];
         CB.meteo = METEO[cd] ? cd : "";
-        dit(CB.meteo ? METEO[CB.meteo][1] : av ? av[2] : ""); meteo();
+        dit(CB.meteo ? METEO[CB.meteo][1] : av ? av[2] : ""); meteo(); if (CB.meteo) bruit({ raindance: "vague", primordialsea: "vague", sunnyday: "feu", desolateland: "feu" }[CB.meteo] || "vent");
         return dodo(650);
       }
       case "-fieldstart": CB.champs[cd] = 1; dit(CHAMP[cd] ? cd === "trickroom" ? "Les dimensions sont faussées : les plus lents jouent en premier !" : CHAMP[cd][0] + " !" : nomEff(a[0]) + " !"); meteo(); return dodo(600);
@@ -687,7 +616,7 @@ window.COMBAT = X => {
         pose(q.s, q.p);
         return dodo(300);
       }
-      case "-supereffective": case "-resisted": case "-crit": { const x = FXT[t]; if (t !== "-crit") CB.eff = t === "-resisted" ? -1 : 1; bulle(m, x[0], x[1]); dit(x[2]); return dodo(60); }
+      case "-supereffective": case "-resisted": case "-crit": { const x = FXT[t]; if (t !== "-crit") (CB.ef[m.s + "-" + m.i] = CB.ef[m.s + "-" + m.i] || {}).e = t === "-resisted" ? -1 : 1; else (CB.ef[m.s + "-" + m.i] = CB.ef[m.s + "-" + m.i] || {}).c = 1; bulle(m, x[0], x[1]); dit(x[2]); return; }
       case "-immune": bulle(m, "Sans effet", "re"); dit("Ça n'affecte pas " + nm + "…"); return dodo(520);
       case "-miss": { const o = qui(a[1]); bulle(o ? o.m : m, "Raté", "re"); dit(nm + " rate son attaque !"); return dodo(520); }
       case "-fail": dit(a[1] && eff !== "unboost" && nomEff(a[1]) !== a[1] ? nm + " : " + nomEff(a[1]) + " n'a aucun effet." : "Mais ça échoue !"); return dodo(480);
@@ -699,14 +628,14 @@ window.COMBAT = X => {
       case "-enditem": m.item = ""; dit(kw.eat ? nm + " mange sa " + nO(a[1]) + "." : fr === "knockoff" ? nm + " perd son objet : " + nO(a[1]) + " !" : /^focus/.test(eff) ? nm + " tient bon grâce à " + nO(a[1]) + " !" : nm + " utilise " + nO(a[1]) + "."); return dodo(480);
       case "-ability": m.tal = eff; bulle(m, nT(a[1]), "tl"); dit(nm + " : talent " + nT(a[1]) + "."); return dodo(560);
       case "-endability": dit("Le talent " + de(nm) + " est annulé !"); return dodo(400);
-      case "-transform": { const o = qui(a[1]); if (o) { dit(nm + " se transforme en " + pkDe(o.m.sp).n + " !"); return mue(m, o.m.sp); } return; }
-      case "detailschange": case "-formechange": { const s = Dex.species.get(a[1].split(",")[0]); if (s.exists && s.id !== m.sp) { if (!s.isMega && !s.isPrimal && !kw.silent) dit(nm + " change de forme !"); return mue(m, s.id); } return; }
+      case "-transform": { const o = qui(a[1]); if (o) { dit(nm + " se transforme en " + nP(o.m) + " !"); return mue(m, o.m.sp); } return; }
+      case "detailschange": case "-formechange": { const s = D().species.get(a[1].split(",")[0]); if (s.exists && s.id !== m.sp) { if (!s.isMega && !s.isPrimal && !kw.silent) dit(nm + " change de forme !"); return mue(m, s.id); } return; }
       case "-mega": case "-primal": case "-burst": dit(pkDe(CB.b.sides[q.s].pokemon.find(p => +p.name === m.i).species.id).n + (t === "-primal" ? " retrouve sa forme primitive !" : t === "-burst" ? " : Ultra-Explosion !" : " : méga-évolution !")); await coupe(m, t === "-primal" ? "Primo" : t === "-burst" ? "Ultra-Explosion" : "Méga-Évolution"); return dodo(900);
       case "-zpower": { const B = centre(m); dit(nm + " déploie toute sa puissance Z !"); await coupe(m, "Puissance Z", "#b88a00"); if (B) for (let i = 0; i < 4; i++) grain({ x: B.x, y: B.y, dl: i * 90, d: 460, s: 90, s2: 8, f: "anneau", c: ["#ffcb05", "#fff"][i % 2] }); return dodo(700); }
-      case "-terastallize": { const B = centre(m), y = ti(a[1]); m.tera = a[1]; dit(nm + " se téracristallise en type " + TYX[y][0] + " !"); await coupe(m, "Téra " + TYX[y][0], TYX[y][1]); if (B && !CB.vite) { for (let i = 0; i < 30; i++) { const g = al(0, 6.28); grain({ x: B.x + Math.cos(g) * 80, y: B.y + Math.sin(g) * 80, vx: -Math.cos(g) * 160, vy: -Math.sin(g) * 160, dl: i * 14, d: 500, s: al(5, 10), s2: 2, f: "losange", c: i % 3 ? TYX[y][1] : "#fff", vr: 5 }); } son(700, .6, .05, 0); await dodo(700); impact(B, y, 1); } pose(q.s, q.p); return dodo(550); }
+      case "-terastallize": { const B = centre(m), y = ti(a[1]); m.tera = a[1]; dit(nm + " se téracristallise en type " + TYX[y][0] + " !"); await coupe(m, "Téra " + TYX[y][0], TYX[y][1]); if (B) { const p = PAL[y]; bruit("tera"); FX.voile("rgba(6,6,16,.6)", 1100); fx(18, B.x, B.y, 240, 240, 660, p); fx(9, B.x, B.y, 180, 180, 900, p); await dodo(640); fx(9, B.x, B.y, 460, 460, 700, p); fx(14, B.x, B.y, 340, 340, 360, p, { z: 13 }); fx(13, B.W / 2, B.H / 2, B.W, B.H, 340, ["#ffffff", "#ffffff", "#ffffff"]); gerbe(B.x, B.y, 34, 480, p, "losange", { s: 1.3 }); FX.secoue(12); FX.image(70); } pose(q.s, q.p); return dodo(550); }
       case "-activate": {
         if (!m) return;
-        if (eff === "protect" || /^(protect|detect|kingsshield|spikyshield|banefulbunker|obstruct|silktrap|burningbulwark|maxguard|wideguard|quickguard|matblock|craftyshield)$/.test(eff)) { const B = centre(m); bulle(m, "Protégé", "re"); dit(nm + " se protège !"); if (B) grain({ x: B.x, y: B.y, d: 420, s: B.h * .55, s2: B.h * .62, f: "anneau", c: "#2a9d4b" }); return dodo(480); }
+        if (eff === "protect" || /^(protect|detect|kingsshield|spikyshield|banefulbunker|obstruct|silktrap|burningbulwark|maxguard|wideguard|quickguard|matblock|craftyshield)$/.test(eff)) { const B = centre(m); bulle(m, "Protégé", "re"); dit(nm + " se protège !"); if (B) { bruit("bouclier"); fx(15, B.x, B.y, B.h * 2.1, B.h * 2.1, 480, FX.VERT); } return dodo(480); }
         if (eff === "substitute") { bulle(m, "Le clone encaisse", "re"); dit("Le clone encaisse à la place " + de(nm) + " !"); return dodo(400); }
         if (/^ability:/.test(a[1])) { m.tal = eff; bulle(m, nT(eff), "tl"); dit(nm + " : talent " + nT(eff) + "."); return dodo(400); }
         dit(eff === "confusion" ? nm + " est confus !" : eff === "attract" ? nm + " est amoureux !" : eff === "struggle" ? nm + " n'a plus d'attaque utilisable !" : eff === "destinybond" ? nm + " entraîne son adversaire dans sa chute !" : eff === "trapped" ? nm + " ne peut plus s'enfuir !" : eff ? nm + " : " + nomEff(a[1]) + "." : "");
@@ -715,8 +644,8 @@ window.COMBAT = X => {
       case "-fieldactivate": dit(cd === "perishsong" ? "Tous ceux qui entendent le Requiem tomberont dans 3 tours !" : cd === "payday" ? "Une pluie de pièces !" : nomEff(a[0]) + " !"); return dodo(400);
       case "-prepare": dit(nm + " prépare " + nC(a[1]) + "…"); return dodo(500);
       case "-singleturn": case "-singlemove": dit(/protect|guard|shield|detect|bunker|obstruct|silktrap|bulwark/.test(eff) ? nm + " se met à l'abri !" : eff === "endure" ? nm + " se prépare à tenir bon !" : eff === "focuspunch" ? nm + " se concentre !" : /followme|ragepowder|spotlight/.test(eff) ? nm + " attire toute l'attention !" : eff === "helpinghand" ? nm + " est encouragé !" : eff === "destinybond" ? nm + " veut entraîner son adversaire avec lui !" : /roost|snatch|glaiverush/.test(eff) ? "" : nm + " : " + nomEff(a[1]) + "."); return dodo(300);
-      case "-message": if (/Sleep Clause/.test(a[0])) { dit("Clause sommeil : un seul adversaire endormi à la fois."); return dodo(400); } return;
-      case "win": { const w = a[0].split(" & ").map(Number).map(maitre); dit(X.and(w) + (w.length > 1 ? " gagnent" : " gagne") + " le combat !", "ko"); return dodo(300); }
+      case "-message": { const z = /^mimik:(.+?):(.*)$/.exec(a.join("|")); if (z) { dit(z[1] + ". " + z[2]); bruit("arret"); tampon(`<small>${esc(z[2])}</small>${gros(z[1])}`, "kos rou", 1500); return dodo(1300); } } if (/Sleep Clause/.test(a[0])) { dit("Clause sommeil : un seul adversaire endormi à la fois."); return dodo(400); } return;
+      case "win": { const w = a[0].split(" & ").map(Number).map(maitre); dit(X.and(w) + (w.length > 1 ? " gagnent" : " gagne") + " le combat !", "ko"); bruit(cote() < 0 || gagnants().includes(cote()) ? "victoire" : "defaite", { dl: 250 }); return dodo(300); }
       case "tie": dit("Égalité : tout le monde est au tapis !", "ko");
     }
   };
@@ -744,7 +673,7 @@ window.COMBAT = X => {
     c.joue = true; sac = false;
     $("arene").querySelector(".msg").replaceChildren();
     if (c.q.some(l => l[1] === "switch" || l[1] === "move")) panneau();
-    while (c.q.length && !c.mort) { try { await ligne(c.q.shift()); } catch (e) { window.CBERR = (window.CBERR || []).concat(String(e.stack || e).slice(0, 300)); } }
+    while (c.q.length && !c.mort) { try { await ligne(c.q.shift()); } catch (e) { if (!c.mort) window.CBERR = (window.CBERR || []).concat(String(e.stack || e).slice(0, 300)); } }
     c.joue = false; c.vite = false;
     if (c.mort) return;
     const d = c.journal.filter(x => x[1] !== "t").pop(), m = $("arene").querySelector(".msg");
@@ -756,13 +685,13 @@ window.COMBAT = X => {
   const aMoi = i => online() ? i === cote() && !auto(i) : !auto(i);
   const tour = () => G().ordre.map((_, i) => i).find(i => aMoi(i) && attend(i) && !G().att[i]);
   const GIM = { terastallize: "Téracristal", mega: "Méga-Évolution", megax: "Méga-Évolution X", megay: "Méga-Évolution Y", ultra: "Ultra-Explosion", zmove: "Attaque Z" };
-  const typesDe = (p, s) => p.illusion && s !== cote() ? Dex.species.get(CB.c[s].eq[+p.illusion.name].sp).types : p.getTypes();
+  const typesDe = (p, s) => p.illusion && s !== cote() ? tyM(CB.c[s].eq[+p.illusion.name]) : p.getTypes();
   const effet = (id, p, q, s) => {
-    const M = Dex.moves.get(id);
+    const M = D().moves.get(id);
     if (M.category === "Status" || M.damage || M.damageCallback || M.ohko) return "";
     const y = id === "terablast" && p.terastallized ? p.terastallized : M.type, ty = typesDe(q, s);
-    if (id !== "thousandarrows" && !Dex.getImmunity(y, ty)) return "nul";
-    const e = Dex.getEffectiveness(y, ty) + (id === "freezedry" && ty.includes("Water") ? 2 : 0);
+    if (id !== "thousandarrows" && !immu(y, ty)) return "nul";
+    const e = effi(y, ty) + (id === "freezedry" && ty.includes("Water") ? 2 : 0);
     return e > 0 ? "fort" : e < 0 ? "faible" : "";
   };
   const EFT = { nul: "Sans effet", fort: "Super efficace", faible: "Peu efficace" };
@@ -786,7 +715,7 @@ window.COMBAT = X => {
       return panneau();
     }
   };
-  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko, pk = pkDe(m.sp); return `<button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${pk.n.length}"><span class="mug"><img src="${sprite(pk.id)}" alt=""></span><span class="nm"><b>${esc(pk.n)}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : Dex.species.get(m.sp).types)}${m.st ? `<i style="background:${STA[m.st][1]}">${STA[m.st][0]}</i>` : ""}</span></button>`; };
+  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; return `<button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i style="background:${STA[m.st][1]}">${STA[m.st][0]}</i>` : ""}</span></button>`; };
   const actions = i => {
     const b = CB.b, s = b.sides[i], r = s.activeRequest, multi = G().ordre.filter(humain).length > 1 && !online(), qd = multi ? maitre(i) + " : " : "";
     if (multi && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
@@ -799,15 +728,15 @@ window.COMBAT = X => {
     const k = choix.l.length, p = s.active[k], a = r.active && r.active[k], pris = z => choix.l.includes("switch " + (z + 1)), l = banc(r, s), non = CB.non ? `<p class="ko">${CB.non}</p>` : "", rev = choix.l.some(x => x !== "pass") ? `<button class="bt" data-c="recu"><b>Retour</b></button>` : "";
     const ech = `<div class="sws">${r.side.pokemon.map((q, z) => z < s.active.length && !relance(r) ? "" : boutonMon(i, r, z, !l.includes(z) || pris(z) || a && a.trapped, "sw")).join("")}</div>`;
     if (r.forceSwitch) return `<p class="q">${qd}${relance(r) ? "Qui veux-tu ranimer ?" : "Qui envoies-tu à la place ?"}</p>${non}${ech}<div class="act">${rev}</div>`;
-    if (sac) return `<p class="q">${a.trapped ? `<b>${esc(pkDe(p.species.id).n)}</b> est piégé, impossible de le changer` : "Qui prend sa place ?"}</p>${ech}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
-    const nm = esc(pkDe(p.species.id).n), en = ennemis(i).flatMap(z => b.sides[z].active.map(q => [q, z])).filter(x => x[0] && !x[0].fainted);
+    if (sac) return `<p class="q">${a.trapped ? `<b>${esc(nP(CB.c[i].eq[+p.name]))}</b> est piégé, impossible de le changer` : "Qui prend sa place ?"}</p>${ech}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
+    const nm = esc(nP(CB.c[i].eq[+p.name])), en = ennemis(i).flatMap(z => b.sides[z].active.map(q => [q, z])).filter(x => x[0] && !x[0].fainted);
     if (choix.m !== null) {
       const m = a.moves[choix.m];
-      return `<p class="q">${nC(m.id)} : sur qui ?</p><div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" style="--k:${teinte(si)};--n:${pkDe(v.sp).n.length}"><span class="mug"><img src="${sprite(pkDe(v.sp).id)}" alt=""></span><span class="nm"><b>${esc(pkDe(v.sp).n)}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
+      return `<p class="q">${nC(m.id)} : sur qui ?</p><div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${esc(nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
     }
     const f = formules(a), Z = choix.g === "zmove" ? a.canZMove : null;
     return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?</p>${non}<div class="cps">${a.moves.map((m, z) => {
-      const M = Dex.moves.get(m.id), y = m.id === "terablast" && (p.terastallized || choix.g === "terastallize") ? TYE[ti(p.teraType)] : M.type, c = ti(y), e = en.length === 1 ? effet(m.id, p, en[0][0], en[0][1]) : "", off = m.disabled || m.pp === 0 || Z && !Z[z];
+      const M = D().moves.get(m.id), y = m.id === "terablast" && (p.terastallized || choix.g === "terastallize") ? TYE[ti(p.teraType)] : M.type, c = ti(y), e = en.length === 1 ? effet(m.id, p, en[0][0], en[0][1]) : "", off = m.disabled || m.pp === 0 || Z && !Z[z];
       const nom = Z && Z[z] ? nC(Z[z].move) : nC(m.id), d = esc((C.get(m.id) || {}).d || "");
       return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""} title="${d}">${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? d : TYX[c][0] + " · " + pct(M)}</span>${m.maxpp ? `<em><b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}</button>`;
     }).join("")}</div><div class="act"><button class="bt eqb" data-c="sac"><i></i><b>Équipe</b><small>${l.length}</small></button>${f.map(g => { const y = ti(p.teraType), t = g === "terastallize"; return `<button class="bt gim" data-c="gim" data-d="${g}" aria-pressed="${choix.g === g}" style="--t:${t ? TYX[y][1] : "#ffcb05"}">${t ? rond(y) : ""}<b>${GIM[g]}</b></button>`; }).join("")}${rev}</div>`;
@@ -815,20 +744,20 @@ window.COMBAT = X => {
   const fiche = () => {
     const [s, c] = dessus.split("-").map(Number), m = actif(s, c);
     if (!m) { dessus = ""; return ""; }
-    const p = CB.b.sides[s].pokemon.find(q => +q.name === m.i), moi = s === cote(), ty = (m.tera && m.tera !== "Stellar" ? [m.tera] : p.illusion && !moi ? Dex.species.get(m.sp).types : p.getTypes()), pk = pkDe(m.sp), x = plein(G().eq[G().ordre[s]][m.i]);
-    const fb = TYE.slice(0, 18).map(t => [t, Dex.getImmunity(t, ty) ? 2 ** Dex.getEffectiveness(t, ty) : 0]), li = (f, t) => { const l = fb.filter(z => f(z[1])); return l.length ? `<p><small>${t}</small>${l.map(z => bad(ti(z[0])) + (z[1] === 4 || z[1] === .25 ? "<b>×" + (z[1] === 4 ? 4 : "¼") + "</b>" : "")).join("")}</p>` : ""; };
+    const p = CB.b.sides[s].pokemon.find(q => +q.name === m.i), moi = s === cote(), ty = (m.tera && m.tera !== "Stellar" ? [m.tera] : p.illusion && !moi ? tyM(m) : p.getTypes()), pk = pkDe(m.sp), x = plein(G().eq[G().ordre[s]][m.i]);
+    const fb = TYE.slice(0, 18).map(t => [t, immu(t, ty) ? 2 ** effi(t, ty) : 0]), li = (f, t) => { const l = fb.filter(z => f(z[1])); return l.length ? `<p><small>${t}</small>${l.map(z => bad(ti(z[0])) + (z[1] === 4 || z[1] === .25 ? "<b>×" + (z[1] === 4 ? 4 : "¼") + "</b>" : "")).join("")}</p>` : ""; };
     const v = Object.keys(m.cp), sp = b => Math.floor(Math.floor((2 * b + 31 + 63) * m.lv / 100 + 5) * 1.1), bp = pk.s[5];
-    return `<div class="fic" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(pk.n)}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
+    return `<div class="fic" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(nP(m))}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
   };
   const finHtml = () => {
     const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : c < 0 || w.includes(c) ? "Victoire" : "Défaite";
-    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}">${m ? `<img class="art" src="${art(pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${m ? `<p class="mvp"><b>${esc(pkDe(m.sp).n)}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) ? `<button class="bt gd" data-c="rev"><b>Revanche</b></button><button class="bt" data-c="ret"><b>${G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
+    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}">${m ? `<img class="art" src="${art(pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${m ? `<p class="mvp"><b>${esc(nP(m))}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) && G().mode === "pnuz" ? `<button class="bt gd" data-c="fini"><b>Continuer</b></button>` : hote(me()) ? `<button class="bt gd" data-c="rev"><b>${G().mode === "pfou" ? "Encore un" : "Revanche"}</b></button><button class="bt" data-c="ret"><b>${G().mode === "pfou" ? "Changer les règles" : G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
   };
   const apercu = () => {
     const d = $("arene").querySelector(".prv"), av = CB.b.sides.some(s => s.activeRequest && s.activeRequest.teamPreview);
     if (!d) return;
     d.hidden = !av;
-    if (av && !d.innerHTML) { const p = pres(), l = i => `<div style="--k:${teinte(i)};--n:${maitre(i).length}">${gros(maitre(i))}<p>${CB.c[i].eq.map(m => `<img src="${sprite(m.k)}" alt="${esc(pkDe(m.sp).n)}">`).join("")}</p></div>`; d.innerHTML = `<div class="hau">${G().ordre.map((_, i) => i).filter(i => !p.includes(i)).map(l).join("")}</div><div class="cb2">${p.map(l).join("")}</div><b class="duv">VS</b>`; }
+    if (av && !d.innerHTML) { const p = pres(), l = i => `<div style="--k:${teinte(i)};--n:${maitre(i).length}">${gros(maitre(i))}<p>${CB.c[i].eq.map(m => `<span>${mug(m)}${tyr(tyM(m))}</span>`).join("")}</p></div>`; d.innerHTML = `<div class="hau">${G().ordre.map((_, i) => i).filter(i => !p.includes(i)).map(l).join("")}</div><div class="cb2">${p.map(l).join("")}</div><b class="duv">VS</b>${G().mode === "pfou" ? `<p class="rgl"><b>${MO.COUPES[G().cou][0]}</b>${G().reg.map(k => `<i>${MO.REGLES[k][0]}</i>`).join("")}</p>` : ""}`; }
   };
   const panneau = () => {
     const d = $("arene").querySelector(".pan");
@@ -911,7 +840,7 @@ window.COMBAT = X => {
       <div class="at2"><div>${!online() && H.length > 1 ? `<div class="seg">${H.map(z => `<button data-c="jou" data-d="${z}" aria-pressed="${z === j}">${esc(name(z))}</button>`).join("")}</div>` : ""}
       ${moi && g.tir ? `<p class="hint gch">Touche ce que tu veux garder, relance le reste. Trois relances par Pokémon.</p>` + fiches(eq, j) : moi ? `<ul class="eqp">${eq.map((e, i) => { const x = plein(e), on = E.i === i; return `<li class="${on ? "on" : ""}"><button data-c="ed" data-d="${i}" aria-expanded="${on}"><img class="spr" src="${sprite(e.k)}" alt=""><span><b>${esc(x.n)}</b><span class="tys">${PKI.get(e.k).t.map(badge).join("")}</span><small>${x.m.map(nC).join(", ")}</small></span>${icone(x.o)}</button>${on ? editeur(e, x) : ""}</li>`; }).join("")}</ul>` : `<p class="hint">Tu regardes, le combat va commencer.</p>`}</div>
       <div>${ho ? `<div class="sheet"><h3>Réglages</h3>${nbo ? `<p class="lb">Niveau de l'ordi</p><div class="seg">${["Tranquille", "Normal", "Costaud"].map((t, i) => `<button data-c="lvl" data-d="${i}" aria-pressed="${i === g.lvl}">${t}</button>`).join("")}</div>` : ""}<label class="tog sm"><input type="checkbox" data-op="tir"${g.tir ? " checked" : ""}><span>Tirage au sort<small>Talent, stats, objet et attaques tombent au hasard. Sinon, tout se choisit à la main.</small></span></label><label class="tog sm"><input type="checkbox" data-op="tera"${g.tera ? " checked" : ""}><span>Téracristallisation<small>Une fois par combat, un Pokémon change de type.</small></span></label><label class="tog sm"><input type="checkbox" data-op="niv"${g.niv ? " checked" : ""}><span>Niveaux équilibrés<small>Comme sur Showdown : les Pokémon faibles sont à un niveau plus haut. Sinon, tout le monde est niveau 100.</small></span></label></div>` : ""}
-      ${moi && !g.de ? `<div class="sheet"><h3>Mon équipe</h3><div class="duo2"><button class="mini" data-c="tir">${g.tir ? "Six autres" : "Au hasard"}</button>${g.tir ? "" : `<button class="mini" data-c="garde">Garder celle-ci</button>`}</div>${S.peq ? `<button class="lk" data-c="repr">Reprendre mon équipe gardée</button>` : ""}<details class="info"><summary>Coller une équipe Showdown</summary><textarea class="field" rows="5" data-sd placeholder="Garchomp @ Rocky Helmet…" aria-label="Équipe au format Showdown"></textarea><div class="duo2"><button class="mini" data-c="colle">Prendre cette équipe</button><button class="mini" data-c="copie">Copier la mienne</button></div><p class="ko" role="status"></p></details></div>` : ""}</div></div>
+      ${moi && !g.de ? `<div class="sheet"><h3>Mon équipe</h3><div class="duo2"><button class="mini" data-c="tir">${g.tir ? "Six autres" : "Au hasard"}</button>${g.tir ? "" : `<button class="mini" data-c="garde">Garder celle-ci</button>`}</div>${S.peq ? `<button class="lk" data-c="repr">Reprendre mon équipe gardée</button>` : ""}<details class="info"><summary>Coller une équipe Showdown</summary><textarea class="field" rows="5" data-sd placeholder="Garchomp @ Rocky Helmet…" aria-label="Équipe au format Showdown"></textarea><div class="duo2"><button class="mini" data-c="colle">Prendre cette équipe</button><button class="mini" data-c="copie">Copier la mienne</button></div><p class="ko" role="status"></p></details></div>` : ""}<div class="sheet son"><h3>Le son</h3>${reglo()}</div></div></div>
       <div class="bar"><p class="hint">${online() && att.length < H.length ? "En attente de " + esc(X.and(att.map(name))) + "." : g.note || ""}</p><div class="bas2">${moi && g.tir ? rejet(eq, j) : ""}${joue2 && moi || !online() ? `<button class="go${g.ok[j] ? " alt" : ""}" data-c="pret">${online() ? g.ok[j] ? "Prêt ! Toucher pour annuler" : "Je suis prêt" : "Au combat !"}</button>` : ""}</div></div></div>`;
   };
 
@@ -921,7 +850,10 @@ window.COMBAT = X => {
     const b = e.target.closest("[data-c]"), g = G();
     if (!b || !g) { const cb = $("arene").querySelector(".cb.ouv"); if (cb && !e.target.closest(".opt")) return volet(cb); if (CB && CB.joue && e.target.closest(".ar,.ctl") && CB.reveil) CB.reveil(); return; }
     const k = b.dataset.c, d = b.dataset.d;
+    bruit({ cp: "valide", cib: "valide", prem: "valide", sw: "valide", pret: "valide", recu: "retour", roule: "crante", fi: "retour" }[k] || "clic");
+    if (g.phase === "nuz") return MO.clicNuz(b);
     if (g.phase === "equipe") {
+      if (["cou", "reg", "roue"].includes(k)) return act("f", [k, d]);
       const j = monJ(), x = E.i >= 0 && g.eq[j] && g.eq[j][E.i] && plein(g.eq[j][E.i]), ko = b.closest(".sheet") && b.closest(".sheet").querySelector(".ko");
       if (k === "fmt" || k === "paire") return act("f", [k, d]);
       if (k === "lvl") return act("f", ["opt", { lvl: +d }]);
@@ -948,7 +880,8 @@ window.COMBAT = X => {
     const i = choix ? choix.i : tour();
     if (k === "opt") return volet(b.closest(".cb"));
     if (k === "site") return X.accueil();
-    if (["zik", "son", "vit", "det"].includes(k)) { const z = { zik: "pzik", son: "pson", vit: "pvit", det: "pdet" }[k]; S[z] = !S[z]; save(); outils(); if (k === "det" && !CB.joue) panneau(); return musique(); }
+    if (k === "suiv") { S.pjuk = ""; CB.zi = (CB.zi || 0) + 1 + rand(ZIK.length - 1); $("arene").querySelectorAll("[data-juk]").forEach(x => x.value = ""); save(); return musique(); }
+    if (["muet", "vit", "det"].includes(k)) { const z = { muet: "pmu", vit: "pvit", det: "pdet" }[k]; S[z] = !S[z]; save(); outils(); if (k === "det" && !CB.joue) panneau(); return musique(); }
     if (k === "passe") { CB.vite = true; if (CB.reveil) CB.reveil(); return; }
     if (k === "fi") { const z = b.dataset.pl || ""; dessus = dessus === z ? "" : z; return panneau(); }
     if (k === "ff") { const z = online() ? cote() : tour(); if (z !== undefined && z >= 0 && confirm(G().fmt === "multi" ? "Abandonner ? Ton duo perd le combat." : "Abandonner le combat ?")) act("f", ["ff", null, z]); return; }
@@ -968,15 +901,18 @@ window.COMBAT = X => {
     if (k === "cib") return fini(choix.m, +d);
   });
   $("arene").addEventListener("change", e => {
-    const c = e.target.closest("[data-ch]"), o = e.target.closest("[data-op]");
+    const c = e.target.closest("[data-ch]"), o = e.target.closest("[data-op]"), v = e.target.dataset;
+    if (v.vol) return save();
+    if (v.juk !== undefined) { S.pjuk = e.target.value; save(); return musique(); }
     if (o) return act("f", ["opt", { [o.dataset.op]: o.checked }]);
     if (!c) return;
     const k = c.dataset.ch;
     change(E.i, { [k]: k === "c" ? c.checked : k === "r" || k === "t" ? +c.value : c.value });
   });
-  $("arene").addEventListener("input", e => { if (e.target.dataset.q === undefined) return; E.q = e.target.value; const x = G().eq[monJ()][E.i]; $("arene").querySelector(".lcp").innerHTML = listeCp(x, plein(x)); });
+  $("arene").addEventListener("input", e => { const v = e.target.dataset.vol; if (v) { S[v] = +e.target.value; e.target.style.setProperty("--v", S[v] + "%"); e.target.nextElementSibling.textContent = S[v]; if (v === "vm") { if (S.vm && !S.pmu && FX.etat().joue) FX.niveau(); else musique(); } else if (v === "vb") bruit("clic"); return; } if (e.target.dataset.q === undefined) return; E.q = e.target.value; const x = G().eq[monJ()][E.i]; $("arene").querySelector(".lcp").innerHTML = listeCp(x, plein(x)); });
   $("arene").addEventListener("submit", e => {
     e.preventDefault();
+    if (e.target.dataset.nz !== undefined) return act("f", ["nz", ["nom", e.target.querySelector("input").value]]);
     const i = e.target.querySelector("input"), d = quiEst(i.value), ex = PK.find(p => X.mou(p.n) === X.mou(i.value));
     if (!d && !ex) { e.target.nextElementSibling.textContent = "« " + i.value.trim() + " » : je ne connais pas ce Pokémon."; return i.select(); }
     act("f", ["pk", [monJ(), E.i, ex ? ex.id : d]]);
@@ -988,18 +924,22 @@ window.COMBAT = X => {
     if (b && !b.disabled) b.click();
   });
 
-  return {
+  const MO = MODES({ X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr });
+  const cbtPeint = () => api.peint();
+  const api = {
     agit,
     calme: musique,
     peint() {
       const g = G();
+      if (g.phase === "nuz") { etatG = ""; if (CB) CB.mort = true; CB = null; musique(); return MO.ecranNuz(); }
+      if (manque()) { $("arene").innerHTML = '<p class="attente"><i></i>On remonte le temps…</p>'; remonte().then(() => PSIM.auHasard && G() && X.vue() === "arene" && cbtPeint()); return; }
       if (g.phase === "equipe") {
         etatG = "";
         if (CB) CB.mort = true;
         CB = null; musique();
         if (partie !== g.id + "-" + g.cid) { partie = g.id + "-" + g.cid; garde = {}; E = { j: -1, i: -1, c: -1 }; }
         if (g.tir && hote(me()) && g.eq.some(l => l.some(e => e.n === undefined))) { g.eq.forEach((l, j) => { if (l.some(e => e.n === undefined)) roule(j); }); if (online()) return commit("arene"); }
-        return atelier();
+        return g.mode === "pfou" ? MO.ecranFou() : atelier();
       }
       suit();
       if (etatG !== g.cid) { etatG = g.cid; dessus = ""; dresse(); musique(); }
@@ -1008,8 +948,10 @@ window.COMBAT = X => {
     },
     bilan() {
       const g = G(), k = g.kos || {};
-      return g.ordre.map((j, i) => `<div class="team"><div class="th">${pion(j)}<div><b>${esc(name(j))}</b></div></div><ul>${g.eq[j].map((e, z) => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(PKI.get(e.k).n)}<small>${plein(e).m.map(nC).join(", ")}</small></span><b>${k[i + "-" + z] ? k[i + "-" + z] + " K.O." : ""}</b></li>`).join("")}</ul></div>`).join("");
+      if (g.mode === "pnuz") return MO.bilanNuz();
+      return g.ordre.map((j, i) => `<div class="team"><div class="th">${pion(j)}<div><b>${esc(name(j))}</b></div></div><ul>${g.eq[j].map((e, z) => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(e.nom || PKI.get(e.k).n)}<small>${plein(e).m.map(nC).join(", ")}</small></span><b>${k[i + "-" + z] ? k[i + "-" + z] + " K.O." : ""}</b></li>`).join("")}</ul></div>`).join("");
     },
-    test: { cb: () => CB, apprend, tour, combos, ordi, importe, exporte, plein, stats, C, T, O, P, tire, valeur, noter, roule, moteur: moteurMon }
+    test: { cb: () => CB, apprend, tour, combos, ordi, importe, exporte, plein, stats, C, T, O, P, tire, valeur, noter, roule, moteur: moteurMon, FX, MO }
   };
+  return api;
 };
