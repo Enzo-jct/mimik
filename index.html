@@ -364,6 +364,9 @@ html.poke .go:active{transform:none;background:#16181d}
 html.poke .go.alt{background:#ffcb05;color:#16181d}
 html.poke .go:disabled{background:var(--line);color:var(--mute)}
 html.poke .judge .go{font-size:19px;padding:14px 6px}
+.judge.pk>:is([data-j="c"],.hint){grid-column:1/-1;margin:0}
+html.poke .judge.pk [data-j="c"]{font-size:24px;padding:18px}
+html.poke .judge.pk .go:not([data-j="c"]){background:var(--field);color:var(--text)}
 html.poke .mini{border-width:2px}
 html.poke #mkRoom{color:#fff}
 html.poke .chip{border-width:1.5px;border-color:var(--deep)}
@@ -1059,10 +1062,19 @@ html.poke #fun:has(.mem){max-width:620px}
         <li>Tout ce que tu ouvres va dans ton classeur, gardé sur ton appareil. Seul, tu affrontes un Rival.</li>
       </ol>
       <ol class="rules" id="rulesPenc">
-        <li>Deux ou trois joueurs, 30 € chacun, une équipe de six Pokémon à monter.</li>
+        <li>De deux à quatre joueurs, 30 € chacun, une équipe de six Pokémon à monter.</li>
         <li>On ne voit pas le Pokémon : seulement son talent, son nom japonais, ou l'indice que vous avez choisi.</li>
         <li>Celui qui retourne la carte ouvre l'enchère à 1 € ou passe, puis on surenchérit chacun son tour. Le dernier qui a misé paie et le prend.</li>
-        <li>Les équipes sont révélées tout à la fin, avec leurs stats. Votez pour la plus forte : 2 points.</li>
+        <li>Les équipes sont révélées tout à la fin, avec leurs stats.</li>
+        <li>Faites-les se battre : 1 contre 1, ou 2 contre 2 si vous êtes quatre. Ou votez simplement pour la plus forte.</li>
+      </ol>
+      <ol class="rules" id="rulesPcom">
+        <li>Chacun a six Pokémon, déjà équipés : quatre attaques, un talent, un objet. Tu peux tout changer avant de commencer.</li>
+        <li>Seul, tu affrontes l'ordi. À deux, c'est 1 contre 1. À quatre, 2 contre 2 : chacun joue avec son équipe et un Pokémon sur le terrain.</li>
+        <li>À chaque tour, tout le monde choisit en secret une attaque ou un changement de Pokémon. Ensuite, le plus rapide joue en premier.</li>
+        <li>Le type fait tout : le Feu brûle la Plante, l'Eau éteint le Feu. Le jeu te dit quand une attaque est super efficace.</li>
+        <li>Touche un Pokémon sur le terrain pour voir ses faiblesses et ce qu'on sait de lui.</li>
+        <li>Le dernier qui a encore un Pokémon debout gagne : 3 points, ou 2 chacun en duo.</li>
       </ol>
     </details>
     <label class="tog sm" id="motsTog"><input type="checkbox" id="motsChk"><span>Deviner avec des mots<small>Au lieu du perso, on ne voit que son œuvre et trois mots. Il est révélé une fois adjugé.</small></span></label>
@@ -1225,6 +1237,8 @@ html.poke #fun:has(.mem){max-width:620px}
     <div id="funBtns"></div>
   </div>
 </section>
+
+<section id="arene" hidden></section>
 
 <section id="grp" hidden>
   <div class="round">
@@ -1485,7 +1499,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80 };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80 };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -1503,7 +1517,7 @@ const GRP = m => m === "grp" || m === "dev";
 const TEAM = m => m === "bid" || ASKS(m) || m === "bl";
 const DUO = m => ["bid", "ind", "myt", "grp", "dev", "frk", "bl"].includes(m);
 const PAY = m => m === "bid" || m === "bl";
-const MAXP = m => m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
+const MAXP = m => m === "penc" || m === "pcom" ? 4 : m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
 const MINP = m => m === "uc" || m === "spy" || m === "plaf" ? 3 : SOLOP(m) && quiJoue() !== "tel" ? 1 : 2;
 const CAP = () => S.six ? 6 : 5;
 const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe", ord: "nombre", note: "note", pmot: "Pokémon" })[m] || "perso";
@@ -1574,7 +1588,8 @@ const PINFO = {
   pgri: ["La grille", 493, "1 à 5"],
   pnum: ["Au plus près", 137, "1 à 5"],
   pmel: ["Mots mêlés", 201, "1 à 5"],
-  penc: ["La draft", 52, "2 ou 3", "Monter une équipe"],
+  penc: ["La draft", 52, "2 à 4", "Monter une équipe"],
+  pcom: ["Le combat", 6, "1 à 4"],
   pboo: ["Les boosters", 6, "1 à 5"]
 };
 const PMODES = Object.keys(PINFO);
@@ -2021,7 +2036,8 @@ const SUBS = {
   pgri: "Neuf cases à remplir avec des Pokémon à deux types. À deux, ça devient un morpion.",
   pmel: "Des noms de Pokémon cachés dans une grille de lettres.",
   pboo: "Ouvre six cartes, puis envoie-les au combat une par une. Tout va dans ton classeur.",
-  penc: "30 € et six Pokémon à acheter sans les voir. Les équipes sont révélées à la fin.",
+  penc: "30 € et six Pokémon à acheter sans les voir. À la fin, vos équipes se battent pour de vrai.",
+  pcom: "Un vrai combat Pokémon, comme sur Showdown : attaques, talents, objets, Méga et Téracristal.",
   zcl: "Un extrait, une réponse. OST de jeux, openings, OST d'animés : tu règles ce qu'on écoute.",
   zsec: "Une demi-seconde de musique. Moins tu en écoutes, plus tu marques.",
   zsen: "La musique passe à l'envers, au ralenti ou étouffée. Tu la reconnais quand même ?",
@@ -2337,7 +2353,7 @@ function deal(flash) {
     const g = FUN[S.mode].deal(start);
     if (typeof g === "string") return fail(g);
     G = { ...base, mode: S.mode, ...g };
-    return commit(G.secret ? "pass" : "fun");
+    return commit(G.secret ? "pass" : G.mode === "pcom" ? "arene" : "fun");
   } else {
     const ind = ASKS(S.mode), dbl = !ind && !!S.dbl, size = (dbl ? 6 : 5) * n();
     const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
@@ -3636,6 +3652,37 @@ Object.assign(FUN, {
   }
 });
 
+const six = () => {
+  const l = reserve(), f = l.filter(p => total(p) > 449), b = f.length > 5 ? f : l.length ? l : PK.filter(p => total(p) > 449), r = [];
+  for (let e = 0; r.length < 6 && e < 400; e++) { const p = b[rand(b.length)]; if (e < 300 && (r.some(x => PKI.get(x.k).d === p.d) || mega(p) && r.some(x => mega(PKI.get(x.k))))) continue; r.push({ k: p.id, v: rand(9) }); }
+  return r;
+};
+const camps = (g, f) => {
+  const duel = f === "solo" || f === "double", k = duel ? 2 : 4, noms = shuffle(["Cynthia", "Red", "Peter", "Dianthéa", "Tarak", "Iris"]);
+  [R.names, R.looks, R.ids, g.eq].forEach(l => l.splice(g.h));
+  for (let i = g.h; i < k; i++) { R.names.push(noms[i] + " (ordi)"); R.looks.push(randomLook()); if (online()) R.ids.push("ordi" + i); g.eq.push(six()); }
+  return Object.assign(g, { fmt: f, bot: g.h === 1 ? 1 : -1, ok: {}, ordre: [0, 1, 2, 3].slice(0, k) });
+};
+FUN.pcom = {
+  deal() {
+    if (!reserve().length) return VIDE;
+    return camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "" }, n() > 2 ? "multi" : "solo");
+  },
+  act(k, d, who, x) { if (cbt) cbt.agit(k, d, who, x); },
+  recap() { if (!cbt) combat(); return cbt ? cbt.bilan() : ""; }
+};
+let cbt = null, cbtP = null;
+const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=1"), script("equipes.js?v=1"), script("combat.js?v=1"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=1"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+  cbt = COMBAT({ get G() { return G; }, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); } });
+  if (G && G.mode === "pcom") paint();
+}).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
+function paintArene() {
+  if (cbt) return cbt.peint();
+  if (!$("arene").innerHTML) $("arene").innerHTML = '<p class="attente"><i></i>On prépare l\'arène…</p>';
+  combat();
+}
+
 const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
 function paintFun() {
   const x = FUN[G.mode].paint(online(), me());
@@ -3816,11 +3863,13 @@ function paintBid() {
     const lab = k => k === -1 ? "égalité" : "la team de " + name(k);
     $("bidPill").textContent = "Les équipes sont faites";
     $("bidPion").innerHTML = "";
-    $("bidName").textContent = "Qui a la meilleure team ?";
+    $("bidName").textContent = G.pk ? "Place au combat" : "Qui a la meilleure team ?";
     $("bidText").textContent = (G.note ? G.note + " " : "") + (on
       ? (pick === undefined && !votes.length ? "Comparez, débattez, cherchez si besoin. " + (n() === 2 ? "Il faut voter pareil tous les deux." : "La majorité l'emporte.") : "Votes : " + votes.map(([p, k]) => name(+p) + " → " + lab(k)).join(", ") + (votes.length === n() ? ". Pas d'accord, débattez encore." : ". En attente des autres."))
       : "Comparez, débattez, cherchez si besoin, puis désignez la gagnante.");
-    $("judge").innerHTML = m < 0 && on ? "" : R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="-1">Égalité</button>`;
+    if (G.pk) combat();
+    $("judge").classList.toggle("pk", !!G.pk);
+    $("judge").innerHTML = m < 0 && on ? "" : (G.pk ? `<button class="go" data-j="c">Au combat !</button><p class="hint">Ou désignez juste la meilleure équipe :</p>` : "") + R.names.map((_, k) => `<button class="go${k % 2 ? " alt" : ""}" data-j="${k}">Team de ${esc(name(k))}</button>`).join("") + `<button class="link" data-j="-1">Égalité</button>`;
   } else if (G.phase === "draw") {
     box(G.drawer, left, G.note || (G.mode === "bl" ? "retourne une carte." : "pioche une carte."));
     if (allowed("draw", m) && hand(NET.id)) { $("bidGo").hidden = false; $("bidGo").textContent = G.mode === "bl" ? "Retourner une carte" : on ? "Piocher ma carte" : "Piocher (" + name(G.drawer) + ")"; }
@@ -3952,7 +4001,7 @@ function allowed(type, who) {
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
     case "steal": case "miss": return who >= 0 && who !== G.spy;
-    case "vote": case "ready": case "unknown": case "judge": return who >= 0;
+    case "vote": case "ready": case "unknown": case "judge": case "combat": return who >= 0;
     case "draw": case "peeked": return who === G.drawer;
     case "raise": case "leave": return who === G.turn;
     case "team": case "tname": return true;
@@ -3969,7 +4018,7 @@ function startPhase() {
 function apply(type, d, who) {
   if (!G || !allowed(type, who)) return;
   switch (type) {
-    case "f": if (view === "fun" && Array.isArray(d)) FUN[G.mode].act(d[0], d[1], who, d[2]); return;
+    case "f": if (["fun", "arene"].includes(view) && Array.isArray(d)) FUN[G.mode].act(d[0], d[1], who, d[2]); return;
     case "passed":
       if (G.seq) { const k = G.seq.indexOf(G.current); if (k < G.seq.length - 1) { G.current = G.seq[k + 1]; return commit("pass"); } return startPhase(); }
       if (G.secret !== "one" && G.current < n() - 1) { G.current++; return commit("pass"); }
@@ -4031,6 +4080,10 @@ function apply(type, d, who) {
       G.judge = { ...G.judge, [who]: d };
       if (Object.values(G.judge).filter(x => x === d).length * 2 > n()) return finishBid(d);
       return commit("bid");
+    case "combat":
+      if (view !== "bid" || !G.pk || G.phase !== "judge") return;
+      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, n() > 2 ? "multi" : "solo");
+      return commit("arene");
     case "qnext":
       if (view !== "grp") return;
       G.asker = (G.asker + 1) % n(); G.q++;
@@ -4170,13 +4223,13 @@ $("steal").onclick = () => act("steal");
 $("miss").onclick = () => act("miss");
 $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
-$("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) act("judge", +b.dataset.j); });
+$("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) b.dataset.j === "c" ? act("combat") : act("judge", +b.dataset.j); });
 
-const PAINT = { fun: paintFun, frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
+const PAINT = { fun: paintFun, arene: paintArene, frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
   if (atelierOn) return;
   drawChat();
-  if (page) { PAINT[page](); return show(page); }
+  if (page) { PAINT[page](); show(page); return cbt && cbt.calme(); }
   const atHome = home || view === "lobby" || !G;
   if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
   if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
@@ -4185,6 +4238,7 @@ function paint() {
   if ((SON.src || SON.etat) && !(v === "fun" && isZ(G.mode))) { coupe(); SON.cle = ""; }
   PAINT[v]();
   show(v);
+  if (cbt) cbt.calme();
 }
 
 function commit(v) {
@@ -4219,6 +4273,7 @@ async function connect(code, role) {
   netMsg("Connexion…");
   try { await loadLib(); } catch (e) { return netMsg("Impossible de joindre le serveur. Vérifie ta connexion."); }
   NET.code = code; NET.role = role; NET.heard = false;
+  if (role === "guest") sessionStorage.setItem("uc-salon", code);
   if (role === "host") { NET.lobby = [{ id: NET.id, name: myName(), look: S.me.look }]; view = "lobby"; G = null; }
   const cli = mqtt.connect(BROKER, { protocolVersion: 5, clientId: "uc_" + NET.id + "_" + rand(1e6), reconnectPeriod: 2000, connectTimeout: 10000 });
   NET.cli = cli;
@@ -4296,6 +4351,7 @@ function leave() {
     setTimeout(() => cli.end(true), 300);
   }
   NET.cli = null; NET.role = null; NET.code = ""; NET.lobby = [];
+  sessionStorage.removeItem("uc-salon");
   G = null; view = "setup"; peekIdx = null; home = false;
   CHAT = []; unread = 0; $("chat").hidden = true;
   paint();
@@ -4567,6 +4623,7 @@ $("salleMe").onclick = () => openEditor(-1);
 $("start").onclick = () => { S.players = S.players.map(p => p.trim()); save(); deal(); };
 window.addEventListener("pagehide", () => { if (NET.cli) { if (isHost()) send("s", null, true); else send("a", { t: "bye", from: NET.id }); } });
 paint();
+if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
 }
 </script>
 </body>
