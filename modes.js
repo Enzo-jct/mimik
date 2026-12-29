@@ -63,16 +63,64 @@ window.MODES = Y => {
     ["Crise d'identité", "Tout le monde change de type.", b => vifs(b).forEach(p => { const t = b.sample(b.dex.types.names().filter(x => x !== "Stellar")); if (p.setType(t)) b.add("-start", p, "typechange", t); })],
     ["Grand ménage", "Tous les changements de stats disparaissent.", b => { b.add("-clearallboost"); vifs(b).forEach(p => p.clearBoosts()); }],
     ["Sens dessus dessous", "Les plus lents passent devant.", b => b.field.addPseudoWeather("trickroom", b.sides[0].active[0], b.dex.conditions.get("mimikroul"))],
-    ["Jumeaux", "Quelqu'un copie celui d'en face.", b => { const l = vifs(b), p = b.sample(l), q = l.find(z => z.side !== p.side); if (q && !p.transformed && !q.transformed) p.transformInto(q); }],
+    ["Jumeaux", "Quelqu'un copie celui d'en face.", b => { const l = vifs(b); if (!l.length) return; const p = b.sample(l), q = l.find(z => z.side !== p.side); if (q && !p.transformed && !q.transformed) p.transformInto(q); }],
     ["Dernière chance", "Celui qui a le moins de PV se réveille d'un coup.", b => { const l = vifs(b).sort((x, y) => x.hp / x.maxhp - y.hp / y.maxhp); if (l[0]) b.boost({ atk: 1, spa: 1, spe: 1 }, l[0], l[0], null); }],
     ["Une journée normale", "Il ne se passe rien. Pour l'instant.", () => {}]
   ];
-  regle("roul", { onFieldResidualOrder: 28, onFieldResidual() { const [t, d, f] = this.sample(this.gen < 2 ? ROUE.filter(x => x[0] !== "Crise d'identité" && x[0] !== "Sens dessus dessous") : this.gen < 4 ? ROUE.filter(x => x[0] !== "Sens dessus dessous") : ROUE); dire(this, t, d); f(this); } });
+  regle("roul", { onFieldResidualOrder: 28, onFieldResidual() { const [t, d, f] = this.sample(ROUE.filter(([x]) => !(this.gen < 2 && x === "Crise d'identité" || this.gen < 4 && x === "Sens dessus dessous" || genre(this) === "raid" && ["Partage", "Vases communicants"].includes(x)))); dire(this, t, d); f(this); } });
 
-  const JEU = { solo: "singles", double: "doubles", multi: "multi", tous: "freeforall" };
+  const genre = b => { const m = /mode(chasse|raid)/.exec(b.format.id); return m ? m[1] : ""; };
+  const proie = s => { for (let k = 1; k < 4; k++) { const q = s.battle.sides[(s.n + k) % 4]; if (q.pokemonLeft) return q; } return s; };
+  const face = s => { const k = genre(s.battle), l = s.battle.sides; return k === "chasse" ? [proie(s)] : k !== "raid" ? null : s.n === 3 ? l.slice(0, 3) : [l[3]]; };
+  let greffe = b => {
+    greffe = () => {};
+    const A = Object.getPrototypeOf(b.sides[0]), B = Object.getPrototypeOf(b.sides[0].pokemon[0]), a = { ...Object.fromEntries(["foes", "foeSidesWithConditions", "foePokemonLeft", "activeTeam", "hasAlly"].map(k => [k, A[k]])) }, ami = B.isAlly;
+    const meute = s => genre(s.battle) === "raid" && s.n < 3;
+    A.foes = function (t) { const l = face(this); return l ? l.map(s => s.active[0]).filter(p => p && p.side !== this && (t || !!p.hp)) : a.foes.call(this, t); };
+    A.foeSidesWithConditions = function () { return face(this) || a.foeSidesWithConditions.call(this); };
+    A.foePokemonLeft = function () { return genre(this.battle) === "raid" ? face(this).reduce((n, s) => n + s.pokemonLeft, 0) : a.foePokemonLeft.call(this); };
+    A.activeTeam = function () { return meute(this) ? this.battle.sides.slice(0, 3).map(s => s.active[0]) : a.activeTeam.call(this); };
+    A.hasAlly = function (p) { return meute(this) ? p.side.n < 3 : a.hasAlly.call(this, p); };
+    B.isAlly = function (p) { return !!p && meute(this.side) ? p.side.n < 3 : ami.call(this, p); };
+  };
+  regle("chasse", { onBegin() { greffe(this); } });
+  regle("royal", {
+    onDamagingHit(d, t, s) { if (s && s.side !== t.side) t.side.mkpar = s.side.n; },
+    onSwitchIn(p) { p.side.mkpar = -1; },
+    onFaint(t, s) { const n = s && s.side !== t.side ? s.side.n : t.side.mkpar, q = n >= 0 && this.sides[n]; if (q) q.mkko = (q.mkko || 0) + 1; }
+  });
+  const chef = p => p && p.side.n === 3, TENACE = "superfang ruination naturesmadness guardianofalola endeavor painsplit destinybond".split(" ");
+  regle("raid", {
+    onBegin() { greffe(this); this.sides[3].pokemon.forEach(p => { p.mkx = p.set.mkx || 9; p.maxhp = p.baseMaxhp = p.hp = Math.round(p.maxhp * p.mkx); }); this.sides[3].mkph = 0; this.sides[3].mkbou = 0; [0, 1, 2].forEach(i => this.sides[i].foe = this.sides[3]); },
+    onModifyMovePriority: -9,
+    onModifyMove(m, p) { if (chef(p) ? ["normal", "any", "adjacentFoe", "randomNormal"].includes(m.target) : m.target === "allAdjacent") m.target = "allAdjacentFoes"; },
+    onDamage(d, t, s, e) { if (chef(t) && e && e.effectType !== "Move" && e.id !== "recoil") return Math.max(1, Math.round(d / t.mkx)); },
+    onTryHeal(d, t, s, e) { if (chef(t) && !(e && ["drain", "leechseed"].includes(e.id))) return Math.max(1, Math.round(d / t.mkx * 2)); },
+    onTryHit(t, s, m) { if (chef(t) && s !== t && (m.ohko || TENACE.includes(m.id))) { this.add("-immune", t); return null; } },
+    onTryAddVolatile(v, t) { if (chef(t) && ["flinch", "perishsong", "destinybond"].includes(v.id)) return null; },
+    onModifyDamage(d, s, t) { if (chef(t) && t.side.mkbou) return this.chainModify(.5); },
+    onFieldResidualOrder: 29,
+    onFieldResidual() {
+      const c = this.sides[3], p = c.active[0];
+      if (!p || !p.hp) return;
+      if (c.mkbou && !--c.mkbou) dire(this, "Bouclier brisé", "Le boss encaisse de nouveau tout.");
+      const v = p.hp / p.maxhp, k = v < .33 ? 2 : v < .66 ? 1 : 0;
+      if (k <= c.mkph) return;
+      c.mkph = k;
+      dire(this, k < 2 ? "Coup de sang" : "Bouclier", k < 2 ? "Le boss se soigne de tout et frappe plus fort." : "Pendant trois tours, le boss encaisse moitié moins.");
+      p.cureStatus();
+      ["confusion", "leechseed", "taunt", "encore", "disable", "attract", "yawn", "saltcure", "curse", "partiallytrapped"].forEach(z => p.removeVolatile(z));
+      const b = {};
+      Object.keys(p.boosts).forEach(z => { if (p.boosts[z] < 0) b[z] = -p.boosts[z]; });
+      if (Object.keys(b).length) this.boost(b, p, p, null);
+      if (k < 2) this.boost({ atk: 1, spa: 1 }, p, p, null); else c.mkbou = 3;
+    }
+  });
+
+  const JEU = { solo: "singles", double: "doubles", multi: "multi" };
   const formate = g => {
-    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), nom = `[Gen ${n}] Mimik ${[g.fmt, st && "st", mo && "mo", ...r].filter(Boolean).join(" ")}`, id = toID(nom);
-    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt], ruleset: REG.concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], r.map(k => "mimik" + k)), section: "Mimik" }]);
+    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), nom = `[Gen ${n}] Mimik mode ${[g.fmt, st && "st", mo && "mo", ...r].filter(Boolean).join(" ")}`, id = toID(nom);
+    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ruleset: REG.concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
     return id;
   };
 
@@ -88,11 +136,11 @@ window.MODES = Y => {
     const g = G(), c = g.cou, R = k => g.reg.includes(k);
     g.gen = vieux(c) ? +c[1] : 9; g.tera = g.gen === 9; g.niv = !["bebe", "nuls", "magi"].includes(c);
     const d = g.gen === 9 ? Dex : Dex.mod("gen" + g.gen), clone = choisit(p => total(p) > 300 && !mega(p), 1)[0], tyx = TYE.slice(0, 18).filter(t => d.types.get(t).exists && !d.types.get(t).isNonstandard);
-    g.eq = g.eq.map(() => {
+    g.eq = g.eq.map((_, j) => {
       const y = rand(18);
       let l;
       if (vieux(c)) l = PSIM.auHasard(g.gen, g.fmt === "double", [0, 0, 0, 0].map(() => 1 + rand(65534))).map(z => ({ k: pkDe(toID(z.species)).id, z: { species: z.species, moves: z.moves.map(toID), ability: z.ability, item: z.item, level: z.level, shiny: !!z.shiny, gender: z.gender || "", evs: z.evs, ivs: z.ivs, nature: z.nature || "Serious", teraType: z.teraType || TYE[y] } }));
-      else l = (c === "clone" ? Array(6).fill(clone) : c === "magi" ? Array(6).fill(129) : c === "mono" ? choisit(p => p.t.includes(y) && total(p) > 380, 6) : choisit(FIL[c], 6, c === "mega")).map(k => {
+      else l = (c === "clone" ? Array(6).fill(clone) : c === "magi" ? Array(6).fill(129) : c === "mono" ? choisit(p => p.t.includes(y) && total(p) > 380, 6) : choisit(FIL[c === "tout" && g.fmt === "raid" && j === g.ordre[3] ? "leg" : c], 6, c === "mega")).map(k => {
         const e = c === "clone" || rand(3) === 0 ? { ...tire(k) } : { k, v: rand(9), c: !rand(20) }, z = moteurMon(e, 0);
         if (c === "mega") { const s = Dex.species.get(P.get(k).vrai); z.species = s.id; z.ability = s.abilities[0]; z.item = de1(SACO); }
         if (c === "magi") z.moves = quatre(d, de1);
@@ -127,11 +175,10 @@ window.MODES = Y => {
   const ecranFou = () => {
     const g = G(), ho = hote(me()), H = g.ordre.filter(humain), att = H.filter(z => !g.ok[z]), moi = online() ? g.ok[me()] : false, rl = rouleaux(g), nbo = g.ordre.some(z => !humain(z)), pl = g.reg.length > 3 ? g.reg.slice(3).map(k => REGLES[k][0]).join(", ") : "";
     const tuile = k => `<button class="cou" data-c="cou" data-d="${k}" aria-pressed="${g.cou === k}"${ho ? "" : " disabled"}><img src="${sprite(COUPES[k][2])}" alt=""><b>${COUPES[k][0]}</b><small>${COUPES[k][1]}</small></button>`;
-    const camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), o = g.ordre, aff = g.fmt === "multi" ? camp([o[0], o[2]]) + "<em>contre</em>" + camp([o[1], o[3]]) : o.map(z => camp([z])).join("<em>contre</em>");
+    const camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), o = g.ordre, aff = Y.affiche(camp);
     $("arene").innerHTML = `<div class="at fou"><div class="round"><h2>Combats délirants</h2></div><div class="aff">${aff}</div>
       <div class="mch"><div class="rlx">${rl.map(([t, i], z) => `<div class="rl${z ? "" : " un"}"><small>${z ? "Règle" : "Coupe"}</small>${i ? `<img src="${sprite(i)}" alt="">` : ""}<b>${t}</b></div>`).join("")}</div>${pl ? `<p>Et aussi : ${pl}.</p>` : ""}${ho ? `<button class="lev" data-c="roue">Tirer au sort</button>` : ""}</div>
-      ${ho ? seg("fmt", [["solo", "1 contre 1"], ["double", "En double"], ["multi", "2 contre 2"], ["tous", "Chacun pour soi"]], g.fmt) : `<p class="hint">${esc(name(0))} choisit la coupe et les règles.</p>`}
-      ${ho && (g.fmt === "multi" && g.h > 1 || o.length === 2 && g.h > 2) ? `<button class="lk" data-c="paire">${o.length === 2 ? "Changer qui affronte qui" : "Changer les duos"}</button>` : ""}
+      ${Y.formats()}
       <h3>La coupe</h3><div class="cous">${Object.keys(COUPES).filter(k => !vieux(k)).map(tuile).join("")}</div>
       <h3>Par génération <small>sprites, règles et musiques d'époque</small></h3><div class="cous ge">${Object.keys(COUPES).filter(vieux).map(tuile).join("")}</div>
       <h3>Les règles folles <small>autant que tu veux</small></h3><div class="regs">${Object.entries(REGLES).map(([k, r]) => `<button data-c="reg" data-d="${k}" aria-pressed="${g.reg.includes(k)}"${ho ? "" : " disabled"}><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>

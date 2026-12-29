@@ -83,6 +83,82 @@ window.SCENE = ({ calme }) => {
     if (ATLAS.size > 40) ATLAS.delete(ATLAS.keys().next().value);
     return z;
   };
+  const DESSINS = { soleil: ["....y....|.y..y..y.|..yyyyy..|..ywwwy..|yyywwwyyy|..ywwwy..|..yyyyy..|.y..y..y.|....y...."], goutte: ["...e...|...e...|..eee..|..ewe..|.ewwee.|.eweee.|eeweeee|eeeeeee|.eeeee."], flocon: ["....w....|.w..w..w.|..w.w.w..|...www...|wwwwwwwww|...www...|..w.w.w..|.w..w..w.|....w...."], sable: ["..mmmm...|.m....mm.|.....mmm.|.mmmmm...|m........|.mmm.mmm.|....m...."], vent: [".....ww..|....w..w.|.......w.|wwwwwwww.|.........|wwwwww...|......w..|....ww..."], feuille: ["......gg|...gggg.|..gllgg.|.gllggg.|.glgggg.|.gggggg.|g.ggg...|g......."], spirale: ["..ttttt..|.t.....t.|t..ttt..t|t.t...t.t|t.t.t.t.t|t.t..t..t|t..t....t|.t..tttt.|..t......"], sablier: ["wwwwwww|.y...y.|.yyyyy.|..yyy..|...y...|..y.y..|.y.y.y.|.yyyyy.|wwwwwww"], mur: ["wwwwwww|wEEEEEw|wEwEEEw|wEEEEEw|wEEEEEw|.wEEEw.|..wEw..|...w..."], toile: ["w...w...w|.w..w..w.|..wwwww..|..w.w.w..|wwwwwwwww|..w.w.w..|..wwwww..|.w..w..w.|w...w...w"], flamme: ["....r....|....rr...|...rro...|..rroor..|..rooor..|.rrooyrr.|.rooyyor.|rrooyyorr|rooyywyor|rooywwyor|.rooyyor.|..rrrrr..", "...r.....|..rr...r.|..rrr....|.rrror...|.rooorr..|.rooyorr.|rrooyyor.|rooyyyorr|rooywyyor|rooywwyor|.rooyyor.|..rrrrr..", ".....r...|.r..rr...|...rrr...|...roorr.|..rrooor.|.rrooyor.|.rooyyorr|rrooyyyor|rooyywyor|rooywwyor|.rooyyor.|..rrrrr.."], bulle: ["..ppp..|.pvlvp.|pvwlvvp|pvlvvvp|pvvvvvp|.pvvvp.|..ppp..", ".ppp.|pvlvp|pvvvp|pvvvp|.ppp."], crane: [".wwwwwww.|wwwwwwwww|wkkwwwkkw|wkkwwwkkw|wwwwkwwww|.wwwwwww.|.wkwkwkw.|.wwwwwww."], z: ["wwwwwww|wwwwwww|....www|...www.|..www..|.www...|wwwwwww|wwwwwww", "wwwww|...ww|..ww.|.ww..|wwwww"], eclair: ["....yyy|...yyy.|..yyy..|.yyyyy.|yyyyy..|..yyy..|..yy...|.yy....|.y.....", ".yyy...|..yyy..|...yyy.|.yyyyyy|..yyy..|...yy..|....yy.|.....y."], etoile: ["...y...|...y...|yyywyyy|.ywwwy.|..yyy..|.yy.yy.|.y...y."], pousse: [".gg...gg.|gllg.gllg|gllg.gllg|.gggggg..|....g....|....g....|...bbb...|..bbbbb.."], coeur: [".kk.kk.|kkwkkkk|kwkkkkk|.kkkkk.|..kkk..|...k..."], glace: ["....w....|...wc....|...wci...|..wcci...|..wcci.w.|.wccii.wc|.wcciiwci|.wcciiwci|wccciiwci|wccciiccd|wcccciicd|cccciiidd"], roc: ["..nnn...|.nmmmnn.|nmmmfffn|nmmffffn|nmffffnn|.nffnn..|..nn....", ".nnn..|nmmfn.|nmfffn|nffffn|.nnnn."], picot: ["....s....|....s....|...sss...|...sgs...|..ssgss..|.ssgggss.|ss.ggg.ss"], toxique: ["....l....|....l....|...lll...|...lvl...|..llvll..|.llvvvll.|ll.vvv.ll"] }, TONS = { r: "#c3271b", o: "#f2701d", y: "#ffd23f", w: "#fffbe6", p: "#4b1d7a", v: "#8b3fc4", l: "#cf94f2", k: "#1a1420", g: "#2f8f3a", b: "#7a4b22", c: "#a9e6fb", i: "#5fb9e6", d: "#2f7fb8", n: "#4a3b30", m: "#c9b094", f: "#8f7761", s: "#dfe4ec", e: "#6fb6ff", E: "#4d5a7a", t: "#ff9ae0" };
+  const TEINTES = { pousse: { l: "#9be36a" }, coeur: { k: "#f0487f", w: "#ffd6e4" }, picot: { g: "#8d95a5" } }, BITS = {};
+  const bit = (n, k) => {
+    const id = n + k;
+    if (BITS[id]) return BITS[id];
+    const l = DESSINS[n][k].split("|"), w = l[0].length, h = l.length, c = document.createElement("canvas"), x = c.getContext("2d"), T = { ...TONS, ...TEINTES[n] };
+    c.width = w + 2; c.height = h + 2;
+    const pose = (X, Y, f) => l.forEach((q, j) => [...q].forEach((z, i) => { if (z !== ".") { x.fillStyle = f || T[z]; x.fillRect(i + X, j + Y, 1, 1); } }));
+    [[0, 1], [2, 1], [1, 0], [1, 2]].forEach(([a, b]) => pose(a, b, "#120c14"));
+    pose(1, 1);
+    return BITS[id] = c;
+  };
+  const icone = n => { const id = "u" + n; return BITS[id] = BITS[id] || bit(n, 0).toDataURL(); };
+  const FILTRES = { brn: "255,84,16", psn: "150,64,214", tox: "104,16,170", par: "255,216,40", slp: "18,22,64", frz: "120,214,255" };
+  const contour = (c, w, h) => {
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, col = [];
+    let g = w, dr = 0, ht = h, b = 0;
+    for (let x = 0; x < w; x++) { let a = -1, z = -1; for (let y = 0; y < h; y++) if (d[(y * 2 * c.width + x * 2) * 4 + 3] > 90) { if (a < 0) a = y; z = y; } col.push([a, z]); if (a >= 0) { g = Math.min(g, x); dr = Math.max(dr, x); ht = Math.min(ht, a); b = Math.max(b, z); } }
+    if (dr <= g) return null;
+    const pts = [.5, .16, .84, .32, .68, .06, .94, .42, .6].map((f, i) => { const x = Math.round(g + (dr - g) * f), [a, z] = col[x]; return a < 0 ? null : [x, Math.round(a + (z - a) * [.62, .8, .86, .42, .5, .95, .6, .97, .2][i])]; }).filter(Boolean);
+    return { g, dr, ht, b, w: dr - g, h: b - ht, cx: (g + dr) / 2, pts };
+  };
+  const MX = 26, MY = 34;
+  const effets = (f, o, c, w, h) => {
+    const e = o.etat, cv = o.et, x = cv.getContext("2d"), t = f.t, cle = e.st + e.vol.join();
+    if (!cle && !cv._plein) return;
+    x.clearRect(0, 0, cv.width, cv.height); cv._plein = cle;
+    if (!cle) return;
+    const q = f.con = f.con || contour(c, w, h);
+    if (e.st !== "frz") f.gel = null;
+    if (!q) return;
+    const met = (n, k, X, Y) => { const b = bit(n, k); x.drawImage(b, Math.round(MX + X - b.width / 2), Math.round(MY + Y - b.height)); };
+    if (e.st === "brn") {
+      q.pts.forEach(([X, Y], i) => met("flamme", (t + i * 2) % 3, X, Y + 5 - (t + i) % 2));
+      for (let i = 0; i < 7; i++) { const v = (t * 2 + i * 13) % 34; x.fillStyle = v < 12 ? "#ffd23f" : v < 22 ? "#f2701d" : "#5a4a48"; x.fillRect(Math.round(MX + q.g + q.w * ((i * .37) % 1) + Math.sin(t * .4 + i) * 3), Math.round(MY + q.ht + q.h * .4 - v), 2, 2); }
+    }
+    if (e.st === "psn" || e.st === "tox") {
+      const n = e.st === "tox" ? 7 : 5;
+      for (let i = 0; i < n; i++) { const v = (t + i * 5) % 18, [X, Y] = q.pts[i % q.pts.length]; met("bulle", v < 11 ? 0 : 1, X + Math.sin(t * .35 + i * 2) * 3, Y + 4 - v * 1.6); }
+      if (e.st === "tox") met("crane", 0, q.cx, q.ht - 3 - Math.round(Math.sin(t * .3) * 1.5));
+    }
+    if (e.st === "par") q.pts.forEach(([X, Y], i) => { if ((t + i * 3) % 8 < 3) met("eclair", (t + i) % 2, X + ((t >> 3) + i) % 3 * 4 - 4, Y + 4); });
+    if (e.st === "slp") for (let i = 0; i < 3; i++) { const v = (t * .5 + i * 8) % 24; met("z", v < 9 ? 1 : 0, q.cx + q.w * .18 + v * .9 + Math.sin(v * .5) * 2, Math.max(9 - MY, q.ht + 6 - v * 1.15)); }
+    if (e.st === "frz") {
+      if (!f.gel) {
+        const forme = (r, col) => { const d = document.createElement("canvas"), y = d.getContext("2d"); d.width = cv.width; d.height = cv.height; y.imageSmoothingEnabled = false; for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.abs(i) + Math.abs(j) <= r + 1) y.drawImage(c, MX + i, MY + j, w, h); y.globalCompositeOperation = "source-in"; y.fillStyle = col; y.fillRect(0, 0, d.width, d.height); return d; };
+        const a = f.gel = forme(5, "#f2fcff"), y = a.getContext("2d");
+        y.globalCompositeOperation = "destination-out"; y.drawImage(forme(4, "#000"), 0, 0);
+        y.globalCompositeOperation = "source-over"; y.globalAlpha = .5; y.drawImage(forme(4, "#8fdcff"), 0, 0);
+        y.globalCompositeOperation = "source-atop"; y.globalAlpha = .7; y.fillStyle = "#fff";
+        for (let i = 0; i < q.h + 10; i++) { y.fillRect(Math.round(MX + q.g + q.w * .5 - i * .6), MY + q.ht - 5 + i, 5, 1); y.fillRect(Math.round(MX + q.g + q.w * .5 + 9 - i * .6), MY + q.ht - 5 + i, 2, 1); y.fillRect(Math.round(MX + q.g + q.w * 1.05 - i * .6), MY + q.ht - 5 + i, 3, 1); }
+      }
+      x.drawImage(f.gel, 0, 0);
+      met("glace", 0, q.g - 2, q.b + 5); met("glace", 0, q.dr - 1, q.b + 6);
+    }
+    if (e.vol.includes("leechseed")) q.pts.slice(0, 3).forEach(([X, Y], i) => met("pousse", 0, X + ((t >> 2) + i) % 2, Y + 3));
+    if (e.vol.includes("confusion")) for (let i = 0; i < 4; i++) { const a = t * .42 + i * 1.571; met("etoile", 0, q.cx + Math.cos(a) * Math.max(16, q.w * .36), Math.max(10 - MY, q.ht + 3 + Math.sin(a) * 5)); }
+    if (e.vol.includes("attract")) for (let i = 0; i < 3; i++) { const v = (t + i * 7) % 21; met("coeur", 0, q.cx + (i - 1) * q.w * .3 + Math.sin(v * .5) * 2, q.ht + 12 - v); }
+  };
+  const sol = (cv, l, loin) => {
+    const x = cv.getContext("2d");
+    cv.width = 132; cv.height = 40; x.clearRect(0, 0, 132, 40);
+    const met = (n, k, X, Y) => { const b = bit(n, k); x.fillStyle = "rgba(8,8,18,.4)"; x.fillRect(X - 4, Y - 1, 9, 2); x.drawImage(b, Math.round(X - b.width / 2), Math.round(Y - b.height)); };
+    if (l.stickyweb) {
+      x.strokeStyle = "#f4f6ff"; x.lineWidth = 1; x.globalAlpha = .9;
+      const R = i => [66 + Math.cos(i * Math.PI / 5) * 60, 22 + Math.sin(i * Math.PI / 5) * 16];
+      x.beginPath();
+      for (let i = 0; i < 10; i++) { const [a, b] = R(i); x.moveTo(66, 22); x.lineTo(a, b); }
+      [.34, .64, .95].forEach(k => { for (let i = 0; i <= 10; i++) { const [a, b] = R(i); x[i ? "lineTo" : "moveTo"](66 + (a - 66) * k, 22 + (b - 22) * k); } });
+      x.stroke(); x.globalAlpha = 1;
+    }
+    const pos = [[20, 24], [108, 22], [44, 36], [86, 37], [8, 34], [122, 33], [64, 39]];
+    for (let i = 0; i < Math.min(7, (l.spikes || 0) * 2 + (l.spikes ? 1 : 0)); i++) met("picot", 0, pos[i][0], pos[i][1]);
+    for (let i = 0; i < (l.toxicspikes || 0) * 2 + (l.toxicspikes ? 1 : 0); i++) met("toxique", 0, pos[i][0] + 12, pos[i][1] - 3);
+  };
+  const roche = i => bit("roc", i % 2);
   const ACTIFS = new Set(); let rythme = 0;
   const tourne = () => { ACTIFS.forEach(a => { if (a.vu && !a.c.isConnected) { ACTIFS.delete(a); a.vide(); return; } a.vu = a.vu || a.c.isConnected; if (!document.hidden) { a.t++; a.trace(); } }); if (!ACTIFS.size) { clearInterval(rythme); rythme = 0; } };
   const sprite = async (c, om, o) => {
@@ -91,18 +167,28 @@ window.SCENE = ({ calme }) => {
     c.width = om.width = w * 2; c.height = om.height = h * 2; c.style.width = om.style.width = w + "px";
     const cs = b ? [document.createElement("canvas"), document.createElement("canvas")] : [];
     if (b) { cs[0].width = a.w * 2; cs[0].height = a.h * 2; cs[1].width = b.w * 2; cs[1].height = b.h * 2; }
-    const f = { c, vide() { a.vide(); if (b) b.vide(); }, t: Math.floor(Math.random() * 40), der: null, trace() {
-      const i = a.vue(f.t), j = b && b.vue(f.t);
-      if (f.der === i && f.der2 === j && !b) return; f.der = i; f.der2 = j;
+    if (o.et) { o.et.width = w + MX * 2; o.et.height = h + MY + 8; o.et.style.width = w + MX * 2 + "px"; }
+    const f = { c, vide() { a.vide(); if (b) b.vide(); }, t: Math.floor(Math.random() * 40), n: 0, der: null, trace() {
+      const st = o.etat ? o.etat.st : "", T = f.t;
+      if (!(st === "frz" || st === "slp" && T % 3 || st === "par" && T % 16 < 7)) f.n++;
+      const eclat = st === "par" && T % 16 < 2, vac = st === "brn" ? T % 3 : 0, cle = st + eclat + vac, i = a.vue(f.n), j = b && b.vue(f.n);
+      if (o.et && f.con !== undefined) effets(f, o, c, w, h);
+      if (f.der === i && f.der2 === j && f.cle === cle && !b) return; f.der = i; f.der2 = j; f.cle = cle;
       if (b) {
         cs[0].getContext("2d").putImageData(i, 0, 0); cs[1].getContext("2d").putImageData(j, 0, 0); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
         x.drawImage(cs[1], 0, coupe * 2, b.w * 2, (b.bas - coupe) * 2, (w - b.w), haut * 2, b.w * 2, (b.bas - coupe) * 2);
         x.drawImage(cs[0], 0, 0, a.w * 2, a.bas * 1.04, w - a.w * tb, 0, a.w * 2 * tb, haut * 2);
       } else x.putImageData(i, 0, 0);
+      if (o.et && f.con === undefined) { f.con = null; effets(f, o, c, w, h); }
+      if (FILTRES[st]) {
+        x.globalCompositeOperation = "source-atop";
+        if (st === "brn") { const g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(.1, "rgba(255,120,20,.12)"); g.addColorStop(1, `rgba(255,60,0,${.56 + vac * .06})`); x.fillStyle = g; } else x.fillStyle = `rgba(${FILTRES[st]},${st === "par" ? eclat ? .8 : .2 : { psn: .4, tox: .54, slp: .5, frz: .5 }[st]})`;
+        x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-over";
+      }
       if (o.teinte) { x.globalCompositeOperation = "source-atop"; x.fillStyle = o.teinte; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-over"; }
       y.globalCompositeOperation = "copy"; y.drawImage(c, 0, 0); y.globalCompositeOperation = "source-in"; y.fillStyle = "#060816"; y.fillRect(0, 0, c.width, c.height);
     } };
-    f.trace(); ACTIFS.add(f); if (!calme.matches && !rythme) rythme = setInterval(tourne, 100);
+    f.trace(); if (o.etat) o.etat.maj = () => { f.cle = ""; f.trace(); }; ACTIFS.add(f); if (!calme.matches && !rythme) rythme = setInterval(tourne, 100);
   };
 
   const AIR = { neige: [46, 0, "#ffffff", 3], braise: [34, 1, "#ffa640", 3], sable: [30, 2, "#ffe0a8", 2], eclat: [26, 1, "#d9b4ff", 3], petale: [40, 0, "#ffc2d8", 4], bulle: [30, 1, "#d6fbff", 4], pluie: [90, 3, "#bcd0ff", 11], pollen: [26, 4, "#fff6c8", 2] };
@@ -159,5 +245,5 @@ window.SCENE = ({ calme }) => {
     c.querySelector(".gr").animate([{ transform: "translateX(40%) skewX(-12deg)", opacity: 0 }, { transform: "translateX(40%) skewX(-12deg)", opacity: 0, offset: .2, easing: "cubic-bezier(.1,.9,.2,1)" }, { transform: "none", opacity: 1, offset: .32 }, { transform: "translateX(-2%)", opacity: 1, offset: .84 }, { transform: "translateX(-60%)", opacity: 0 }], t);
     setTimeout(() => c.remove(), o.ms);
   };
-  return { cle, atlas, sprite, decor, deux, PR, vise, portrait, affine, entaille, LIEUX };
+  return { cle, atlas, sprite, icone, sol, roche, decor, deux, PR, vise, portrait, affine, entaille, LIEUX };
 };

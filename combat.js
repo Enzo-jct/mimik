@@ -9,9 +9,16 @@ window.COMBAT = X => {
   const PIC = ['<path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.800z"/>', '<path d="M4.5 6.500h3.300V12H4.500zM8.6 5h3.300v7H8.600zM12.7 5H16v7h-3.300zM16.8 6.500H20V12h-3.200zM4.5 13H20v3.600L16.5 20.500H9L4.5 16.400z"/>', '<path d="M2.5 18.500C11 20 19 15.5 21.5 3.5 15 8 9.5 8 5 7.600c2 2.2 5.2 3 8.3 2.7-3 1.5-6 1.7-8.8 1.1 1.6 1.9 4 2.6 6.5 2.3-2.4 1.7-5.2 3.3-8.5 4.800z"/>', '<path fill-rule="evenodd" d="M12 2.500c-5.2 0-8.5 3.3-8.5 7.6 0 2.9 1.5 4.9 3.7 6.100v4.300h2.700v-2.300h1.100v2.300h2v-2.300h1.100v2.300h2.700v-4.300c2.2-1.2 3.7-3.2 3.7-6.1 0-4.3-3.3-7.6-8.5-7.600zM8.5 8.400a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.200zm7 0a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.200z"/>', '<path d="M5 4h16l-3 4.300H2zM6 9.900h16l-3 4.300H3zM5 15.800h16l-3 4.200H2z"/>', '<path d="M8 3.500h6.500L18 9l-6 3.200L4.8 9.300zM19 10.300l2.8 4L18.5 20.500h-5l-.6-6.900zM4 10.900l7.2 2.9.7 6.700H6.300L2.2 15z"/>', '<path d="M11.2 8.300C7.5 8.5 5.2 11 5.2 14.300c0 3.7 2.3 6.5 6 7zM12.8 8.300c3.7.2 6 2.7 6 6 0 3.7-2.3 6.5-6 7zM7.7 7.200C8.2 5 9.8 3.9 12 3.900s3.8 1.1 4.3 3.300zM8.5 4.2 5.3 1.8 6 5.500zM15.5 4.200l3.2-2.4-.7 3.700z"/>', '<path fill-rule="evenodd" d="M12 2.500c-4.7 0-7.8 3.4-7.8 8.200V21.500l3.1-2.6 2.5 2.6 2.2-2.6 2.2 2.6 2.5-2.6 3.1 2.600V10.700c0-4.8-3.1-8.2-7.8-8.200zM9 8.200a1.8 2.3 0 1 1 0 4.6 1.8 2.3 0 0 1 0-4.600zm6 0a1.8 2.3 0 1 1 0 4.6 1.8 2.3 0 0 1 0-4.600z"/>', '<path fill-rule="evenodd" d="M7 3.300h10l5 8.7-5 8.700H7L2 12zm5 4.500a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.400z"/>', '<path fill-rule="evenodd" d="M12.7 1.500c.5 4.3 6.8 6.2 6.8 12.700a7.5 7.5 0 0 1-15 0c0-3.1 1.5-5.2 3.1-6.7.1 1.9.8 3 1.9 3.5-.4-3.4.6-6.9 3.2-9.500zM12.3 12.600c-1.9 1.2-3.4 2.5-3.4 4.500a3.1 3.1 0 0 0 6.2 0c0-2-2.2-2.7-2.8-4.500z"/>', '<path fill-rule="evenodd" d="M12 1.800c4.2 5.2 7.3 8.7 7.3 12.700a7.3 7.3 0 0 1-14.6 0c0-4 3.1-7.5 7.3-12.700zM7.6 14.500c0 2.6 1.7 4.5 4.2 4.700v-2.100c-1.3-.2-2.1-1.2-2.1-2.600z"/>', '<path d="M21 2.800C10.5 2.5 3.8 6.5 3.8 13.200c0 1.7.4 3.1 1.2 4.300C7.9 13 11.3 9.9 16 7.900c-4.2 3-7.6 6.8-9.8 11.600L5 22.200h2.500l1.1-2.500c1 .3 2 .5 3 .5C18.5 20.2 21.8 13.3 21 2.800z"/>', '<path d="M14.2 1.5 3.5 14h6.700L8.5 22.5 20.5 9.700h-7.300z"/>', '<path fill-rule="evenodd" d="M12 4.500C6.4 4.5 2.8 8.7 1 12c1.8 3.3 5.4 7.5 11 7.500s9.2-4.2 11-7.500c-1.8-3.3-5.4-7.5-11-7.500zm0 2.600a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.800zm0 2.800a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.200z"/>', '<g fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 1.500v21M2.9 6.700l18.2 10.600M2.9 17.3 21.1 6.700M8.8 3.3 12 6.300l3.2-3M8.8 20.700l3.2-3 3.2 3M2.5 11l4.2-1.2-1-4.300M21.5 13l-4.2 1.2 1 4.300M5.7 18.500l1-4.300L2.5 13M18.3 5.500l-1 4.3 4.2 1.2"/></g>', '<path d="M2.5 3.500C8 6.5 10.5 12.5 9 21.5 7.7 14.5 5.8 9.5 2.5 3.500zM8.5 2.500c5.8 3.2 8.5 9.5 7 19-1.3-7.3-3.5-12.7-7-19zM15 3.500c4.7 3 7.2 8.2 6 16.5-1.2-6.3-3-11-6-16.500z"/>', '<path d="M15.5 2A10.3 10.3 0 1 0 22 17.2 8.7 8.7 0 0 1 15.5 2z"/>', '<path d="M12 1c1 6.5 3.5 9.5 10.5 11C15.5 13.5 13 16.5 12 23c-1-6.5-3.5-9.5-10.5-11C8.5 10.5 11 7.5 12 1z"/>', '<path d="m12 1 2.2 5.2 5.2-2-2 5.200L23 12l-5.6 2.6 2 5.2-5.2-2L12 23l-2.2-5.2-5.2 2 2-5.200L1 12l5.6-2.6-2-5.2 5.2 2z"/>'];
   const pic = t => `<svg class="pic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${PIC[t]}</svg>`;
   const rond = t => `<span class="rd${clair(t) ? " cl" : ""}" style="--t:${TYX[t][1]}">${pic(t)}</span>`;
-  const gros = t => { let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 9973; return `<span class="gr" role="img" aria-label="${esc(t)}">${t.split(" ").map((w, z) => { const v = w.length > 2 ? 1 + (h + z * 3) % (w.length - 1) : -1; return `<span>${[...w].map((c, k) => `<i${k === v ? ' class="v"' : ""}>${esc(c)}</i>`).join("")}</span>`; }).join(" ")}</span>`; };
+  const gros = t => { let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 9973; return `<span class="gr" role="img" aria-label="${esc(t)}">${t.split(" ").map((w, z) => { let v = w.length > 2 ? 1 + (h + z * 3) % (w.length - 1) : -1; if (/i/i.test(w[v])) v += v > 1 ? -1 : 1; return `<span>${[...w].map((c, k) => `<i${k === v ? ' class="v"' : ""}>${esc(c)}</i>`).join("")}</span>`; }).join(" ")}</span>`; };
   const art = id => sprite(id).replace("pokemon/", "pokemon/other/official-artwork/");
-  const FMT = { solo: "1 contre 1", double: "1 contre 1, en double", multi: "2 contre 2", tous: "Chacun pour soi" };
+  const FMT = { solo: "1 contre 1", double: "1 contre 1, en double", multi: "2 contre 2", royal: "Battle Royal", chasse: "La chasse", raid: "Raid", tous: "Chacun pour soi" };
+  const FMTX = {
+    royal: "Tous contre tous. Ça s'arrête dès que quelqu'un n'a plus de Pokémon. Un point par K.O., un point par Pokémon encore debout : le meilleur total gagne.",
+    chasse: "Tu ne peux attaquer que ta proie, pendant qu'un autre te chasse. Ta proie éliminée, tu récupères la sienne. Le dernier debout gagne.",
+    raid: "Trois dresseurs contre un boss géant. Chacun de ses coups touche les trois, et il change de comportement quand il souffre.",
+    tous: "Tous contre tous, jusqu'au dernier debout."
+  };
+  const foule = () => ["royal", "chasse", "tous"].includes(G().fmt), nbEq = (g, i) => g.fmt !== "raid" ? 24 : i === 3 ? 1 : g.de ? 24 : 3;
   const REG = ["Team Preview", "Cancel Mod", "HP Percentage Mod", "Sleep Clause Mod", "Endless Battle Clause", "Max Team Size = 24", "Max Move Count = 24", "Max Level = 9999", "Default Level = 100", "+Past"];
   const D = () => CB ? CB.b.dex : Dex, regle = k => (G().reg || []).includes(k);
   const immu = (y, ty) => regle("inv") || D().getImmunity(y, ty), effi = (y, ty) => regle("inv") ? ty.reduce((a, t) => a + (D().getImmunity(y, t) ? -D().getEffectiveness(y, t) : 1), 0) : D().getEffectiveness(y, ty);
@@ -29,7 +36,7 @@ window.COMBAT = X => {
   const pkDe = id => NPS.get(id) || NPS.get(toID(Dex.species.get(id).baseSpecies)) || PK[0];
   const PLUS = { miracleberry: "Baie Miracle", mintberry: "Baie Menthe", pinkbow: "Ruban Rose", metalpowder: "Poudre Métal", stick: "Bâton", lustrousorb: "Orbe Perlé", flyinggem: "Joyau Vol", fightinggem: "Joyau Combat" };
   const nC = id => (C.get(toID(id)) || {}).n || (/^hiddenpower./.test(toID(id)) ? "Puissance Cachée" : String(id)), nT = id => (T.get(toID(id)) || {}).n || (/^embodyaspect/.test(toID(id)) ? "Force Mémorielle" : String(id)), nO = id => (O.get(toID(id)) || {}).n || PLUS[toID(id)] || (/memory$/.test(toID(id)) ? "ROM" : /iumz$/.test(toID(id)) ? "Cristal Z" : String(id));
-  const de = x => /^[aeiouyhéèêëîïôûàâ]/i.test(x) ? "d'" + x : "de " + x;
+  const de = x => /^Le /.test(x) ? "du " + x.slice(3) : /^[aeiouyhéèêëîïôûàâ]/i.test(x) ? "d'" + x : "de " + x;
   const image = id => { const s = Dex.species.get(id); return toID(s.baseSpecies) + (s.forme ? "-" + toID(s.forme) : ""); };
   const src = (m, dos) => SD + "sprites/ani" + (dos ? "-back" : "") + (m.shiny ? "-shiny" : "") + "/" + image(m.sp) + ".gif", cleDe = sp => SC.cle(Dex.species.get(sp)), brillant = m => !!m.shiny && CB.b.gen > 1;
   const icone = o => { const k = o ? Dex.items.get(o).spritenum || 0 : 0; return o ? `<i class="ob" style="background-position:-${k % 16 * 24}px -${(k >> 4) * 24}px" title="${esc(nO(o))}"></i>` : `<i class="ob nu"></i>`; };
@@ -91,15 +98,18 @@ window.COMBAT = X => {
   const cote = () => online() ? G().ordre.indexOf(me()) : G().ordre.filter(humain).length === 1 ? G().ordre.findIndex(humain) : -1;
   const bas = () => Math.max(0, cote());
   const hote = who => !online() || X.isHost() && who === me();
-  const attend = i => { const s = CB.b.sides[i], r = s && s.activeRequest; return !CB.b.ended && !!r && !r.wait; };
+  const attend = i => { if (i >= G().ordre.length) return false; const s = CB.b.sides[i], r = s && s.activeRequest; return !CB.b.ended && !!r && !r.wait; };
   const essai = (s, t) => {
     const f = s.active.map(p => p && p.switchFlag), er = s.choose(t) ? "" : s.choice.error || "refus";
     s.active.forEach((p, k) => { if (p) p.switchFlag = f[k]; });
     s.clearChoice();
     return er;
   };
-  const pres = () => { const b = bas(), g = G().ordre.map((_, i) => i); return G().fmt === "multi" ? g.filter(i => i % 2 === b % 2) : [b]; };
-  const ennemis = i => G().ordre.map((_, k) => k).filter(k => G().fmt === "multi" ? k % 2 !== i % 2 : k !== i);
+  const pres = () => { const b = bas(), g = G().ordre.map((_, i) => i); return g.filter(i => ami(i, b)); };
+  const ami = (i, k) => G().fmt === "multi" ? i % 2 === k % 2 : G().fmt === "raid" ? (i === 3) === (k === 3) : i === k;
+  const proie = (i, vit) => { const n = G().ordre.length; for (let k = 1; k < n; k++) if (vit((i + k) % n)) return (i + k) % n; return (i + 1) % n; };
+  const ennemis = i => { const l = G().ordre.map((_, k) => k).filter(k => !ami(i, k)); return G().fmt === "chasse" ? [proie(i, k => CB.b.sides[k].pokemonLeft)] : l; };
+  const score = () => CB.b.sides.slice(0, G().ordre.length).map((s, i) => ({ i, ko: s.mkko || 0, viv: s.pokemonLeft, pv: s.pokemon.reduce((a, p) => a + p.hp / p.maxhp, 0) })).sort((a, b) => b.ko + b.viv - a.ko - a.viv || b.ko - a.ko || b.pv - a.pv);
 
   let CB = null, E = { j: -1, i: -1, c: -1 }, choix = null, dessus = "", etatG = "", sac = false, garde = {}, neufs = null, partie = "";
 
@@ -117,11 +127,13 @@ window.COMBAT = X => {
   let charge = null;
   const remonte = () => charge = charge || X.script("gens.js?v=1").catch(() => { charge = null; });
   const manque = () => { const g = G(); return g.phase === "combat" && g.gen < 9 && !PSIM.auHasard; };
+  const chefDevant = () => { const g = G(); if (g.fmt === "raid") g.eq[g.ordre[3]].sort((a, b) => total(PKI.get(b.k)) - total(PKI.get(a.k))); };
   const demarre = () => {
     if (G().mode === "pfou") {
       if (MO.vieux(G().cou) && !PSIM.auHasard) { $("arene").innerHTML = '<p class="attente"><i></i>On remonte le temps…</p>'; return remonte().then(() => { if (PSIM.auHasard) return demarre(); G().note = "Les vieilles générations ne se chargent pas. Vérifie ta connexion."; commit("arene"); }); }
       G().note = ""; MO.equipes();
     }
+    chefDevant();
     if (G().fmt === "double") G().ordre.forEach(j => { if (G().eq[j].length < 2) G().eq[j].push({ k: 129 }); });
     Object.assign(G(), { phase: "combat", cid: rand(1e9), graine: [0, 0, 0, 0].map(() => 1 + rand(65534)), coups: [], att: {}, auto: [] });
     avance();
@@ -144,11 +156,14 @@ window.COMBAT = X => {
     if (manque()) return;
     if (g.phase === "equipe") {
       if (["cou", "reg", "roue"].includes(k) && g.mode === "pfou") return MO.agitFou(k, d, who);
-      if (k === "fmt" && hote(who) && FMT[d]) { X.camps(g, d); return commit("arene"); }
+      if (k === "fmt" && hote(who) && FMT[d]) { X.camps(g, d); chefDevant(); return commit("arene"); }
+      if (k === "nb" && hote(who)) { g.nb = g.nb === 4 ? 3 : 4; X.camps(g, g.fmt); return commit("arene"); }
+      if (k === "boss" && hote(who) && g.fmt === "raid" && g.h < 4) { g.eq[3] = X.boss(); return commit("arene"); }
       if (k === "opt" && hote(who) && d && typeof d === "object") { ["niv", "tera"].forEach(z => { if (typeof d[z] === "boolean") g[z] = d[z]; }); if ([0, 1, 2].includes(d.lvl)) g.lvl = d.lvl; if (typeof d.tir === "boolean") { g.tir = d.tir; g.ok = {}; g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); } return commit("arene"); }
       if (k === "paire" && hote(who)) {
         const o = g.ordre;
-        if (o.length === 4) g.ordre = [o[0], o[2], o[3], o[1]];
+        if (g.fmt === "raid") { g.ordre = [...o.slice(1), o[0]]; chefDevant(); }
+        else if (o.length === 4) g.ordre = [o[0], o[2], o[3], o[1]];
         else { const l = []; for (let a = 0; a < g.h; a++) for (let b = a + 1; b < g.h; b++) l.push([a, b]); g.ordre = l[(l.findIndex(z => z.join() === o.join()) + 1) % l.length]; }
         g.ok = {};
         return commit("arene");
@@ -181,7 +196,7 @@ window.COMBAT = X => {
       if (k === "ret") { Object.assign(g, { phase: "equipe", ok: {}, coups: [], att: {} }); if (g.tir) g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); return commit("arene"); }
       const w = gagnants(), h = w.map(i => g.ordre[i]).filter(humain);
       g.kos = CB.kos;
-      return win(Object.fromEntries(h.map(z => [z, g.ordre.length > 2 && g.fmt === "multi" ? 2 : 3])), w.length ? X.and(w.map(i => name(g.ordre[i]))) + (w.length > 1 ? " gagnent" : " gagne") : "Égalité", "Combat " + FMT[g.fmt].toLowerCase() + (g.coups.some(c => c.ff !== undefined) ? ", avec abandon." : ", plié en " + CB.b.turn + " tours."), w.length === 1 ? g.ordre[w[0]] : -1);
+      return win(Object.fromEntries(h.map(z => [z, ["multi", "raid"].includes(g.fmt) ? 2 : 3])), w.length ? X.and(w.map(i => name(g.ordre[i]))) + (w.length > 1 ? " gagnent" : " gagne") : "Égalité", (FMTX[g.fmt] ? FMT[g.fmt] : "Combat " + FMT[g.fmt].toLowerCase()) + (g.coups.some(c => c.ff !== undefined) ? ", avec abandon." : ", plié en " + CB.b.turn + " tours."), w.length === 1 ? g.ordre[w[0]] : -1);
     }
     suit();
     const i = Number.isInteger(x) ? x : -1;
@@ -199,9 +214,12 @@ window.COMBAT = X => {
   const neuf = i => ({ act: [], cond: {}, eq: CB.b.sides[i].pokemon.map((p, z) => ({ i: z, s: i, k: G().eq[G().ordre[i]][z].k, sp: p.species.id, lv: p.level, g: p.gender, fu: G().eq[G().ordre[i]][z].fu, nom: G().eq[G().ordre[i]][z].nom, mt: p.set.mo && p.set.mo.t, hp: 100, pv: p.maxhp + "/" + p.maxhp, st: "", ko: false, bo: {}, vol: [], item: null, tal: null, cp: {}, tera: "", ty: null, shiny: p.set.shiny })) });
   const cree = () => {
     const g = G(), o = { formatid: MO.formate(g), seed: g.graine };
-    g.ordre.forEach((j, i) => o["p" + (i + 1)] = { name: String(i), team: g.eq[j].map(moteurMon) });
+    g.ordre.forEach((j, i) => o["p" + (i + 1)] = { name: String(i), team: g.eq[j].slice(0, nbEq(g, i)).map(moteurMon) });
+    if (g.fmt === "raid") o.p4.team[0].mkx = [.75, 1, 1.3][g.lvl] * [o.p1, o.p2, o.p3].reduce((a, x) => a + x.team.length, 0);
+    if (g.ordre.length === 3) o.p4 = { name: "3", team: [{ name: "0", species: "Magikarp", moves: ["splash"], ability: "Swift Swim", evs: {}, ivs: {}, level: 1 }] };
     if (CB) CB.mort = true;
-    CB = { cid: g.cid, b: new Battle(o), fait: 0, lu: 0, q: [], meteo: "", champs: {}, tour: 0, kos: {}, journal: [], vite: g.coups.length > 0, dern: null };
+    CB = { cid: g.cid, b: new Battle(o), fait: 0, lu: 0, q: [], meteo: "", champs: {}, tour: 0, kos: {}, ef: {}, journal: [], vite: g.coups.length > 0, dern: null };
+    if (g.ordre.length === 3) CB.b.lose(CB.b.sides[3]);
     CB.des = CB.b.prng.getSeed();
     CB.c = g.ordre.map((_, i) => neuf(i));
     choix = null;
@@ -217,9 +235,10 @@ window.COMBAT = X => {
       if (c.ff !== undefined) { CB.q.push(["", "ff", String(c.ff)]); b.lose(b.sides[c.ff]); b.sides.forEach(s => { if (!b.ended && s.requestState && !s.pokemonLeft && !s.isChoiceDone()) s.autoChoose(); }); if (!b.ended && b.allChoicesDone()) b.commitChoices(); }
       else {
         b.sides.forEach((s, i) => { if (c[i] && !s.choose(c[i])) { s.clearChoice(); s.autoChoose(); } });
-        b.sides.forEach((s, i) => { if (attend(i) && !s.isChoiceDone()) s.autoChoose(); });
+        b.sides.forEach((s, i) => { if (s.activeRequest && !s.activeRequest.wait && !s.isChoiceDone()) s.autoChoose(); });
         if (b.allChoicesDone()) b.commitChoices();
       }
+      if (g.fmt === "royal" && !b.ended && !b.queue.list.length) { const z = b.sides.slice(0, g.ordre.length).findIndex((s, i) => !s.pokemonLeft && !g.coups.some(c => c.ff === i)); if (z >= 0) { b.add("-message", "mimik:Terminé:" + maitre(z) + " n'a plus de Pokémon. On compte les points."); b.win(b.sides[score()[0].i]); } }
       CB.des = b.prng.getSeed();
       choix = null;
     }
@@ -231,11 +250,13 @@ window.COMBAT = X => {
       CB.lu += 2;
     }
   };
-  const gagnants = () => { const w = CB.b.log.filter(l => l.startsWith("|win|"))[0]; return w ? w.slice(5).split(" & ").map(Number) : []; };
+  const gagnants = () => { const w = CB.b.log.filter(l => l.startsWith("|win|"))[0]; const l = w ? w.slice(5).split(" & ").map(Number) : []; return G().fmt === "raid" && l[0] < 3 ? [0, 1, 2] : l; };
 
   const cibles = (b, p, t) => {
     if (b.gameType === "singles" || !b.actions.targetTypeChoices(t)) return [];
-    return [1, 2, 3, -1, -2].filter(l => { try { const q = b.validTargetLoc(l, p, t) && p.getAtLoc(l); return q && !q.fainted; } catch (e) { return false; } });
+    const f = G().fmt, i = p.side.n, va = k => /Ally/.test(t) ? f !== "raid" || ami(i, k) : !["chasse", "raid"].includes(f) || ennemis(i).includes(k);
+    const l = [1, 2, 3, -1, -2].filter(l => { try { const q = b.validTargetLoc(l, p, t) && p.getAtLoc(l); return q && !q.fainted && va(q.side.n); } catch (e) { return false; } });
+    return f === "raid" && i === 3 ? l.slice(0, 1) : l;
   };
   const relance = r => !!r.side.pokemon.some(p => p.reviving);
   const banc = (r, s) => { const rev = relance(r), ko = i => / fnt$/.test(r.side.pokemon[i].condition); return r.side.pokemon.map((_, i) => i).filter(i => rev ? ko(i) : i >= s.active.length && !ko(i)); };
@@ -283,18 +304,19 @@ window.COMBAT = X => {
   const note = (b, i) => {
     let v = 0;
     b.sides.forEach((s, k) => {
-      const ami = b.gameType === "multi" ? k % 2 === i % 2 : k === i;
+      if (k >= G().ordre.length) return;
+      const am = ami(i, k), poids = G().fmt === "raid" && k === 3 ? 7 : 1;
       let x = 0, viv = 0;
       s.pokemon.forEach(p => { if (p.fainted) return; viv++; x += .35 + .65 * p.hp / p.maxhp - ({ slp: .22, frz: .3, par: .12, brn: .1, tox: .14, psn: .07 }[p.status] || 0); });
       s.active.forEach(p => {
         if (!p || p.fainted) return;
         x += Object.values(p.boosts).reduce((a, z) => a + z, 0) * .055 * (p.hp / p.maxhp) + (p.volatiles.substitute ? .12 : 0) - (p.volatiles.leechseed ? .1 : 0) - (p.volatiles.confusion ? .06 : 0);
-        if (ami) x += .16 * ennemis(i).reduce((a, z) => { const q = b.sides[z] && b.sides[z].active[0]; return a + menace(p, q) - menace(q, p); }, 0);
+        if (am) x += .16 * ennemis(i).reduce((a, z) => { const q = b.sides[z] && b.sides[z].active[0]; return a + menace(p, q) - menace(q, p); }, 0);
       });
       const c = s.sideConditions;
       x -= ((c.stealthrock ? .05 : 0) + (c.spikes ? .03 * c.spikes.layers : 0) + (c.toxicspikes ? .03 : 0) + (c.stickyweb ? .03 : 0)) * Math.max(0, viv - 1);
       x += (c.reflect ? .1 : 0) + (c.lightscreen ? .1 : 0) + (c.auroraveil ? .18 : 0) + (c.tailwind ? .12 : 0);
-      v += ami ? x : -x;
+      v += (am ? x : -x) * poids;
     });
     return v;
   };
@@ -327,6 +349,18 @@ window.COMBAT = X => {
   };
 
   const STA = { brn: ["BRÛ", "#e0532b", "est brûlé"], par: ["PAR", "#d9a400", "est paralysé : il risque de ne pas pouvoir attaquer"], psn: ["PSN", "#9141cb", "est empoisonné"], tox: ["TOX", "#6d2a9e", "est gravement empoisonné"], slp: ["SOM", "#77808f", "s'endort"], frz: ["GEL", "#2f9fc4", "est gelé"] };
+  const STX = { brn: ["Brûlé", "flamme", "Attaque ÷2", "Ses attaques physiques font moitié moins mal, et il perd des PV à chaque tour."], par: ["Paralysé", "eclair", "Vitesse ÷2", "Beaucoup plus lent, et une chance sur quatre de ne pas pouvoir attaquer."], psn: ["Empoisonné", "bulle", "−1/8 PV", "Perd 1/8 de ses PV à chaque tour."], tox: ["Toxik", "crane", "de pire en pire", "Le poison fait plus mal à chaque tour."], slp: ["Endormi", "z", "n'attaque plus", "Ne peut pas attaquer tant qu'il dort."], frz: ["Gelé", "glace", "n'attaque plus", "Ne peut pas attaquer. Une petite chance de dégeler à chaque tour."] };
+  const VOX = {
+    confusion: ["etoile", "#b8338f", "Une chance sur trois de se frapper lui-même."], leechseed: ["pousse", "#2f7d35", "Perd 1/8 de ses PV à chaque tour, et l'adversaire les récupère."], substitute: ["", "#2f7d6b", "Un clone encaisse les coups à sa place."], taunt: ["", "#b3261e", "Obligé d'utiliser des attaques qui font des dégâts."], encore: ["", "#a85f0c", "Obligé de refaire la même attaque."], disable: ["", "#5a606b", "Une de ses attaques est bloquée."], yawn: ["z", "#5d6678", "S'endort à la fin du prochain tour, sauf s'il est remplacé."], curse: ["crane", "#5a2d82", "Perd un quart de ses PV à chaque tour."], attract: ["coeur", "#c9305f", "Une chance sur deux de ne pas attaquer."], torment: ["", "#6b4a3a", "Ne peut pas utiliser deux fois de suite la même attaque."], focusenergy: ["", "#a87400", "Ses coups critiques sont beaucoup plus fréquents."], aquaring: ["goutte", "#2467b5", "Récupère 1/16 de ses PV à chaque tour."], ingrain: ["feuille", "#2f7d35", "Récupère 1/16 de ses PV à chaque tour, mais ne peut plus partir."], magnetrise: ["", "#8a7600", "Les attaques Sol ne le touchent plus."], perishsong: ["crane", "#33283f", "K.O. quand le compteur arrive à zéro, sauf s'il est remplacé."], saltcure: ["", "#7b7466", "Perd 1/8 de ses PV à chaque tour, le double s'il est Eau ou Acier."], syrupbomb: ["", "#a8441a", "Sa Vitesse baisse à chaque tour."], healblock: ["", "#8a2f5e", "Ne peut plus récupérer de PV."], throatchop: ["", "#5a606b", "Ne peut plus utiliser d'attaques sonores."], partiallytrapped: ["", "#965016", "Perd 1/8 de ses PV à chaque tour et ne peut pas partir."], trapped: ["", "#5a606b", "Ne peut pas être remplacé."], protosynthesis: ["soleil", "#b85a10", "Sa meilleure stat est renforcée."], quarkdrive: ["eclair", "#6a4bc4", "Sa meilleure stat est renforcée."], flashfire: ["flamme", "#c0401a", "Ses attaques Feu sont renforcées."], charge: ["eclair", "#8a7600", "Sa prochaine attaque Électrik est deux fois plus forte."], embargo: ["", "#5a606b", "Son objet ne marche plus."], imprison: ["", "#6b3fa0", "Les attaques qu'il connaît sont interdites en face."], nightmare: ["crane", "#3b2f6a", "Perd un quart de ses PV à chaque tour tant qu'il dort."], smackdown: ["", "#7a5a3a", "Les attaques Sol le touchent."], glaiverush: ["", "#8a2f2f", "Les coups qu'il reçoit font deux fois plus mal jusqu'à sa prochaine attaque."]
+  };
+  const COMPTE = new Set(["taunt", "encore", "disable", "yawn", "magnetrise", "healblock", "throatchop", "embargo", "perishsong"]);
+  const TERX = {
+    raindance: ["goutte", "#2467b5", "Les attaques Eau sont plus fortes, les attaques Feu plus faibles."], primordialsea: ["goutte", "#1c4f94", "Les attaques Eau sont plus fortes, les attaques Feu ne marchent plus."], sunnyday: ["soleil", "#cc5f0e", "Les attaques Feu sont plus fortes, les attaques Eau plus faibles."], desolateland: ["soleil", "#a83c0a", "Les attaques Feu sont plus fortes, les attaques Eau ne marchent plus."], sandstorm: ["sable", "#8d6a2f", "Tout le monde perd 1/16 de ses PV par tour, sauf les types Roche, Sol et Acier."], hail: ["flocon", "#3a7fa8", "Tout le monde perd 1/16 de ses PV par tour, sauf les types Glace."], snowscape: ["flocon", "#3a7fa8", "Les types Glace ont plus de Défense."], snow: ["flocon", "#3a7fa8", "Les types Glace ont plus de Défense."], deltastream: ["vent", "#3b7d6d", "Les types Vol n'ont plus de faiblesse."],
+    electricterrain: ["eclair", "#8a7000", "Au sol : attaques Électrik plus fortes, impossible de s'endormir."], grassyterrain: ["feuille", "#2f7d35", "Au sol : attaques Plante plus fortes, et un peu de PV récupérés à chaque tour."], mistyterrain: ["vent", "#b04c8a", "Au sol : pas de statut, et les attaques Dragon font moitié moins mal."], psychicterrain: ["spirale", "#8a3fae", "Au sol : attaques Psy plus fortes, et les attaques prioritaires ne marchent plus."], trickroom: ["sablier", "#5444b8", "Les plus lents jouent en premier."], gravity: ["", "#4a4e62", "Tout le monde est cloué au sol, et on rate moins."], wonderroom: ["", "#96661c", "Défense et Défense Spéciale sont échangées."], magicroom: ["", "#22668f", "Les objets ne marchent plus."],
+    stealthrock: ["roc", "#75593c", "Blesse ceux qui entrent, surtout s'ils craignent la Roche."], spikes: ["picot", "#515a6b", "Blessent ceux qui entrent en touchant le sol."], toxicspikes: ["toxique", "#6b2fa0", "Empoisonnent ceux qui entrent en touchant le sol."], stickyweb: ["toile", "#59626f", "Ralentit ceux qui entrent."], reflect: ["mur", "#b8481a", "Dégâts physiques réduits ¤."], lightscreen: ["mur", "#947200", "Dégâts spéciaux réduits ¤."], auroraveil: ["mur", "#1f7f86", "Tous les dégâts réduits ¤."], tailwind: ["vent", "#2f7f73", "Toute l'équipe est deux fois plus rapide."], safeguard: ["mur", "#2f69a0", "Protège des altérations de statut."], mist: ["vent", "#56658a", "Protège des baisses de stats."]
+  };
+  const bitI = n => n ? `<img src="${SC.icone(n)}" alt="">` : "";
+  const puce = (x, t, n, c) => `<i${c || ""} style="--s:${x[1]}">${bitI(x[0])}<span>${t}</span>${n ? `<b>${n}</b>` : ""}</i>`;
   const FINST = { brn: "n'est plus brûlé", par: "n'est plus paralysé", psn: "n'est plus empoisonné", tox: "n'est plus empoisonné", slp: "se réveille", frz: "n'est plus gelé" };
   const BO = { atk: ["L'Attaque", "Atq"], def: ["La Défense", "Déf"], spa: ["L'Attaque Spéciale", "AtS"], spd: ["La Défense Spéciale", "DéS"], spe: ["La Vitesse", "Vit"], accuracy: ["La Précision", "Pré"], evasion: ["L'Esquive", "Esq"] };
   const METEO = { raindance: ["Pluie", "Il se met à pleuvoir !", "La pluie s'arrête."], primordialsea: ["Déluge", "Une pluie diluvienne s'abat !", "Le déluge s'arrête."], sunnyday: ["Soleil", "Le soleil brille très fort !", "Le soleil redevient normal."], desolateland: ["Canicule", "Le soleil devient brûlant !", "La canicule retombe."], sandstorm: ["Sable", "Une tempête de sable se lève !", "La tempête de sable se calme."], hail: ["Grêle", "Il se met à grêler !", "La grêle s'arrête."], snowscape: ["Neige", "Il se met à neiger !", "La neige s'arrête."], snow: ["Neige", "Il se met à neiger !", "La neige s'arrête."], deltastream: ["Vent", "Un vent mystérieux protège les types Vol !", "Le vent mystérieux tombe."] };
@@ -346,10 +380,11 @@ window.COMBAT = X => {
   const theme = () => { const g = G(), z = CB.zi || 0, l = g.zik && !z ? ZIK.filter(x => x.id === g.zik) : g.gen && !z ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[(g.graine[1] + z) % l.length]; };
   const lieu = () => { const g = G(), l = Object.keys(SC.LIEUX); return g.lieu || theme().d || l[g.graine[0] % l.length]; };
   const decor = k => `<img class="dec" src="decors/${k}.webp" alt=""><div class="cha"></div><div class="vo"></div>`;
-  const POS = { solo: [[[72, 1]], [[29, 1]]], double: [[[57, 0], [83, 1]], [[17, 0], [41, 1]]], tous: [[[20, 1], [50, 0], [80, 1]], [[30, 1]]] };
+  const LOIN3 = [[24, 1], [74, 1]], LOIN4 = [[20, 1], [50, 0], [80, 1]];
+  const POS = { raid: [[[68, 1]], [[17, 0], [50, 1], [83, 0]]], solo: [[[72, 1]], [[29, 1]]], double: [[[57, 0], [83, 1]], [[17, 0], [41, 1]]] };
   POS.multi = POS.double;
   const places = () => {
-    const p = pres(), loin = G().ordre.map((_, i) => i).filter(i => !p.includes(i)), f = G().fmt, k = f === "double" ? [0, 1] : [0], mk = (l, z) => l.flatMap(s => k.map(c => ({ s, c, dos: z === 1 }))).map((x, i) => ({ ...x, xy: POS[f][z][i] }));
+    const p = pres(), loin = G().ordre.map((_, i) => i).filter(i => !p.includes(i)), f = G().fmt, k = f === "double" ? [0, 1] : [0], mk = (l, z) => l.flatMap(s => k.map(c => ({ s, c, dos: z === 1 }))).map((x, i) => ({ ...x, xy: (f === "raid" && p[0] === 3 ? [LOIN4, [[32, 1]]][z] : foule() ? [loin.length < 3 ? LOIN3 : LOIN4, [[30, 1]]][z] : POS[f][z])[i] }));
     return mk(loin, 0).concat(mk(p, 1));
   };
   const el = (t, s, c) => $("arene").querySelector(`[data-${t}="${s}-${c}"]`);
@@ -357,15 +392,15 @@ window.COMBAT = X => {
   const placeDe = m => { const c = CB.c[m.s].act.indexOf(m.i); return c < 0 ? null : c; };
 
   const TX = `<button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
-  const teinte = s => { const p = pres(); return p.includes(s) ? "#2a7de1" : G().fmt !== "tous" ? "#d3202c" : ["#d3202c", "#7b3fb5", "#23803f"][G().ordre.map((_, i) => i).filter(i => !p.includes(i)).indexOf(s)]; };
+  const teinte = s => { const p = pres(); return p.includes(s) ? "#2a7de1" : !foule() && p[0] !== 3 ? "#d3202c" : ["#d3202c", "#7b3fb5", "#23803f"][G().ordre.map((_, i) => i).filter(i => !p.includes(i)).indexOf(s)]; };
   [["vm", 45], ["vb", 70], ["vc", 60]].forEach(([k, v]) => { if (!(S[k] >= 0)) S[k] = v; });
   const reglo = () => `<div class="jk"><label><span>Musique</span><select class="field" data-juk><option value="">Au hasard</option>${[...new Set(ZIK.map(z => z.j))].map(j => `<optgroup label="${esc(j)}">${ZIK.filter(z => z.j === j).map(z => `<option value="${z.id}"${S.pjuk === z.id ? " selected" : ""}>${esc(z.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>${[["vm", "Musique"], ["vb", "Bruitages"], ["vc", "Cris"]].map(([k, t]) => `<label class="vol"><span>${t}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S[k]}" style="--v:${S[k]}%"><b>${S[k]}</b></label>`).join("")}`;
   const dresse = () => {
     const pl = places(), g = G(), hud = (k, l) => `<div class="hud ${k}"><div class="dr ${k}"></div><div class="pls ${k}">${l.map(p => `<button class="pl" data-pl="${p.s}-${p.c}" data-c="fi" style="--k:${teinte(p.s)}" hidden></button>`).join("")}</div></div>`;
     sac = false;
-    $("arene").innerHTML = `<div class="cb f-${g.fmt}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${pl.map(p => `<div class="mon ${p.dos ? "dos" : "face"} r${p.xy[1]}" data-mon="${p.s}-${p.c}" style="left:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="opt"><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Sprites, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
+    $("arene").innerHTML = `<div class="cb f-${foule() ? "tous" : g.fmt} g-${g.fmt} n${g.ordre.length}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${["sol", "mon", "mur"].map(z => pl.map(p => `<div class="mon ${z === "mon" ? "" : z + " "}${p.dos ? "dos" : "face"} r${p.xy[1]}" data-${z}="${p.s}-${p.c}" style="left:${p.xy[0]}%;--x:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="opt"><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><p class="gpx">${GP}Le gros plan sort la première fois qu'un Pokémon lance une très grosse attaque : elle porte ce signe. Il sort aussi à chaque Méga-Évolution, Téracristal et attaque Z. « Passer » le saute.</p><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Sprites, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
     CB.journal.forEach(ecrit);
-    bandeau(); outils();
+    informe(); bandeau(); outils(); sols();
     pl.forEach(p => pose(p.s, p.c));
     meteo();
     SC.decor($("arene").querySelector(".scn"), lieu());
@@ -379,17 +414,40 @@ window.COMBAT = X => {
     titre();
     [["loin", g.ordre.map((_, i) => i).filter(i => !p.includes(i))], ["pres", p]].forEach(([k, l]) => {
       const d = $("arene").querySelector(".dr." + k);
-      if (d) d.innerHTML = l.map(s => `<div class="dre" style="--k:${teinte(s)}"><b>${esc(maitre(s))}</b><span class="eqi">${CB.c[s].eq.map(m => `<img src="${sprite(m.k)}" alt="${esc(nP(m))}"${m.ko ? ' class="hs"' : placeDe(m) !== null ? ' class="la"' : ""}>`).join("")}</span><span class="pg">${Object.entries(CB.c[s].cond).map(([c, n]) => `<i>${COTES[c] ? COTES[c][0] : esc(nomEff(c))}${n > 1 ? " ×" + n : ""}${duree(CB.b.sides[s].sideConditions[c])}</i>`).join("")}</span></div>`).join("");
+      if (d) d.innerHTML = l.map(s => `<div class="dre" style="--k:${teinte(s)}"><b>${esc(maitre(s))}</b><span class="eqi">${CB.c[s].eq.map(m => `<img src="${sprite(m.k)}" alt="${esc(nP(m))}"${m.ko ? ' class="hs"' : placeDe(m) !== null ? ' class="la"' : ""}>`).join("")}</span>${role(s)}<span class="pg">${Object.entries(CB.c[s].cond).map(([c, n]) => puce(TERX[c] || ["", "#4a4d58"], (COTES[c] ? COTES[c][0] : esc(nomEff(c))) + (n > 1 ? " ×" + n : ""), duree(CB.b.sides[s].sideConditions[c]), ' data-c="fi" data-pl="ter"')).join("")}</span></div>`).join("");
     });
   };
-  const duree = x => !CB.joue && x && x.duration ? " " + x.duration : "";
+  const duree = x => !CB.joue && x && x.duration ? x.duration : "";
+  const role = s => {
+    const g = G(), c = cote(), i = CB.inf;
+    if (!i) return "";
+    if (g.fmt === "royal") { const z = i.sc.find(x => x.i === s); return `<em class="ro" title="Un point par K.O., un point par Pokémon debout"><b>${z.ko + z.viv}</b> pts</em>`; }
+    if (g.fmt !== "chasse" || !i.viv[s] || i.viv.filter(Boolean).length < 2) return "";
+    return `<em class="ro${i.pr[s] === c ? " al" : ""}">${i.pr[s] === c ? "te chasse" : "chasse <b>" + esc(maitre(i.pr[s])) + "</b>"}</em>`;
+  };
+  const informe = () => { if (foule()) { const v = CB.b.sides.slice(0, G().ordre.length).map(s => s.pokemonLeft > 0); CB.inf = { sc: score(), viv: v, pr: v.map((_, i) => proie(i, k => v[k])) }; } };
+  const terrain = () => {
+    const f = CB.b.field, l = CB.meteo ? [[CB.meteo, METEO[CB.meteo][0], f.weatherState]] : [];
+    return l.concat(Object.keys(CB.champs).map(x => [x, CHAMP[x] ? CHAMP[x][0] : nomEff(x), f.terrain === x ? f.terrainState : f.pseudoWeather[x]]));
+  };
+  const sols = () => {
+    places().forEach(({ s, c }) => {
+      const a = el("sol", s, c), b = el("mur", s, c), k = CB.c[s].cond, cle = JSON.stringify(k);
+      if (!a || a._k === cle) return;
+      a._k = cle;
+      const cv = document.createElement("canvas");
+      SC.sol(cv, k); a.replaceChildren(cv);
+      if (k.stealthrock) [[-58, 34], [-40, 66], [46, 58], [62, 24]].forEach(([x, y], i) => { const r = SC.roche(i), z = document.createElement("canvas"); z.width = r.width; z.height = r.height; z.getContext("2d").drawImage(r, 0, 0); z.className = "rc"; z.style.cssText = `left:${x}px;bottom:${y}px;animation-delay:${-i * .7}s`; a.append(z); });
+      b.innerHTML = [["reflect", "#ff8a4a"], ["lightscreen", "#ffd84a"], ["auroraveil", "#5fe0d8"]].filter(z => k[z[0]]).map((z, i) => `<i style="--m:${z[1]};--i:${i}"></i>`).join("");
+    });
+  };
   const meteo = () => {
     const c = Object.keys(CB.champs), t = c.find(x => /terrain/.test(x)), m = $("arene").querySelector(".met"), h = $("arene").querySelector(".cha");
     if (!m) return;
     h.style.setProperty("--c", t ? CHAMP[t][1] : c.includes("trickroom") ? CHAMP.trickroom[1] : "transparent");
     h.classList.toggle("on", !!(t || c.includes("trickroom")));
     m.className = "met " + ({ raindance: "pluie", primordialsea: "pluie", sunnyday: "soleil", desolateland: "soleil", sandstorm: "sable", hail: "neige", snow: "neige", snowscape: "neige", deltastream: "vent" }[CB.meteo] || "");
-    $("arene").querySelector(".chx").innerHTML = (CB.meteo ? [`<i>${METEO[CB.meteo][0]}${duree(CB.b.field.weatherState)}</i>`] : []).concat(c.map(x => `<i>${CHAMP[x] ? CHAMP[x][0] : esc(nomEff(x))}${duree(CB.b.field.terrain === x ? CB.b.field.terrainState : CB.b.field.pseudoWeather[x])}</i>`)).join("");
+    $("arene").querySelector(".chx").innerHTML = terrain().map(([k, t, d]) => puce(TERX[k] || ["", "#4a4d58"], t, duree(d), ' data-c="fi" data-pl="ter"')).join("");
   };
   const pose = (s, c) => {
     const d = el("mon", s, c), m = actif(s, c), dos = pres().includes(s);
@@ -398,13 +456,13 @@ window.COMBAT = X => {
     const u = src(m, dos), cle = u + m.i;
     if (d._sp !== cle) {
       d._sp = cle;
-      const cv = document.createElement("canvas"), om = document.createElement("canvas");
-      cv.className = "sp"; om.className = "om"; cv.width = cv.height = om.width = om.height = 160; cv.style.width = om.style.width = "80px";
+      const cv = document.createElement("canvas"), om = document.createElement("canvas"), et = document.createElement("canvas");
+      cv.className = "sp"; om.className = "om"; et.className = "et"; d._e = { st: "", vol: [], maj() {} }; cv.width = cv.height = om.width = om.height = 160; cv.style.width = om.style.width = "80px";
       cv.setAttribute("role", "img"); cv.setAttribute("aria-label", nP(m));
-      SC.sprite(cv, om, { k: cleDe(m.sp), k2: m.fu ? cleDe(P.get(m.fu).vrai) : "", dos, chro: brillant(m), teinte: SC.LIEUX[lieu()][3] }).catch(() => { const im = new Image(), aut = [SD + "sprites/gen5" + (dos ? "-back" : "") + "/" + image(m.sp) + ".png", sprite(m.k)]; im.className = "sp"; im.alt = nP(m); im.onerror = () => { im.classList.add("px"); if (aut.length) im.src = aut.shift(); }; im.src = u; cv.replaceWith(im); om.remove(); });
-      d.style.setProperty("--tb", regle("tail") ? Math.max(.6, Math.min(1.55, m.lv / 95)) : 1);
+      SC.sprite(cv, om, { k: cleDe(m.sp), k2: m.fu ? cleDe(P.get(m.fu).vrai) : "", dos, chro: brillant(m), teinte: SC.LIEUX[lieu()][3], et, etat: d._e }).catch(() => { const im = new Image(), aut = [SD + "sprites/gen5" + (dos ? "-back" : "") + "/" + image(m.sp) + ".png", sprite(m.k)]; im.className = "sp"; im.alt = nP(m); im.onerror = () => { im.classList.add("px"); if (aut.length) im.src = aut.shift(); }; im.src = u; cv.replaceWith(im); om.remove(); et.remove(); });
+      d.style.setProperty("--tb", (regle("tail") ? Math.max(.6, Math.min(1.55, m.lv / 95)) : 1) * (G().fmt === "raid" && s === 3 ? 1.6 : 1));
       d.innerHTML = '<i class="pi"></i><span class="bu"></span>';
-      d.insertBefore(om, d.lastChild); d.insertBefore(cv, d.lastChild);
+      d.insertBefore(om, d.lastChild); d.insertBefore(cv, d.lastChild); d.insertBefore(et, d.lastChild);
       FX.prepare(m.mv || CB.b.sides[m.s].pokemon.find(p => +p.name === m.i).moves);
     }
     d.classList.toggle("clo", m.vol.includes("substitute"));
@@ -417,21 +475,45 @@ window.COMBAT = X => {
   const compte = (d, v, f) => { const a = d._v === undefined || CB.vite || document.hidden ? v : d._v, t0 = performance.now(), id = d._t = (d._t || 0) + 1, pas = t => { if (d._t !== id) return; const u = Math.min(1, Math.max(0, (t - t0) / 420)); d.innerHTML = f(Math.round(a + (v - a) * u)); if (u < 1 && a !== v) requestAnimationFrame(pas); }; d._v = v; pas(t0); };
   const SEXE = { M: '<svg class="sx" viewBox="0 0 12 12"><path d="M7 1h4v4M10.5 1.5 7 5" /><circle cx="4.7" cy="7.3" r="3.2"/></svg>', F: '<svg class="sx f" viewBox="0 0 12 12"><path d="M6 7.5V12M3.8 10h4.4"/><circle cx="6" cy="4.2" r="3.2"/></svg>' };
   const tyr = l => `<span class="tyr">${l.map(t => rond(ti(t))).join("")}</span>`;
+  const fleches = v => { const a = v > 0 ? "▲" : "▼", n = Math.abs(v); return n < 4 ? a.repeat(n) : a + n; };
+  const joueur = m => CB.b.sides[m.s].pokemon.find(p => +p.name === m.i);
+  const perte = m => {
+    const g = D().gen, p = joueur(m), ty = p.getTypes(), v = p.volatiles, tal = m.s === cote() ? p.ability : m.tal;
+    if (tal === "magicguard" || m.hp <= 0) return 0;
+    const st = { brn: g > 1 && g < 7 ? 1 / 8 : 1 / 16, psn: g > 1 ? 1 / 8 : 1 / 16, tox: Math.min(15, (p.statusState.stage || 0) + 1) / 16 }[m.st] || 0, w = CB.meteo, a = (...l) => l.some(t => ty.includes(t));
+    let x = tal === "poisonheal" && /psn|tox/.test(m.st) ? 0 : st;
+    if (m.vol.includes("leechseed")) x += 1 / 8;
+    if (m.vol.includes("saltcure")) x += a("Water", "Steel") ? 1 / 4 : 1 / 8;
+    if (m.vol.includes("curse")) x += 1 / 4;
+    if (m.vol.includes("partiallytrapped")) x += g > 5 ? 1 / 8 : 1 / 16;
+    if (w === "sandstorm" && !a("Rock", "Ground", "Steel") || w === "hail" && !a("Ice")) x += 1 / 16;
+    return Math.min(m.hp, x * 100 / (p.mkx || 1));
+  };
+  const etiquettes = m => {
+    const x = STX[m.st], v = joueur(m).volatiles, bou = G().fmt === "raid" && m.s === 3 && !CB.joue && CB.b.sides[3].mkbou;
+    return (x ? `<i class="stt" style="--s:${STA[m.st][1]}">${bitI(x[1])}<b>${x[0]}</b><small>${m.st === "par" && D().gen < 7 ? "Vitesse ÷4" : x[2]}</small></i>` : "") + `<span class="etq">${bou ? puce(["mur", "#8a2020"], "Bouclier", bou) : ""}${m.tera ? `<i style="--s:${TYX[ti(m.tera)][1]}"><span>Téra ${TYX[ti(m.tera)][0]}</span></i>` : ""}${Object.entries(m.bo).filter(z => z[1]).map(([k, w]) => `<i class="${w > 0 ? "up" : "dn"}"><span>${BO[k][1]}</span> ${fleches(w)}</i>`).join("")}${m.vol.filter(w => VOL[w]).map(w => puce(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(v[w]) : "")).join("")}</span>`;
+  };
   const plaque = (s, c) => {
-    const d = el("pl", s, c), m = actif(s, c);
+    const d = el("pl", s, c), m = actif(s, c), e = (el("mon", s, c) || {})._e;
+    if (e && m && (e.st !== m.st || e.vol.join() !== m.vol.join())) { e.st = m.st; e.vol = m.vol.slice(); e.maj(); }
     if (!d) return;
     d.hidden = !m || m.ko;
     if (!m) return;
     const pk = pkDe(m.sp), cle = m.i + "-" + pk.id;
-    if (d._i !== cle) { d._i = cle; d.innerHTML = `${mug(m)}<span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i></span><span class="ch"></span><span class="bs"></span>`; }
-    const [, a, b, n, z] = d.children, [v, mx] = m.pv && s === cote() ? m.pv.split("/").map(Number) : [Math.ceil(m.hp), 0], ty = m.tera ? [m.tera] : m.ty || tyM(m);
+    if (d._i !== cle) { d._i = cle; d._st = ""; d.innerHTML = `${mug(m)}<span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i><i class="mq"></i></span><span class="ch"></span><span class="bs"></span><span class="tg"></span>`; }
+    const [, a, b, n, z, t] = d.children, [v, mx] = m.pv && s === cote() ? m.pv.split("/").map(Number) : [Math.ceil(m.hp), 0], ty = m.tera ? [m.tera] : m.ty || tyM(m), q = perte(m), h = etiquettes(m);
     d.style.setProperty("--n", nP(m).length);
     a.innerHTML = `<b>${esc(nP(m))}</b>${SEXE[m.g] || ""}${m.lv !== 100 ? `<small>N.${m.lv}</small>` : ""}`;
     d.classList.toggle("bas", m.hp <= 20);
-    [...b.children].forEach(x => { x.style.width = m.hp + "%"; });
-    b.lastChild.style.background = coulPv(m.hp);
+    d.classList.toggle("boss", G().fmt === "raid" && s === 3);
+    b.children[0].style.width = b.children[1].style.width = m.hp + "%";
+    b.children[1].style.background = coulPv(m.hp);
+    b.children[2].style.cssText = `left:${m.hp - q}%;width:${q}%`;
     compte(n, v, x => `<b>${x}</b><small>${mx ? "/" + mx : "%"}</small>`);
-    z.innerHTML = tyr(ty) + (m.st ? `<i style="background:${STA[m.st][1]}">${STA[m.st][0]}</i>` : "") + (m.tera ? `<i style="background:${TYX[ti(m.tera)][1]}">Téra ${TYX[ti(m.tera)][0]}</i>` : "") + Object.entries(m.bo).filter(x => x[1]).map(([k, w]) => `<i class="${w > 0 ? "up" : "dn"}">${mult(k, w)} ${BO[k][1]}</i>`).join("") + m.vol.filter(w => VOL[w]).map(w => `<i class="vo">${VOL[w][0]}</i>`).join("");
+    z.innerHTML = tyr(ty);
+    if (t._h !== h) { t.innerHTML = h; t._h = h; }
+    if (m.st && d._st !== m.st && t.firstChild) t.firstChild.classList.add("neu");
+    d._st = m.st;
   };
   const maj = m => { const c = placeDe(m); if (c !== null) plaque(m.s, c); };
 
@@ -452,8 +534,8 @@ window.COMBAT = X => {
     SC.entaille(d, { im: ok ? im : null, vise: SC.vise(id), k: k || teinte(m.s), miroir: pres().includes(m.s), ms, texte: gros(t) });
     return dodo(1420);
   };
-  const bulle = (m, t, k) => { const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c); if (!d || CB.vite || !d.querySelector(".bu")) return; const b = document.createElement("b"); b.textContent = t; b.className = k || ""; d.querySelector(".bu").append(b); setTimeout(() => b.remove(), S.pvit ? 800 : 1300); };
-  const bouge = (d, kf, ms) => d && !CB.vite && !calme.matches ? d.animate(kf, { duration: ms * (S.pvit ? .5 : 1), easing: "ease-out" }).finished.catch(() => {}) : null;
+  const bulle = (m, t, k, f) => { const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c); if (!d || CB.vite || !d.querySelector(".bu")) return; const b = document.createElement("b"); b.innerHTML = t; b.className = k || ""; if (f) b.style.cssText = f; d.querySelector(".bu").append(b); setTimeout(() => b.remove(), S.pvit ? 800 : 1300); };
+  const bouge = (d, kf, ms) => { if (!d || CB.vite || calme.matches) return null; const o = { duration: ms * (S.pvit ? .5 : 1), easing: "ease-out" }, e = d.nextSibling; if (e && e.className === "et") e.animate(kf, o); return d.animate(kf, o).finished.catch(() => {}); };
 
   const FX = EFFETS({ S, SC, scene: () => $("arene").querySelector(".scn"), vite: () => !!CB && CB.vite, calme, dodo, bouge }), { fx, grain, gerbe, al, bruit, PAL } = FX;
   if (!S.pmu && S.vm) FX.branche();
@@ -472,9 +554,10 @@ window.COMBAT = X => {
     const i = d.querySelector(".sp"), h = Math.min(i && i.clientHeight || 90, 170);
     return { x: d.offsetLeft, b: d.offsetTop, y: d.offsetTop - h / 2, h, d, i, W: a.clientWidth, H: a.clientHeight };
   };
-  const touche = async (m, avant) => {
+  const touche = async (m, avant, cause) => {
     const B = centre(m), pt = Math.round(avant - m.hp);
-    if (pt > 0) bulle(m, "−" + pt + " %", "dg");
+    const x = STX[cause] ? [STX[cause][1], { brn: "#ff7a3d", psn: "#c68bf0", tox: "#b36be8" }[cause] || "#fff"] : VOX[cause] ? [VOX[cause][0], { leechseed: "#8be06a", confusion: "#ff8fd6" }[cause] || "#fff"] : TERX[cause] ? [TERX[cause][0], "#fff"] : null;
+    if (pt > 0) bulle(m, (x ? bitI(x[0]) : "") + "−" + pt + " %", "dg", x ? "color:" + x[1] : "");
     maj(m);
     if (B) { const d = B.d.classList.contains("dos") ? -1 : 1, f = 6 + Math.min(26, pt * .5); bouge(B.i, [{ transform: "none" }, { transform: `translate(${d * f}px,${-d * f * .3}px) rotate(${d * f * .3}deg)`, offset: .18 }, { transform: "none" }], 420); bouge(B.i, [{ opacity: 1 }, { opacity: .2 }, { opacity: 1 }, { opacity: .2 }, { opacity: 1 }], 340); }
     if (m.hp > 0 && m.hp <= 20 && avant > 20 && aMoi(m.s)) bruit("alerte", { dl: 420 });
@@ -482,6 +565,8 @@ window.COMBAT = X => {
   };
 
   const GROSSES = new Set("judgment spacialrend roaroftime shadowforce sacredfire aeroblast precipiceblades originpulse dragonascent oblivionwing landswrath thousandarrows thousandwaves coreenforcer hyperspacefury hyperspacehole diamondstorm steameruption sunsteelstrike moongeistbeam photongeyser spectralthief plasmafists behemothblade behemothbash dynamaxcannon astralbarrage glaciallance collisioncourse electrodrift wickedblow surgingstrikes magmastorm seedflare crushgrip secretsword relicsong searingshot freezeshock iceburn glaciate fusionflare fusionbolt ivycudgel terastarstorm malignantchain bloodmoon ragingfury esperwing springtidestorm bleakwindstorm wildboltstorm sandsearstorm populationbomb meteorassault doomdesire psystrike sheercold fissure guillotine horndrill clangorousscales multiattack trumpcard lastrespects ragefist".split(" "));
+  const ampleur = (m, M) => (M.basePower >= 130 || GROSSES.has(M.id)) && !(m.vus || {})[M.id];
+  const GP = '<svg class="gp" viewBox="0 0 26 14" role="img" aria-label="Déclenche un gros plan"><path fill="#ffcb05" d="M4 0h22l-4 14H0z"/><path fill="#0d0d11" d="M5 7.500Q13-.5 21 6.500 13 14 5 7.500z"/><circle cx="13" cy="7" r="2.600" fill="#fff"/></svg>';
   const FXT = { "-supereffective": ["Super efficace !", "se", "C'est super efficace !"], "-resisted": ["Peu efficace", "re", "Ce n'est pas très efficace."], "-crit": ["Critique !", "se", "Coup critique !"] };
   const lire = (m, c) => { const [h, st] = String(c).split(" "), [a, b] = h.split("/"); m.hp = b ? Math.max(0, +a / +b * 100) : 0; m.pv = b ? h : m.pv.replace(/^\d+/, "0"); m.st = st && STA[st] ? st : ""; };
   const entre = async (q, d, c, mode) => {
@@ -522,6 +607,7 @@ window.COMBAT = X => {
   };
   const ligne = async l => {
     const t = l[1], kw = {}, a = l.slice(2).filter(x => { const m = /^\[(\w+)\] ?(.*)$/.exec(x); if (m) kw[m[1]] = m[2] || true; return !m; });
+    if (G().ordre.length === 3 && /^p4/.test(a[0] || "")) return;
     const q = qui(a[0]), m = q && q.m, nm = m ? nomM(m) : "", fr = kw.from ? toID(String(kw.from).replace(/^\w+: /, "")) : "", of = kw.of && qui(kw.of), eff = a[1] ? toID(String(a[1]).replace(/^\w+: ?/, "")) : "", cd = a[0] ? toID(String(a[0]).replace(/^\w+: ?/, "")) : "";
     if (kw.from && /^ability:/.test(kw.from) && (of || q) && !["-ability", "-damage", "-heal"].includes(t)) { const z = /^-(weather|fieldstart)$/.test(t) || !m || of ? of && of.m || m : m; if (z) { z.tal = fr; bulle(z, nT(fr), "tl"); } }
     if (kw.from && /^item:/.test(kw.from) && (of || q)) { const z = (of || q).m; if (z.item === null) z.item = fr; }
@@ -538,12 +624,12 @@ window.COMBAT = X => {
         if (kw.still) return dodo(300);
         const foule = kw.spread ? String(kw.spread).split(",").filter(z => /^p\d/.test(z)).map(z => { const x = CB.c[+z[1] - 1], c = G().fmt === "double" ? z.charCodeAt(2) - 97 : 0; return x && actif(+z[1] - 1, c); }).filter(Boolean) : T2 ? [T2.m] : [], ty = ["terablast", "terastarstorm"].includes(M.id) && m.tera ? ti(m.tera) : ti(M.type), A = centre(m), F = foule.map(centre).filter(Boolean);
         CB.ty = ty; CB.ef = {};
-        if ((M.basePower >= 130 || GROSSES.has(M.id)) && F.length && !(m.vus = m.vus || {})[M.id]) { m.vus[M.id] = 1; await coupe(m, nC(M.id)); }
+        if (ampleur(m, M) && F.length) { (m.vus = m.vus || {})[M.id] = 1; await coupe(m, nC(M.id)); }
         if (M.flags.sound && /roar|growl|howl|hypervoice|disarmingvoice/.test(M.id)) crie(m); await FX.lance(M, ty, A, F);
         return dodo(M.category === "Status" ? 120 : 40);
       }
       case "cant": dit(nm + " " + (CANT[eff] || "ne peut pas attaquer !")); return dodo(700);
-      case "faint": { const B = centre(m); m.ko = true; m.hp = 0; m.st = ""; dit(nm + " est K.O. !", "ko"); if (CB.dern && CB.dern !== m && ennemis(CB.dern.s).includes(m.s)) { const k = CB.dern.s + "-" + CB.dern.i; CB.kos[k] = (CB.kos[k] || 0) + 1; } crie(m, 1); bruit("ko"); maj(m); tampon(`<small>${esc(nP(m))}</small>${gros("K.O.")}`, "kos", 1100); if (B) { bouge(B.i, [{ transform: "translateY(0)", opacity: 1, clipPath: "inset(0 0 0 0)" }, { transform: "translateY(60%)", opacity: .6, clipPath: "inset(0 0 60% 0)" }], 480); await dodo(470); } pose(q.s, q.p); bandeau(); return dodo(350); }
+      case "faint": { const B = centre(m); m.ko = true; m.hp = 0; m.st = ""; dit(nm + " est K.O. !", "ko"); if (CB.dern && CB.dern !== m && !ami(CB.dern.s, m.s)) { const k = CB.dern.s + "-" + CB.dern.i; CB.kos[k] = (CB.kos[k] || 0) + 1; } crie(m, 1); bruit("ko"); maj(m); tampon(`<small>${esc(nP(m))}</small>${gros("K.O.")}`, "kos", 1100); if (B) { bouge(B.i, [{ transform: "translateY(0)", opacity: 1, clipPath: "inset(0 0 0 0)" }, { transform: "translateY(60%)", opacity: .6, clipPath: "inset(0 0 60% 0)" }], 480); await dodo(470); } pose(q.s, q.p); bandeau(); return dodo(350); }
       case "-damage": {
         const av = m.hp;
         lire(m, a[1]);
@@ -554,7 +640,7 @@ window.COMBAT = X => {
           z.c = 0;
         }
         if (kw.from) bruit(fr);
-        return touche(m, av);
+        return touche(m, av, fr);
       }
       case "-heal": {
         const av = m.hp, B = centre(m);
@@ -566,7 +652,7 @@ window.COMBAT = X => {
         return dodo(480);
       }
       case "-sethp": lire(m, a[1]); maj(m); return dodo(300);
-      case "-status": m.st = STA[a[1]] ? a[1] : ""; if (m.st) { dit(nm + " " + STA[m.st][2] + " !"); bulle(m, STA[m.st][0], "sta"); bruit(m.st); } maj(m); return dodo(520);
+      case "-status": m.st = STA[a[1]] ? a[1] : ""; if (m.st) { dit(nm + " " + STA[m.st][2] + " !"); bulle(m, bitI(STX[m.st][1]) + STX[m.st][0], "sta", "background:" + STA[m.st][1]); bruit(m.st); } maj(m); return dodo(520);
       case "-curestatus": m.st = ""; if (!kw.silent) dit(nm + " " + (FINST[a[1]] || "est guéri") + "."); maj(m); return dodo(300);
       case "-cureteam": CB.c[q.s].eq.forEach(z => { z.st = ""; maj(z); }); dit("L'équipe de " + maitre(q.s) + " est soignée de ses statuts !"); return dodo(400);
       case "-boost": case "-unboost": {
@@ -574,7 +660,7 @@ window.COMBAT = X => {
         if (!n) return;
         m.bo[a[1]] = Math.max(-6, Math.min(6, (m.bo[a[1]] || 0) + (up ? v : -v)));
         dit(n[0] + " " + de(nm) + " " + (!v ? "ne peut pas " + (up ? "monter plus haut" : "descendre plus bas") : up ? ["augmente", "augmente beaucoup", "monte en flèche"][Math.min(2, v - 1)] : ["baisse", "baisse beaucoup", "s'effondre"][Math.min(2, v - 1)]) + " !");
-        if (v) { bulle(m, (up ? "+" : "−") + v + " " + n[1], up ? "so" : "dg"); bruit(up ? "monte" : "baisse"); if (B) fx(20, B.x, B.y, B.h * 1.3, B.h * 1.7, 620, PAL[up ? 9 : 10], { r: up ? 0 : Math.PI }); if (B && !CB.vite) for (let i = 0; i < 6; i++) grain({ x: B.x + al(-34, 34), y: up ? B.b - 10 : B.y - B.h / 3, vy: up ? -150 : 150, dl: i * 40, d: 480, s: 8, r: up ? 0 : Math.PI, f: "fleche", c: up ? "#e0532b" : "#2980ef" }); }
+        if (v) { bulle(m, n[1] + " " + fleches(up ? v : -v), "sta", "background:" + (up ? "#1f8a3c" : "#c3202b")); bruit(up ? "monte" : "baisse"); if (B) fx(20, B.x, B.y, B.h * 1.3, B.h * 1.7, 620, PAL[up ? 9 : 10], { r: up ? 0 : Math.PI }); if (B && !CB.vite) for (let i = 0; i < 6; i++) grain({ x: B.x + al(-34, 34), y: up ? B.b - 10 : B.y - B.h / 3, vy: up ? -150 : 150, dl: i * 40, d: 480, s: 8, r: up ? 0 : Math.PI, f: "fleche", c: up ? "#e0532b" : "#2980ef" }); }
         maj(m);
         return dodo(v ? 420 : 200);
       }
@@ -598,19 +684,20 @@ window.COMBAT = X => {
         const s = +a[0][1] - 1, c = CB.c[s].cond, on = t === "-sidestart";
         if (on) c[eff] = (c[eff] || 0) + 1; else delete c[eff];
         dit(on ? COTES[eff] ? COTES[eff][1] + " du côté " + de(maitre(s)) + " !" : nomEff(a[1]) + " du côté " + de(maitre(s)) + " !" : nomEff(a[1]) + " disparaît du côté " + de(maitre(s)) + ".");
-        bandeau();
+        bandeau(); sols();
         return dodo(500);
       }
-      case "-swapsideconditions": { const x = CB.c.map(c => c.cond); CB.c.forEach((c, i) => c.cond = x[i ^ 1] || {}); bandeau(); return dodo(300); }
+      case "-swapsideconditions": { const x = CB.c.map(c => c.cond); CB.c.forEach((c, i) => c.cond = x[i ^ 1] || {}); bandeau(); sols(); return dodo(300); }
       case "-start": {
         if (eff === "typechange") { m.ty = (a[2] || "").split("/"); dit(nm + " devient de type " + m.ty.map(z => TYX[ti(z)][0]).join(" et ") + " !"); return dodo(400); }
         if (eff === "typeadd") { dit(nm + " gagne le type " + TYX[ti(a[2])][0] + " !"); return dodo(400); }
         const p = /^perish(\d)$/.exec(eff), pq = /^(protosynthesis|quarkdrive)(\w+)$/.exec(eff);
-        if (p) { dit("Requiem : plus que " + p[1] + " pour " + nm + "."); return dodo(250); }
+        if (p) { if (!m.vol.includes("perishsong")) m.vol = m.vol.concat("perishsong"); bulle(m, "Requiem " + p[1], "sta", "background:#33283f"); dit("Requiem : plus que " + p[1] + " pour " + nm + "."); maj(m); return dodo(250); }
         if (pq) { m.vol = m.vol.concat(pq[1]); dit(VOL[pq[1]][0] + " : " + (BO[pq[2]] || ["la stat"])[0] + " " + de(nm) + " est renforcée !"); maj(m); return dodo(450); }
         if (!m.vol.includes(eff)) m.vol = m.vol.concat(eff);
         if (/^(confusion|attract)$/.test(eff)) bruit(eff);
         dit(VOL[eff] && VOL[eff][1] ? nm + " " + VOL[eff][1] : nm + " : " + nomEff(a[1]) + ".");
+        if (VOX[eff]) bulle(m, bitI(VOX[eff][0]) + VOL[eff][0], "sta", "background:" + VOX[eff][1]);
         pose(q.s, q.p);
         return dodo(480);
       }
@@ -629,7 +716,7 @@ window.COMBAT = X => {
       case "-notarget": case "-nothing": dit("Mais rien ne se passe !"); return dodo(400);
       case "-ohko": dit("K.O. en un coup !"); return dodo(300);
       case "-hitcount": dit("Touché " + a[1] + " fois !"); return dodo(250);
-      case "-item": m.item = toID(a[1]); dit(nm + (kw.from && !kw.identify ? " obtient " : " tient ") + nO(a[1]) + " !"); return dodo(480);
+      case "-item": if (m) m.item = toID(a[1]); dit((m ? nm : "L'adversaire") + (kw.from && fr !== "frisk" && !kw.identify ? " obtient " : " tient ") + nO(a[1]) + " !"); return dodo(480);
       case "-enditem": if (kw.eat) bruit("mange"); m.item = ""; dit(kw.eat ? nm + " mange sa " + nO(a[1]) + "." : fr === "knockoff" ? nm + " perd son objet : " + nO(a[1]) + " !" : /^focus/.test(eff) ? nm + " tient bon grâce à " + nO(a[1]) + " !" : nm + " utilise " + nO(a[1]) + "."); return dodo(480);
       case "-ability": m.tal = eff; bulle(m, nT(a[1]), "tl"); dit(nm + " : talent " + nT(a[1]) + "."); return dodo(560);
       case "-endability": dit("Le talent " + de(nm) + " est annulé !"); return dodo(400);
@@ -658,6 +745,7 @@ window.COMBAT = X => {
     const b = CB.b;
     b.sides.forEach((sd, s) => {
       const c = CB.c[s], moi = s === cote();
+      if (!c) return;
       sd.pokemon.forEach(p => {
         const m = c.eq[+p.name];
         if (p.illusion && !moi) return;
@@ -670,7 +758,7 @@ window.COMBAT = X => {
     CB.champs = Object.fromEntries([b.field.terrain, ...Object.keys(b.field.pseudoWeather)].filter(x => CHAMP[x]).map(x => [x, 1]));
     if (!$("arene").querySelector(".ar")) return;
     places().forEach(p => pose(p.s, p.c));
-    bandeau(); meteo();
+    informe(); bandeau(); meteo(); sols();
   };
   const joue = async () => {
     const c = CB;
@@ -720,7 +808,7 @@ window.COMBAT = X => {
       return panneau();
     }
   };
-  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; return `<button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i style="background:${STA[m.st][1]}">${STA[m.st][0]}</i>` : ""}</span></button>`; };
+  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; return `<button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i class="stm" style="--s:${STA[m.st][1]}">${bitI(STX[m.st][1])}${STX[m.st][0]}</i>` : ""}</span></button>`; };
   const actions = i => {
     const b = CB.b, s = b.sides[i], r = s.activeRequest, multi = G().ordre.filter(humain).length > 1 && !online(), qd = multi ? maitre(i) + " : " : "";
     if (multi && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
@@ -740,23 +828,32 @@ window.COMBAT = X => {
       return `<p class="q">${nC(m.id)} : sur qui ?</p><div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${esc(nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
     }
     const f = formules(a), Z = choix.g === "zmove" ? a.canZMove : null;
-    return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?</p>${non}<div class="cps">${a.moves.map((m, z) => {
+    return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?${G().fmt === "chasse" && G().ordre.length > 2 ? ` Ta proie : <b>${esc(maitre(ennemis(i)[0]))}</b>.` : ""}</p>${non}<div class="cps">${a.moves.map((m, z) => {
       const M = D().moves.get(m.id), y = m.id === "terablast" && (p.terastallized || choix.g === "terastallize") ? TYE[ti(p.teraType)] : M.type, c = ti(y), e = en.length === 1 ? effet(m.id, p, en[0][0], en[0][1]) : "", off = m.disabled || m.pp === 0 || Z && !Z[z];
       const nom = Z && Z[z] ? nC(Z[z].move) : nC(m.id), d = esc((C.get(m.id) || {}).d || "");
-      return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""} title="${d}">${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? d : TYX[c][0] + " · " + pct(M)}</span>${m.maxpp ? `<em><b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}</button>`;
+      return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""} title="${d}">${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? d : TYX[c][0] + " · " + pct(M)}</span>${m.maxpp ? `<em>${!calme.matches && ampleur(CB.c[i].eq[+p.name], M) ? GP : ""}<b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}</button>`;
     }).join("")}</div><div class="act"><button class="bt eqb" data-c="sac"><i></i><b>Équipe</b><small>${l.length}</small></button>${f.map(g => { const y = ti(p.teraType), t = g === "terastallize"; return `<button class="bt gim" data-c="gim" data-d="${g}" aria-pressed="${choix.g === g}" style="--t:${t ? TYX[y][1] : "#ffcb05"}">${t ? rond(y) : ""}<b>${GIM[g]}</b></button>`; }).join("")}${rev}</div>`;
   };
+  const effetL = (x, t, d, e) => `<li>${puce(x, t, d)}<span>${e.replace("¤", CB.b.activePerHalf > 1 ? "d'un tiers" : "de moitié")}${d ? ` <u>Encore ${d} tour${d > 1 ? "s" : ""}.</u>` : ""}</span></li>`;
+  const ficheTer = () => {
+    const l = terrain().map(([k, t, d]) => effetL(TERX[k] || ["", "#4a4d58"], t, duree(d), (TERX[k] || [])[2] || "")).join(""), q = G().ordre.map((_, i) => [i, Object.entries(CB.c[i].cond)]).filter(z => z[1].length);
+    if (!l && !q.length) { dessus = ""; return ""; }
+    return `<div class="fic" style="--k:#ffcb05"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros("Le terrain")}</h3>${l ? `<ul class="efs">${l}</ul>` : ""}${q.map(([i, z]) => `<h4 style="--k:${teinte(i)}">Du côté ${esc(de(maitre(i)))}</h4><ul class="efs">${z.map(([k, n]) => effetL(TERX[k] || ["", "#4a4d58"], (COTES[k] ? COTES[k][0] : nomEff(k)) + (n > 1 ? " ×" + n : ""), duree(CB.b.sides[i].sideConditions[k]), (TERX[k] || [])[2] || "")).join("")}</ul>`).join("")}</div>`;
+  };
   const fiche = () => {
+    if (dessus === "ter") return ficheTer();
     const [s, c] = dessus.split("-").map(Number), m = actif(s, c);
     if (!m) { dessus = ""; return ""; }
     const p = CB.b.sides[s].pokemon.find(q => +q.name === m.i), moi = s === cote(), ty = (m.tera && m.tera !== "Stellar" ? [m.tera] : p.illusion && !moi ? tyM(m) : p.getTypes()), pk = pkDe(m.sp), x = plein(G().eq[G().ordre[s]][m.i]);
     const fb = TYE.slice(0, 18).map(t => [t, immu(t, ty) ? 2 ** effi(t, ty) : 0]), li = (f, t) => { const l = fb.filter(z => f(z[1])); return l.length ? `<p><small>${t}</small>${l.map(z => bad(ti(z[0])) + (z[1] === 4 || z[1] === .25 ? "<b>×" + (z[1] === 4 ? 4 : "¼") + "</b>" : "")).join("")}</p>` : ""; };
     const v = Object.keys(m.cp), sp = b => Math.floor(Math.floor((2 * b + 31 + 63) * m.lv / 100 + 5) * 1.1), bp = pk.s[5];
-    return `<div class="fic" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(nP(m))}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
+    const ef = (m.st ? effetL([STX[m.st][1], STA[m.st][1]], STX[m.st][0], "", STX[m.st][3]) : "") + m.vol.filter(w => VOL[w]).map(w => effetL(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(p.volatiles[w]) : "", VOX[w][2])).join("");
+    const bs = Object.keys(BO).filter((k, i) => i < 5 || m.bo[k]).map(k => { const w = m.bo[k] || 0; return `<span class="${w > 0 ? "up" : w < 0 ? "dn" : ""}"><small>${BO[k][0].replace(/^(L'|La )/, "")}</small><em>${[1, 2, 3, 4, 5, 6].map(z => `<i${z <= Math.abs(w) ? ' class="on"' : ""}></i>`).join("")}</em><b>${w ? mult(k, w) : "—"}</b></span>`; }).join("");
+    return `<div class="fic" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><h3>${gros(nP(m))}<span class="tys">${ty.map(t => bad(ti(t))).join("")}</span></h3>${ef ? `<ul class="efs">${ef}</ul>` : ""}<div class="bst">${bs}</div>${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}<p><small>Talent</small>${moi ? nT(p.ability) : m.tal ? nT(m.tal) : "Inconnu (" + x.p.tal.map(nT).join(", ") + ")"}</p><p><small>Objet</small>${moi ? p.item ? nO(p.item) : "Aucun" : m.item === null ? "Inconnu" : m.item ? nO(m.item) : "Plus rien"}</p><p><small>${moi ? "Attaques" : "Attaques vues"}</small>${moi ? p.moveSlots.map(z => nC(z.id) + " (" + z.pp + "/" + z.maxpp + ")").join(", ") : v.length ? v.map(nC).join(", ") : "Aucune pour l'instant"}</p><p><small>Vitesse</small>${moi ? p.getStat("spe", false, false) : "au plus " + sp(bp) + ", sans objet ni bonus"}</p></div>`;
   };
   const finHtml = () => {
-    const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : c < 0 || w.includes(c) ? "Victoire" : "Défaite";
-    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}">${m ? `<img class="art" src="${art(pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${m ? `<p class="mvp"><b>${esc(nP(m))}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) && G().mode === "pnuz" ? `<button class="bt gd" data-c="fini"><b>Continuer</b></button>` : hote(me()) ? `<button class="bt gd" data-c="rev"><b>${G().mode === "pfou" ? "Encore un" : "Revanche"}</b></button><button class="bt" data-c="ret"><b>${G().mode === "pfou" ? "Changer les règles" : G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
+    const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : (c < 0 ? w.some(i => humain(g.ordre[i])) : w.includes(c)) ? "Victoire" : "Défaite", tr = m && joueur(m).transformed;
+    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}">${m ? `<img class="art" src="${art(tr ? m.k : pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${g.fmt === "royal" ? `<ol class="cla">${score().map(z => `<li><b>${esc(maitre(z.i))}</b><span>${z.ko} K.O. + ${z.viv} debout</span><em>${z.ko + z.viv}</em></li>`).join("")}</ol>` : ""}${m ? `<p class="mvp"><b>${esc(tr ? m.nom || PKI.get(m.k).n : nP(m))}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) && G().mode === "pnuz" ? `<button class="bt gd" data-c="fini"><b>Continuer</b></button>` : hote(me()) ? `<button class="bt gd" data-c="rev"><b>${G().mode === "pfou" ? "Encore un" : "Revanche"}</b></button><button class="bt" data-c="ret"><b>${G().mode === "pfou" ? "Changer les règles" : G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
   };
   const apercu = () => {
     const d = $("arene").querySelector(".prv"), av = CB.b.sides.some(s => s.activeRequest && s.activeRequest.teamPreview);
@@ -834,14 +931,20 @@ window.COMBAT = X => {
     return `<button class="go jn" data-c="roule"${n && g.length < 8 ? "" : " disabled"}>${n ? g.length ? "Relancer le reste" : "Tout relancer" : "Plus de relance"}<span class="jet" aria-label="${n} relance${n > 1 ? "s" : ""}">${[0, 1, 2].map(z => `<i${z < n ? ' class="on"' : ""}></i>`).join("")}</span></button>`;
   };
   const monJ = () => { const g = G(), l = g.ordre.filter(humain); return online() ? me() : l.includes(E.j) ? E.j : l[0]; };
+  const affiche = camp => { const g = G(), o = g.ordre, v = "<em>contre</em>"; return g.fmt === "multi" ? camp([o[0], o[2]]) + v + camp([o[1], o[3]]) : g.fmt === "raid" ? camp(o.slice(0, 3)) + v + (humain(o[3]) ? camp([o[3]]) : `<span class="bos"><img src="${art(g.eq[3][0].k)}" alt=""><b>${g.mode === "pfou" ? "Un boss surprise" : esc(PKI.get(g.eq[3][0].k).n)}</b></span>`) : g.fmt === "chasse" ? o.map(z => camp([z])).join("<em>chasse</em>") : o.map(z => camp([z])).join(v); };
+  const formats = () => {
+    const g = G(), ho = hote(me()), bt = l => l.map(([k, t]) => `<button data-c="fmt" data-d="${k}" aria-pressed="${k === g.fmt}">${t}</button>`).join(""), lk = (k, t) => `<button class="lk" data-c="${k}">${t}</button>`;
+    const tx = FMTX[g.fmt] ? `<p class="hint fmx"><b>${FMT[g.fmt]}.</b> ${FMTX[g.fmt]}</p>` : "";
+    if (!ho) return (tx || `<p class="hint">${FMT[g.fmt]}.</p>`) + `<p class="hint">${esc(name(0))} choisit le format.</p>`;
+    const trois = `<div class="fmg"><small>À trois ou plus</small><div class="seg fm">${bt([["royal", "Battle Royal"], ["chasse", "La chasse"], ["raid", "Raid"], ["tous", "Dernier debout"]])}</div></div>`, deux = `<div class="fmg"><small>Deux camps</small><div class="seg fm">${bt([["solo", "1 contre 1"], ["double", "En double"], ["multi", "2 contre 2"]])}</div></div>`;
+    return (g.h === 3 ? trois + deux : deux + trois) + tx + (g.fmt === "raid" ? g.h === 4 ? lk("paire", "Changer qui joue le boss") : g.mode === "pcom" ? lk("boss", "Un autre boss") : "" : foule() && g.h < 4 ? lk("nb", g.nb === 4 ? "Jouer à trois" : "Faire venir un quatrième dresseur (ordi)") : g.fmt === "multi" && g.h > 1 || g.ordre.length === 2 && g.h > 2 ? lk("paire", g.ordre.length === 2 ? "Changer qui affronte qui" : "Changer les duos") : "");
+  };
   const atelier = () => {
-    const g = G(), H = g.ordre.filter(humain), j = monJ(), moi = humain(j) && !!g.eq[j], ho = hote(me()), camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), eq = moi ? g.eq[j] : [];
-    const o = g.ordre, aff = g.fmt === "multi" ? camp([o[0], o[2]]) + "<em>contre</em>" + camp([o[1], o[3]]) : o.map(z => camp([z])).join("<em>contre</em>");
+    const g = G(), H = g.ordre.filter(humain), j = monJ(), moi = humain(j) && !!g.eq[j], ho = hote(me()), camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), eq = moi ? g.eq[j].slice(0, nbEq(g, g.ordre.indexOf(j))) : [];
+    const o = g.ordre, aff = affiche(camp);
     const nbo = o.filter(z => !humain(z)).length, joue2 = o.includes(j), att = H.filter(z => !g.ok[z]);
-    const f = [["solo", "1 contre 1"], ["double", "En double"], ["multi", "2 contre 2"], ["tous", "Chacun pour soi"]];
     $("arene").innerHTML = `<div class="at"><div class="round"><h2>${g.tir ? "Le tirage" : "Prépare ton équipe"}</h2></div><div class="aff">${aff}</div>
-      ${ho ? `<div class="seg fm">${f.map(([k, t]) => `<button data-c="fmt" data-d="${k}" aria-pressed="${k === g.fmt}">${t}</button>`).join("")}</div>` : `<p class="hint">${FMT[g.fmt]}. ${esc(name(0))} choisit le format.</p>`}
-      ${ho && (g.fmt === "multi" && g.h > 1 || o.length === 2 && g.h > 2) ? `<button class="lk" data-c="paire">${o.length === 2 ? "Changer qui affronte qui" : "Changer les duos"}</button>` : ""}
+      ${formats()}
       <div class="at2"><div>${!online() && H.length > 1 ? `<div class="seg">${H.map(z => `<button data-c="jou" data-d="${z}" aria-pressed="${z === j}">${esc(name(z))}</button>`).join("")}</div>` : ""}
       ${moi && g.tir ? `<p class="hint gch">Touche ce que tu veux garder, relance le reste. Trois relances par Pokémon.</p>` + fiches(eq, j) : moi ? `<ul class="eqp">${eq.map((e, i) => { const x = plein(e), on = E.i === i; return `<li class="${on ? "on" : ""}"><button data-c="ed" data-d="${i}" aria-expanded="${on}"><img class="spr" src="${sprite(e.k)}" alt=""><span><b>${esc(x.n)}</b><span class="tys">${PKI.get(e.k).t.map(badge).join("")}</span><small>${x.m.map(nC).join(", ")}</small></span>${icone(x.o)}</button>${on ? editeur(e, x) : ""}</li>`; }).join("")}</ul>` : `<p class="hint">Tu regardes, le combat va commencer.</p>`}</div>
       <div>${ho ? `<div class="sheet"><h3>Réglages</h3>${nbo ? `<p class="lb">Niveau de l'ordi</p><div class="seg">${["Tranquille", "Normal", "Costaud"].map((t, i) => `<button data-c="lvl" data-d="${i}" aria-pressed="${i === g.lvl}">${t}</button>`).join("")}</div>` : ""}<label class="tog sm"><input type="checkbox" data-op="tir"${g.tir ? " checked" : ""}><span>Tirage au sort<small>Talent, stats, objet et attaques tombent au hasard. Sinon, tout se choisit à la main.</small></span></label><label class="tog sm"><input type="checkbox" data-op="tera"${g.tera ? " checked" : ""}><span>Téracristallisation<small>Une fois par combat, un Pokémon change de type.</small></span></label><label class="tog sm"><input type="checkbox" data-op="niv"${g.niv ? " checked" : ""}><span>Niveaux équilibrés<small>Comme sur Showdown : les Pokémon faibles sont à un niveau plus haut. Sinon, tout le monde est niveau 100.</small></span></label></div>` : ""}
@@ -860,7 +963,7 @@ window.COMBAT = X => {
     if (g.phase === "equipe") {
       if (["cou", "reg", "roue"].includes(k)) return act("f", [k, d]);
       const j = monJ(), x = E.i >= 0 && g.eq[j] && g.eq[j][E.i] && plein(g.eq[j][E.i]), ko = b.closest(".sheet") && b.closest(".sheet").querySelector(".ko");
-      if (k === "fmt" || k === "paire") return act("f", [k, d]);
+      if (["fmt", "paire", "nb", "boss"].includes(k)) return act("f", [k, d]);
       if (k === "lvl") return act("f", ["opt", { lvl: +d }]);
       if (k === "jou") { neufs = null; E = { j: +d, i: -1, c: -1 }; return atelier(); }
       if (k === "ong") { E = { ...E, i: +d }; return atelier(); }
@@ -929,7 +1032,7 @@ window.COMBAT = X => {
     if (b && !b.disabled) b.click();
   });
 
-  const MO = MODES({ X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr });
+  const MO = MODES({ X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr, formats: () => formats(), affiche: c => affiche(c) });
   const cbtPeint = () => api.peint();
   const api = {
     agit,
@@ -954,9 +1057,9 @@ window.COMBAT = X => {
     bilan() {
       const g = G(), k = g.kos || {};
       if (g.mode === "pnuz") return MO.bilanNuz();
-      return g.ordre.map((j, i) => `<div class="team"><div class="th">${pion(j)}<div><b>${esc(name(j))}</b></div></div><ul>${g.eq[j].map((e, z) => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(e.nom || PKI.get(e.k).n)}<small>${plein(e).m.map(nC).join(", ")}</small></span><b>${k[i + "-" + z] ? k[i + "-" + z] + " K.O." : ""}</b></li>`).join("")}</ul></div>`).join("");
+      return g.ordre.map((j, i) => `<div class="team"><div class="th">${pion(j)}<div><b>${esc(name(j))}</b></div></div><ul>${g.eq[j].slice(0, nbEq(g, i)).map((e, z) => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(e.nom || PKI.get(e.k).n)}<small>${plein(e).m.map(nC).join(", ")}</small></span><b>${k[i + "-" + z] ? k[i + "-" + z] + " K.O." : ""}</b></li>`).join("")}</ul></div>`).join("");
     },
-    test: { cb: () => CB, apprend, tour, combos, ordi, importe, exporte, plein, stats, C, T, O, P, tire, valeur, noter, roule, moteur: moteurMon, FX, MO, SC, coupe }
+    test: { cb: () => CB, apprend, tour, combos, ordi, importe, exporte, plein, stats, C, T, O, P, tire, valeur, noter, roule, moteur: moteurMon, FX, MO, SC, coupe, peint: () => { CB.c.forEach((c, s) => c.act.forEach((_, k) => pose(s, k))); bandeau(); meteo(); sols(); } }
   };
   return api;
 };

@@ -1067,15 +1067,15 @@ html.poke #fun:has(.mem){max-width:620px}
         <li>Celui qui retourne la carte ouvre l'enchère à 1 € ou passe, puis on surenchérit chacun son tour. Le dernier qui a misé paie et le prend.</li>
         <li>Les équipes sont révélées tout à la fin, avec leurs stats.</li>
         <li>Ensuite, le tirage : talent, stats, objet et attaques tombent au hasard, avec une note de D à S. Gardez ce qui vous plaît, relancez le reste, trois fois par Pokémon.</li>
-        <li>Puis au combat : 1 contre 1, ou 2 contre 2 si vous êtes quatre. Ou votez simplement pour la plus forte équipe.</li>
+        <li>Puis au combat : 1 contre 1, chacun pour soi à trois, ou 2 contre 2 si vous êtes quatre. Ou votez simplement pour la plus forte équipe.</li>
       </ol>
       <ol class="rules" id="rulesPcom">
         <li>Chacun a six Pokémon, déjà équipés : quatre attaques, un talent, un objet. Tu peux tout changer avant de commencer, ou cocher le tirage au sort.</li>
-        <li>Seul, tu affrontes l'ordi. À deux, c'est 1 contre 1. À quatre, 2 contre 2 : chacun joue avec son équipe et un Pokémon sur le terrain.</li>
+        <li>Seul, tu affrontes l'ordi. À deux, c'est 1 contre 1. À trois, un Battle Royal, La chasse ou un raid contre un boss. À quatre, 2 contre 2 ou les mêmes modes.</li>
         <li>À chaque tour, tout le monde choisit en secret une attaque ou un changement de Pokémon. Ensuite, le plus rapide joue en premier.</li>
         <li>Le type fait tout : le Feu brûle la Plante, l'Eau éteint le Feu. Le jeu te dit quand une attaque est super efficace.</li>
         <li>Touche un Pokémon sur le terrain pour voir ses faiblesses et ce qu'on sait de lui.</li>
-        <li>Le dernier qui a encore un Pokémon debout gagne : 3 points, ou 2 chacun en duo.</li>
+        <li>Le dernier qui a encore un Pokémon debout gagne : 3 points, ou 2 chacun en équipe. Au Battle Royal, on compte les K.O. et les survivants.</li>
       </ol>
       <ol class="rules" id="rulesPfou">
         <li>Tu ne choisis pas ton équipe : elle est tirée au hasard au lancement, avec ses attaques, ses talents et ses objets.</li>
@@ -3682,22 +3682,24 @@ const six = () => {
   for (let e = 0; r.length < 6 && e < 400; e++) { const p = b[rand(b.length)]; if (e < 300 && (r.some(x => PKI.get(x.k).d === p.d) || mega(p) && r.some(x => mega(PKI.get(x.k))))) continue; r.push({ k: p.id, v: rand(9) }); }
   return r;
 };
+const boss = () => { const l = PK.filter(p => total(p) > 599 && !/Terapagos|Zygarde/.test(p.n) && !mega(p)); return [{ k: l[rand(l.length)].id, v: rand(9) }]; };
+const FMT0 = () => ["", "solo", "solo", "royal", "multi"][Math.min(4, n())];
 const camps = (g, f) => {
-  const duel = f === "solo" || f === "double", k = duel ? 2 : 4, noms = shuffle(["Cynthia", "Red", "Peter", "Dianthéa", "Tarak", "Iris"]);
+  const k = f === "solo" || f === "double" ? 2 : f === "multi" || f === "raid" ? 4 : Math.max(g.h, g.nb || 3), noms = shuffle(["Cynthia", "Red", "Peter", "Dianthéa", "Tarak", "Iris"]);
   [R.names, R.looks, R.ids, g.eq].forEach(l => l.splice(g.h));
-  for (let i = g.h; i < k; i++) { R.names.push(noms[i] + " (ordi)"); R.looks.push(randomLook()); if (online()) R.ids.push("ordi" + i); g.eq.push(six()); }
+  for (let i = g.h; i < k; i++) { const b = f === "raid" && i === 3; R.names.push((b ? "Le boss" : noms[i]) + " (ordi)"); R.looks.push(randomLook()); if (online()) R.ids.push("ordi" + i); g.eq.push(b ? boss() : six()); }
   return Object.assign(g, { fmt: f, bot: g.h === 1 ? 1 : -1, ok: {}, ordre: [0, 1, 2, 3].slice(0, k) });
 };
 FUN.pcom = {
   deal() {
     if (!reserve().length) return VIDE;
-    return camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "" }, n() > 2 ? "multi" : "solo");
+    return camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "" }, FMT0());
   },
   act(k, d, who, x) { if (cbt) cbt.agit(k, d, who, x); },
   recap() { if (!cbt) combat(); return cbt ? cbt.bilan() : ""; }
 };
 FUN.pfou = {
-  deal: () => camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "", cou: "tout", reg: ["roul"], gen: 9 }, n() > 2 ? "multi" : "solo"),
+  deal: () => camps({ phase: "equipe", h: n(), eq: R.names.map(six), niv: true, tera: true, lvl: 1, note: "", cou: "tout", reg: ["roul"], gen: 9 }, FMT0()),
   act: FUN.pcom.act, recap: FUN.pcom.recap
 };
 FUN.pnuz = {
@@ -3706,8 +3708,8 @@ FUN.pnuz = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=1"), script("effets.js?v=2"), script("modes.js?v=2"), script("combat.js?v=4"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=4"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
-  cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=2"), script("effets.js?v=2"), script("modes.js?v=3"), script("combat.js?v=5"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=5"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+  cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, boss, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
 function paintArene() {
@@ -4115,7 +4117,7 @@ function apply(type, d, who) {
       return commit("bid");
     case "combat":
       if (view !== "bid" || !G.pk || G.phase !== "judge") return;
-      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: true, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, n() > 2 ? "multi" : "solo");
+      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: true, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, FMT0());
       return commit("arene");
     case "qnext":
       if (view !== "grp") return;
