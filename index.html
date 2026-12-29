@@ -1422,11 +1422,10 @@ html.poke #fun:has(.mem){max-width:620px}
 </div>
 <script src="mots.js"></script>
 <script src="images.js"></script>
-<script src="infos.js"></script>
-<script src="indices.js"></script>
+<script src="infos.js" async></script>
+<script src="indices.js" async></script>
 <script src="jeux.js"></script>
 <script src="pokemon.js?v=2"></script>
-<script src="musiques.js?v=1"></script>
 <script>
 {
 const COLORS = ["#ff5fa2","#ffd23f","#47e5b0","#ff8a3d","#8fd8ff","#c7a6ff","#ffffff","#b6f25c","#ffb3d1","#f2a65a","#5ee0e0","#e8e1ff","#ff4b3e","#6b4cff","#00b894","#a0522d","#7d8597","#2fb8ff"];
@@ -1628,22 +1627,27 @@ const isZ = m => ZMODES.includes(m);
 const isU = m => isP(m) || isZ(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm" };
-const MUS = [], OEU = [];
-MUSIQUES.split("\n").forEach(r => {
-  const c = r.split("|");
-  if (r[0] === "#") return OEU.push({ i: OEU.length, n: c[0].slice(1), lv: +c[1], s: c[2], al: c[3] ? c[3].split("/") : [], m: [] });
-  const o = OEU[OEU.length - 1];
-  o.m.push(MUS.length);
-  MUS.push({ i: MUS.length, o: o.i, n: c[0], a: c[1], k: c[2], u: c[3], c: c[4], sp: c[5], op: c[6] });
-});
+const MUS = [], OEU = [], SPECIA = [];
+const lisMusiques = () => {
+  MUSIQUES.split("\n").forEach(r => {
+    const c = r.split("|");
+    if (r[0] === "#") return OEU.push({ i: OEU.length, n: c[0].slice(1), lv: +c[1], s: c[2], al: c[3] ? c[3].split("/") : [], m: [] });
+    const o = OEU[OEU.length - 1];
+    o.m.push(MUS.length);
+    MUS.push({ i: MUS.length, o: o.i, n: c[0], a: c[1], k: c[2], u: c[3], c: c[4], sp: c[5], op: c[6] });
+  });
+  OEU.forEach(o => noteNom(o.n, o.i));
+  OEU.forEach(o => o.al.forEach(a => noteNom(a, o.i)));
+  OEU.forEach(o => { if (o.n.includes(": ")) noteNom(o.n.split(": ")[1], o.i); });
+  $("nomsOe").innerHTML = OEU.map(o => `<option value="${esc(o.n)}">`).join("");
+  SPECIA.push(...OEU.filter(o => o.m.length >= 8));
+};
+let musP = null;
+const musiques = () => musP || (musP = script("musiques.js?v=1").then(lisMusiques));
 const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
 const plat = s => mou(String(s).toLowerCase().replace(/^the /, "").replace(/\b[ivx]+\b/g, r => ROM[r] || r));
 const NOMSO = new Map();
 const noteNom = (k, o) => { k = plat(k); if (k && !NOMSO.has(k)) NOMSO.set(k, o); };
-OEU.forEach(o => noteNom(o.n, o.i));
-OEU.forEach(o => o.al.forEach(a => noteNom(a, o.i)));
-OEU.forEach(o => { if (o.n.includes(": ")) noteNom(o.n.split(": ")[1], o.i); });
-$("nomsOe").innerHTML = OEU.map(o => `<option value="${esc(o.n)}">`).join("");
 const chiffres = s => s.replace(/\D/g, "");
 const trouve = txt => {
   const k = plat(txt), s = OEU.find(o => plat(o.s) === k);
@@ -1661,7 +1665,6 @@ const ZNIV = { 1: "Les connus", 2: "Plus pointus", 3: "Les pépites" };
 const FX = { env: "À l'envers", lent: "Au ralenti", vite: "En accéléré", etouf: "Étouffé", aigu: "Sans les basses" };
 const mus = () => MUS.filter(m => (!S.zgen.length || S.zgen.includes(m.k)) && (!S.zniv.length || S.zniv.includes(OEU[m.o].lv)));
 const quelSon = () => S.mode === "zspe" ? OEU[specia()].n : [(S.zgen.length ? S.zgen : Object.keys(ZGEN)).map(k => ZGEN[k]).join(", "), S.zniv.length && S.zniv.length < 3 ? S.zniv.slice().sort().map(k => ZNIV[k]).join(", ") : ""].filter(Boolean).join(" · ");
-const SPECIA = OEU.filter(o => o.m.length >= 8);
 const specia = () => (SPECIA.find(o => o.n === S.zspec) || SPECIA.find(o => o.n === "NieR: Automata") || SPECIA[0]).i;
 const pioche = (k, l) => {
   const par = new Map(), r = [];
@@ -2896,7 +2899,7 @@ const FUN = {
     cats: () => ["En trois mots", "Zoom", "D'où il sort ?", "Point commun", ...Object.keys(QUIZ)],
     make(c, B) {
       const one = (l, f) => { const ok = l.filter(f); return ok.length ? ok[rand(ok.length)] : null; }, p = (w, o) => picUrl(w, o);
-      if (c === "En trois mots") { const x = one(B, z => MOTS[z.w + "|" + z.o]); return x && { c, q: "Qui est-ce ?", h: MOTS[x.w + "|" + x.o].split(", "), a: x.w, s: x.o, p: p(x.w, x.o) }; }
+      if (c === "En trois mots") { const x = one(B, z => typeof MOTS === "object" && MOTS[z.w + "|" + z.o]); return x && { c, q: "Qui est-ce ?", h: MOTS[x.w + "|" + x.o].split(", "), a: x.w, s: x.o, p: p(x.w, x.o) }; }
       if (c === "Zoom") { const x = one(B, z => p(z.w, z.o)); return x && { c, q: "Qui est-ce ?", z: [32 + rand(36), 12 + rand(30)], a: x.w, s: x.o, p: p(x.w, x.o) }; }
       if (c === "D'où il sort ?") { const x = one(B, z => p(z.w, z.o)); return x && { c, q: x.w + ", il sort de quelle œuvre ?", a: x.o, s: x.w, p: p(x.w, x.o) }; }
       if (c === "Point commun") { const k = Object.keys(GROUPES), g = k[rand(k.length)]; return { c, q: "Quel est leur point commun ?", l: shuffle(GROUPES[g].slice()).slice(0, 4), a: g }; }
@@ -3703,7 +3706,7 @@ FUN.pnuz = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("effets.js?v=1"), script("modes.js?v=1"), script("combat.js?v=3"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=3"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=1"), script("effets.js?v=2"), script("modes.js?v=2"), script("combat.js?v=4"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=4"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -4261,6 +4264,7 @@ function paint() {
   drawChat();
   if (page) { PAINT[page](); show(page); return cbt && cbt.calme(); }
   const atHome = home || view === "lobby" || !G;
+  if (!OEU.length && isZ(!atHome ? G.mode : isGuest() ? LOBBY.mode || S.mode : S.mode)) return void musiques().then(paint, () => { musP = null; S.mode = DERN.soir; if (atHome) paint(); });
   if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
   if (!atHome && peekIdx !== null) { paintPass(); return show("pass"); }
   const v = atHome ? (isGuest() ? "salle" : "setup") : view;

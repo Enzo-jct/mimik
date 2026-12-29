@@ -298,14 +298,14 @@ window.MODES = Y => {
     if (z.ph === "fin") h = `<h3>${gros(z.g ? "Champion" : "Game over")}</h3><p>${z.g ? "Treize dresseurs battus. Red te salue sans un mot." : "Toute l'équipe est tombée contre " + esc(b[0]) + ", à l'étape " + (z.e + 1) + " sur 13."}</p>${g.h > 1 ? `<p>${z.per.map((v, i) => esc(name(i)) + " en a perdu " + v).join(", ")}.</p>` : ""}${hote(me()) ? bt("fin", "Terminer") : ""}`;
     $("arene").innerHTML = `<div class="nz" style="--bg:url(decors/${b[4]}.webp)"><ol class="pis" aria-label="Étape ${z.e + 1} sur 13">${BOSS.map((q, i) => `<li class="${i < z.e || z.g ? "fait" : i === z.e ? "la" : ""}"><img src="${SD}sprites/trainers/${q[1]}.png" alt="${esc(q[0])}" title="${esc(q[0])}"></li>`).join("")}</ol>${qd}${z.msg ? `<p class="nzg" role="status">${esc(z.msg)}</p>` : ""}<section class="nzc ph-${z.ph}">${h}</section>${z.t.length ? `<h4>Mon équipe <small>${z.t.length} sur 6</small></h4><div class="nzl">${z.t.map((m, i) => fiche(m, i)).join("")}</div>` : ""}${z.m.length ? `<h4>Le cimetière <small>${z.m.length}</small></h4><ul class="cim">${z.m.map(tombe).join("")}</ul>` : ""}</div>`;
     const s = z.ph === "sauv" && z.s.f ? "f" + z.s.f + z.s.k : z.ph === "nom" && z.msg ? "n" + z.n : "";
-    if (s && s !== tom) bruit(s[0] === "f" ? "retour" : "victoire", {});
+    if (s && s !== tom) bruit(s[0] === "f" ? "retour" : "brille");
     tom = s;
   };
   const clicNuz = b => {
     const d = b.dataset.d, i = b.dataset.i === undefined ? undefined : +b.dataset.i, z = G().nuz;
     if (d === "prise") { prise = i; if (z.b[i] && z.b[i].y === "c") return act("f", ["nz", ["prend", i, 0]]); return ecranNuz(); }
     if (d === "cible") return act("f", ["nz", ["prend", prise, i]]);
-    if (d === "ball") bruit("elan");
+    if (d === "ball") bruit("jette");
     act("f", ["nz", [d, i]]);
   };
   const bilanNuz = () => { const z = G().nuz, l = (t, m) => m.length ? `<div class="team"><div class="th"><div><b>${t}</b></div></div><ul>${m.map(e => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(nomM(e))}<small>${e.m ? e.m.map(nC).join(", ") : "Tombé contre " + esc(BOSS[e.e][0])}</small></span></li>`).join("")}</ul></div>` : ""; return l("Les survivants", z.t) + l("Le cimetière", z.m); };
