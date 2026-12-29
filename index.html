@@ -1066,10 +1066,11 @@ html.poke #fun:has(.mem){max-width:620px}
         <li>On ne voit pas le Pokémon : seulement son talent, son nom japonais, ou l'indice que vous avez choisi.</li>
         <li>Celui qui retourne la carte ouvre l'enchère à 1 € ou passe, puis on surenchérit chacun son tour. Le dernier qui a misé paie et le prend.</li>
         <li>Les équipes sont révélées tout à la fin, avec leurs stats.</li>
-        <li>Faites-les se battre : 1 contre 1, ou 2 contre 2 si vous êtes quatre. Ou votez simplement pour la plus forte.</li>
+        <li>Ensuite, le tirage : talent, stats, objet et attaques tombent au hasard, avec une note de D à S. Gardez ce qui vous plaît, relancez le reste, trois fois par Pokémon.</li>
+        <li>Puis au combat : 1 contre 1, ou 2 contre 2 si vous êtes quatre. Ou votez simplement pour la plus forte équipe.</li>
       </ol>
       <ol class="rules" id="rulesPcom">
-        <li>Chacun a six Pokémon, déjà équipés : quatre attaques, un talent, un objet. Tu peux tout changer avant de commencer.</li>
+        <li>Chacun a six Pokémon, déjà équipés : quatre attaques, un talent, un objet. Tu peux tout changer avant de commencer, ou cocher le tirage au sort.</li>
         <li>Seul, tu affrontes l'ordi. À deux, c'est 1 contre 1. À quatre, 2 contre 2 : chacun joue avec son équipe et un Pokémon sur le terrain.</li>
         <li>À chaque tour, tout le monde choisit en secret une attaque ou un changement de Pokémon. Ensuite, le plus rapide joue en premier.</li>
         <li>Le type fait tout : le Feu brûle la Plante, l'Eau éteint le Feu. Le jeu te dit quand une attaque est super efficace.</li>
@@ -3673,8 +3674,8 @@ FUN.pcom = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=1"), script("equipes.js?v=1"), script("combat.js?v=1"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=1"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
-  cbt = COMBAT({ get G() { return G; }, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); } });
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=1"), script("equipes.js?v=1"), script("combat.js?v=2"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=2"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+  cbt = COMBAT({ get G() { return G; }, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
   if (G && G.mode === "pcom") paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
 function paintArene() {
@@ -4082,7 +4083,7 @@ function apply(type, d, who) {
       return commit("bid");
     case "combat":
       if (view !== "bid" || !G.pk || G.phase !== "judge") return;
-      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, n() > 2 ? "multi" : "solo");
+      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: true, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, n() > 2 ? "multi" : "solo");
       return commit("arene");
     case "qnext":
       if (view !== "grp") return;
