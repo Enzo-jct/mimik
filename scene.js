@@ -15,6 +15,42 @@ window.SCENE = ({ calme }) => {
   const VL = "#version 300 es\nout vec2 v;void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*2.;v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}";
   const FA = "#version 300 es\nprecision highp float;uniform sampler2D T;uniform vec2 n;uniform float a;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=ivec2(n)-1;vec4 c=texelFetch(T,p,0);vec3 s=vec3(0);float w=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 d=texelFetch(T,clamp(p+ivec2(x,y),ivec2(0),m),0);vec3 e=d.rgb-c.rgb;float k=d.a*(c.a>.5?exp(-dot(e,e)*60.)*(x*y!=0?.5:1.):1.);s+=d.rgb*k;w+=k;}s=w>0.?s/w:c.rgb;s=mix(vec3(dot(s,vec3(.3,.59,.11))),s,a);o=vec4(clamp(mix(s,s*s*(3.-2.*s),(a-1.)*.9),0.,1.),c.a);}";
   const FB = "#version 300 es\nprecision highp float;uniform sampler2D T;uniform vec2 n;uniform float e,q;in vec2 v;out vec4 o;vec4 g(ivec2 p){return texelFetch(T,clamp(p,ivec2(0),ivec2(n)-1),0);}float l(vec3 c){return c.g+.5*(c.r+c.b);}void S(inout vec2 d,inout float k,float w,float a,float b,float c,float f,float h){float x=f-b,y=h-a;d+=vec2(x,y)*w;x=clamp(abs(x)/max(max(abs(f-c),abs(c-b)),1e-4),0.,1.);y=clamp(abs(y)/max(max(abs(h-c),abs(c-a)),1e-4),0.,1.);k+=(x*x+y*y)*w;}void main(){vec2 P=v*n-.5,F=floor(P),r=P-F;ivec2 i=ivec2(F);if(q>.5){vec2 u=clamp((r-.5)*e+.5,0.,1.);vec4 a=g(i),b=g(i+ivec2(1,0)),c=g(i+ivec2(0,1)),d=g(i+1);vec4 z=mix(mix(vec4(a.rgb*a.a,a.a),vec4(b.rgb*b.a,b.a),u.x),mix(vec4(c.rgb*c.a,c.a),vec4(d.rgb*d.a,d.a),u.x),u.y);o=z;return;}vec3 b=g(i+ivec2(0,-1)).rgb,c=g(i+ivec2(1,-1)).rgb,E=g(i+ivec2(-1,0)).rgb,f=g(i).rgb,G=g(i+ivec2(1,0)).rgb,h=g(i+ivec2(2,0)).rgb,I=g(i+ivec2(-1,1)).rgb,j=g(i+ivec2(0,1)).rgb,k=g(i+1).rgb,L=g(i+ivec2(2,1)).rgb,N=g(i+ivec2(0,2)).rgb,O=g(i+ivec2(1,2)).rgb;vec2 d=vec2(0);float m=0.;S(d,m,(1.-r.x)*(1.-r.y),l(b),l(E),l(f),l(G),l(j));S(d,m,r.x*(1.-r.y),l(c),l(f),l(G),l(h),l(k));S(d,m,(1.-r.x)*r.y,l(f),l(I),l(j),l(k),l(N));S(d,m,r.x*r.y,l(G),l(j),l(k),l(L),l(O));float R=dot(d,d);d=R<3e-5?vec2(1,0):d*inversesqrt(R);m*=.5;m*=m;vec2 t=vec2(1.+(1./max(abs(d.x),abs(d.y))-1.)*m,1.-.5*m);float lo=.5-.29*m,cl=1./lo,W=0.;vec3 s=vec3(0);vec3 K[12]=vec3[12](b,c,E,f,G,h,I,j,k,L,N,O);vec2 Q[12]=vec2[12](vec2(0,-1),vec2(1,-1),vec2(-1,0),vec2(0,0),vec2(1,0),vec2(2,0),vec2(-1,1),vec2(0,1),vec2(1,1),vec2(2,1),vec2(0,2),vec2(1,2));for(int z=0;z<12;z++){vec2 a=Q[z]-r;a=vec2(dot(a,d),dot(a,vec2(-d.y,d.x)))*t;float y=min(dot(a,a),cl),p=.4*y-1.,w=lo*y-1.;p*=p;w*=w;w*=1.5625*p-.5625;s+=K[z]*w;W+=w;}s=clamp(s/W,min(min(f,G),min(j,k)),max(max(f,G),max(j,k)));float al=0.,sw=0.;for(int y=-2;y<4;y++)for(int x=-2;x<4;x++){vec2 a=vec2(x,y)-r;float w=exp(-dot(a,a)*1.25);al+=g(i+ivec2(x,y)).a*w;sw+=w;}al=smoothstep(.44-.42/e,.44+.42/e,al/sw);o=vec4(s*al,al);}";
+  const VN = "#version 300 es\nout vec2 v;void main(){v=vec2(gl_VertexID%2,gl_VertexID/2)*2.;gl_Position=vec4(v*2.-1.,0,1);}";
+  const FN = "#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform sampler2D C,T;uniform vec2 n;void main(){vec2 q=v*n-.5,f=floor(q);float s=0.,w=0.;for(int y=-2;y<4;y++)for(int x=-2;x<4;x++){vec2 e=f+vec2(x,y),d=e-q;float k=exp(-dot(d,d)*.4132);if(e.x>=0.&&e.y>=0.&&e.x<n.x&&e.y<n.y)s+=texelFetch(T,ivec2(e),0).a*k;w+=k;}s/=w;float d=fwidth(s)*.75+1e-4;s=smoothstep(.42-d,.42+d,s);o=vec4(clamp(texture(C,v).rgb,0.,1.)*s,s);}";
+  let fin4 = null;
+  const reseau = () => {
+    if (fin4 || !gl) return;
+    const { x } = gl, P = x.getExtension("KHR_parallel_shader_compile"); fin4 = {};
+    if (!x.getExtension("EXT_color_buffer_float") && !x.getExtension("EXT_color_buffer_half_float")) return;
+    fetch("decors/anime4k.glsl").then(r => r.ok ? r.text() : Promise.reject()).then(async t => {
+      const L = t.split("//!!").map(b => b.split("//!DESC").slice(1).map(s => {
+        const k = { b: [] }, c = s.split("\n").slice(1).filter(l => { const q = l.match(/^\/\/!(\w+) (.*)/); if (q) q[1] === "BIND" ? k.b.push(q[2].trim()) : k[q[1]] = q[2].trim(); return !q; }).join("\n"), p = x.createProgram();
+        [[x.VERTEX_SHADER, VN], [x.FRAGMENT_SHADER, "#version 300 es\nprecision highp float;in vec2 v;out vec4 o;" + k.b.map(n => `uniform sampler2D T_${n};uniform vec2 S_${n};\n#define ${n}_pos v\n#define ${n}_size S_${n}\n#define ${n}_pt (1./S_${n})\n#define ${n}_tex(p) texture(T_${n},p)\n#define ${n}_texOff(d) texture(T_${n},v+(d)/S_${n})\n`).join("") + c + "\nvoid main(){o=hook();}"]].forEach(([y, z]) => { const o = x.createShader(y); x.shaderSource(o, z); x.compileShader(o); x.attachShader(p, o); });
+        x.linkProgram(p); return { ...k, p, s: k.SAVE, x2: / 2 \*/.test(k.WIDTH || "") };
+      })), F = x.createProgram(), T = {};
+      [[x.VERTEX_SHADER, VL], [x.FRAGMENT_SHADER, FN]].forEach(([y, z]) => { const o = x.createShader(y); x.shaderSource(o, z); x.compileShader(o); x.attachShader(F, o); }); x.linkProgram(F);
+      const tous = [...L.flat().map(q => q.p), F];
+      for (let i = 0; P && i < 400 && !tous.every(p => x.getProgramParameter(p, P.COMPLETION_STATUS_KHR)); i++) await new Promise(r => setTimeout(r, 25));
+      if (x.isContextLost() || !tous.every(p => x.getProgramParameter(p, x.LINK_STATUS))) return;
+      L.flat().forEach(q => { q.u = q.b.map(n => [x.getUniformLocation(q.p, "T_" + n), x.getUniformLocation(q.p, "S_" + n)]); });
+      const cible = (k, w, h) => {
+        const id = k + w + "x" + h; if (T[id]) return T[id];
+        if (Object.keys(T).length > 160) for (const z in T) { x.deleteTexture(T[z].t); delete T[z]; }
+        const t = x.createTexture(); x.bindTexture(x.TEXTURE_2D, t); x.texImage2D(x.TEXTURE_2D, 0, x.RGBA16F, w, h, 0, x.RGBA, x.HALF_FLOAT, null);
+        [["MIN_FILTER", x.LINEAR], ["MAG_FILTER", x.LINEAR], ["WRAP_S", x.CLAMP_TO_EDGE], ["WRAP_T", x.CLAMP_TO_EDGE]].forEach(([a, b]) => x.texParameteri(x.TEXTURE_2D, x["TEXTURE_" + a], b)); return T[id] = { t, w, h };
+      }, vers = c => { x.framebufferTexture2D(x.FRAMEBUFFER, x.COLOR_ATTACHMENT0, x.TEXTURE_2D, c.t, 0); x.viewport(0, 0, c.w, c.h); };
+      const passe = (l, M, n) => { const B = { MAIN: M }; l.forEach((q, i) => { const c = cible(n + i + "_", M.w * (q.x2 ? 2 : 1), M.h * (q.x2 ? 2 : 1)); vers(c); x.useProgram(q.p); q.b.forEach((m, j) => { x.activeTexture(x.TEXTURE0 + j); x.bindTexture(x.TEXTURE_2D, B[m].t); x.uniform1i(q.u[j][0], j); x.uniform2f(q.u[j][1], B[m].w, B[m].h); }); x.drawArrays(x.TRIANGLES, 0, 3); B[q.s] = c; }); x.activeTexture(x.TEXTURE0); return B.MAIN; };
+      const c = cible("z", 8, 8); x.bindFramebuffer(x.FRAMEBUFFER, gl.f); vers(c); if (x.checkFramebufferStatus(x.FRAMEBUFFER) !== x.FRAMEBUFFER_COMPLETE) return;
+      const uC = x.getUniformLocation(F, "C"), uT = x.getUniformLocation(F, "T"), uN = x.getUniformLocation(F, "n");
+      fin4.va = (w, h, W, H, vif) => {
+        const { A, t, f } = gl; x.bindFramebuffer(x.FRAMEBUFFER, f); x.useProgram(A.p); x.uniform2f(A.n, w, h);
+        let c = { t }; [vif || 1, 1].forEach((a, i) => { const d = cible("a" + i + "_", w, h); vers(d); x.bindTexture(x.TEXTURE_2D, c.t); x.uniform1f(A.a, a); x.drawArrays(x.TRIANGLES, 0, 3); c = d; });
+        c = passe(L[0], c, "r"); c = passe(L[1], c, "u"); if (W / w > 2.3) c = passe(L[1], c, "v");
+        x.bindFramebuffer(x.FRAMEBUFFER, null); x.clear(x.COLOR_BUFFER_BIT); x.viewport(0, 0, W, H); x.useProgram(F); x.uniform2f(uN, w, h); x.uniform1i(uC, 0); x.uniform1i(uT, 1);
+        x.bindTexture(x.TEXTURE_2D, c.t); x.activeTexture(x.TEXTURE1); x.bindTexture(x.TEXTURE_2D, t); x.drawArrays(x.TRIANGLES, 0, 3); x.activeTexture(x.TEXTURE0);
+      };
+    }).catch(() => {});
+  };
   const toile = document.createElement("canvas"), petit = document.createElement("canvas"); let gl = null;
   const lisse = (px, w, h, W, H, net, vif) => {
     if (gl === null) {
@@ -29,6 +65,7 @@ window.SCENE = ({ calme }) => {
     const { x, A, B, t, u, f } = gl, im = d => x.texImage2D(x.TEXTURE_2D, 0, x.RGBA, w, h, 0, x.RGBA, x.UNSIGNED_BYTE, d);
     if (toile.width < W || toile.height < H) { toile.width = Math.max(toile.width, W); toile.height = Math.max(toile.height, H); }
     x.bindTexture(x.TEXTURE_2D, u); im(null); x.bindTexture(x.TEXTURE_2D, t); im(new Uint8Array(px.buffer, px.byteOffset, w * h * 4));
+    if (!net && w > 40) { reseau(); if (fin4.va) { fin4.va(w, h, W, H, vif); return [toile, 0, toile.height - H, W, H]; } }
     x.bindFramebuffer(x.FRAMEBUFFER, f); x.framebufferTexture2D(x.FRAMEBUFFER, x.COLOR_ATTACHMENT0, x.TEXTURE_2D, u, 0);
     x.viewport(0, 0, w, h); x.useProgram(A.p); x.uniform2f(A.n, w, h); x.uniform1f(A.a, vif || 1); if (!net) x.drawArrays(x.TRIANGLES, 0, 3);
     x.bindFramebuffer(x.FRAMEBUFFER, null); if (!net) x.bindTexture(x.TEXTURE_2D, u);
@@ -216,7 +253,7 @@ window.SCENE = ({ calme }) => {
   };
   const sprite = async (c, om, o) => {
     const l = await anime(o), [a, b] = l, tb = b ? Math.max(.65, Math.min(1.5, b.w / a.w)) : 1, coupe = b ? Math.round(b.h * .5) : 0, haut = b ? Math.round(a.h * .52 * tb) : 0;
-    const w = b ? Math.max(b.w, Math.ceil(a.w * tb)) : a.w, h = b ? b.h - coupe + haut : a.h, x = c.getContext("2d"), y = om.getContext("2d"), e = Math.max(1.5, Math.min(4, (parseFloat(getComputedStyle(c).zoom) || 2) * (devicePixelRatio || 1)));
+    const w = b ? Math.max(b.w, Math.ceil(a.w * tb)) : a.w, h = b ? b.h - coupe + haut : a.h, x = c.getContext("2d"), y = om.getContext("2d"), e = Math.max(1.5, Math.min(5, (parseFloat(getComputedStyle(c).zoom) || 2) * (devicePixelRatio || 1)));
     const parts = b ? [[b, coupe / b.h, 1, (w - b.w) / 2, haut, b.w, b.h - coupe], [a, 0, .52, (w - a.w * tb) / 2, 0, a.w * tb, haut]] : [[a, 0, 1, 0, 0, w, h]];
     c.width = Math.round(w * e); c.height = Math.round(h * e); om.width = w; om.height = h; c.style.width = om.style.width = w + "px";
     if (o.et) { o.et.width = w + MX * 2; o.et.height = h + MY + 8; o.et.style.width = w + MX * 2 + "px"; }
@@ -263,15 +300,15 @@ window.SCENE = ({ calme }) => {
     c.className = "dec"; c.width = W; c.height = W / 1.6;
     const g = c.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
     if (!g) return;
+    const fin = () => { const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); };
     const mk = (vs, fs) => { const p = g.createProgram(); [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]].forEach(([y, s]) => { const h = g.createShader(y); g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); }); g.linkProgram(p); return new Proxy({ p }, { get: (o, n) => n in o ? o[n] : o[n] = g.getUniformLocation(p, n) }); };
     Promise.all([ime(im.src), ime("decors/" + k + "-m.webp"), ime("decors/" + k + "-n.webp")]).then(l => {
-      if (!hote.isConnected) return;
+      if (!hote.isConnected) return fin();
       const D = mk(VS, FS), P = mk(VP, FP), vao = g.createVertexArray(), col = [1, 3, 5].map(i => parseInt(A[2].slice(i, i + 2), 16) / 255);
       g.bindVertexArray(vao);
       l.forEach((i, n) => { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, n === 2 ? g.MIRRORED_REPEAT : g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); });
       g.viewport(0, 0, c.width, c.height); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
       let der = 0, moy = 33, n = 0;
-      const fin = () => { const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); };
       const peins = T => {
         if (!c.isConnected) return fin();
         if (T - der < 31 || document.hidden) return requestAnimationFrame(peins);
