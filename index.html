@@ -1534,7 +1534,7 @@ html:not(.trois) .fentes{display:flex;justify-content:center;gap:6px;margin-top:
     <span class="back"><span>Maintiens pour voir</span></span>
     <span class="front" id="cardFront">
       <span class="row"><span>Fiche agent</span><span id="cardTheme"></span></span>
-      <img class="pic" id="cardImg" alt="" referrerpolicy="no-referrer" hidden>
+      <img class="pic" id="cardImg" alt="" hidden>
       <span class="mid"><span class="word" id="cardWord"></span><span class="src" id="cardSrc"></span></span>
       <span class="row"><span id="cardWho"></span></span>
       <span class="stamp">Secret</span>
@@ -2012,7 +2012,7 @@ const picUrl = (w, o) => {
   const p = PFX[u.slice(0, 2)], k = !u && o === "Pokémon" && PKN.get(mou(w));
   return k ? dessin(k.id) : p ? p + u.slice(2) : u;
 };
-const pic = (w, o, cls) => { const k = cls === "thumb" && enPoke() && o === "Pokémon" && PKN.get(mou(w)), u = k ? sprite(k.id) : picUrl(w, o); return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""; };
+const pic = (w, o, cls) => { const k = cls === "thumb" && enPoke() && o === "Pokémon" && PKN.get(mou(w)), u = k ? sprite(k.id) : picUrl(w, o); return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ""; };
 
 const TY = [["Normal", "#9fa19f"], ["Combat", "#ff8000"], ["Vol", "#81b9ef"], ["Poison", "#9141cb"], ["Sol", "#915121"], ["Roche", "#afa981"], ["Insecte", "#91a119"], ["Spectre", "#704170"], ["Acier", "#60a1b8"], ["Feu", "#e62829"], ["Eau", "#2980ef"], ["Plante", "#3fa129"], ["Électrik", "#fac000"], ["Psy", "#ef4179"], ["Glace", "#3dcef3"], ["Dragon", "#5060e1"], ["Ténèbres", "#624d4e"], ["Fée", "#ef70ef"]];
 const TYB = [3, 4, 7, 9, 10, 11, 13, 15, 16];
@@ -2046,7 +2046,7 @@ const badge = t => `<span class="ty${TYB.includes(t) ? "" : " cl"}" style="--t:$
 const ton = v => v < 50 ? "#e5383b" : v < 80 ? "#f48c06" : v < 100 ? "#f2c200" : v < 120 ? "#8ac926" : "#2a9d4b";
 const total = p => p.s.reduce((a, b) => a + b, 0);
 const barres = p => `<span class="brs">${p.s.map((v, i) => `<span><span>${STN[i]}</span><b>${v}</b><i style="--w:${Math.min(100, v / 1.8)}%;--c:${ton(v)}"></i></span>`).join("")}<span class="tt"><span>Total</span><b>${total(p)}</b><i></i></span></span>`;
-const ecran = (p, cls, sous) => `<div class="ecr ${cls || ""}" style="--t:${cls === "ombre" ? "#dfe3e8" : TY[p.t[0]][1]}"><img src="${dessin(p.id)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">${sous || ""}</div>`;
+const ecran = (p, cls, sous) => `<div class="ecr ${cls || ""}" style="--t:${cls === "ombre" ? "#dfe3e8" : TY[p.t[0]][1]}"><img src="${dessin(p.id)}" alt="" onerror="this.remove()">${sous || ""}</div>`;
 const carteId = p => `<div class="idp"><span>${num(p.d)}</span><span class="tys">${p.t.map(badge).join("")}</span></div>`;
 const nomForm = (f, liste, c) => `<form class="clueForm" data-f="${f}" data-nom${c === undefined ? "" : ` data-c="${c}"`}><input class="field"${liste ? ' list="nomsPk"' : ""} maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Nom du Pokémon" aria-label="Nom du Pokémon"><button class="mini">OK</button></form><p class="ko" role="status"></p>`;
 
@@ -2405,7 +2405,7 @@ const range = l => {
 const carte = (id, i, o) => {
   if (!id) return `<button class="ct dos" data-a="o" data-d="${i}" ${o.act ? "" : "disabled"} aria-label="Retourner la carte"><i></i></button>`;
   const p = PKI.get(id), g = o.act && !o.pris;
-  return `<${g ? "button" : "div"} class="ct r${rang(p)}${o.pris ? " pris" : ""}${o.gagne ? " gagne" : ""}" style="--t:${TY[p.t[0]][1]}"${g ? ` data-a="${o.act}" data-d="${i}"` : ""}><span class="im"><img src="${dessin(id)}" alt="" referrerpolicy="no-referrer"></span><b>${esc(p.n)}</b><span class="tys">${p.t.map(badge).join("")}</span><small>${o.tag || RANGS[rang(p)] + " · " + total(p)}</small></${g ? "button" : "div"}>`;
+  return `<${g ? "button" : "div"} class="ct r${rang(p)}${o.pris ? " pris" : ""}${o.gagne ? " gagne" : ""}" style="--t:${TY[p.t[0]][1]}"${g ? ` data-a="${o.act}" data-d="${i}"` : ""}><span class="im"><img src="${dessin(id)}" alt=""></span><b>${esc(p.n)}</b><span class="tys">${p.t.map(badge).join("")}</span><small>${o.tag || RANGS[rang(p)] + " · " + total(p)}</small></${g ? "button" : "div"}>`;
 };
 const nomDe = d => { const p = PKI.get(d); return p ? p.n : "ce Pokémon"; };
 
@@ -3521,8 +3521,8 @@ const FUN = {
     paint(on, m) {
       const q = G.qs[G.k], p = G.phase, rep = p === "rep", hinted = (q.h && G.h < 2) || (q.z && G.h < 2);
       const scale = [4.5, 2.6, 1.6][G.h] || 1;
-      const see = rep ? `<div class="reveal">${q.p ? `<img class="pic" src="${esc(q.p)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="mid"><span class="disp">${esc(q.a)}</span>${q.s ? `<span class="lab">${esc(q.s)}</span>` : ""}</span></div>` : "";
-      const clue = rep ? "" : q.h ? `<div class="disp defi">${esc(q.h.slice(0, G.h + 1).join(" · "))}</div>` : q.z ? `<div class="zoom"><img src="${esc(q.p)}" alt="" referrerpolicy="no-referrer" style="transform-origin:${q.z[0]}% ${q.z[1]}%;transform:scale(${scale})"></div>` : "";
+      const see = rep ? `<div class="reveal">${q.p ? `<img class="pic" src="${esc(q.p)}" alt="" onerror="this.remove()">` : ""}<span class="mid"><span class="disp">${esc(q.a)}</span>${q.s ? `<span class="lab">${esc(q.s)}</span>` : ""}</span></div>` : "";
+      const clue = rep ? "" : q.h ? `<div class="disp defi">${esc(q.h.slice(0, G.h + 1).join(" · "))}</div>` : q.z ? `<div class="zoom"><img src="${esc(q.p)}" alt="" style="transform-origin:${q.z[0]}% ${q.z[1]}%;transform:scale(${scale})"></div>` : "";
       const four = q.l ? `<div class="four">${q.l.map(s => { const [w, o] = s.split("|"); return `<div>${pic(w, o, "pic")}<span>${esc(w)}</span></div>`; }).join("")}</div>` : "";
       const who = R.names.map((_, i) => btn(pion(i) + `<span>${esc(name(i))}</span>`, "ok", i, "vote")).join("");
       return {
@@ -3890,7 +3890,7 @@ Object.assign(FUN, {
       return {
         title: "Qui a le plus ?", step: S2 ? (G.k + 1) + " / 10" : "Série : " + G.pts[G.turn], pill: "", who: S2 || solo ? -1 : G.turn, small: 1, name: lab,
         text: rep ? (S2 ? (G.bon.length ? and(G.bon.map(name)) + (G.bon.length > 1 ? " ont" : " a") + " bon." : "Personne n'a bon.") : G.bon.length ? "Oui !" : "Non, c'était " + L[h].n + ".") : can ? "" : m < 0 ? "" : "En attente de : " + att.map(name).join(", ") + ".",
-        box: `<div class="vs">${L.map((p, i) => `<button data-a="v" data-d="${i}" ${can ? "" : "disabled"} class="${rep ? (i === h ? "gagne" : "perd") : G.ans[w] === i ? "gagne" : ""}" style="--t:${TY[p.t[0]][1]}"><span class="im"><img src="${dessin(p.id)}" alt="" referrerpolicy="no-referrer"></span><b>${esc(p.n)}</b><em>${rep ? (dire || val)(p) : "?"}</em>${rep && S2 ? `<span class="tys">${R.names.map((_, z) => G.ans[z] === i ? pion(z) : "").join("")}</span>` : ""}</button>`).join("")}</div>`,
+        box: `<div class="vs">${L.map((p, i) => `<button data-a="v" data-d="${i}" ${can ? "" : "disabled"} class="${rep ? (i === h ? "gagne" : "perd") : G.ans[w] === i ? "gagne" : ""}" style="--t:${TY[p.t[0]][1]}"><span class="im"><img src="${dessin(p.id)}" alt=""></span><b>${esc(p.n)}</b><em>${rep ? (dire || val)(p) : "?"}</em>${rep && S2 ? `<span class="tys">${R.names.map((_, z) => G.ans[z] === i ? pion(z) : "").join("")}</span>` : ""}</button>`).join("")}</div>`,
         body: n() > 1 ? tableau(G.pts) : "", btns: rep ? btn(S2 ? (G.k < 9 ? "Suivant" : "Voir le résultat") : G.bon.length ? "Suivant" : G.turn < n() - 1 ? "Au tour de " + esc(name(G.turn + 1)) : "Voir le résultat", "next") : ""
       };
     },
