@@ -149,6 +149,7 @@ Morgana, Witch of Unrivalled Resolve|Rei Kondoh|j|7a549e684e863f29fc8267cc687875
 Le Chéile i bhForaois Sholas na Gealaí (Together in the Moonlit Forest)|Lauren McGlynn, Hitomi Kurokawa|j|01403de69924354cb812d2f97c32b74395e38df3|7a45606f75e3d12e39e885e8|7kUhZr4AFhmGXpK9jwy2X9||jBVc4usMAog|331
 #Berserk|1|Berserk|
 Guts|Susumu Hirasawa|a|AudioPreview221/v4/16/42/22/164222f9-333d-def4-b923-22d69259fec2/mzaf_492525030639944516.plus.aac.p.m4a|Music221/v4/40/a4/04/40a4046b-a768-805d-a5ea-d87bfa4bba51/cover.jpg|||JbE66ueAZoc|216
+TELL ME WHY|PENPALS|o|AudioPreview221/v4/2c/4d/12/2c4d1229-b999-5316-182d-3e0f6432495c/mzaf_8424412039290229787.plus.aac.p.m4a|Music221/v4/be/0d/bd/be0dbdc3-c298-e51c-8ee3-70ed87a47e04/4988021821049.png||1
 #Beyond Good & Evil|2|Beyond Good & Evil|
 Home Sweet Home|Christophe Héral|j|AudioPreview221/v4/f9/53/05/f9530513-cded-2ff6-bf43-ea5fc890ba35/mzaf_7029916982526835693.plus.aac.p.m4a|Music211/v4/ed/eb/ef/edebefe5-b4b1-5d58-d178-e53821d8cfe4/3663729284488_cover.jpg|||6vV6Rn8Q1c8|235
 #Black Clover|1|Black Clover|
@@ -156,6 +157,15 @@ Haruka Mirai|Kankaku Piero|o|AudioPreview211/v4/fc/ab/d7/fcabd7a3-3031-a407-63ce
 PAiNT it BLACK|BiSH|o|AudioPreview211/v4/e8/a2/32/e8a23255-3ea4-56fd-e9d6-e8215942c790/mzaf_9511237223364325171.plus.aac.p.m4a|Music124/v4/26/e0/fa/26e0fa48-fce3-9a00-36c6-85afd57caaa6/ANTCD-27414.jpg||2|fo_eREFqXL8|231
 Black Rover|Vickeblanka|o|AudioPreview211/v4/99/06/8d/99068dcd-1d7a-aab8-3a4a-f39f0dd022b8/mzaf_18395588775287327494.plus.aac.p.m4a|Music124/v4/00/5d/27/005d27d0-7b27-193b-51a2-35ca874d8f79/AVCD-96010.jpg||3|Y27hMeRCYzA|247
 Black Catcher|Vickeblanka|o|AudioPreview211/v4/72/1f/81/721f8150-9e02-bc81-ae38-004baf64bd2a/mzaf_13307220116577833618.plus.aac.p.m4a|Music124/v4/69/1b/6f/691b6ff6-a5d9-c11f-0f83-411b6e020eff/ANTCD-A0000000841.jpg||10|5C8yvJUVB-0|232
+Guess Who Is Back|Kumi Koda|o|AudioPreview211/v4/58/ba/c1/58bac10a-c593-6f3b-6583-3a09d69fc5af/mzaf_18172628020714327255.plus.aac.p.m4a|Music124/v4/c4/e8/69/c4e869e2-6222-4ed5-6078-883a9a0576fb/RZCD-86629.jpg||4
+Gamushara|Miyuna|o|AudioPreview221/v4/07/df/ec/07dfecf0-f30f-1fda-c76e-787325137a73/mzaf_14590603149517396341.plus.aac.p.m4a|Music125/v4/93/58/77/93587728-0383-8d47-0153-418d0b2ae7af/ANTCD-29226.jpg||5
+Rakugaki Page|Kankaku Piero|o|AudioPreview221/v4/1d/1f/f0/1d1ff073-50c7-2516-f0b0-2095a1c9611d/mzaf_11678571325728471866.plus.aac.p.m4a|Music125/v4/a8/8a/b1/a88ab119-d8b5-9448-cfa0-ee3494853e4f/4542114000034_cover.jpg||6
+JUSTadICE|Seiko Oomori|o|AudioPreview211/v4/b8/0a/7d/b80a7df9-b04f-ca09-376d-3b5e2b416159/mzaf_10382970045906993985.plus.aac.p.m4a|Music123/v4/e8/67/a9/e867a91e-c4cd-dade-573b-dd34f9c61bc1/AVCD-94428.jpg||7
+sky & blue|GIRLFRIEND|o|AudioPreview125/v4/30/ed/a5/30eda5e4-785a-52e9-b504-32a6a47b689d/mzaf_7515161198392249597.plus.aac.p.m4a|Music113/v4/06/7d/14/067d144d-f753-cf48-da55-fd4b28029d70/ANTCD-A0000000118.jpg||8
+RiGHT NOW|EMPiRE|o|AudioPreview221/v4/8e/b9/b6/8eb9b647-fa7f-0a57-787f-95886056c00c/mzaf_15638223589218828364.plus.aac.p.m4a|Music123/v4/1b/34/ec/1b34ec0b-f045-0d0a-569f-647a988bf35b/ANTCD-A0000000230.jpg||9
+Stories|Snow Man|o|AudioPreview211/v4/d1/4e/c4/d14ec4b0-d584-3396-77ed-d6bb48644080/mzaf_8429437259637152662.plus.aac.p.m4a|Music211/v4/a7/35/d1/a735d155-d316-d9ea-19d2-d18c9aa2fb8b/ANTCD-A0000016546.jpg||11
+Eien ni Hikare (Everlasting Shine)|TOMORROW X TOGETHER|o|AudioPreview211/v4/b9/13/55/b91355d0-629b-d1fb-4584-bcb7a49cb087/mzaf_12200854958206686128.plus.aac.p.m4a|Music124/v4/87/38/af/8738af32-70ad-4638-88f6-ce5b138c6d4b/20UMGIM58635.rgb.jpg||12
+Grandeur|Snow Man|o|AudioPreview211/v4/05/91/ab/0591ab2f-aa9c-a8d0-cf62-d4b547ef449e/mzaf_7368575152646446084.plus.aac.p.m4a|Music211/v4/a7/35/d1/a735d155-d316-d9ea-19d2-d18c9aa2fb8b/ANTCD-A0000016546.jpg||13
 #Black Lagoon|2|Black Lagoon|
 Red fraction|MELL|o|AudioPreview211/v4/83/68/9d/83689ddb-1a6b-e8d2-ed31-21913bf0e4a1/mzaf_10010782124677314263.plus.aac.p.m4a|Music211/v4/f2/a1/97/f2a19788-b1d7-7de8-78b7-18cef9ff8ab3/5021732651600.jpg||1|McVHrQVIhbA|223
 #Blasphemous II|2|Blasphemous II|
@@ -191,6 +201,8 @@ Number One|Shiro SAGISU|a|AudioPreview221/v4/cc/7b/2b/cc7b2b11-2687-8dd0-cfe7-37
 On the Precipice of Defeat|Shiro SAGISU|a|AudioPreview221/v4/06/ca/c3/06cac3fd-def6-678f-482a-061379f3e54f/mzaf_3995216681822087195.plus.aac.p.m4a|Music112/v4/3b/e2/15/3be21555-46cf-cc3a-6fe8-ef207e36cb4f/4534530140708.jpg|||KEKx6Yv4OYk|178
 Treachery|Shiro SAGISU|a|AudioPreview221/v4/94/fc/c0/94fcc007-85f7-32c6-3963-62972496edcc/mzaf_10796593184134874622.plus.aac.p.m4a|Music112/v4/a8/52/7f/a8527f45-f95f-6fa5-7f06-75a25e230587/4534530139788.jpg|||0kYq-E8BJgU|203
 Stand Up Be Strong|Shiro SAGISU|a|AudioPreview221/v4/bf/71/db/bf71db03-2b0f-2713-048f-b4bcbbbd1b95/mzaf_7044672761799514800.plus.aac.p.m4a|Music112/v4/cf/ee/38/cfee38a8-e4e2-bcb4-7a15-826fe7f611a1/4534530139795.jpg|||4ZSp8CJLZg8|401
+HARUKAZE|SCANDAL|o|AudioPreview211/v4/3a/55/cf/3a55cfce-e5e6-343c-ec9b-c3808d4ae6de/mzaf_14561518375795601206.plus.aac.p.m4a|Music124/v4/76/09/13/7609135e-3455-5ed7-f636-3bbe67052386/jacket_ESCL04816B00Z_550.jpg||
+Scar|Tatsuya Kitani|o|AudioPreview211/v4/dd/ff/f8/ddfff847-15e6-4470-b8ae-f0f4be2e5a41/mzaf_13354252593612094667.plus.aac.p.m4a|Music122/v4/94/ca/72/94ca7265-5901-92e8-770a-f5206e779e53/4547366593457.jpg||
 #Bloodborne|1|Bloodborne|
 The First Hunter|SIE Sound Team|j|96dbace513e9c41b4769afc9429d07be739223fa|2472601180911ff89445cbc8|33eoaqosKfgXYHd6HyYmPh||fYeatUew9yk|312
 Ludwig, the Holy Blade|SIE Sound Team|j|3cfa4f04b70455ec631b5351d0db40b27f336ef7|efb37b38711d954a7c927799|42yHzwCrmrPYnOiX2tp4yQ||XCLE0x5jXM4|248
@@ -199,8 +211,11 @@ Lady Maria of the Astral Clocktower|SIE Sound Team|j|261fa580037eb8e500453ffdde2
 #Blue Exorcist|1|Blue Exorcist|
 CORE PRIDE|UVERworld|o|AudioPreview211/v4/bd/58/1b/bd581b03-ef2f-5f39-2287-6d3de8f7ade8/mzaf_16525972208922007918.plus.aac.p.m4a|Music124/v4/41/5e/4c/415e4c92-88fc-4ab2-c6be-0470e61f84b4/jacket_SRXX02188B00Z_550.jpg||1|Avs-yTQ53cI|259
 IN MY WORLD|ROOKiEZ is PUNK'D|o|AudioPreview115/v4/f5/29/01/f52901c1-4163-d77f-897b-676225c4abae/mzaf_2391749150269824482.plus.aac.p.m4a|Music124/v4/28/b1/3d/28b13da6-e8d7-e32b-5232-a9c237ac83a9/jacket_DFCL01790B00Z_550.jpg||2|j-5F1QjPAkI|207
+Trailblazer|Nobuhiko Okamoto|o|AudioPreview211/v4/eb/58/0a/eb580af1-462e-d294-2ca5-6d1d81151264/mzaf_13070202982715875294.plus.aac.p.m4a|Music221/v4/e3/c1/bd/e3c1bdea-91d9-7410-60e3-1bf7ad047e06/4540774733132.png||3
+Itteki no Eikyou|UVERworld|o|AudioPreview221/v4/da/9c/9b/da9c9b0f-4bb6-b9ee-db9d-daca7cd414c9/mzaf_9732797407859205617.plus.aac.p.m4a|Music125/v4/d9/af/89/d9af89f2-80be-b073-566a-251155c4e766/4547366353778.jpg||4
 #Blue Lock|1|Blue Lock|
 Chaos ga Kiwamaru|UNISON SQUARE GARDEN|o|AudioPreview211/v4/d5/ba/2a/d5ba2a63-d7da-94df-1f5d-277dea16eaff/mzaf_11441562371794325460.plus.aac.p.m4a|Music126/v4/66/d3/fc/66d3fcad-6dfe-fbec-c69c-b367b2957ddb/4517331075707.jpg||1|5Iv3Fi8eb7w|101
+Judgement|ASH DA HERO|o|AudioPreview211/v4/9f/3c/96/9f3c96dc-b3de-6e6d-8e6b-a1b4a6ff9085/mzaf_5194285409569341640.plus.aac.p.m4a|Music211/v4/b7/6f/1d/b76f1dd0-b21a-ea23-5ec7-1c3696fe6b7a/195533012030.jpg||2
 #Boruto|1|Naruto|
 Baton Road|KANA-BOON|o|AudioPreview221/v4/b0/dd/64/b0dd6447-e6be-00ee-2f71-14ab6a725fd1/mzaf_12578564251503827343.plus.aac.p.m4a|Music124/v4/da/23/c2/da23c2ad-c42d-d266-bb73-013433ceed77/jacket_KSXX01432B00Z_550.jpg||1|IBfVpkALm0k|278
 #Bravely Default|2|Bravely|
@@ -222,6 +237,7 @@ White Reaper - Japanese Ver.|Konomi Suzuki|j|5e7063255f000fe4b12993a7eb0d6413a84
 KOKONIIRUYUME - Japanese Ver.|96neko|j|77243766009460c6e07ef5ad7c1ce060c8d1052b|f29e72e773b7d3b84f9dc6da|0rjJk2i5oimEnEedc8IxLK|
 #Bungo Stray Dogs|2|Bungo Stray Dogs|
 TRASH CANDY|GRANRODEO|o|AudioPreview211/v4/ba/44/b4/ba44b420-4dd8-231f-7dcf-d718785d3643/mzaf_5014405140134652438.plus.aac.p.m4a|Music211/v4/6e/39/4a/6e394ab8-523a-ba68-49a8-578ae0fc0ada/4571614692463.png||1|bjAj08pK_M8|287
+Setsuna no Ai|GRANRODEO|o|AudioPreview211/v4/d9/76/f9/d976f95d-7d20-dc4d-3ca1-5ae9a9648298/mzaf_2933400641384777992.plus.aac.p.m4a|Music221/v4/3c/80/45/3c80457d-4b93-2175-dab4-1e0d9a0178f3/4571614696928.png||3
 #Castlevania|1|Castlevania|
 Bloody Tears|Castlevania Sound Team|j|56adc846af9c8c849df3e2387f6f3d9ccf101793|a08f0802b12160ce089cd848|7jzUgYVnL1fHdj8wexTkYV||u-sEcZ43aL8|205
 Vampire Killer|Castlevania Sound Team|j|07a40684024162bf6ba8ef546377b16660a49c8c|a08f0802b12160ce089cd848|4HXzm6IXEvVbfzEADMAVng||9Q_da2FxEPI|191
@@ -244,6 +260,7 @@ Reach for the Summit|Lena Raine|j|AudioPreview221/v4/18/d2/6a/18d26ac2-a0c2-4572
 #Chainsaw Man|1|Chainsaw Man|
 KICK BACK|Kenshi Yonezu|o|AudioPreview221/v4/86/2d/45/862d4572-805c-3a72-49a4-905a8c327888/mzaf_14805576631717868964.plus.aac.p.m4a|Music122/v4/4e/a8/75/4ea875d1-bdb6-9b83-185a-646391cbffbd/4547366589849.jpg||1|NMA_isZYsYQ|194
 edge of chainsaw|kensuke ushio|a|AudioPreview211/v4/10/cc/1a/10cc1a8d-30c1-b816-707e-de4d5e3f8cfc/mzaf_5916259700766333638.plus.aac.p.m4a|Music122/v4/2f/d8/f0/2fd8f028-e13d-08c4-5134-cd8abd37f6a2/4547366592177.jpg|||46KlmoNlZdc|191
+IRIS OUT|Kenshi Yonezu|o|AudioPreview211/v4/90/85/cb/9085cb94-33c8-78bc-b8a6-4750232a210d/mzaf_5526054165895597852.plus.aac.p.m4a|Music221/v4/e0/f9/f1/e0f9f1f3-a088-b28d-6760-a28accabc705/4547366775181.jpg||
 #Chrono Cross|2|Chrono|
 Chrono Cross -Scars of Time-|Yasunori Mitsuda|j|8e289aa5d7eb39b5c3512f041ce83f0b11ff5f5d|8766327a5c343a5dc2ec99fe|6EapfEboY2MwbLwqjn4CnU||180sjeAMKPE|146
 Radical Dreamers -Le Tresor Interdit-|Noriko Mitose|j|a3abce7e09267f9b438a3749947cea45d459f018|8766327a5c343a5dc2ec99fe|4qsyVDZdjslzghC3NfKQuO|
@@ -276,6 +293,12 @@ Lumière|Lorien Testard|j|AudioPreview211/v4/4d/38/0e/4d380ef6-1b13-d931-fc7f-3f
 COLORS|FLOW|o|AudioPreview211/v4/09/e7/9a/09e79aee-4a40-6651-979e-034daab2d26f/mzaf_17363127222195917506.plus.aac.p.m4a|Music124/v4/cd/ca/89/cdca8927-8181-fe15-976c-e4ece60f53ea/jacket_KSCL03035B00Z_550.jpg||1|GrIEGraOuSQ|219
 O2|ORANGE RANGE|o|AudioPreview211/v4/b0/ac/3f/b0ac3fa1-8bfc-0e17-f41f-d7e357dabfcc/mzaf_3631925718327583751.plus.aac.p.m4a|Music114/v4/a9/9d/09/a99d0919-788a-4f0f-0c7b-045adeccbb45/jacket_SRCL06825B00Z_550.jpg||4|9X7Cpzq1tQY|301
 Stories|Hitomi|a|AudioPreview211/v4/8c/b7/1c/8cb71c6c-b520-06da-0cc0-f69bc57b4278/mzaf_15692337893351284941.plus.aac.p.m4a|Music125/v4/eb/7d/77/eb7d777e-eb4e-c06f-3071-33b1b171defc/VTCL-60064.jpg|||6G0NFv3738s|320
+DICE|FLOW|o|AudioPreview125/v4/c8/56/92/c856922b-61c3-ace9-3550-122ee5c828c7/mzaf_3015614812288664102.plus.aac.p.m4a|Music125/v4/92/37/31/923731df-3ae0-4987-883b-1de8bf6b076d/4547366530353.jpg||2
+Kaidoku Funou|Jinn|o|AudioPreview115/v4/8e/2f/b8/8e2fb8c8-5d45-07b1-47fa-a5fb447cde91/mzaf_17378753187731279577.plus.aac.p.m4a|Music124/v4/4b/ac/1a/4bac1aac-468c-08b4-475a-f9114d2e9a1b/jacket_MHXX01726B00Z_550.jpg||3
+Hitomi no Tsubasa|access|o|AudioPreview126/v4/b2/fb/e4/b2fbe45b-3c22-0010-499f-9cad2f338d30/mzaf_7407154673409540803.plus.aac.p.m4a|Music30/v4/9b/88/56/9b885646-1cc7-ceb9-c371-0484b6727c83/886445930320.jpg||5
+PHOENIX PRAYER|Eir Aoi|o|AudioPreview211/v4/e0/35/bd/e035bd78-464c-a5db-ca09-f461dd3d74d8/mzaf_3370879590240015704.plus.aac.p.m4a|Music116/v4/56/ca/ac/56caacd7-7882-193f-0bb3-769409e6d3ec/4547366552157.jpg||
+WORLD END|FLOW|o|AudioPreview221/v4/f7/52/e8/f752e866-b1a9-b3db-3fd9-7b6b593d4104/mzaf_849905136336910758.plus.aac.p.m4a|Music114/v4/58/49/e4/5849e457-2378-4490-c393-3f0b6dc6ca9c/jacket_KSCL01269B00Z_550.jpg||9
+Daydream Believer|FLOW×ORANGE RANGE|o|AudioPreview211/v4/c9/4f/d6/c94fd64e-b3ce-3e9d-9a7c-6eecc407a04a/mzaf_826190417394537056.plus.aac.p.m4a|Music115/v4/60/24/3f/60243f7b-9f17-f16b-d230-ae5ab692ce76/dj.ialhcmsq.jpg||8
 #Code Vein|2|Code Vein|
 CODE VEIN Ⅱ - Main Theme|Go Shiina, Code Vein Sound Team|j|c280f56ae85e7a1a7aead1990f372692df5b1bc2|c2c7ff411293b443a483205e|1d12BUSlfaJAkUUjnYwPP6||CQyOuwfQ9U4|293
 A Knight's Return|Jose Delgado|j|720175dab719ea5eeb5a741c4ec54b812db88e3a|198189ab0548d73143ba7ce5|6m2xuXGjOfpPu03mghnAwj||bDrmrVEm01c|142
@@ -330,6 +353,9 @@ Otonoke|Creepy Nuts|o|AudioPreview221/v4/de/3c/55/de3c5508-301a-2aae-a8e6-069a1e
 Kakumei Douchuu|AiNA THE END|o|AudioPreview211/v4/b2/16/74/b216741b-f849-0422-068d-0da28092e35b/mzaf_15399691944161663134.plus.aac.p.m4a|Music221/v4/0d/3a/cf/0d3acf31-2a58-aa41-f3f1-ea26926bbda6/ANTCD-A0000017039.jpg||2|l0BRH9s_cbI|111
 #Danganronpa|2|Danganronpa|
 Danganronpa|Masafumi Takada|j|AudioPreview211/v4/ca/a7/06/caa70697-9458-d7a7-6811-97ece451d1a8/mzaf_14482755793060708358.plus.aac.p.m4a|Music124/v4/f6/65/84/f6658479-6589-8b90-1026-97dd2f4684f1/4580327260036_cover.png|||DSdjacXO9yE|97
+Never Say Never|TKDz2b|o|AudioPreview221/v4/4c/43/b5/4c43b5bb-bca4-3ab1-0cec-bae08dc96a73/mzaf_8028898236431259289.plus.aac.p.m4a|Music221/v4/49/2f/4e/492f4e57-6483-86bf-d5b2-4c1e3c68a585/5021732646170.jpg||2
+Monokuma Ondo|Sachiko Kobayashi feat. Nobuyo Ooyama|o|AudioPreview211/v4/7f/a6/e2/7fa6e2da-a4c5-6956-d9a8-10a016ab6223/mzaf_11049470009789783490.plus.aac.p.m4a|Music221/v4/49/2f/4e/492f4e57-6483-86bf-d5b2-4c1e3c68a585/5021732646170.jpg||3
+DANGANRONPA|Masafumi Takada|o|AudioPreview221/v4/d2/3e/b3/d23eb3c2-004a-3503-169c-d55b18b3f137/mzaf_2356450794995920171.plus.aac.p.m4a|Music1/v4/83/d9/9c/83d99cf3-388f-78b8-72ec-ba3e91b88043/4580327260043_cover.png||1
 #Dark Souls|1|Dark Souls|ds1/dark souls 1
 Ornstein & Smough|Motoi Sakuraba|j|68d91d0b41e2aeb3a4fac3165324f001d62092d8|25ab41fb59ab94921d9372a0|0UZ8dfdjMEl20o9fArUr5t||hOxLVIPkHTs|171
 Kalameet|Motoi Sakuraba|j|c343f92ff656b5cbfce835e4aff72b041f20930d|25ab41fb59ab94921d9372a0|2Lc5JjWM36J92la4LOot6Z||6898iSxLjhI|243
@@ -422,6 +448,8 @@ Stickerbush Symphony|Ben Zimmermann|j|AudioPreview221/v4/dd/9e/82/dd9e8287-18a0-
 DK Island Swing|Video Game Piano Players|j|AudioPreview125/v4/23/23/45/2323459b-c95b-5ce9-669e-c0e027ac8d5c/mzaf_12921672681604016570.plus.aac.p.m4a|Music1/v4/58/1b/1c/581b1cda-1399-64bc-b24d-6732946116d8/EbYHw.png|||ZeDRlsMsTdg|131
 #Dr. Stone|1|Dr. Stone|
 Good Morning World!|BURNOUT SYNDROMES|o|AudioPreview125/v4/79/e4/70/79e47026-31b5-915d-55f7-a300199a7fd0/mzaf_5748746241432309370.plus.aac.p.m4a|Music124/v4/16/35/0e/16350e08-00fe-7fcb-c5a6-1ec29541e9a0/jacket_ESXX02080B00Z_550.jpg||1|Z1pnDW8Wraw|248
+Sangenshoku|PELICAN FANCLUB|o|AudioPreview221/v4/af/35/fd/af35fdff-6054-0d1e-eb9e-d062f626b8b9/mzaf_5245243777002610549.plus.aac.p.m4a|Music126/v4/b6/77/56/b6775685-6618-dc43-04cd-4fd6a9b43097/4547366551921.jpg||2
+Rakuen|Fujifabric|o|AudioPreview221/v4/8d/e2/7f/8de27fbb-0a43-0227-f70a-75b365d0bc0a/mzaf_4975951583222574285.plus.aac.p.m4a|Music115/v4/85/cc/be/85ccbed8-57ae-f9fa-248a-bfcdde78441b/4547366495379.jpg||3
 #Dragon Age: Inquisition|2|Dragon Age: Inquisition|
 Dragon Age Inquisition Theme|Trevor Morris|j|AudioPreview115/v4/64/08/81/64088169-c214-666c-20cb-892e0c233329/mzaf_11462983118484017133.plus.aac.p.m4a|Music113/v4/fc/24/0a/fc240a19-1d53-b8dc-82f1-f315c25c6f3e/dragon-age-inquisition_3000.jpg|||DFX7v83OTbc|173
 #Dragon Ball|1|Dragon Ball|db
@@ -481,6 +509,7 @@ Requiem for the Nameless - Japanese Ver.|The Misty Corvus, Ziyi Yang|j|ae9e4395b
 Heart of Innocence - English Version|The Misty Corvus, PelleK AS|j|8f48dd418ce06bd609c4f8651a02f6d7b1db9126|23e2c117694866331f5b1c13|3QvaAbdVpsXruUrtPfvgF8||x8pHkFqM8aM|182
 #Durarara!!|2|Durarara!!|
 Uragiri no Yuuyake|THEATRE BROOK|o|AudioPreview211/v4/2d/e4/f0/2de4f0bb-c8c3-f7aa-2829-e5c517948e73/mzaf_12771970170045119927.plus.aac.p.m4a|Music124/v4/07/e8/20/07e820f3-a427-8917-c6e9-3a9b8638fb5d/jacket_ESCL03377B00Z_550.jpg||1|ZTvNlTCr8w4|204
+Complication|ROOKiEZ is PUNK'D|o|AudioPreview211/v4/47/e2/1d/47e21d07-d935-2962-f1d2-6e4e291f4e48/mzaf_14275684143805408763.plus.aac.p.m4a|Music2/v4/94/f7/7b/94f77b8b-d3ad-9e95-9e54-553fddfa0f98/4562104046514.jpg||2
 #EarthBound|2|EarthBound|
 Eight Melodies|Collosia|j|AudioPreview113/v4/ce/58/b1/ce58b1aa-9736-25bd-b81e-a8fc9b3d240e/mzaf_1550762860108662239.plus.aac.p.m4a|Music113/v4/1d/99/10/1d99102f-6e28-508f-12e2-ef617e371058/da148f65-b5af-4209-8d9e-650737158f64.jpg|||ej63qg3e2Ks|172
 #El Shaddai|3|El Shaddai|
@@ -546,6 +575,18 @@ ft.|FUNKIST|o|AudioPreview211/v4/d6/42/62/d64262c3-8432-e694-6013-60e7ed6a24db/m
 MASAYUME CHASING|BoA|o|AudioPreview125/v4/c1/e1/58/c1e15832-4e8c-f347-9ea4-4de2f18044e4/mzaf_9788026990306232270.plus.aac.p.m4a|Music114/v4/29/c0/2b/29c02b24-7de3-c908-d0bb-fd551d9a7740/ANTCD-12163.jpg||15|K2ucNVlMeUk|220
 STRIKE BACK|BACK-ON|o|AudioPreview115/v4/a2/c1/d6/a2c1d6e1-5a78-5847-756d-e7251ae9d13d/mzaf_4008117326107296829.plus.aac.p.m4a|Music/v4/24/8b/a1/248ba101-eec8-84ac-7f70-9cd6fae4dee6/ANTCD-12079.jpg||16|843CY72yGBw|228
 Fairy Tail Main Theme|Yasuharu Takanashi|a|AudioPreview221/v4/89/f1/f1/89f1f1a4-4c8d-87f6-9a49-2d48eddababe/mzaf_17015993820667492339.plus.aac.p.m4a|Features115/v4/84/2e/ff/842eff46-5da7-db5f-4329-5d2cf1e04f04/dj.kovcwuxt.png|||lf901W4KUjw|153
+R.P.G. ~Rockin' Playing Game|SuG|o|AudioPreview125/v4/76/d6/42/76d642d9-472c-1cc9-fb8b-131c554b18ab/mzaf_14619061501536251857.plus.aac.p.m4a|Music/92/48/c6/mzi.igbcqgfb.png||4
+Egao no Mahou|MAGIC PARTY|o|AudioPreview211/v4/7e/d3/d3/7ed3d3fd-1c9f-ea95-057f-1908a59438eb/mzaf_1178426293762672480.plus.aac.p.m4a|Music/2a/fc/e1/mzi.bbenjmei.png||5
+Fiesta|+Plus|o|AudioPreview221/v4/a6/86/fa/a686fa20-ec48-1b7b-7b4c-9eedac682b7f/mzaf_14783129895010758773.plus.aac.p.m4a|Music5/v4/4b/e9/e2/4be9e2c4-2256-b719-c342-5054eec579ba/PCCA_03580_itunes.png||6
+Evidence|Daisy×Daisy|o|AudioPreview115/v4/86/2b/ab/862babea-3010-b8d0-302e-03acaf58475c/mzaf_2344234123554281885.plus.aac.p.m4a|Music/be/b7/4c/mzi.xfhhsvmt.png||7
+The Rock City Boy|JAMIL|o|AudioPreview211/v4/6b/32/46/6b32469a-419b-3d07-bd64-8c17c3945161/mzaf_6281974292400464503.plus.aac.p.m4a|Music5/v4/4b/e9/e2/4be9e2c4-2256-b719-c342-5054eec579ba/PCCA_03580_itunes.png||8
+I Wish|Milky Bunny|o|AudioPreview211/v4/28/99/7f/28997fd8-a950-3c7e-19fd-3eb0c8a1a417/mzaf_4607182743298744689.plus.aac.p.m4a|Music114/v4/ad/1f/1d/ad1f1dff-7443-aee0-d529-01a36a3308df/PCCA_03573.png||10
+Hajimari no Sora|+Plus|o|AudioPreview211/v4/f0/13/b1/f013b1d8-e13f-fad7-3ce2-de8d5def6f8b/mzaf_4715961237062001734.plus.aac.p.m4a|Music115/v4/e2/29/ef/e229efb9-68ad-36f1-9895-13556c45b523/PCCA_03830.jpg||11
+Tenohira|HERO|o|AudioPreview211/v4/d3/d1/50/d3d15062-9f78-1adc-43f5-1e16adff4b83/mzaf_7333937754565080975.plus.aac.p.m4a|Music211/v4/44/ee/63/44ee632d-8e31-be7f-f238-8d398720ccb9/4522197115979.png||12
+Break through|GOING UNDER GROUND|o|AudioPreview221/v4/56/23/39/562339d7-782b-5d68-8394-da90d2d37a46/mzaf_2595681680515321779.plus.aac.p.m4a|Music115/v4/e2/29/ef/e229efb9-68ad-36f1-9895-13556c45b523/PCCA_03830.jpg||13
+Fairy Tail ~Yakusoku no Hi~|Chihiro Yonekura|o|AudioPreview221/v4/ef/90/d0/ef90d0e3-ea8d-e569-a030-827b93d1f0ff/mzaf_10182229794105467628.plus.aac.p.m4a|Music115/v4/e2/29/ef/e229efb9-68ad-36f1-9895-13556c45b523/PCCA_03830.jpg||14
+Towa no Kizuna|Daisy×Daisy feat. Another Infinity|o|AudioPreview211/v4/3d/4c/ec/3d4cec09-34bb-84ed-fcc2-1a9018cb54dc/mzaf_11152985238771684111.plus.aac.p.m4a|Music5/v4/4b/e9/e2/4be9e2c4-2256-b719-c342-5054eec579ba/PCCA_03580_itunes.png||9
+Believe in Myself|EDGE of LIFE|o|AudioPreview211/v4/b3/e6/aa/b3e6aafa-3d5a-ba95-08a5-9ac9ec503217/mzaf_4015550014762066023.plus.aac.p.m4a|Music69/v4/fd/1e/22/fd1e2239-0608-bac7-7308-604f7b26c88c/AVCD-93373.jpg||21
 #Fallow|3|Fallow|
 Fallow Land|Yusuke Tsutsumi|j|8c65f29972a1e3fc94b24d7efea75cc826a29428|c3c873c3c2ee631e86b80e5c|61eG7C1uX17unmtSQqjD0f||xI9QUqcOuQ8|365
 Sparrows to the Woods|Yusuke Tsutsumi|j|442dc52ca82ae56ff58e266856ba5b197a48e695|c3c873c3c2ee631e86b80e5c|7fHkkwu9Sbrez2mFGZKmzc||vcb1HrUXhdc|340
@@ -574,6 +615,8 @@ Ocean of Memories|Hideyuki Fukasawa|a|568debc2df9e0145e5c034ea1c4c6836ae8cfa83|6
 ideal white|Mashiro Ayano|o|AudioPreview211/v4/5f/2b/65/5f2b6587-2cbf-c6a2-f1f0-1956fe002ff6/mzaf_3148987606753496456.plus.aac.p.m4a|Music114/v4/37/1a/1c/371a1c14-a489-993f-67cf-aefc1e69624e/jacket_BVXX00891B00Z_550.jpg||1|woKb_TbTrEo|256
 Brave Shine|Aimer|o|AudioPreview221/v4/4b/8d/ba/4b8dba7f-e844-0ae5-d819-cf6d6a1ab489/mzaf_7688243732923497863.plus.aac.p.m4a|Music126/v4/a7/e4/91/a7e4914b-3e96-d119-0ce7-d9e7d5ab113a/4560429730019.jpg||2|hvVN2i6o4A4|234
 EMIYA UBW Extended|Hideyuki Fukasawa|a|AudioPreview221/v4/75/99/ed/7599edce-4698-dc58-f435-7f46b9605345/mzaf_15915077088437645833.plus.aac.p.m4a|Music211/v4/09/66/0d/09660d11-cbe2-71ec-4917-3a7be3882d37/4534530157737.jpg|||DYmHSRO94EQ|297
+disillusion|Sachi Tainaka|o|AudioPreview211/v4/c1/b2/d2/c1b2d248-34ac-c2c8-f346-01d5e2787cf1/mzaf_9112994495896773583.plus.aac.p.m4a|Music211/v4/b4/ca/e6/b4cae6a0-a6ad-41e0-8264-f2d52217860e/5021732651464.jpg||
+Kirameku Namida wa Hoshi ni|Sachi Tainaka|o|AudioPreview211/v4/45/3e/19/453e1992-8721-d83a-25c4-222dce9305eb/mzaf_4254077522514471480.plus.aac.p.m4a|Music221/v4/25/f4/ad/25f4ad09-8f24-c415-dda3-5194fabf52fe/5021732651556.jpg||
 #Final Fantasy|1|Final Fantasy|ff
 Prelude|Nobuo Uematsu|j|AudioPreview221/v4/6c/f6/19/6cf6190e-e8b9-273a-fda5-4a596352d810/mzaf_5703521622652737316.plus.aac.p.m4a|Features125/v4/68/c2/a8/68c2a8b3-7e94-e44c-3ecc-18788311f969/dj.bcvznqkk.jpg|||UYfSwaF9pkE|79
 #Final Fantasy Brave Exvius|3|Final Fantasy|
@@ -758,6 +801,8 @@ The Edge of Dawn|AmaLee|j|AudioPreview221/v4/5f/7d/7a/5f7d7a32-44cb-9f0d-4aee-4e
 #Fire Force|1|Fire Force|
 Inferno|Mrs. GREEN APPLE|o|AudioPreview211/v4/70/25/37/70253773-995d-296e-19db-6a2457b9f3db/mzaf_2716666302310961916.plus.aac.p.m4a|Music122/v4/d6/9e/54/d69e54ca-2d82-f291-d745-9a706aa26940/19UMGIM59475.rgb.jpg||1|JBqxVX_LXvk|90
 SPARK-AGAIN|Aimer|o|AudioPreview211/v4/c1/39/bd/c139bd08-a851-1302-d08c-83ee989f1fab/mzaf_16552961541667359247.plus.aac.p.m4a|Music116/v4/ef/2c/67/ef2c6700-7ea8-eded-15e7-4a377992ce45/4547366464412.jpg||3|lTQDa_t6x4s|245
+MAYDAY|coldrain feat.Ryo from CRYSTAL LAKE|o|AudioPreview221/v4/29/a0/a6/29a0a6c8-e153-6d6e-cd40-de73d5393e92/mzaf_871934305694591728.plus.aac.p.m4a|Music221/v4/0e/86/8c/0e868c3f-bb14-31c8-feea-c94690b517d4/4525853670898.jpg||2
+Torch of Liberty|KANA-BOON|o|AudioPreview211/v4/dc/c5/78/dcc5781d-cc80-e4cd-b975-61b5190b67d6/mzaf_558846571607392117.plus.aac.p.m4a|Music114/v4/21/2d/dd/212ddd44-0558-5c41-2bf0-d15d6a000794/4547366483611.jpg||4
 #Five Nights at Freddy's|1|Five Nights at Freddy's|fnaf
 Five Nights at Freddy's|The Living Tombstone|j|AudioPreview211/v4/58/f1/b5/58f1b55a-232f-26d5-1179-bf5656fca39d/mzaf_17304856361612564081.plus.aac.p.m4a|Music113/v4/37/c1/98/37c19810-4602-8bb5-d384-58c13c84fada/849926055110.jpg|||OmKvVuEg5xE|166
 #Frieren|1|Frieren|
@@ -765,6 +810,7 @@ Yuusha|YOASOBI|o|AudioPreview221/v4/61/86/50/618650a6-af0f-600a-95ef-e1dcfbf0040
 Haru|Yorushika|o|AudioPreview221/v4/8b/0d/76/8b0d760a-072f-e937-1bf5-7b170f4c4ef2/mzaf_7924620984346799894.plus.aac.p.m4a|Music112/v4/df/48/09/df4809c7-6386-d30f-b656-7cfcde722f28/PA00074565_0_155989_jacket.jpg||2|uF7eT3nhyZ0|272
 Journey of a Lifetime ~ Frieren Main Theme|Evan Call|a|AudioPreview211/v4/b8/2f/8e/b82f8e36-a784-d6cd-0dfb-4b450555f26b/mzaf_7346621308039470297.plus.aac.p.m4a|Music116/v4/55/7e/bf/557ebf41-64e4-a1e6-5d9a-23afce83b9e5/196871668477.jpg|||Fgqb-sA6y-I|207
 Zoltraak|Evan Call|a|AudioPreview211/v4/53/ec/bf/53ecbf7e-e296-56b8-be82-03ee5a62a790/mzaf_11158646798211960499.plus.aac.p.m4a|Music116/v4/55/7e/bf/557ebf41-64e4-a1e6-5d9a-23afce83b9e5/196871668477.jpg|||M7gm_r8hXoU|141
+lulu.|Mrs. GREEN APPLE|o|AudioPreview221/v4/4d/9f/5f/4d9f5f06-3e20-9ce6-f3e0-fbe4e5fc40a1/mzaf_6745694631041190913.plus.aac.p.m4a|Music211/v4/0c/57/00/0c570009-660c-0faa-c53b-8f06ce2b04ea/25UM2IM10507.rgb.jpg||3
 #Fuga: Melodies of Steel|3|Fuga: Melodies of Steel|
 Elegy of Winds|Attention Chorale de Jeunes, Seizou Nakata|j|d8101047cdf180af7dc65566de9e0036aefb9c22|868a4a2f8f249b7966c17265|55DSgmyvGwAOdpj2MhGnY8||hysnX2L7LDQ|138
 Lamentation in the Rain|Chikayo Fukuda|j|0456016284835a61988a439f79cbac1e492ab768|a613115d537346e60eaf3376|0PvBlH2nRcj1FazUo4WLKD||fxPXgYKYwH0|122
@@ -796,6 +842,7 @@ Soviet Connection|Michael Hunter|j|AudioPreview221/v4/9b/2a/04/9b2a049f-8ac1-301
 Theme from San Andreas|Michael Hunter|j|AudioPreview221/v4/e1/d2/9f/e1d29fa9-a174-6cd7-9dae-91218a84689d/mzaf_1707805269116727507.plus.aac.p.m4a|Music116/v4/17/ec/31/17ec3107-4f70-b7be-c19c-aca2ef2573d8/8720996784310.png||
 #Gachiakuta|2|Gachiakuta|
 HUGs|Paledusk|o|AudioPreview221/v4/89/5a/7f/895a7f21-2009-af8b-55a3-630f9f8d3ac7/mzaf_18233122633173043542.plus.aac.p.m4a|Music211/v4/88/5e/89/885e8919-64af-3460-bbe6-8dd00ab3a625/ANTCD-A0000017200.jpg||1|qgDaO_gz4MI|334
+LET'S JUST CRASH|Mori Calliope|o|AudioPreview221/v4/39/33/1b/39331b4d-3b3d-cfc4-732a-02950c71329c/mzaf_13221085440226713596.plus.aac.p.m4a|Music211/v4/b0/84/1d/b0841df3-d910-ced2-7915-5f96be2c73c3/25UM1IM55220.rgb.jpg||2
 #Genshin Impact|1|Genshin Impact|genshin
 Genshin Impact Main Theme|Yu-Peng Chen|j|AudioPreview221/v4/d0/44/4c/d0444cb0-35ca-99f6-dc07-102b36faa05d/mzaf_8353401747714197094.plus.aac.p.m4a|Music221/v4/60/16/77/601677a9-3b98-cf77-97e4-3cf5cc9e4571/cover.jpg|||EEYMlUVKmyE|107
 Rage Beneath the Mountains|Yu-Peng Chen|j|AudioPreview221/v4/72/8f/14/728f14cc-591b-515a-68c6-1232e59da69a/mzaf_8649507694146805403.plus.aac.p.m4a|Music113/v4/9e/ce/42/9ece425b-73d7-7217-35ca-772c272d5bb0/cover.jpg|||tIq41I2WT70|211
@@ -810,6 +857,13 @@ The Way of the Ghost|Ilan Eshkeri|j|AudioPreview221/v4/cf/39/96/cf39968c-cea5-bf
 Pray|Tommy heavenly6|o|AudioPreview221/v4/b3/20/2c/b3202c7e-3745-fe6c-4e7f-a209442b762d/mzaf_9536797667357722762.plus.aac.p.m4a|Music125/v4/aa/31/24/aa3124e3-e691-91db-0a6d-fb94cee4be98/jacket_DFXX00355B00Z_550.jpg||1|q6rj0VSGHwg|273
 Sakuramitsutsuki|SPYAIR|o|AudioPreview211/v4/fd/5d/3c/fd5d3c43-b172-788c-d5e1-e803d00500d8/mzaf_400004049582645382.plus.aac.p.m4a|Music124/v4/e2/99/ce/e299ce07-719b-f3a1-1e34-1373a0fe74d2/4547366490138.jpg||12|Nl2b_a4liQ0|218
 DAY×DAY|BLUE ENCOUNT|o|AudioPreview221/v4/11/e1/b4/11e1b47c-eb7c-4806-412a-73d06c77ac0e/mzaf_15823787435577041798.plus.aac.p.m4a|Music114/v4/91/92/d4/9192d423-d420-8ccc-e5d2-33cf8766ca2b/jacket_KSXX01052B00Z_550.jpg||15|EVs5v52_rV4|102
+Stairway Generation|Base Ball Bear|o|AudioPreview221/v4/40/ef/3a/40ef3a4e-9a0d-e49a-85f4-bd2203d924f1/mzaf_17153592532230767526.plus.aac.p.m4a|Music6/v4/bc/c6/41/bcc6414a-92a6-a579-3b76-ee2df0f1b422/05099968555955.jpg||13
+Light Infection|Prague|o|AudioPreview221/v4/74/47/bf/7447bfce-5c8b-743c-3d08-633f833a1e7f/mzaf_1363726143623106913.plus.aac.p.m4a|Music114/v4/fc/2c/8e/fc2c8e70-42d3-c82c-03bb-04700664f84a/jacket_KSCL01606B00Z_550.jpg||14
+Bakuchi Dancer|DOES|o|AudioPreview221/v4/f5/8b/80/f58b8036-5238-e3ba-ee4a-49cc5c81cf44/mzaf_12268038991227484116.plus.aac.p.m4a|Music124/v4/ed/0f/4c/ed0f4c66-02c0-cc92-dc9e-7ff62baff253/jacket_KSCL01578B00Z_550.jpg||
+Tooi Nioi|YO-KING|o|AudioPreview211/v4/83/cb/83/83cb8374-cfc6-a735-dc68-64e0bfd2c834/mzaf_7882664686854159772.plus.aac.p.m4a|Music124/v4/46/f3/4a/46f34ab6-e968-047c-196f-64ad1d86966e/jacket_KSCL01127B00Z_550.jpg||5
+Kasanaru Kage|Hearts Grow|o|AudioPreview221/v4/b3/d0/fc/b3d0fcfa-f43d-b892-b4c6-c75d3a3f0102/mzaf_10529987075928417776.plus.aac.p.m4a|Music124/v4/87/7e/fd/877efd77-6ddc-f2a4-b0e8-47149055ddf4/jacket_MHXX01418B00Z_550.jpg||8
+Anata MAGIC|monobright|o|AudioPreview211/v4/21/b2/59/21b25976-c529-7e3b-ab73-84be7c3e73d3/mzaf_2550138011707906695.plus.aac.p.m4a|Music124/v4/8e/5a/0f/8e5a0f42-8aeb-91ef-de18-037fa81b47c2/4547366491487.jpg||
+Gin-iro no Sora|redballoon|o|AudioPreview211/v4/ab/85/64/ab856465-bf7b-83ad-5ac4-c43e7ed12b03/mzaf_4796723835159475072.plus.aac.p.m4a|Music114/v4/7f/0c/7d/7f0c7d91-d87a-6e73-9b8f-e9fa7c01c944/jacket_MHXX01029B00Z_550.jpg||6
 #Girls' Frontline|3|Girls' Frontline|
 Barbarous Funera|Vanguard Sound, Cyber Media 2064|j|a171273e5e61b7448b129fb15aa9db5202458940|cf308184d2c1c3fc350fa7f8|2Wt7DJOD57XHKj2XxoOF89||FBJLPkkDhGg|154
 Dance with Death|azusaTaxhi, Vanguard Sound|j|c6fbff1b05353fbbc6c709e3593c771832738b89|55edcc74342d72d94475ad52|27LgzfxrmxOmqwgVh2vYeq||tp6JYs9cK4o|138
@@ -817,6 +871,7 @@ What I Have Known|Vanguard Sound, Cyber Media 2064|j|67c403a3e881dca2dee0fb23841
 Schicksal|Vanguard Sound, Moto|j|7034f7c1d9d0870d8bec99e9115f9080e3c35316|fb4200b2792710aa84f53fd6|4HUDVU0vT7Gmbz6HPTEPjB||qRpIoanxNp0|262
 #Gloutons et Dragons|1|Gloutons et Dragons|dungeon meshi/delicious in dungeon
 Sleep Walking Orchestra|BUMP OF CHICKEN|o|AudioPreview221/v4/a8/55/db/a855db7c-762d-67a6-8d1c-9db333893ef9/mzaf_13857001201116124281.plus.aac.p.m4a|Music116/v4/54/67/24/5467245f-a83d-a650-203b-b4e6f8d94df7/4517331080220.jpg||1|xkBDHE1bpAU|236
+Unmei|sumika|o|AudioPreview211/v4/a8/a9/61/a8a961ea-3865-6bde-9c9c-1e87af0e271f/mzaf_2548894891330874687.plus.aac.p.m4a|Music221/v4/e0/f7/e7/e0f7e7f7-0660-d9a0-a57b-0d8177798ab9/4547366678086.jpg||2
 #God Eater|2|God Eater|
 Gods and Men|project G.E. SOUND TEAM, Bandai Namco Game Music|j|55f6a95df2b111750d128ce2e8a9568223737793|b1c511ab8df2d94491910436|455pSC455Uuv0trGF2Oik8||xqVgGdiTDRc|115
 Shadows over the City|project G.E. SOUND TEAM, Bandai Namco Game Music|j|ea64001d06aff90adb49fe077b6b681448865ed2|b1c511ab8df2d94491910436|1WVl9TtKrqGGj7nclW6gow||2suiZTbfhqA|135
@@ -977,6 +1032,7 @@ I'm a Believer|SPYAIR|o|AudioPreview221/v4/96/bf/95/96bf95b0-893d-d27a-dcef-a19a
 FLY HIGH!!|BURNOUT SYNDROMES|o|AudioPreview125/v4/1b/5d/ab/1b5dab29-26c4-7624-e206-9bb64e15f7a7/mzaf_12862643149759948167.plus.aac.p.m4a|Music124/v4/6d/85/70/6d8570e7-c77f-0d6e-5134-d5116b49e6c6/jacket_ESCL04600B00Z_550.jpg||4|weGtT2hxFvg|246
 Hikariare|BURNOUT SYNDROMES|o|AudioPreview221/v4/11/60/8a/11608a4a-3f47-0b39-a3a3-bae2afed950e/mzaf_2393926755046808635.plus.aac.p.m4a|Music124/v4/23/c8/b9/23c8b96b-32d8-e3f6-6df1-bc275d46ab27/jacket_ESCL04734B00Z_550.jpg||5|dfMb37KGqdE|282
 PHOENIX|BURNOUT SYNDROMES|o|AudioPreview211/v4/0d/fa/05/0dfa0550-bf31-0a3f-75e9-ebd539335910/mzaf_2890306489425622475.plus.aac.p.m4a|Music124/v4/58/61/82/58618213-fc67-7269-7787-decbf0cf2bdd/jacket_ESCL05335B00Z_550.jpg||6|uLI89gp8bk0|247
+Toppakou|SUPER BEAVER|o|AudioPreview221/v4/84/f9/d3/84f9d3dd-8e1b-f3c8-6524-5fc5bbe767dc/mzaf_10167914243800060808.plus.aac.p.m4a|Music115/v4/5e/a6/f1/5ea6f10f-a8b4-d2ac-2a93-13afdb904358/4547366478778.jpg||7
 #Halo|2|Halo|
 Halo Theme|Martin O'Donnell|j|AudioPreview221/v4/10/de/96/10de9690-6342-0d8d-c451-9e9e98e90884/mzaf_270105940492179183.plus.aac.p.m4a|Music116/v4/d7/6f/eb/d76febdb-2ea9-ce48-32b8-992c42d2aa22/669311201324_cover.jpg|||0jXTBAGv9ZQ|182
 #Hell's Paradise|1|Hell's Paradise|
@@ -1030,6 +1086,9 @@ Fighting Gold|Coda|o|AudioPreview211/v4/9f/fb/a6/9ffba68c-fdf6-39fc-9a4f-19e270e
 il vento d'oro|Yugo Kanno|a|AudioPreview221/v4/eb/6d/be/eb6dbe6b-e996-bc81-1bc0-8bc5d9234d1f/mzaf_12344047643704136283.plus.aac.p.m4a|Music124/v4/8a/ac/4d/8aac4d1c-f74b-9593-3248-54e1ac6e5dc5/1000737681_JOJO5_OST1_JKT.jpg|||U0TXIXTzJEY|296
 Awaken|Taku Iwasaki|a|AudioPreview211/v4/c9/8e/f8/c98ef871-e93c-8690-494d-d18d63dac6be/mzaf_277831060404939390.plus.aac.p.m4a|Music221/v4/c4/f7/0c/c4f70cab-bfd9-6d36-bd9f-328a17555f02/196873868059.jpg|||Q2IdRm9JkHs|199
 Stardust Crusaders|Yugo Kanno|a|AudioPreview221/v4/f3/77/19/f377199c-5fc2-348c-0e03-d28c90a6a05f/mzaf_16124733082227458647.plus.aac.p.m4a|Music6/v4/27/57/80/2757807d-5fa1-c059-4531-2ef1b7bbb097/1024_JOJO_OST_Departure.jpg|||NFjE5A4UAJI|308
+chase|batta|o|AudioPreview211/v4/10/fe/95/10fe953f-5118-fc4d-9457-102a4e2f2145/mzaf_2997393302435336637.plus.aac.p.m4a|Music20/v4/52/d8/77/52d8775c-22a5-5290-1afb-5374e4c06c64/1000614115JOJO_DU_OP2.jpg||
+Uragirimono no Requiem|Daisuke Hasegawa|o|AudioPreview211/v4/bb/20/f1/bb20f11e-8d86-2dd0-f506-be8f5c5d86a6/mzaf_6043094964138738539.plus.aac.p.m4a|Music124/v4/d9/7b/af/d97baf72-7a7b-b37b-b7b6-ec13e3ed648e/1000741647_Uragirimono_Requiem_JK.jpg||10
+JoJo Sono Chi no Kioku ~end of THE WORLD~|JO☆STARS~TOMMY,Coda,JIN~|o|AudioPreview221/v4/6a/9e/a7/6a9ea79e-4411-0e73-25fb-60f3d68ebbf2/mzaf_13957144212801643739.plus.aac.p.m4a|Music115/v4/5e/e9/39/5ee93991-a2dc-13e5-b186-33e7d4e0fe21/jojo_2400x2400.jpg||4
 #Journey|2|Journey|
 Nascence|Austin Wintory|j|AudioPreview211/v4/f5/87/ce/f587cebf-1fc8-536d-5f02-b731a00f286b/mzaf_4636556453145290271.plus.aac.p.m4a|Music114/v4/7d/ad/f5/7dadf5df-5d35-bf8e-6de4-687ba900e860/859716768304.jpg|||oHesRe0uD9Q|107
 Apotheosis|Austin Wintory|j|AudioPreview221/v4/db/46/22/db46227b-1c76-8102-dd8d-d8fe203dc7f8/mzaf_9146531595593636786.plus.aac.p.m4a|Music114/v4/7d/ad/f5/7dadf5df-5d35-bf8e-6de4-687ba900e860/859716768304.jpg|||eEoyonBXGrc|431
@@ -1040,8 +1099,12 @@ VIVID VICE|Who-ya Extended|o|AudioPreview221/v4/01/df/99/01df998d-de51-5fcf-06ea
 Ao no Sumika|Tatsuya Kitani|o|AudioPreview211/v4/18/26/17/18261706-33e9-1685-7973-9eaeb39e6344/mzaf_15529587868283891405.plus.aac.p.m4a|Music116/v4/05/96/27/059627ab-363a-53d2-212b-762323d119cd/4547366660982.jpg||3|ShyYRivPRbg|195
 SPECIALZ|King Gnu|o|AudioPreview211/v4/81/71/04/81710431-6d65-427d-1b5d-796d289d59a0/mzaf_18153062887828724265.plus.aac.p.m4a|Music126/v4/b1/26/69/b1266981-eabb-65ef-9180-18960e2e7dee/4547366657081.jpg||4|5RaU8K8sLTM|239
 AIZO|King Gnu|o|AudioPreview221/v4/29/a2/1a/29a21ac0-9c04-75cc-4b46-d1ec4168c0f0/mzaf_15133126017791169575.plus.aac.p.m4a|Music211/v4/2e/f4/a3/2ef4a3ed-6d0f-9a69-eb5a-c694d978d291/4547366794816.jpg||5|wQiz17AKhjM|216
+Greatest Strength|Toft Willingham, Chez, Jessica Gelinas|o|AudioPreview211/v4/b6/e0/5e/b6e05e6c-e311-9aab-7afc-1cdbe15bc059/mzaf_217100510485133458.plus.aac.p.m4a|Music126/v4/3d/ed/ce/3dedceb9-6c9e-ac02-6eb0-640b57e36049/5059962032340_cover.jpg||
 #Kaguya-sama|2|Kaguya-sama|
 Love Dramatic|Masayuki Suzuki|o|AudioPreview211/v4/3f/f1/2e/3ff12e80-6bd9-5aa1-7feb-ea8d1a05cc50/mzaf_560072913551917618.plus.aac.p.m4a|Music114/v4/3d/ec/54/3dec544c-ae4b-66f7-3d45-1debd544b80f/jacket_ESCL05204B00Z_550.jpg||1|HOSJLXTz2uQ|264
+DADDY! DADDY! DO!|Masayuki Suzuki feat. Airi Suzuki|o|AudioPreview221/v4/ac/bd/f5/acbdf525-c931-0d79-a3d5-0d317b8a6879/mzaf_16651129379682975156.plus.aac.p.m4a|Music124/v4/75/6f/42/756f42e8-b70d-0583-3782-0e5242b2fde3/jacket_ESCL05394B00Z_550.jpg||2
+GIRI GIRI|Masayuki Suzuki feat. Suu|o|AudioPreview211/v4/d4/58/25/d458250d-62b1-3fe3-3061-ad2980392dee/mzaf_10210552461015414081.plus.aac.p.m4a|Music112/v4/e7/b4/7b/e7b47bac-cddb-f882-c18e-ad2dcb82c777/4547366560459.jpg||3
+Love is Show|Masayuki Suzuki feat. Reni Takagi|o|AudioPreview112/v4/a3/0d/5c/a30d5ce2-a86e-cf88-9ce7-f74044a555ff/mzaf_3552564716807013288.plus.aac.p.m4a|Music112/v4/67/95/d6/6795d6ba-8054-cdac-9f7b-5924b14cfcc3/4547366598599.jpg||4
 #Kaiju No. 8|1|Kaiju No. 8|
 Abyss|YUNGBLUD|o|AudioPreview211/v4/17/b0/ef/17b0ef44-1d0a-8ca4-7442-53a5fba773fb/mzaf_16206251573451214130.plus.aac.p.m4a|Music211/v4/a7/7f/24/a77f24f6-d347-fe0c-05de-0528971e6027/24UMGIM26706.rgb.jpg||1|CFjI21M9wZs|91
 #Katamari Damacy|2|Katamari Damacy|
@@ -1223,6 +1286,9 @@ Encounter with the White Calamity|Shota Kageyama|j|bc995f1dc59faf004663d228d457f
 #Kuroko's Basket|1|Kuroko's Basket|
 Can Do|GRANRODEO|o|AudioPreview211/v4/ad/80/42/ad8042e5-3e10-ff6d-0178-cf878cefacda/mzaf_3314733705159094079.plus.aac.p.m4a|Music221/v4/b6/6e/ac/b66eac98-1ec1-83a9-fde6-8ef394b9bb2f/4562409339991.png||1
 RIMFIRE|GRANRODEO|o|AudioPreview221/v4/60/2f/e7/602fe793-58b4-21ac-b92c-6e5fde41a528/mzaf_1754302392851445749.plus.aac.p.m4a|Music221/v4/7c/97/18/7c9718af-a5c4-e2c7-a8b7-1ed04845b355/4571614690063.png||2
+The Other self|GRANRODEO|o|AudioPreview221/v4/cd/46/4b/cd464bec-00e2-363c-1a0c-5fef7c8ea380/mzaf_11010865549539198046.plus.aac.p.m4a|Music221/v4/16/39/b8/1639b882-f688-abf4-52cb-6459ea8a1e7b/4562409338260.png||3
+Hengenjizai no Magical Star|GRANRODEO|o|AudioPreview221/v4/60/d9/a9/60d9a95b-dd35-e174-9bf7-2bdf83a4fd63/mzaf_12919247579050606487.plus.aac.p.m4a|Music221/v4/fb/d8/fe/fbd8fe61-f088-fc8d-1875-7d75ae3dc0da/4571614690919.png||4
+Punky Funky Love|GRANRODEO|o|AudioPreview211/v4/d8/4f/83/d84f8379-39a9-9464-c5d5-36f4986c8832/mzaf_6478804147289499590.plus.aac.p.m4a|Music221/v4/3c/03/10/3c0310f7-b181-3a7c-94c7-53d425a08035/4562409338468.png||5
 #L'Attaque des Titans|1|L'Attaque des Titans|attack on titan/snk/aot/shingeki no kyojin
 Guren no Yumiya|Linked Horizon|o|AudioPreview221/v4/2a/40/a2/2a40a2cb-db11-cba9-1cf5-3af116422559/mzaf_13163169508142169061.plus.aac.p.m4a|Music115/v4/68/3d/2b/683d2b87-f72d-9aa1-c6a5-956d3d25c80e/PCCA_03837_itunes.png||1
 Jiyuu no Tsubasa|Linked Horizon|o|AudioPreview211/v4/3d/3e/f8/3d3ef8a6-330a-7936-2fa0-e0beb530076f/mzaf_6177404048776027414.plus.aac.p.m4a|Music115/v4/68/3d/2b/683d2b87-f72d-9aa1-c6a5-956d3d25c80e/PCCA_03837_itunes.png||2
@@ -1243,6 +1309,7 @@ Phosphophyllite|Yoshiaki Fujisawa|a|64e83a2f468975e0b6da4cce9dc06fb91cc0b1ff|3e9
 The Mirror’s Ripples - Orchestra Ver. Instrumental|Yoshiaki Fujisawa|a|ad55ba1e9a0622a93fcaaca9c5fe54ee1993f327|3e98e64ea057d7a982901e0d|4ZbyS5wlm61Pyd6UzWkt6g|
 Tatakai|Yoshiaki Fujisawa|a|e0fb192f02efd1843d53a28ccb76146dcbc0ae5e|3e98e64ea057d7a982901e0d|3jpxRQA4YNz05oR3Eiz3xh|
 Early Afternoon|Yoshiaki Fujisawa|a|ce717ff365bc247e54cc60e12edbbeb64a0a1920|3e98e64ea057d7a982901e0d|56zxCFGA6pkDqhZQoWO7y3|
+Kyoumen no Nami|YURiKA|o|AudioPreview211/v4/a1/e4/50/a1e4509a-87d9-f652-1c27-eb3f4a53d86f/mzaf_16385503341354788311.plus.aac.p.m4a|Music126/v4/fe/b0/e7/feb0e79f-4ad7-e629-41a5-ce3144dc9bdb/PA00108331_1_161067_jacket.jpg||1
 #Last Cloudia|3|Last Cloudia|
 Last Cloudia|LAST CLOUDIA, Sari|j|329eaf16bd00366c5c23ec46c73f25632d762e00|3a4107843a8624ed9d36e451|6jvRkoiTJ0KjAwLQIhN6Wk|
 Path of Light|LAST CLOUDIA, Sari|j|84e4014cfef5c1695e2ebb5cc18f492418965e2d|5d361ff03d822d06d2f4f6fe|5StBJO7ZGo6TOxWwJa5fkB|
@@ -1278,6 +1345,8 @@ PARANOIA|HEARTSTEEL|j|AudioPreview221/v4/51/4b/f6/514bf6b7-163e-22ec-0be5-d767b5
 Ignite|Zedd|j|AudioPreview221/v4/e6/68/03/e66803b5-93fc-7bfd-ff61-41f1b0620a60/mzaf_4782756165700506783.plus.aac.p.m4a|Music124/v4/2a/d6/4e/2ad64ebb-b10b-83c6-27d5-e3c4379cfeac/00602557180633.rgb.jpg||
 #Les Carnets de l'apothicaire|1|Les Carnets de l'apothicaire|apothecary diaries/kusuriya/apothicaire
 Hana ni Natte|Ryokuoushoku Shakai|o|AudioPreview211/v4/6b/2d/06/6b2d06e2-36ae-4534-c626-10c37d451617/mzaf_14645407142464550970.plus.aac.p.m4a|Music116/v4/1e/cf/b0/1ecfb064-5b1a-049c-7f68-e2dbf9723e18/4547366652253.jpg||1
+Ambivalent|Uru|o|AudioPreview211/v4/f5/2b/a2/f52ba2f7-f7eb-451a-808f-19ae0745e8b1/mzaf_11152160528326563445.plus.aac.p.m4a|Music126/v4/67/64/67/6764679f-ccef-d75a-1cb3-e580c28838fe/4547366660852.jpg||2
+Kusushiki|Mrs. GREEN APPLE|o|AudioPreview211/v4/31/47/f1/3147f1cc-c7d3-7124-d2b0-6f409d573453/mzaf_12663237808785530670.plus.aac.p.m4a|Music211/v4/f2/13/a2/f213a26f-355f-95da-c119-a0571d28cdd1/25UMGIM46524.rgb.jpg||4
 #Library of Ruina|2|Library of Ruina|
 String Theocracy|Mili|j|ec7a59a912dbce08bcd03b7c727507554265f829|40ddefa16a402e71a00bc392|7ETSUd74fhHvG2JldNVizV|
 Children of the City|Mili|j|9300abc3a4f121d5558c46f14b4167fcdd29a99f|40ddefa16a402e71a00bc392|0QB80KYr6gfXcWg5keXib7|
@@ -1327,6 +1396,7 @@ Rainbow Road|The OneUps|j|AudioPreview115/v4/2c/33/d4/2c33d489-82c0-421d-f95f-bd
 Coconut Mall|Arcade Player|j|AudioPreview211/v4/ad/3d/3a/ad3d3a73-ecf7-defb-2ac0-6141c0214c3d/mzaf_3165756212548275298.plus.aac.p.m4a|Music125/v4/0f/78/01/0f78018e-c33a-3fcf-9154-13b09e1f59d2/8BIT0406.jpg||
 #Mashle|1|Mashle|
 Bling-Bang-Bang-Born|Creepy Nuts|o|AudioPreview211/v4/5c/54/5e/5c545e9a-c8ca-c673-f85d-a74b14c2c882/mzaf_2313943576213161760.plus.aac.p.m4a|Music116/v4/12/81/dc/1281dc28-48e6-5ff7-642d-6cf4d487d9e0/4547366660890.jpg||2
+Knock Out|Taiiku Okazaki|o|AudioPreview221/v4/e7/82/f0/e782f089-1ff7-024c-5a96-714ce5908afb/mzaf_14424233033409637439.plus.aac.p.m4a|Music116/v4/d7/14/06/d7140618-7c2e-71ed-e7ef-769dba8bcdd2/4547366615623.jpg||1
 #Mass Effect|1|Mass Effect|
 Suicide Mission|Jack Wall|j|AudioPreview125/v4/92/63/dc/9263dcea-6e5a-9b32-82c1-c81a0b0e0b39/mzaf_11978316200328184749.plus.aac.p.m4a|Music124/v4/d0/4f/ec/d04fecf2-c4f1-28e4-f27b-6625997bea3b/780163571622.jpg||
 An End, Once and For All|Clint Mansell|j|AudioPreview211/v4/72/41/b4/7241b437-cbae-1ff8-e120-b9f810829ad4/mzaf_7209874268193364388.plus.aac.p.m4a|Music115/v4/94/28/cd/9428cd3e-5ff7-8c3c-5423-10f68ecba6ca/mass-effect-3_3000.jpg||
@@ -1369,8 +1439,13 @@ Still Alive|Lisa Miskovsky|j|AudioPreview125/v4/48/08/a4/4808a40c-89d8-4b94-9a73
 #Mob Psycho 100|1|Mob Psycho 100|
 99|MOB CHOIR|o|AudioPreview211/v4/1b/a1/cb/1ba1cbd6-6bc4-e674-95d3-2ab9f03e737d/mzaf_13546122307671733777.plus.aac.p.m4a|Music115/v4/d0/40/8c/d0408c9c-e20a-3036-110f-a1650303641a/dj.pqidscpk.jpg||1
 99.9|MOB CHOIR|o|AudioPreview221/v4/89/6e/9c/896e9ca9-b8b4-6174-31b4-5ce0267c5aaf/mzaf_4223986221619772907.plus.aac.p.m4a|Music124/v4/a5/46/7f/a5467f1b-dad2-7cf8-d27d-822418ebc4c0/1000740816_mob02_OP_tsujo.jpg||2
+1|MOB CHOIR|o|AudioPreview221/v4/fa/9c/34/fa9c3495-b7ad-c2f8-c1d1-1973386e051f/mzaf_22268397929218945.plus.aac.p.m4a|Music122/v4/90/9c/b4/909cb45b-5f35-30f2-33b0-1da2b23a9a01/1000820745_mob3_1_JKT.jpg||3
 #Moi, quand je me réincarne en Slime|1|Moi, quand je me réincarne en Slime|slime/tensura/tensei slime
 Nameless Story|Takuma Terashima|o|AudioPreview221/v4/ab/52/68/ab526853-1b12-a914-4eb7-47e522d20e3e/mzaf_8131211232003687786.plus.aac.p.m4a|Music211/v4/4b/9d/f4/4b9df44d-918d-2229-1adb-a95d6a63c1ef/4540774908929.png||1
+Meguru Mono|Takuma Terashima|o|AudioPreview211/v4/e4/46/c4/e446c417-1ef5-7a36-a6b1-59fcd1c59841/mzaf_6277611133013049194.plus.aac.p.m4a|Music211/v4/4b/9d/f4/4b9df44d-918d-2229-1adb-a95d6a63c1ef/4540774908929.png||2
+Storyteller|TRUE|o|AudioPreview211/v4/58/74/1b/58741bac-ee17-86a7-4568-c4c9042f5f58/mzaf_16439533103662401546.plus.aac.p.m4a|Music211/v4/36/9a/6a/369a6a4d-9ff1-0510-5a27-775d2c1cd467/4562409339199.png||3
+Like Flames|MindaRyn|o|AudioPreview221/v4/40/8b/5d/408b5d52-8b99-09b3-05f7-a35c420dccab/mzaf_11346529463899661190.plus.aac.p.m4a|Music221/v4/fe/c0/7c/fec07c9f-0dbf-d983-6179-be878a96a3e4/4540774159598.png||5
+PEACEKEEPER|STEREO DIVE FOUNDATION|o|AudioPreview221/v4/1d/68/f6/1d68f6b8-3375-88af-c80f-2aeb55b6d554/mzaf_10010877336054067899.plus.aac.p.m4a|Music221/v4/3a/67/ca/3a67ca37-3dee-82e5-d46a-50ca4a4de112/4540774741502.png||6
 #Monster Hunter|1|Monster Hunter|mh
 Proof of a Hero (Sunbreak)|Mana Ogura|j|ef7e76c11f448bf2faf27ae234a3e8a13cfb79aa|11e31315a711cdb8db48f26f|4ZKNhtjNBLzkfyiceW9dwk|
 Gorgeous Days - Private Suite|YUKO KOMIYAMA|j|461ec506387559fcc24e5f9599e3f441b3a7e560|7d883a977a519c07209e4eb7|494LNiRQTSVbXq81BymBuE|
@@ -1415,6 +1490,11 @@ Star Marker|KANA-BOON|o|AudioPreview221/v4/d4/25/99/d42599a0-cd68-c21a-08b8-006e
 No.1|DISH//|o|AudioPreview221/v4/69/88/fd/6988fdc8-a05c-7270-d363-0bafe00963c3/mzaf_16282954381775598970.plus.aac.p.m4a|Music115/v4/c1/ec/0c/c1ec0c4d-22c4-8239-77c9-fc8f82538412/4547366504736.jpg||8
 You Say Run|Yuki Hayashi|a|AudioPreview221/v4/2a/1c/02/2a1c023d-2a2a-d01b-1e40-ef8313b0493c/mzaf_4488945159430848813.plus.aac.p.m4a|Music113/v4/91/df/27/91df274f-dd49-a56c-57f7-553c9047aa23/075108_J.jpg||
 Jet Set Run|Yuki Hayashi|a|AudioPreview211/v4/d0/af/73/d0af7383-f59a-4aa5-ed46-71951b3e8672/mzaf_17071820920666990292.plus.aac.p.m4a|Music113/v4/91/df/27/91df274f-dd49-a56c-57f7-553c9047aa23/075108_J.jpg||
+Merry-Go-Round|MAN WITH A MISSION|o|AudioPreview221/v4/c8/6e/1b/c86e1b7a-8d65-d2ad-edce-cfe9960dffec/mzaf_17544563544975070207.plus.aac.p.m4a|Music115/v4/9f/08/0c/9f080c2b-2439-f563-bf97-d0ae8cb99ac7/4547366526516.jpg||9
+Hitamuki|SUPER BEAVER|o|AudioPreview211/v4/48/d4/cb/48d4cb27-a8c9-dd9f-ee0c-c5729c64995b/mzaf_4097756645940630290.plus.aac.p.m4a|Music112/v4/9d/02/4d/9d024d7d-1a0f-6179-a3da-e73ab2fb214a/4547366585643.jpg||10
+Bokura no|Eve|o|AudioPreview221/v4/54/c6/4b/54c64be6-4804-5112-a7f8-2847118e65e9/mzaf_3138878757814520677.plus.aac.p.m4a|Music122/v4/7f/ca/54/7fca54b7-8cdf-ee57-45df-df6203bcc00d/4988061917054.jpg||11
+Ta ga Tame|TK from Ling tosite sigure|o|AudioPreview211/v4/fa/76/fd/fa76fd25-3eae-ac93-9a48-666e3575c87a/mzaf_11400757134195025419.plus.aac.p.m4a|Music211/v4/f9/c6/9f/f9c69fc2-fa0d-5066-8b5d-6c2206578cce/4547366679984.jpg||12
+Curtain Call|Yuuri|o|AudioPreview211/v4/69/df/36/69df36a6-edd1-1a82-34e9-eaff2dab3183/mzaf_4052029775905305101.plus.aac.p.m4a|Music221/v4/4a/db/34/4adb34dd-5c2a-7fd8-1d48-1c57b066b002/4547366694093.jpg||13
 #NEO: The World Ends with You|2|The World Ends with You|neo twewy
 Breaking Free|Takeharu Ishimoto|j|f69656dc7936a8deb32122024974266b09b316eb|514fa4560fa0096f94db3df0|7Gy7XZYQqVttDrljoz40Cm|
 Shibuya Survivor|Takeharu Ishimoto|j|5e38274b05269cf7da158584e3d213b693c08b8f|514fa4560fa0096f94db3df0|4f4lXmXFarcqlHuV9iR2ax|
@@ -1442,6 +1522,10 @@ Seishun Kyousoukyoku|Sambomaster|o|AudioPreview221/v4/2c/39/8b/2c398b2c-9e62-892
 No Boy No Cry|STANCE PUNKS|o|AudioPreview211/v4/27/7b/fa/277bfa8b-8fd5-469b-299e-f36582862d55/mzaf_685273297759295834.plus.aac.p.m4a|Music114/v4/52/4f/e9/524fe98d-b2e3-d862-7da3-42c32021269d/jacket_ESCL05003B00Z_550.jpg||6
 Sadness and Sorrow|Toshio Masuda|a|AudioPreview125/v4/fd/0f/a5/fd0fa546-4e1d-8b4a-b539-cd93dcb31fa4/mzaf_1748459409879305565.plus.aac.p.m4a|Music111/v4/c6/93/c7/c693c712-9611-0b31-4415-6678c5a2b88f/cover.jpg||
 Ore ga Naruto Dattebayo!|Toshio Masuda|a|AudioPreview211/v4/8f/1b/7b/8f1b7b64-7a01-ffcb-214a-76d43218e9d1/mzaf_10674712916680486858.plus.aac.p.m4a|Music125/v4/fe/b1/ef/feb1ef00-89f2-6b9e-d961-2ffebfc55b7f/4534530133762.jpg||
+Namikaze Satellite|Snowkel|o|AudioPreview221/v4/5a/c4/52/5ac452bf-2654-a7f9-e1cf-f9e43b5dd158/mzaf_15886035546231389466.plus.aac.p.m4a|Music114/v4/e0/ce/46/e0ce4629-afc3-9607-a028-c0c76475a67b/jacket_SECL00370B00Z_550.jpg||9
+Re:member|FLOW|o|AudioPreview221/v4/0a/87/7b/0a877b02-bb7c-5bce-5f7c-b730b9e291f9/mzaf_9697531118112660684.plus.aac.p.m4a|Music114/v4/51/7c/30/517c3086-7486-f320-e940-3cbd17677fdf/jacket_KSXX00494B00Z_550.jpg||10
+Yura Yura|Hearts Grow|o|AudioPreview211/v4/c6/84/91/c684910f-55e0-8700-6272-2ee01571f339/mzaf_2004822703628868562.plus.aac.p.m4a|Music116/v4/fc/43/4c/fc434cd1-d32d-cfd0-1941-8589e4974de0/4560427468372.jpg||11
+Good Bye, Good Luck|TOTALFAT|o|Music5/v4/63/42/1d/63421d1a-c781-9683-8814-3f2463b1a241/mzaf_7237450466901125131.plus.aac.p.m4a|Music/v4/6e/f7/80/6ef780ac-a219-c2f5-97b1-493dde95e1b6/Cover.jpg||12
 #Naruto Shippuden|1|Naruto|
 Hero's Come Back!!|nobodyknows+|o|AudioPreview211/v4/fc/49/52/fc49528e-30fe-606f-c665-39219a7ef355/mzaf_15121485042338500956.plus.aac.p.m4a|Music124/v4/ec/93/17/ec93175d-db47-e816-37f4-98bdd4900b27/jacket_MHXX00820B00Z_550.jpg||1
 distance|LONG SHOT PARTY|o|AudioPreview221/v4/21/20/c7/2120c783-0580-614a-3d35-2887d49df993/mzaf_2195860689464124327.plus.aac.p.m4a|Music115/v4/2d/e4/70/2de4702f-6d6e-91d9-acf0-5553f2fd1012/jacket_DFCL01664B00Z_550.jpg||2
@@ -1463,6 +1547,8 @@ Kara no Kokoro|Anly|o|AudioPreview125/v4/4a/a8/8f/4aa88f82-d7f0-b8b4-1eb6-c5ce6e
 Girei|Yasuharu Takanashi|a|AudioPreview221/v4/77/5a/2f/775a2f7d-3d12-414d-c7e2-1b6ceab990c7/mzaf_5002427982845473177.plus.aac.p.m4a|Music115/v4/7e/b4/0b/7eb40b65-fe9a-a15a-7aa7-46bf3fd2117e/4534530133465.jpg||
 Man of the World|Yasuharu Takanashi|a|AudioPreview221/v4/26/48/37/2648372b-c48c-4f35-bda6-f2e59f1d1d91/mzaf_2052214966610429389.plus.aac.p.m4a|Music115/v4/7e/b4/0b/7eb40b65-fe9a-a15a-7aa7-46bf3fd2117e/4534530133465.jpg||
 Shutsujin|Yasuharu Takanashi|a|AudioPreview211/v4/65/5e/07/655e07fb-b4f5-ab54-63df-bde2432f69ea/mzaf_9366452607742581479.plus.aac.p.m4a|Music115/v4/7e/b4/0b/7eb40b65-fe9a-a15a-7aa7-46bf3fd2117e/4534530133465.jpg||
+Moshimo|Daisuke|o|AudioPreview221/v4/98/80/01/98800136-6d48-2d96-e0da-2feddc9ac712/mzaf_15347695027791743550.plus.aac.p.m4a|Music124/v4/70/c8/f6/70c8f697-b89a-4ac8-429e-79323701e811/jacket_ESCL03992B00Z_550.jpg||12
+Tsuki no Ookisa|Nogizaka46|o|AudioPreview221/v4/c5/47/6d/c5476d33-4a5f-4fc4-6521-24bb4bad3e57/mzaf_16410154842208904985.plus.aac.p.m4a|Music124/v4/a9/c0/8b/a9c08b9b-6834-621d-c1c6-48afa62f40ce/jacket_SRXX01213B00Z_550.jpg||14
 #Neon Genesis Evangelion|1|Neon Genesis Evangelion|evangelion/eva/nge
 A Cruel Angel's Thesis|Yoko Takahashi|o|AudioPreview211/v4/bc/73/1b/bc731b20-2b4a-aa0a-08e3-cdead8d612bf/mzaf_2050640833676529854.plus.aac.p.m4a|Music114/v4/77/65/fa/7765fa66-2af8-dce3-fb4c-18cc68d6ba77/886448179139.jpg||1
 Komm, susser Tod|ARIANNE|a|AudioPreview211/v4/cf/49/6b/cf496bad-8b98-af09-7c15-0eb93a25cec5/mzaf_9053523583059816269.plus.aac.p.m4a|Music114/v4/55/6c/91/556c9165-2fd3-a88b-3044-44e186de3c28/886448880608.jpg||
@@ -1614,13 +1700,20 @@ DREAMIN' ON|Da-iCE|o|AudioPreview221/v4/7f/7a/a3/7f7aa36e-c875-46cf-7753-7b20f65
 PAINT|I Don't Like Mondays.|o|AudioPreview221/v4/4e/d6/07/4ed60798-bb5a-2d0a-1e2d-f236c98e1c08/mzaf_16547558465388378346.plus.aac.p.m4a|Music116/v4/fa/5b/0f/fa5b0fd8-6614-7bb1-e1b7-62891613cdee/ANTCD-A0000006005.jpg||24
 Saikou Toutatsuten|SEKAI NO OWARI|o|AudioPreview211/v4/14/cb/3f/14cb3f1b-1e95-cf9f-65db-e469ca8e1d1b/mzaf_16258791066677833049.plus.aac.p.m4a|Music126/v4/6e/ea/e1/6eeae17e-a426-9584-b568-4b06a96513ac/23UM1IM06463.rgb.jpg||25
 UUUUUS!|Hiroshi Kitadani|o|AudioPreview221/v4/b7/91/10/b79110ce-e0b0-20fa-27b8-90817ef73394/mzaf_3765994869074421974.plus.aac.p.m4a|Music126/v4/d2/0f/5f/d20f5fa1-8308-2325-06c6-ef6f13dbea8e/ANTCD-A0000012179.jpg||26
+Crazy Rainbow|Tackey & Tsubasa|o|AudioPreview123/v4/72/4d/ee/724dee16-c5e8-22a6-e6bc-e4ed4833487b/mzaf_5839356532993037849.plus.aac.p.m4a|Music123/v4/8e/f5/f7/8ef5f7d3-80f3-1c5f-7df0-6560e3ea6973/cover1.jpg||8
+We Can!|Kishidan to Hiroshi Kitadani|o|AudioPreview221/v4/0b/76/f2/0b76f24d-0f50-99d8-d046-b744ee65ed57/mzaf_5231413581396934488.plus.aac.p.m4a|Music125/v4/22/e5/b8/22e5b842-99a2-848e-dbe1-5d42194f6c44/ANTCD-18281.jpg||19
+Super Powers|V6|o|AudioPreview221/v4/f9/64/72/f96472f4-5715-d9cc-50fa-4c9220be5c69/mzaf_9630431361709626499.plus.aac.p.m4a|Music221/v4/99/29/85/992985e4-0428-2dd0-980c-902d495694fd/ANTCD-A0000018343.jpg||21
+Carmine|ELLEGARDEN|o|AudioPreview221/v4/94/61/aa/9461aa59-cecc-8c92-3112-2635f0928ea7/mzaf_3050183647416243886.plus.aac.p.m4a|Music211/v4/00/f0/fa/00f0fa68-fc01-bda9-c3d2-945a304d08be/25UM1IM00592.rgb.jpg||28
+Luminous|AiNA THE END|o|AudioPreview211/v4/60/67/0d/60670d4a-c900-2bc8-e1a6-f452613bcb7d/mzaf_7698845039150847439.plus.aac.p.m4a|Music211/v4/ca/56/0b/ca560b80-85c9-c1d5-16df-b1fbf2c02d21/ANTCD-A0000019670.jpg||29
 #One Punch Man|1|One Punch Man|opm
 THE HERO !!|JAM Project|o|AudioPreview221/v4/29/bc/95/29bc954d-00e1-5b5a-499a-6fa96fea506e/mzaf_8783343589277701604.plus.aac.p.m4a|Music211/v4/26/53/a3/2653a3ea-6cb8-291a-425d-71dcce2cb9b6/4562409338581.png||1
 Seijaku no Apostle|JAM Project|o|AudioPreview221/v4/db/c8/2b/dbc82b8b-5eb6-4fc4-cdce-4b281faf4d56/mzaf_5291738728160807678.plus.aac.p.m4a|Music211/v4/10/5f/58/105f58b5-f2f6-789b-4839-9e5b3be73987/4562409333166.png||2
+Get No Satisfied !|JAM Project feat.BABYMETAL|o|AudioPreview221/v4/66/80/82/668082be-6e69-18dc-4bb0-f9d42a1b9108/mzaf_17662361719756289559.plus.aac.p.m4a|Music221/v4/20/49/04/2049043e-4245-71c5-bcef-ca236fc848ec/4540774746477.png||3
 #Ori and the Blind Forest|1|Ori and|
 Ori, Lost in the Storm|Gareth Coker|j|AudioPreview211/v4/a8/9e/8d/a89e8da1-4f7c-3c6f-1e3c-82d26362ad98/mzaf_18159634360288290858.plus.aac.p.m4a|Music124/v4/b4/22/5d/b4225d9a-14aa-8695-8878-467a31a20bc0/889326158394_Cover.jpg||
 #Oshi no Ko|1|Oshi no Ko|oshinoko
 Idol|YOASOBI|o|AudioPreview211/v4/22/41/5f/22415fb2-41ea-1fac-9634-0756f93b5dfe/mzaf_10463951643567109887.plus.aac.p.m4a|Music116/v4/dc/2d/40/dc2d407b-2ca0-d41e-6ccb-0fd625abf8f0/197188911638.jpg||1
+Fatal|GEMN|o|AudioPreview221/v4/19/5f/a0/195fa0a8-5f36-1f01-fefc-ab45ddb203ba/mzaf_1909407659469478863.plus.aac.p.m4a|Music221/v4/f6/50/0e/f6500ed2-3b50-b4ba-37c6-5632fabba148/4547366693607.jpg||2
 #Outer Wilds|1|Outer Wilds|
 Travelers' encore|Andrew Prahlow|j|5c269256006f72f0f4e68dc23714e7d281f63730|3336596eb783587b63e176c5|3ocxOcf7yvQCJ5LRuex2iY|
 Timber Hearth|Andrew Prahlow|j|AudioPreview211/v4/ab/be/04/abbe0491-9ab9-1492-e3e4-689049a229a0/mzaf_6991080032730052801.plus.aac.p.m4a|Music115/v4/87/af/e2/87afe22c-d532-53b5-a9f6-43abf37363ce/859732734925_cover.jpg||
@@ -1628,6 +1721,9 @@ Travelers|Andrew Prahlow|j|AudioPreview211/v4/4d/28/48/4d2848df-10c9-b11b-57ec-2
 14.3 Billion Years|Andrew Prahlow|j|AudioPreview211/v4/bb/79/79/bb797917-ca15-729f-b2ee-e976e9655ae9/mzaf_15238682426177025707.plus.aac.p.m4a|Music115/v4/87/af/e2/87afe22c-d532-53b5-a9f6-43abf37363ce/859732734925_cover.jpg||
 #Overlord|2|Overlord|
 Clattanoia|OxT|o|AudioPreview211/v4/b9/b5/9a/b9b59ad6-1c16-5850-fe95-a59e6ea72d02/mzaf_214556386988390428.plus.aac.p.m4a|Music128/v4/3d/64/2d/3d642d85-7107-6215-0d10-a1b596b0ed18/JK_ZMCZ-12411.jpg||1
+GO CRY GO|OxT|o|AudioPreview221/v4/68/f2/2d/68f22dde-c16e-3019-2c3d-72d1c01f1ffc/mzaf_7828264891034984529.plus.aac.p.m4a|Music128/v4/3d/64/2d/3d642d85-7107-6215-0d10-a1b596b0ed18/JK_ZMCZ-12411.jpg||2
+VORACITY|MYTH & ROID|o|AudioPreview211/v4/d2/5b/f7/d25bf7ae-d296-0410-debe-6a90842904ab/mzaf_7309078861887107577.plus.aac.p.m4a|Music114/v4/09/8e/88/098e88be-6573-0c51-e19d-93c516ce7511/JK_ZMCZ-13932.jpg||3
+HOLLOW HUNGER|OxT|o|AudioPreview211/v4/0d/53/af/0d53af50-eaa5-b0a6-a64c-8d176343865f/mzaf_10500995616285790300.plus.aac.p.m4a|Music112/v4/0a/a7/9f/0aa79f8a-101c-f475-c158-66e56d4a378a/JK_ZMCZ-15801.jpg||4
 #Overwatch|1|Overwatch|
 Overture|Overwatch|j|AudioPreview211/v4/b6/94/97/b694974d-fb6a-7d85-dba7-a30c84dd5a6e/mzaf_12748562435825807030.plus.aac.p.m4a|Music221/v4/a6/43/ea/a643ea33-168b-1e9e-38de-cbb79cb564f1/047875729971_cover.jpg||
 #Parasite|2|Parasite|parasyte/kiseijuu
@@ -1723,6 +1819,7 @@ Loonboon|Laura Shigihara|j|AudioPreview211/v4/84/8b/c0/848bc0cc-2c25-6ec0-eaa4-e
 Grasswalk|Laura Shigihara|j|AudioPreview221/v4/8f/95/f7/8f95f7cf-21d4-e284-7419-9beead6bb71c/mzaf_7035764000692640411.plus.aac.p.m4a|Music114/v4/a9/13/bd/a913bde9-d124-5237-e133-1708d21c9146/artwork.jpg||
 #Pokémon (animé)|1|Pokémon|pokemon anime
 Mezase Pokemon Master|Rica Matsumoto|o|AudioPreview125/v4/77/35/1c/77351c07-d514-9860-c96b-9c09ab0fcfb7/mzaf_12777932788557958352.plus.aac.p.m4a|Music127/v4/56/6d/59/566d59e9-f14d-b5e2-2504-332037d9b766/886446612201.jpg||1
+Rival!|Rica Matsumoto|o|AudioPreview211/v4/d6/8b/bf/d68bbf6c-6178-b4be-b28d-6a6bcfde2b99/mzaf_11721390503880951794.plus.aac.p.m4a|Music211/v4/bb/f7/bb/bbf7bb5c-f564-a40a-5799-9de86deb0b8e/23UM1IM14814.rgb.jpg||
 #Pokémon Diamant et Perle|1|Pokémon|pokemon diamant/pokemon perle/sinnoh/pokemon 4g
 Twinleaf Town|Hitomi Sato|j|Music/v4/a5/61/61/a56161dc-d035-34f8-5199-1661cabefade/mzaf_1313047845176338221.plus.aac.p.m4a|Music127/v4/ef/4f/51/ef4f5110-b586-5e9d-8cd9-9f9a8207ab76/859711583117_cover.jpg||
 Route 201|Hitomi Sato|j|Music6/v4/3d/74/ea/3d74ea8a-8dc8-e3b7-1be3-295ac87d2ef9/mzaf_4807206417249820436.plus.aac.p.m4a|Music127/v4/ef/4f/51/ef4f5110-b586-5e9d-8cd9-9f9a8207ab76/859711583117_cover.jpg||
@@ -2016,6 +2113,7 @@ The Legend of Ashitaka|Joe Hisaishi|a|AudioPreview221/v4/3e/a3/f2/3ea3f2b3-9ca2-
 Professor Layton's Theme|Tomohito Nishiura|j|AudioPreview221/v4/60/7d/36/607d36b7-c65d-9234-4515-bb6f75132b23/mzaf_2605476048672674731.plus.aac.p.m4a|Music125/v4/c6/a4/f6/c6a4f626-1329-7267-4bae-54b1b015d44f/21UM1IM07667.rgb.jpg||
 #Psycho-Pass|2|Psycho-Pass|
 abnormalize|Ling tosite sigure|o|AudioPreview115/v4/b5/68/ee/b568ee6a-5795-10f9-5aad-352bc9770f1b/mzaf_8392068482065194010.plus.aac.p.m4a|Music114/v4/b5/10/75/b510758b-328f-b2af-93dd-a89fa9a78748/jacket_AICL02451B00Z_550.jpg||1
+Out of Control|Nothing's Carved In Stone|o|AudioPreview125/v4/d0/27/00/d0270012-5655-fa81-46c7-0c5c1b179895/mzaf_15249340506351759308.plus.aac.p.m4a|Music114/v4/fc/60/b2/fc60b2ac-f2ca-f977-e590-553295909fe4/4538182892824_cov.jpg||2
 #Punishing: Gray Raven|3|Punishing: Gray Raven|pgr
 The Phantom of Myself|Punishing Gray Raven, Vanguard Sound|j|23bfe4ddd9efb33f82c1c70dad21c0a827bc20d1|8e9fda875a19fdaff9e0c7dc|2Sc8n9Kx0PqT6Ta6kCkbS9|
 Resounding Storm|Punishing Gray Raven|j|e3333439f7b05783987a7aa7df534aad30dcd066|d277244a4f02e13953e44e09|28RIfytHNTW5JyLvdeqxBT|
@@ -2031,6 +2129,9 @@ Requiem of Silence|Kenichiro Suehiro, Re:ZERO Music|a|d2362c385fade4b9945ee26ee6
 Redo|Konomi Suzuki|o|AudioPreview122/v4/8b/8d/69/8b8d69cd-3cec-3ce4-4d0b-b74bce836fad/mzaf_2710651149119735979.plus.aac.p.m4a|Music111/v4/91/4b/82/914b8237-fc47-045c-6255-e12a76e9f8c2/JK_ZMCZ-10979.jpg||1
 Paradisus-Paradoxum|MYTH & ROID|o|AudioPreview211/v4/3f/91/e2/3f91e240-3265-ce6c-1160-123c794b7419/mzaf_6025696804463790784.plus.aac.p.m4a|Music114/v4/09/8e/88/098e88be-6573-0c51-e19d-93c516ce7511/JK_ZMCZ-13932.jpg||2
 Realize|Konomi Suzuki|o|AudioPreview221/v4/e3/8d/fe/e38dfe4c-4397-4bbf-86cb-73b45af820cd/mzaf_16861619740984871727.plus.aac.p.m4a|Music124/v4/c3/ae/4b/c3ae4b5e-8029-057c-ae3c-26aad8fee1e7/JK_ZMCZ-14011.jpg||3
+Long shot|Mayu Maeshima|o|AudioPreview211/v4/28/7d/d6/287dd694-fc47-7190-25f4-3bf5982b07a1/mzaf_9334567945476410999.plus.aac.p.m4a|Music124/v4/35/04/cd/3504cdef-a8ba-2090-b55a-83be74f1984d/JK_ZMCZ-14611.jpg||4
+Reweave|Konomi Suzuki|o|AudioPreview211/v4/80/76/31/8076318a-cd3b-2d41-ae6d-3345a504dc59/mzaf_12824920359887389449.plus.aac.p.m4a|Music211/v4/b8/ff/be/b8ffbe1b-c721-8439-e9ed-8d4e2d2ac890/JK_ZMCZ-17651.jpg||5
+Recollect|Konomi Suzuki feat. Ashnikko|o|AudioPreview211/v4/75/ba/66/75ba664b-cc8a-3b99-e021-8d29da0c2283/mzaf_14003113199971067721.plus.aac.p.m4a|Music211/v4/04/f2/fc/04f2fc32-386e-4b21-89f9-1eb8c1153338/5026854699394.jpg||6
 #Reborn!|2|Reborn!|
 DRAWING DAYS|SPLAY|o|AudioPreview221/v4/75/13/1d/75131d0f-d0b3-e561-f5fb-f637239de781/mzaf_10108994996004697181.plus.aac.p.m4a|Music/46/06/d3/mzi.vzmuayrh.jpg||1
 #Red Dead Redemption|1|Red Dead|rdr/red dead
@@ -2086,6 +2187,7 @@ Rising Sun|Kenji Ito|j|d80000d3e29cf8026e8fa6a27b5a2cbf2c6df587|959aa63677acd31e
 #Seven Deadly Sins|1|Seven Deadly Sins|nanatsu no taizai/7ds
 Netsujou no Spectrum|Ikimonogakari|o|AudioPreview211/v4/4c/84/86/4c848627-41f1-8369-487f-a08dc22bd55c/mzaf_15641042194104997963.plus.aac.p.m4a|Music124/v4/48/f2/f7/48f2f77a-1229-2f65-87da-5efa9dab85b1/886445760033.jpg||1
 Seven Deadly Sins|MAN WITH A MISSION|o|AudioPreview221/v4/54/5c/4e/545c4e49-9f9e-b8ce-40f4-e6a7b7c08ef4/mzaf_2240046628637159749.plus.aac.p.m4a|Music124/v4/52/61/bb/5261bba8-10a1-ee6f-454a-c148d7b87c74/jacket_SRCL08684B00Z_550.jpg||2
+Howling|FLOW×GRANRODEO|o|AudioPreview211/v4/fd/5f/fa/fd5ffa4f-5d71-6dc2-e916-11ee1428d7c7/mzaf_1347132213807792531.plus.aac.p.m4a|Music62/v4/5c/bf/84/5cbf84a4-2064-3fcf-834f-2d116561081a/886446935829.jpg||4
 #Shadow of the Colossus|1|Shadow of the Colossus|
 Revived Power|SIE Sound Team|j|ac3a59268776f2cd6492950d6e66c709b48d9b28|8cdeb7a8b0fd7480bdc83239|7qzY4be1J92dIrvQQHMlWa|
 #Shenmue|2|Shenmue|
@@ -2169,6 +2271,8 @@ Open Your Heart|Crush 40|j|AudioPreview211/v4/cd/d0/2d/cdd02d1d-a519-dac2-2bbe-9
 #Soul Eater|1|Soul Eater|
 resonance|T.M.Revolution|o|AudioPreview211/v4/c2/2a/59/c22a598d-de7f-d0b2-2e7d-4d81765b7ae3/mzaf_5067054359635845666.plus.aac.p.m4a|Music124/v4/7d/2d/20/7d2d2083-35d5-e3e3-be88-34f72cb8da3f/jacket_ESCL03075B00Z_550.jpg||1
 PAPERMOON|Tommy heavenly6|o|AudioPreview211/v4/f4/11/fa/f411fa8d-c552-3a3a-b14c-b6663185ca98/mzaf_17760540981165979431.plus.aac.p.m4a|Music124/v4/61/f5/43/61f5435a-f65c-9102-9491-54a6392634ed/jacket_DFXX00359B00Z_550.jpg||2
+Counter Identity|UNISON SQUARE GARDEN|o|AudioPreview221/v4/6e/3b/d1/6e3bd1d1-68fd-2331-09fb-936ceffc4cfe/mzaf_458889463801395318.plus.aac.p.m4a|Music112/v4/2b/39/d0/2b39d0e9-34c3-5e0f-cecc-f43942c4a997/4517331074892.jpg||
+Ai ga Hoshii yo|Shion Tsuji|o|AudioPreview125/v4/b3/04/91/b30491d6-c5ca-de2d-4d5e-94e48eb4b143/mzaf_16478269473603464967.plus.aac.p.m4a|Music114/v4/59/bb/15/59bb15b4-7dbc-1dbf-638c-ca7f790c5598/jacket_DFCL01764B00Z_550.jpg||3
 #Soul Hackers 2|2|Soul Hackers 2|
 Last Battle II|MONACA|j|0864ddb308ad10785dd3333803f0c45cf27d1716|66d2c84974b247c970d704c4|2sjS03J0e0sIlPs0aCHUBD|
 Last Battle|MONACA|j|70251c2c30bd690a9a7e10a0d61f43019d6c7f08|66d2c84974b247c970d704c4|6RGq4UDLqMNOzAdD4UBHXM|
@@ -2197,6 +2301,7 @@ The venerable forest - SO2R Ver.|Motoi Sakuraba|j|56f2e7c0f1b4ce3e59b2b35cb64b53
 Stardew Valley Overture|ConcernedApe|j|AudioPreview211/v4/71/4d/3b/714d3bc0-d9a4-de54-2140-5e5e7dd73161/mzaf_4511795640020057180.plus.aac.p.m4a|Music125/v4/2e/17/09/2e17091a-9594-7c7d-ab3b-29021e40ff3b/859718322498_cover.jpg||
 #Steins;Gate|1|Steins;Gate|
 Hacking to the Gate|Kanako Ito|o|AudioPreview221/v4/0a/ef/37/0aef37f1-33cf-9709-a915-c6eefbaca10e/mzaf_2439740660429779137.plus.aac.p.m4a|Music221/v4/96/8d/74/968d7464-dc3a-824e-64ac-bb0900dcf398/4562207978033_Cover.jpg||1
+Fatima|Kanako Ito|o|AudioPreview221/v4/6a/d2/02/6ad202df-a91f-cbba-146e-fde3b44ddb38/mzaf_6194056182928223868.plus.aac.p.m4a|Music211/v4/87/4b/4f/874b4f2e-7994-e4f7-820f-1628220d1270/4562412120661_Cover.jpg||2
 #Stellar Blade|1|Stellar Blade|
 Memory Tower|Youngjee Lee, SHIFT UP|j|de7c45ca02f40b1dafc35b0baaa1a6543259f804|3719a102bfd7bc1408a00462|6uy13tzETph4lMw6B0QhqV|
 Lullaby of Secret|Youngjee Lee, SHIFT UP|j|9a46cf3620bddb6030970d9e47ae12f091e334ed|455cc711ffea735ea51b9fc0|1WsqT6Dsp7PWyufTqEHMkv|
@@ -2269,6 +2374,11 @@ INNOCENCE|Eir Aoi|o|AudioPreview221/v4/40/12/99/4012996d-0b5c-447d-1fcb-4da7a14a
 IGNITE|Eir Aoi|o|AudioPreview221/v4/65/5d/de/655dde89-20f5-f004-f11d-e24e9c7ed805/mzaf_5967176935506941029.plus.aac.p.m4a|Music5/v4/45/41/d3/4541d3e2-6699-674c-f080-977b4a29d293/4547557034134.jpg||3
 ADAMAS|LiSA|o|AudioPreview221/v4/a5/50/7b/a5507b51-2e1c-ffc3-a60e-a0f7a2eada03/mzaf_14406512201152745299.plus.aac.p.m4a|Music124/v4/92/78/79/9278794b-4b04-799e-11c1-6b14d74e3553/jacket_VVCL01372B00Z_550.jpg||5
 RESISTER|ASCA|o|AudioPreview211/v4/ef/fb/2f/effb2f9e-87f2-bd8c-0b6d-80ed33a32842/mzaf_5428758372815617793.plus.aac.p.m4a|Music114/v4/3c/04/72/3c0472dc-7d15-ad56-d08c-26ae6d8558db/jacket_VVCL01529B00Z_550.jpg||6
+Separate Ways|Haruka Tomatsu|o|AudioPreview221/v4/6a/83/3e/6a833e23-6c1a-c3a6-9543-f80bcab3ff53/mzaf_17309375625738619100.plus.aac.p.m4a|Music124/v4/56/16/56/5616567d-d3e7-59cb-553d-eda499893b59/jacket_SMCL00369B00Z_550.jpg||
+courage|Haruka Tomatsu|o|AudioPreview211/v4/b3/03/67/b3036752-f5f8-8ba0-1710-e8b24b79385b/mzaf_1931419987524661089.plus.aac.p.m4a|Music124/v4/56/16/56/5616567d-d3e7-59cb-553d-eda499893b59/jacket_SMCL00369B00Z_550.jpg||4
+Resolution|Haruka Tomatsu|o|AudioPreview211/v4/64/53/99/6453999a-f035-7dd5-8214-ac973a282261/mzaf_14978648949573675211.plus.aac.p.m4a|Music124/v4/23/44/7d/23447dbe-4b72-553f-5b18-b460201cf7fb/jacket_SMXX00481B00Z_550.jpg||9
+ANIMA|ReoNa|o|AudioPreview211/v4/4b/e3/5f/4be35fc6-78df-0dac-2108-b659fa9ddf50/mzaf_7406507973889236301.plus.aac.p.m4a|Music115/v4/68/ef/e7/68efe7d2-2493-269a-a29a-1fa4c042a9fe/4547366475357.jpg||10
+Ryuusei|Eir Aoi|o|AudioPreview221/v4/76/57/b4/7657b400-8bcd-021c-f08f-7381ebfbd6be/mzaf_8127388320246445515.plus.aac.p.m4a|Music114/v4/c5/39/3c/c5393c5a-5d9c-f910-38ef-3adebd5f639e/jacket_VVCL01255B00Z_550.jpg||8
 #Sword of the Necromancer|3|Sword of the Necromancer|
 Let's End This...|Dale North, Emi Evans|j|3fc6917139a13ae2045805a58649b52daa3764b7|75609084428ca2d954f8af45|5UBD3bbRE1l2DeF8oQ47Qk|
 #Tales of Arise|1|Tales of|
@@ -2386,8 +2496,11 @@ Determination of Fight|Falcom Sound Team jdk|j|5e586da897b55b364d56dc0d976afe2ce
 Sora O Miagete Ending Version|Falcom Sound Team jdk|j|0bfcc1ca0916c14f9cafe3614da041502fedab6f|c36e246e60919123bbc7f450|6pJqV1UvNHBlLtDNzVjG71|
 #The Promised Neverland|1|The Promised Neverland|
 Touch off|UVERworld|o|AudioPreview221/v4/03/30/aa/0330aaf5-2ad1-7987-ba1e-d4b8e913198d/mzaf_12426343895081500874.plus.aac.p.m4a|Music114/v4/f6/e5/a1/f6e5a112-67bc-ce31-466d-c37c6c4f1f74/jacket_SRCL11329B00Z_550.jpg||1
+Identity|Kiro Akiyama|o|AudioPreview211/v4/ae/3c/98/ae3c98d9-f771-441a-2e88-e48c1d87f895/mzaf_3486939431227192716.plus.aac.p.m4a|Music221/v4/57/9c/86/579c86c7-6632-a3a0-5d00-32b82506e025/PA00198058_0_226725_jacket.jpg||2
 #The Rising of the Shield Hero|1|The Rising of the Shield Hero|
 RISE|MADKID|o|AudioPreview221/v4/32/97/f7/3297f787-07bd-82a2-c8d6-36058305de65/mzaf_5879924883985778216.plus.aac.p.m4a|Music115/v4/bd/9f/ee/bd9feec8-77f2-851b-05f6-41c11fd72dc3/COZA-1508.jpg||1
+FAITH|MADKID|o|AudioPreview115/v4/59/ac/66/59ac6651-fc18-e208-e04c-4d63a5ffa3de/mzaf_8660236026082175016.plus.aac.p.m4a|Music124/v4/e3/ba/8c/e3ba8c0e-c7ff-4a11-7c45-20d08ff666c5/COKM-42363.jpg||2
+Bring Back|MADKID|o|AudioPreview211/v4/d3/aa/ed/d3aaed37-2a3a-ae55-56cd-e460858ae5b4/mzaf_6768694044913915291.plus.aac.p.m4a|Music116/v4/6b/a8/6c/6ba86c35-13d7-9504-26ac-c56b4fdf8384/COZA-1906.jpg||3
 #The Witcher 3|1|The Witcher 3|witcher 3/the witcher/witcher
 Silver For Monsters|Marcin Przybylowicz|j|AudioPreview211/v4/b0/e6/23/b0e623da-1870-503f-615b-1603a231ec57/mzaf_13058031835252118655.plus.aac.p.m4a|Music116/v4/6d/dc/ff/6ddcff60-e6b8-a8e2-d048-0557611cf330/0000411611116.jpg||
 The Hunt Is Coming|Marcin Przybylowicz|j|AudioPreview221/v4/43/43/81/4343812f-9e1c-a2b7-7036-c1ec6bf936c8/mzaf_6228713774663930420.plus.aac.p.m4a|Music116/v4/6d/dc/ff/6ddcff60-e6b8-a8e2-d048-0557611cf330/0000411611116.jpg||
@@ -2490,6 +2603,7 @@ MUKANJYO|Survive Said The Prophet|o|AudioPreview221/v4/b9/67/c8/b967c8b8-ca52-34
 Dark Crow|MAN WITH A MISSION|o|AudioPreview221/v4/9a/1c/ff/9a1cff27-c928-e893-031d-9abc883444ea/mzaf_11860089429033101954.plus.aac.p.m4a|Music124/v4/22/79/c6/2279c6ea-54f0-a966-d956-c7b545dbaa63/jacket_SRXX03497B00Z_550.jpg||2
 River|Anonymouz|o|AudioPreview122/v4/c6/e5/2d/c6e52df6-1091-7053-e78f-5e2ecc052b42/mzaf_1841380229340003722.plus.aac.p.m4a|Music122/v4/de/89/6e/de896e9e-d2fa-d942-778a-0677ee5217a1/4547366600339.jpg||3
 Somewhere Not Here|Yutaka Yamada|a|AudioPreview126/v4/8d/b7/fe/8db7fe86-1411-41a1-29c0-80391712b0d3/mzaf_1207543054625229268.plus.aac.p.m4a|Music126/v4/21/da/09/21da09a3-cee8-f8d5-8b06-0a3b297ebfec/PA00120020_0_167697_jacket.jpg||
+Paradox|Survive Said The Prophet|o|AudioPreview126/v4/da/35/53/da3553c7-adc6-3318-dc76-4d2291d06a30/mzaf_6770015262895638337.plus.aac.p.m4a|Music126/v4/6b/69/58/6b695804-3127-c73f-2222-01d52768cae5/4547366627626.jpg||4
 #Violet Evergarden|2|Violet Evergarden|
 Sincerely|TRUE|o|AudioPreview221/v4/f8/eb/13/f8eb1358-117f-68ff-eabd-4b2f9a7ea017/mzaf_15224974336282468790.plus.aac.p.m4a|Music221/v4/ef/36/42/ef3642f6-999f-ec1c-dedd-98d6335a8366/195533021261.png||1
 Violet Snow|Aira Yuhki|a|AudioPreview113/v4/21/bf/27/21bf27f4-c3b1-a8ca-7fa1-586efa44d6df/mzaf_18055889537655953639.plus.aac.p.m4a|Music123/v4/7e/75/51/7e755117-95e7-0ad3-6637-1a14534bc818/LACA-15817.jpg||
@@ -2790,4 +2904,352 @@ Hyrule Field Twilight Princess|Mother 2|j|AudioPreview125/v4/47/10/37/47103713-9
 #Zenless Zone Zero|2|Zenless Zone Zero|zzz
 ZENLESS|HOYO-MiX|j|AudioPreview211/v4/aa/f5/62/aaf56259-4b49-9d6c-e463-abaaf02236a5/mzaf_6418104903944827295.plus.aac.p.m4a|Music211/v4/04/78/d7/0478d752-37d4-1f83-0fcc-03de8a75760a/cover.jpg||
 #Zero Parades|3|Zero Parades|
-Cover the Moon When I'm Gone|Fernando Cabrera, Ella Norte|j|397dde0ef19cc08903e07033b4982fbc26dcf35d|8d3e925aecb159fad3cf2653|6DsAzsy5GzozGlMx0RUzEz|`;
+Cover the Moon When I'm Gone|Fernando Cabrera, Ella Norte|j|397dde0ef19cc08903e07033b4982fbc26dcf35d|8d3e925aecb159fad3cf2653|6DsAzsy5GzozGlMx0RUzEz|
+#A Silent Voice|1|A Silent Voice|koe no katachi/silent voice/Koe no Katachi
+MY GENERATION|THE WHO|o|AudioPreview211/v4/3f/6d/8d/3f6d8d12-5473-a1f6-a4ab-7a18169041c9/mzaf_13951848847045562425.plus.aac.p.m4a|Music128/v4/29/04/54/29045471-99d1-4b95-052e-412ef4cbb6d9/00602537945863.rgb.jpg||
+#Assassination Classroom|1|Assassination Classroom|ansatsu kyoushitsu/Ansatsu Kyoushitsu
+Seishun Satsubatsuron|3-nen E-gumi Utatan|o|AudioPreview221/v4/19/50/8c/19508c9b-fe4f-fba9-06aa-34135e801314/mzaf_7846126605011632447.plus.aac.p.m4a|Music211/v4/f0/f9/6d/f0f96d67-7a6a-411d-db20-dedb7b2589fb/ANTCD-A0000018961.jpg||2
+Jiriki Hongan Revolution|3-nen E-gumi Utatan|o|AudioPreview211/v4/f5/3f/b7/f53fb745-426c-0702-cb32-7751b74062d6/mzaf_5529790740148568997.plus.aac.p.m4a|Music211/v4/f0/f9/6d/f0f96d67-7a6a-411d-db20-dedb7b2589fb/ANTCD-A0000018961.jpg||4
+Last Look|Keina Suda|o|AudioPreview221/v4/c9/82/24/c9822493-df6f-c2af-10d3-54b596f00782/mzaf_11786464396765485463.plus.aac.p.m4a|Music221/v4/41/d1/9b/41d19bc9-fda0-3225-010b-b0b5bac395c4/ANTCD-A0000017140.jpg||3
+QUESTION|3-nen E-gumi Utatan|o|AudioPreview211/v4/36/70/b7/3670b708-81c8-ed60-46c3-4ceaba1ed420/mzaf_14062418130234543393.plus.aac.p.m4a|Music211/v4/f0/f9/6d/f0f96d67-7a6a-411d-db20-dedb7b2589fb/ANTCD-A0000018961.jpg||6
+Bye Bye YESTERDAY|3-nen E-gumi Utatan|o|AudioPreview221/v4/ed/c9/2c/edc92c7a-601f-74bb-19f2-c88ce998bad1/mzaf_1642227694088468460.plus.aac.p.m4a|Music211/v4/f0/f9/6d/f0f96d67-7a6a-411d-db20-dedb7b2589fb/ANTCD-A0000018961.jpg||7
+Setsuna Blossom|3-nen E-gumi Utatan|o|AudioPreview211/v4/14/4c/24/144c24e9-914e-8fc7-012a-8c13242c9da5/mzaf_9144133709334294181.plus.aac.p.m4a|Music211/v4/f0/f9/6d/f0f96d67-7a6a-411d-db20-dedb7b2589fb/ANTCD-A0000018961.jpg||8
+#Bunny Girl Senpai|1|Bunny Girl Senpai|Rascal Does Not Dream/Seishun Buta Yarou/Aobuta/Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai
+Kimi no Sei|the peggies|o|AudioPreview211/v4/a0/3c/31/a03c314f-987f-d37b-5cdc-9472887cb6c1/mzaf_6427532541763793670.plus.aac.p.m4a|Music114/v4/b6/33/07/b63307f4-6d07-dd85-e0dd-e7a8e73a0527/jacket_ESCL05166B00Z_550.jpg||1
+#Horimiya|2|Horimiya|
+Iro Kousui|Yoh Kamiyama|o|AudioPreview221/v4/69/15/5e/69155e64-7e42-feec-afae-9bd4f392c960/mzaf_2370778898088363456.plus.aac.p.m4a|Music114/v4/f1/9d/a1/f19da129-64a1-8416-0d36-6b0b7c694366/4547366496680.jpg||1
+#Toradora!|1|Toradora!|
+silky heart|Yui Horie|o|AudioPreview115/v4/40/a4/a0/40a4a06c-467a-63d1-5046-e67faf08533e/mzaf_10396039469000901233.plus.aac.p.m4a|Music/5c/5a/e9/mzi.biraobff.jpg||2
+Pre-Parade|Rie Kugimiya, Yui Horie, Eri Kitamura|o|AudioPreview211/v4/f7/17/d2/f717d29d-08c6-af00-5b10-fa60ddcda0a4/mzaf_2699074861909985400.plus.aac.p.m4a|Music114/v4/37/08/45/3708459e-f6db-127f-150b-223d9f20c425/mzi.mdpfueue.jpg||1
+#Konosuba|1|Konosuba|Kono Subarashii Sekai ni Shukufuku wo!/KONOSUBA -God's blessing on this wonderful world!
+fantastic dreamer|Machico|o|AudioPreview115/v4/2e/73/ff/2e73ff1d-48b2-ba29-9988-6e38dc60ae68/mzaf_8893982320474129165.plus.aac.p.m4a|Music113/v4/aa/3b/55/aa3b55be-5ed3-e339-0313-0c61a0d61e6b/COZC-1122.jpg||1
+TOMORROW|Machico|o|AudioPreview221/v4/1e/37/b3/1e37b3d1-284e-3a8f-bec7-56208385bce0/mzaf_15013304981482029093.plus.aac.p.m4a|Music127/v4/ec/89/7d/ec897d3e-3f90-cb1f-9bd4-238b78945692/COCX-39951.jpg||2
+Growing Up|Machico|o|AudioPreview211/v4/3a/39/d1/3a39d1ba-fe3a-600f-1c05-73776199fa46/mzaf_13138957203557566327.plus.aac.p.m4a|Music211/v4/74/08/15/74081526-a00e-0718-e89b-b865a73f9053/COZC-2079.jpg||4
+#Death Parade|2|Death Parade|
+Flyers|BRADIO|o|AudioPreview211/v4/6d/73/9d/6d739d99-6dfa-182e-2f6d-e3e03a2c04d7/mzaf_14881639997371639561.plus.aac.p.m4a|Music221/v4/1c/56/52/1c56524d-2df6-bedf-4446-2d1853b1dbe1/4988021009430.png||1
+#Kakegurui|1|Kakegurui|gambling school
+Deal with the devil|Tia|o|AudioPreview211/v4/6e/73/d5/6e73d583-4650-75a2-3e81-388d90f6df03/mzaf_7312187490045777389.plus.aac.p.m4a|Music124/v4/4b/f7/e5/4bf7e5d4-09b6-8e77-206a-0bd4635a5952/dj.mrvppdbd.jpg||1
+Kono Yubi Tomare|JUNNA|o|AudioPreview125/v4/84/a8/29/84a829eb-79eb-9e3b-bb52-925aecd01fa8/mzaf_2629051877247786542.plus.aac.p.m4a|Music124/v4/4e/63/72/4e6372fe-0338-6784-c9c3-b8f215a55bd7/VTCL-35293.jpg||2
+#Classroom of the Elite|1|Classroom of the Elite|youkoso jitsuryoku/cote/Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e
+Caste Room|ZAQ|o|AudioPreview221/v4/27/3d/17/273d1750-07eb-1cbd-a97d-fcd29e78c27b/mzaf_1513249890218318533.plus.aac.p.m4a|Music211/v4/d1/66/85/d1668575-a5b6-6c6b-3be4-1d4a84c1f67e/4540774146475.png||1
+Dance In The Game|ZAQ|o|AudioPreview211/v4/85/6c/77/856c77db-1eeb-46d8-dd11-c200532e4090/mzaf_2995359278977480832.plus.aac.p.m4a|Music211/v4/29/9f/3e/299f3ee1-c79e-841f-0f38-f9f83fbe8bdd/4540774242788.png||2
+Minor Piece|ZAQ|o|AudioPreview221/v4/a0/9d/f2/a09df2e2-3f96-88ee-a3cc-9814b874c599/mzaf_6890988535814145662.plus.aac.p.m4a|Music126/v4/84/29/3c/84293c70-8b5a-4abf-8835-a363c6cd35c6/4540774245130.png||3
+#My Dress-Up Darling|1|My Dress-Up Darling|sono bisque doll/bisque doll/Sono Bisque Doll wa Koi wo Suru
+Sunsun Days|Spira Spica|o|AudioPreview221/v4/bb/61/49/bb6149e5-32e8-6bd9-fb6d-928d9cb61754/mzaf_11790814502395003943.plus.aac.p.m4a|Music116/v4/3c/2f/cf/3c2fcf50-51de-1954-4dfe-6fde363c34a3/4547366554625.jpg||1
+Ao to Kirameki|Spira Spica|o|AudioPreview221/v4/cd/dc/c7/cddcc776-deec-dedd-06d2-4dc4b70995a1/mzaf_4022188285844281902.plus.aac.p.m4a|Music211/v4/93/b5/a9/93b5a933-e8b8-a4a8-119b-7b04a15de65f/4547366758771.jpg||2
+#Charlotte|2|Charlotte|
+Bravely You|Lia|o|AudioPreview211/v4/fa/80/08/fa8008d7-cbeb-94c5-6cdc-769ee56580c5/mzaf_9295217837961612563.plus.aac.p.m4a|Music3/v4/56/bc/e8/56bce8e6-254a-b40c-283f-fe32ab160a25/4933032008583_cover.png||1
+#Miraï, ma petite sœur|2|Miraï, ma petite sœur|Mirai no Mirai/Mirai/Mirai Nikki/The Future Diary
+Dead END|Faylan|o|AudioPreview211/v4/b5/c3/ca/b5c3ca45-ec3a-ca71-da11-bdce68e9fcda/mzaf_10092832374427933618.plus.aac.p.m4a|Music221/v4/1f/72/94/1f7294aa-c5d4-ef17-25e4-8a5808a56b9d/4540774152810.png||2
+#Food Wars!|1|Food Wars!|shokugeki no soma/Shokugeki no Souma
+Kibou no Uta|Ultra Tower|o|AudioPreview211/v4/93/1f/d6/931fd6b1-5885-f194-a47a-3c42b37c79e7/mzaf_11432402189235623623.plus.aac.p.m4a|Music5/v4/0f/21/07/0f210724-8335-1726-3b2d-98af148c390d/dj.qwhncikq.jpg||1
+Rising Rainbow|Misokkasu|o|AudioPreview221/v4/b5/1e/41/b51e41ba-704a-9c16-3f1f-94812650395f/mzaf_14365269104948887229.plus.aac.p.m4a|Music20/v4/d2/30/7c/d2307cee-41f0-d510-4702-6ad3dfb3b14f/mzm.xbbgcrrv.jpg||2
+ROUGH DIAMONDS|SCREEN mode|o|AudioPreview18/v4/c4/c6/01/c4c6010d-5fcc-f293-12f1-a33d5c1f146e/mzaf_8180296067448698565.plus.aac.p.m4a|Music60/v4/30/d3/0c/30d30c1a-cc08-8e3d-02bc-e720bbc85574/LACM-14524.jpg||3
+BRAVER|ZAQ|o|AudioPreview221/v4/24/a4/ec/24a4ec9a-7760-2ce4-4d9d-e76d37ba5b09/mzaf_10466388033293455690.plus.aac.p.m4a|Music211/v4/80/d6/3f/80d63f58-9983-08f1-ed71-24755aa4dc01/4540774146826.png||4
+Symbol|Luck Life|o|AudioPreview221/v4/18/9b/fd/189bfde9-f624-6674-e89a-03573b67fc6d/mzaf_14338218090362939407.plus.aac.p.m4a|Music221/v4/2f/86/75/2f8675a4-db26-7fa8-0028-82d425b201cd/4562409338987.png||5
+#DanMachi|1|DanMachi|Is It Wrong to Try to Pick Up Girls in a Dungeon/Familia Myth/Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka/Is It Wrong to Try to Pick Up Girls in a Dungeon?
+Hey World|Yuka Iguchi|o|AudioPreview211/v4/81/71/af/8171af03-8033-2aa1-defd-79ecb6cf7822/mzaf_14032070731543224401.plus.aac.p.m4a|Music7/v4/c4/58/ee/c458ee0c-a3fe-19ef-8401-23e48e55d0fb/1000563969_IguchiYuka_HeyWorld_normal_JKT.jpg||1
+HELLO to DREAM|Yuka Iguchi|o|AudioPreview113/v4/94/1c/e4/941ce4d8-0a9e-9ff8-2144-91403621670b/mzaf_1620059821099309085.plus.aac.p.m4a|Music113/v4/e1/4c/93/e14c934c-b11d-d385-9367-f258da110c2a/3000_1000746063_IguchiYuka_HELLO-to-DREAM.jpg||2
+#The Devil is a Part-Timer!|1|The Devil is a Part-Timer!|Hataraku Maou-sama/Hataraku Maou-sama!
+ZERO!!|Minami Kuribayashi|o|AudioPreview211/v4/56/1a/94/561a94b7-4c8c-afa0-018c-5ace2b0df129/mzaf_4699903018265293759.plus.aac.p.m4a|Music116/v4/4a/ef/8d/4aef8d41-1614-c895-9739-9c258b150c5f/197188420239.jpg||1
+#Anohana|2|Anohana|Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai./Anohana: The Flower We Saw That Day
+Circle Game|Galileo Galilei|o|AudioPreview211/v4/1f/77/62/1f7762f1-000e-920c-7586-e6ee1f22899d/mzaf_10859901580262961478.plus.aac.p.m4a|Music124/v4/29/85/e8/2985e8ff-1006-e1e2-8ffd-1cdbc586d356/jacket_SEXX01076B00Z_550.jpg||2
+Aoi Shiori|Galileo Galilei|o|AudioPreview211/v4/50/89/e3/5089e357-5be7-5cda-1708-08758b37a4a1/mzaf_17283597506703518673.plus.aac.p.m4a|Music124/v4/29/85/e8/2985e8ff-1006-e1e2-8ffd-1cdbc586d356/jacket_SEXX01076B00Z_550.jpg||1
+#Oregairu|1|Oregairu|My Teen Romantic Comedy SNAFU/Yahari Ore no Seishun/Yahari Ore no Seishun Love Come wa Machigatteiru.
+Yukitoki|yanaginagi|o|AudioPreview211/v4/9a/3b/24/9a3b248d-88da-b681-337e-e880a91c26e9/mzaf_16821711549145825801.plus.aac.p.m4a|Music221/v4/bd/39/7a/bd397a86-36d9-ac10-ebfb-95aad6aa4d43/5021732645586.jpg||1
+Harumodoki|yanaginagi|o|AudioPreview211/v4/8e/39/fd/8e39fdc0-c866-222b-ef2f-c7200e13d27b/mzaf_8324163864508692273.plus.aac.p.m4a|Music211/v4/3f/de/d6/3fded6c5-8712-b784-2580-048c7b290a27/5021732640987.jpg||2
+Megumi no Ame|yanaginagi|o|AudioPreview211/v4/4e/99/e5/4e99e533-d06f-0af9-af49-f2e7df15c2c4/mzaf_7010975212155044834.plus.aac.p.m4a|Music211/v4/3f/de/d6/3fded6c5-8712-b784-2580-048c7b290a27/5021732640987.jpg||3
+#Je veux manger ton pancréas|1|Je veux manger ton pancréas|I Want to Eat Your Pancreas/Kimi no Suizou/Kimi no Suizou wo Tabetai
+Fanfare|sumika|o|AudioPreview221/v4/6f/43/a1/6f43a1de-b920-f835-f549-f470e62725ce/mzaf_13016681478544543274.plus.aac.p.m4a|Music115/v4/3a/bd/24/3abd24b1-e71c-96c8-510e-42e393704997/886447590300.jpg||
+#Dororo|1|Dororo|
+Dororo|ASIAN KUNG-FU GENERATION|o|AudioPreview221/v4/b9/4c/cc/b94ccc9b-f91b-6526-b69e-843aef2c4952/mzaf_11398029551076934822.plus.aac.p.m4a|Music126/v4/0a/4e/cc/0a4ecc60-89d8-709b-5945-ccc2d5c58933/4547366407198.jpg||2
+#Love, Chunibyo & Other Delusions|2|Love, Chunibyo & Other Delusions|Chuunibyou/Chunibyo/Chuunibyou demo Koi ga Shitai!
+Sparkling Daydream|ZAQ|o|AudioPreview211/v4/b9/8e/3d/b98e3da2-90f6-896b-1bf2-a647a037cd3a/mzaf_4022680478262957963.plus.aac.p.m4a|Music211/v4/49/7a/c1/497ac155-4bda-4cb3-d376-3151b64ee3f9/4540774153787.png||1
+VOICE|ZAQ|o|AudioPreview221/v4/5c/4f/00/5c4f007e-716e-38be-daa7-39c24d50a231/mzaf_4222923508763514370.plus.aac.p.m4a|Music211/v4/49/7a/c1/497ac155-4bda-4cb3-d376-3151b64ee3f9/4540774153787.png||2
+#Devilman Crybaby|2|Devilman Crybaby|devilman
+MAN HUMAN|DENKI GROOVE|o|AudioPreview211/v4/84/34/8b/84348b54-0e6c-43b4-b0f7-31638b16ded8/mzaf_14180963929420681446.plus.aac.p.m4a|Music118/v4/b1/ae/63/b1ae6311-3b7a-1cdc-81a2-c7dc11a7c97d/886446908144.jpg||1
+#Hyouka|1|Hyouka|
+Yasashisa no Riyuu|ChouCho|o|AudioPreview211/v4/30/c1/b3/30c1b3bc-862d-a372-9dfa-199599136300/mzaf_3314303402797483395.plus.aac.p.m4a|Music211/v4/ca/ff/56/caff564a-dadf-ac98-ca7c-abe54ebf6511/4562409334965.png||1
+#Seraph of the End|2|Seraph of the End|owari no seraph/Owari no Seraph/Seraph of the End: Vampire Reign
+X.U.|SawanoHiroyuki[nZk]:Gemie|o|AudioPreview221/v4/e1/64/6d/e1646d5a-0a8b-2393-606c-2dc637d66a9b/mzaf_14038115191433742214.plus.aac.p.m4a|Music115/v4/08/98/61/0898619b-fa24-f737-be20-b5934c3a8982/4547557041026.jpg||1
+#Madoka Magica|1|Madoka Magica|puella magi madoka magica/madoka/Mahou Shoujo Madoka☆Magica/Puella Magi Madoka Magica
+Connect|ClariS|o|AudioPreview221/v4/98/f1/a9/98f1a980-2aee-1616-482b-07beac62237a/mzaf_14557262681976174240.plus.aac.p.m4a|Music7/v4/0b/52/83/0b5283c8-79ae-6187-ffa0-7435a62df49f/886445188738.jpg||1
+#Wotakoi|2|Wotakoi|Love is Hard for Otaku/Wotaku ni Koi wa Muzukashii/Wotakoi: Love is Hard for Otaku
+Fiction|sumika|o|AudioPreview211/v4/50/b6/42/50b64270-f632-9aaa-7578-ceda5f960b12/mzaf_16967611229895265431.plus.aac.p.m4a|Music125/v4/f4/62/f0/f462f076-f308-1ab8-b76a-0aceeb5c7c2b/886447191453.jpg||1
+#Dragon Maid|2|Dragon Maid|miss kobayashi's dragon maid/kobayashi/kobayashi-san/Kobayashi-san Chi no Maidragon
+Aozora no Rhapsody|fhána|o|AudioPreview221/v4/2a/1b/1c/2a1b1c3e-c84f-8b5a-73e0-369ed82a7eaf/mzaf_17019996119581379635.plus.aac.p.m4a|Music114/v4/6f/14/d2/6f14d2b7-e41c-bcde-8795-725c9cf95cd2/4540774145652_cover.jpg||1
+Ai no Supreme!|fhána|o|AudioPreview221/v4/ed/6f/f6/ed6ff619-4175-c638-4251-84dc779ef517/mzaf_13341570717558375284.plus.aac.p.m4a|Music125/v4/bb/5c/6a/bb5c6ae3-9f8e-413f-c48c-219cad48a419/4571374919718_cover.jpg||2
+#The Quintessential Quintuplets|1|The Quintessential Quintuplets|Go-toubun no Hanayome/Quintuplets/5-toubun
+Gotoubun no Kimochi|Nakano-ke no Itsutsugo|o|AudioPreview211/v4/f4/1a/97/f41a9737-ef69-2c2d-04da-163f9170bd67/mzaf_17673527503072701754.plus.aac.p.m4a|Music125/v4/80/0a/c0/800ac09a-4654-529f-ee3d-68a8cf209ec5/PCCG_01751.jpg||1
+Gotoubun no Katachi|Nakano-ke no Itsutsugo|o|AudioPreview211/v4/b9/69/cc/b969ccff-06ea-59e5-7b31-e75945597bc2/mzaf_1585463248144001578.plus.aac.p.m4a|Music124/v4/61/8a/49/618a4977-3231-c0c7-8225-7f9fc8db6849/PCSP_03367.jpg||2
+#The Eminence in Shadow|1|The Eminence in Shadow|eminence in shadow/Kage no Jitsuryokusha ni Naritakute!
+HIGHEST|OxT|o|AudioPreview211/v4/84/a7/c1/84a7c15a-325f-4103-4c38-9c557703c67c/mzaf_6943122479575443560.plus.aac.p.m4a|Music122/v4/c8/88/02/c8880278-37cd-3ca0-cff0-3d25bbdfe9aa/JK_ZMCZ-16041.jpg||1
+grayscale dominator|OxT|o|AudioPreview211/v4/48/53/d6/4853d6f9-736c-100c-527a-9b1e15a1664b/mzaf_2920101311738419963.plus.aac.p.m4a|Music126/v4/7d/9e/09/7d9e092a-fab0-adaf-620b-6b0cf83745b6/JK_ZMCZ-17011.jpg||2
+#Komi cherche ses mots|1|Komi cherche ses mots|komi-san/komi can't communicate/komi san/komi
+Cinderella|CIDERGIRL|o|AudioPreview211/v4/9c/96/5b/9c965b74-fb14-7659-140f-3b7764bb54f9/mzaf_7227900211851801402.plus.aac.p.m4a|Music115/v4/02/31/ed/0231eddd-370b-5828-9675-c4a92fb552ab/21UM1IM09596.rgb.jpg||1
+#To Your Eternity|2|To Your Eternity|fumetsu no anata e/Fumetsu no Anata e
+PINK BLOOD|Hikaru Utada|o|AudioPreview211/v4/ca/2e/67/ca2e6710-1c24-792b-6489-5d2ea62daca3/mzaf_8744855979113470860.plus.aac.p.m4a|Music125/v4/8d/98/c0/8d98c073-c1c4-638b-9dec-da73c239e43e/4547366513127.jpg||1
+#High School DxD|2|High School DxD|
+Trip -innocent of D-|Larval Stage Planning|o|Music2/v4/b7/f4/00/b7f4002a-d2d9-e4ac-94a3-d751ab2efb1a/mzaf_6379262579419463340.plus.aac.p.m4a|Music/03/e5/ac/mzi.rzdeyvct.jpg||1
+Sympathy|Larval Stage Planning|o|AudioPreview221/v4/61/58/be/6158beb5-184c-1d5f-9f80-5ef3a2bc6dad/mzaf_5110826388126510344.plus.aac.p.m4a|Music114/v4/2c/6e/9a/2c6e9aaa-a3aa-c49a-8cf6-2cfba7a10490/jacket_KSCL01754B00Z_550.jpg||2
+#Fruits Basket|2|Fruits Basket|Fruits Basket (2019)
+Again|Beverly|o|AudioPreview211/v4/43/f4/9a/43f49a3b-ba8d-2e69-c487-af00dd80bc23/mzaf_16626778654036500465.plus.aac.p.m4a|Music124/v4/d6/d9/4e/d6d94eb6-7e63-fa25-6c16-1f2f097bfd45/ANTCD-31542.jpg||
+Chime|Ai Otsuka|o|AudioPreview221/v4/94/ee/97/94ee977d-6ca7-3671-af1c-b4af7c3f675c/mzaf_1648879468841191338.plus.aac.p.m4a|Music123/v4/13/e1/f9/13e1f9ed-821a-9040-ec64-f7bf841d439f/ANTCD-A0000000158.jpg||
+#Banana Fish|2|Banana Fish|
+found & lost|Survive Said The Prophet|o|AudioPreview221/v4/c0/9c/00/c09c00a0-a8bc-a92b-7bd1-88332bb137bb/mzaf_9957394120571790990.plus.aac.p.m4a|Music125/v4/ed/7a/86/ed7a864c-4074-d971-e494-bb914abd5641/jacket_SRXX02875B00Z_550.jpg||1
+FREEDOM|BLUE ENCOUNT|o|AudioPreview211/v4/21/13/43/2113436b-f1d9-4881-77c8-47bb7b8c27cc/mzaf_14602444775946539217.plus.aac.p.m4a|Music114/v4/6b/12/1c/6b121c22-bacf-e18b-1dc8-794a9eea177b/jacket_KSCL03120B00Z_550.jpg||2
+#Rent-a-Girlfriend|1|Rent-a-Girlfriend|Kanojo Okarishimasu/Kanokari/Kanojo, Okarishimasu
+Centimeter|the peggies|o|AudioPreview211/v4/1b/fd/94/1bfd94b1-45a8-5415-2422-add723c218c8/mzaf_14189802124905041442.plus.aac.p.m4a|Music114/v4/6d/47/1c/6d471c68-6b86-3cd5-679e-c41bd7cb62cf/4547366471724.jpg||1
+#Goblin Slayer|2|Goblin Slayer|
+Rightfully|Mili|o|AudioPreview221/v4/ac/04/b2/ac04b2f9-7203-55f4-9a52-03d477b37164/mzaf_13019467875372041210.plus.aac.p.m4a|Music114/v4/6a/78/17/6a7817af-31ea-34cb-710e-ad9ec21f413c/859754575728_cover.jpg||1
+#Terror in Resonance|2|Terror in Resonance|Zankyou no Terror/Zankyo no Terror
+Trigger|Yuuki Ozaki(from Galileo Galilei)|o|AudioPreview211/v4/bc/d2/4a/bcd24af7-d6c0-283b-03e1-3cbfcaeecd82/mzaf_10972252958779046157.plus.aac.p.m4a|Music114/v4/2a/1b/16/2a1b16a9-ee8f-a29b-eb67-2e20b7e61a0b/jacket_SECL01564B00Z_550.jpg||1
+#Call of the Night|1|Call of the Night|Yofukashi no Uta
+Daten|Creepy Nuts|o|AudioPreview221/v4/da/87/9d/da879d4d-4806-74d6-b8d8-e716204649ff/mzaf_16999557806437919111.plus.aac.p.m4a|Music112/v4/b8/6d/53/b86d535e-ad97-faec-20f2-5e24573ae2be/4547366572964.jpg||1
+#Maid Sama!|1|Maid Sama!|Kaichou wa Maid-sama/Kaichou wa Maid-sama!
+My Secret|Saaya Mizuno|o|AudioPreview211/v4/95/9e/6e/959e6ec1-3c4c-472b-3107-bd0ee94149e3/mzaf_12280636436865886945.plus.aac.p.m4a|Music221/v4/bc/be/7b/bcbe7b4c-8594-dd8e-8cf7-56c9747a5a68/5021732650658.jpg||1
+#Highschool of the Dead|2|Highschool of the Dead|hotd/Gakuen Mokushiroku
+HIGHSCHOOL OF THE DEAD|KISIDA KYODAN & THE AKEBOSI ROCKETS|o|AudioPreview211/v4/77/f6/4c/77f64c0d-38e4-d97e-0833-f6a5d78e251b/mzaf_16136116096617617360.plus.aac.p.m4a|Music221/v4/78/2b/62/782b62d1-3f96-619a-d48d-f9a36de65653/5021732650795.jpg||1
+#Wonder Egg Priority|2|Wonder Egg Priority|
+Sudachi no Uta|Anemoneria|o|AudioPreview115/v4/f7/5c/d7/f75cd7ae-6d84-9043-050f-cc09a14fef83/mzaf_13547670179603051165.plus.aac.p.m4a|Music115/v4/4e/b6/c1/4eb6c110-9aa6-5cc9-22e0-53d08b8c156a/4547366494297.jpg||1
+#Saga of Tanya the Evil|1|Saga of Tanya the Evil|Youjo Senki/Tanya
+JINGO JUNGLE|MYTH & ROID|o|AudioPreview211/v4/e3/f5/1c/e3f51cd8-8a78-569f-af99-a6c5531da61b/mzaf_9328977189036442875.plus.aac.p.m4a|Music114/v4/09/8e/88/098e88be-6573-0c51-e19d-93c516ce7511/JK_ZMCZ-13932.jpg||1
+#Mon voisin Totoro|1|Mon voisin Totoro|totoro/my neighbor totoro/tonari no totoro/Tonari no Totoro
+Sanpo|Azumi Inoue|o|AudioPreview221/v4/41/bf/71/41bf71fe-2eca-3e4c-365a-9a2931c3b675/mzaf_4973362867448175639.plus.aac.p.m4a|Music126/v4/75/cd/ed/75cded80-ae38-7aee-b537-87f3685ce193/4511760003355.png||
+#K-On!|2|K-On!|keion
+Cagayake! GIRLS|Sakurakou K-On-bu|o|AudioPreview211/v4/9a/fb/61/9afb61f8-53c6-85e7-98b4-5b4860d448ed/mzaf_14500538825935710941.plus.aac.p.m4a|Features114/v4/b1/6c/10/b16c10e0-6c00-08d0-2cb6-d8501c620033/dj.dixpyssl.png||1
+GO! GO! MANIAC|Ho-Kago Tea Time|o|AudioPreview211/v4/b2/18/c9/b218c9f0-bbfe-4279-17af-edc8543a8f33/mzaf_64163119980499326.plus.aac.p.m4a|Music115/v4/5a/1d/10/5a1d109b-d9fd-dd0c-b5f4-3f7c0b51b30d/mzi.orfbcrkv.png||3
+Utauyo!!MIRACLE|Ho-Kago Tea Time|o|AudioPreview221/v4/38/8f/07/388f0716-ff0c-68dd-1c07-c09112bf67f2/mzaf_4246744297959010318.plus.aac.p.m4a|Music124/v4/d2/7b/30/d27b3088-a9e1-b356-3992-685df02e119b/mzi.tuvkuimo.png||4
+#Mushoku Tensei|1|Mushoku Tensei|jobless reincarnation/Mushoku Tensei II/Mushoku Tensei: Jobless Reincarnation
+spiral|LONGMAN|o|AudioPreview221/v4/5a/49/68/5a496895-356a-d26d-1527-9d3a7c8df595/mzaf_11980565992087727093.plus.aac.p.m4a|Music126/v4/3e/1d/3f/3e1d3f69-47b2-ab5a-c7cb-37f30105730a/4547366629859.jpg||7
+Ketsui no Uta|Yuiko Ohara|o|AudioPreview211/v4/e6/43/46/e643465a-6263-cdc4-3292-5eaf6b0b29e3/mzaf_3656408663780551437.plus.aac.p.m4a|Music211/v4/c4/28/33/c4283388-1386-aae6-4bd9-47c67387237c/PA00221267_0_249301_jacket.jpg||9
+#Bocchi the Rock!|1|Bocchi the Rock!|bocchi
+Seishun Complex|Kessoku Band|o|AudioPreview221/v4/10/3d/8a/103d8aa8-a696-60c7-55f8-de6ec4a478e5/mzaf_2506909169539581190.plus.aac.p.m4a|Music112/v4/10/38/b1/1038b1be-83d4-c006-b612-e6156498da35/4534530140661.jpg||1
+#The Misfit of Demon King Academy|1|The Misfit of Demon King Academy|Maou Gakuin no Futekigousha/The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants
+Seikai Fuseikai|CIVILIAN|o|AudioPreview211/v4/f0/d6/d8/f0d6d899-25ec-b959-1b45-f2870af6a52a/mzaf_9711081842545002859.plus.aac.p.m4a|Music114/v4/26/c1/61/26c16186-6e19-0491-bea6-3c711f3fcfad/jacket_SRXX03495B00Z_550.jpg||1
+#Nagatoro|1|Nagatoro|Ijiranaide Nagatoro-san/Don't Toy With Me Miss Nagatoro/Ijiranaide, Nagatoro-san/DON'T TOY WITH ME, MISS NAGATORO
+EASY LOVE|Sumire Uesaka|o|AudioPreview221/v4/d5/30/f8/d530f8f6-ec16-45b0-111d-5200b858b7e3/mzaf_15781307249871677134.plus.aac.p.m4a|Music124/v4/de/7a/d4/de7ad462-2f20-75f4-3aaa-6f59d3c82f4e/5065004055048.png||1
+#Nisekoi|2|Nisekoi|
+CLICK|ClariS|o|AudioPreview221/v4/9c/42/ff/9c42ffce-7cac-aa67-2c93-563daeed8940/mzaf_13028682713551074548.plus.aac.p.m4a|Music114/v4/cc/33/c3/cc33c3bd-c35d-96dd-d767-30d6f749a892/jacket_SEXX00771B00Z_550.jpg||1
+STEP|ClariS|o|AudioPreview221/v4/60/e2/46/60e246da-fabe-ae82-aace-7edc9b1210b9/mzaf_950641041905031662.plus.aac.p.m4a|Music124/v4/f4/7c/2d/f47c2de9-90cd-a944-5f84-7324beaecddb/jacket_SECL01493B00Z_550.jpg||2
+Rally Go Round|LiSA|o|AudioPreview221/v4/de/1e/37/de1e37d0-87f9-98dc-9a5c-6b5fdb6f1364/mzaf_5797894343634137259.plus.aac.p.m4a|Music114/v4/be/2c/53/be2c537d-2744-9207-beb3-1fb8a2ebf80d/jacket_SVWC70085B00Z_550.jpg||3
+#Golden Time|2|Golden Time|
+The♡World's♡End|Yui Horie|o|AudioPreview125/v4/2f/71/19/2f7119d9-efad-c1a3-1902-33ca96e7bda0/mzaf_8248307132603409069.plus.aac.p.m4a|Music124/v4/6e/78/b3/6e78b371-3293-a224-f63f-55182fcf56c9/KICS-3122.jpg||2
+Golden Time|Yui Horie|o|AudioPreview221/v4/40/c2/51/40c25162-01c4-e52b-3d44-8ebc8336313b/mzaf_16768573995167782844.plus.aac.p.m4a|Music124/v4/01/9c/4d/019c4dd0-27c2-910c-978f-593fea74883a/KICM-1477.jpg||1
+#Tonari no Kaibutsu-kun|2|Tonari no Kaibutsu-kun|My Little Monster
+Q&A Recital!|Haruka Tomatsu|o|AudioPreview115/v4/fd/ca/32/fdca32a8-a2fa-4fc2-d963-8a3451d3df84/mzaf_10847048813600544466.plus.aac.p.m4a|Music114/v4/c1/06/27/c10627d6-e197-7907-7780-68825b878cd1/jacket_SMCL00290B00Z_550.jpg||1
+#ReLIFE|1|ReLIFE|
+Button|PENGUIN RESEARCH|o|AudioPreview221/v4/44/43/f0/4443f00d-c804-ba56-c43a-bf79a2d40028/mzaf_2294137931653674743.plus.aac.p.m4a|Music124/v4/22/fd/c5/22fdc50e-d2b2-bc9d-ff0a-6b4e24d43d8d/jacket_SECL01977B00Z_550.jpg||1
+#Black Butler|1|Black Butler|kuroshitsuji/Kuroshitsuji
+Monochrome no Kiss|SID|o|AudioPreview221/v4/12/ff/4b/12ff4be5-7257-70cb-6b6b-614c2b7f3127/mzaf_2213322515320259231.plus.aac.p.m4a|Music114/v4/7d/09/02/7d0902e7-e156-ff35-5479-02658ca7f21b/jacket_KSCL01309B00Z_550.jpg||1
+#The Irregular at Magic High School|1|The Irregular at Magic High School|Mahouka Koukou no Rettousei/Mahouka
+Rising Hope|LiSA|o|AudioPreview221/v4/5a/a9/21/5aa9211a-4f7c-96c1-3501-c1e3d49d752c/mzaf_17249924019822395231.plus.aac.p.m4a|Music124/v4/c5/1b/ae/c51bae20-91f8-4979-1ba6-42880b87dbb0/jacket_SVWC70005B00Z_550.jpg||1
+grilletto|GARNiDELiA|o|AudioPreview125/v4/13/d4/69/13d469f6-41c3-4b16-675d-330313da29c0/mzaf_5276427412704223793.plus.aac.p.m4a|Music5/v4/6e/cb/09/6ecb09e2-e378-4af1-6226-3871727ce829/4560429726982.jpg||2
+#Plastic Memories|3|Plastic Memories|
+Ring of Fortune|Eri Sasaki|o|AudioPreview221/v4/26/24/ce/2624cee3-d83e-c3fc-aedc-af8bffd38a73/mzaf_15690864073055062253.plus.aac.p.m4a|Music211/v4/71/32/17/71321708-2b20-4b08-fe15-73d6b61e97e2/4571637038309_Cover.jpg||1
+#Ouran High School Host Club|1|Ouran High School Host Club|Ouran/Ouran Koukou Host Club
+Sakura Kiss|Chieko Kawabe|o|AudioPreview211/v4/69/99/31/699931ad-5f18-44fc-05cf-8be05fa49dd6/mzaf_16895478498721401055.plus.aac.p.m4a|Music211/v4/6f/b6/b0/6fb6b01f-c95b-1d7b-a531-ca13abfed4e4/4988021070614.png||1
+#Beastars|2|Beastars|
+Wild Side|ALI|o|AudioPreview211/v4/33/da/fa/33dafac9-f074-3710-150e-02901c3caf47/mzaf_14121325399056589844.plus.aac.p.m4a|Music123/v4/c2/3e/d3/c23ed3e3-3de5-005e-6e88-1a52d1b8edc1/4547366604535.jpg||1
+Kaibutsu|YOASOBI|o|AudioPreview221/v4/38/e7/ad/38e7ad5b-4ce3-40b7-473e-d1ecef56e771/mzaf_2333484863028259520.plus.aac.p.m4a|Music211/v4/7f/8c/90/7f8c90dd-e11f-30d5-271d-4b72eee970bd/195497666737.jpg||2
+#Serial Experiments Lain|3|Serial Experiments Lain|lain
+DUVET|BOA|o|AudioPreview211/v4/8a/f5/82/8af582c2-c361-9494-327a-d3075068d740/mzaf_17099126382276763793.plus.aac.p.m4a|Music221/v4/45/44/15/45441528-0288-eedc-f6fc-93137b8cfe96/067003248969.png||1
+#Kimi ni Todoke|1|Kimi ni Todoke|From Me to You/Sawako/Kimi ni Todoke: From Me to You
+Kimi ni Todoke|Tomofumi Tanizawa|o|AudioPreview211/v4/44/98/99/44989941-bfdd-9724-df7d-12b445e03f7b/mzaf_13428585829406828528.plus.aac.p.m4a|Features/fb/ec/11/dj.uwnqctxs.jpg||1
+#Deadman Wonderland|1|Deadman Wonderland|
+One Reason|DWB feat. fade|o|AudioPreview116/v4/3c/73/00/3c7300f6-bdfb-8515-e29c-6aec4737dcd1/mzaf_13242020655900117865.plus.aac.p.m4a|Music126/v4/bb/bb/9d/bbbb9dab-a941-777f-2883-809ba7384087/AMG-8069.jpg||1
+#Date A Live|1|Date A Live|
+Date A Live|sweet ARMS|o|AudioPreview115/v4/74/8f/df/748fdfa8-a6d7-b55f-aaeb-82cd15ec8e35/mzaf_9148901586816906011.plus.aac.p.m4a|Music124/v4/6c/8c/b1/6c8cb116-0e6f-a4dc-8d74-875001431908/COCX-40603.jpg||1
+#Rakudai Kishi no Cavalry|2|Rakudai Kishi no Cavalry|Chivalry of a Failed Knight
+Identity|Mikio Sakai|o|AudioPreview221/v4/8b/8f/28/8b8f2850-74d9-eb42-d6e8-6dc6a9da4c15/mzaf_11233539556094208752.plus.aac.p.m4a|Music124/v4/93/17/69/931769f4-039a-39a6-6878-b0cbb9106c00/mzm.jqavxhuy.jpg||1
+#The Ancient Magus' Bride|1|The Ancient Magus' Bride|Mahoutsukai no Yome
+Here|JUNNA|o|AudioPreview211/v4/e1/48/ac/e148ac3f-2ba2-aaf3-ad9b-45398f622e43/mzaf_1735877319220073773.plus.aac.p.m4a|Music124/v4/3c/3c/68/3c3c68d4-aaea-1938-70bc-42f6368dd202/VEATP-34790.jpg||1
+You|May'n|o|AudioPreview221/v4/58/16/ae/5816ae8e-9a5a-4742-fbc0-2bf39466a6a3/mzaf_16879524512566084385.plus.aac.p.m4a|Music128/v4/2f/09/4f/2f094f4d-afc9-eb16-9049-29924fcf1266/VTCL-35265.jpg||2
+#Masamune-kun's Revenge|2|Masamune-kun's Revenge|Masamune-kun no Revenge
+Wagamama MIRROR HEART|Ayaka Ohashi|o|AudioPreview221/v4/52/99/64/529964d4-ca3d-69ce-b041-f55715463924/mzaf_15344455774025111105.plus.aac.p.m4a|Music211/v4/d9/7d/5e/d97d5ebf-7ae2-5710-958a-6262ad2c75f5/4571614696263.png||1
+#Zom 100|2|Zom 100|zom 100 bucket list of the dead/Zom 100: Bucket List of the Dead
+Song of the Dead|KANA-BOON|o|AudioPreview221/v4/c3/6d/49/c36d49c4-6887-a9c2-904a-23d4c3929268/mzaf_13396282614555154492.plus.aac.p.m4a|Music116/v4/06/09/f3/0609f3d3-873a-71d0-de7a-0f9d70dbd1c3/4547366645248.jpg||1
+#Ao Haru Ride|1|Ao Haru Ride|Blue Spring Ride
+Sekai wa Koi ni Ochiteiru|CHiCO with HoneyWorks|o|AudioPreview211/v4/34/c3/9b/34c39b8f-5cfc-1a70-1901-e6eb8c5b7a99/mzaf_6192585834037488021.plus.aac.p.m4a|Music62/v4/b9/57/9b/b9579b01-5be6-0a65-a858-59821d00d32e/mzm.zymrerfe.jpg||1
+#L'Atelier des sorciers|2|L'Atelier des sorciers|Witch Hat Atelier/Tongari Boushi no Atelier
+Kaze no Anthem|Eve feat. suis from Yorushika|o|AudioPreview211/v4/a5/67/b1/a567b105-3306-113b-ccc6-d30e5e8ff0b0/mzaf_12860339441386335557.plus.aac.p.m4a|Music221/v4/32/87/d4/3287d45f-f747-b6d5-8da6-2d75fce10a32/artwork.jpg||1
+#Nichijou|1|Nichijou|My Ordinary Life/Nichijou - My Ordinary Life
+Hyadain no Kakakata☆Kataomoi-C|Hyadain|o|AudioPreview221/v4/d5/87/9e/d5879ef4-ce1b-f273-419b-17a436ef68c7/mzaf_15513560845900379128.plus.aac.p.m4a|Music221/v4/2e/4b/4a/2e4b4af9-f775-9384-cee0-e97bc0a78245/199999677659.png||1
+#Guilty Crown|1|Guilty Crown|
+Euterpe|EGOIST|o|AudioPreview221/v4/3e/fe/5d/3efe5d11-347e-7d23-bcba-658bc992281b/mzaf_963089758372327968.plus.aac.p.m4a|Music123/v4/24/bf/ae/24bfae05-d869-2cfb-af67-3b68726bd17a/886447450352.jpg||1
+The Everlasting Guilty Crown|EGOIST|o|AudioPreview221/v4/59/d5/a4/59d5a471-8127-a39b-a866-64accd89adfc/mzaf_10607139337858328518.plus.aac.p.m4a|Music123/v4/46/64/dd/4664dde7-0402-e4c3-2f28-89374f0b7e8e/886447522783.jpg||3
+My Dearest|supercell|o|AudioPreview211/v4/44/91/2d/44912d6b-c280-4bda-3f13-2640a1e67d66/mzaf_3002058290152345806.plus.aac.p.m4a|Music124/v4/60/25/8b/60258bcf-7126-088d-ecbe-6e616e649269/jacket_SRCL07795B00Z_550.jpg||2
+#Hanako-kun|1|Hanako-kun|Toilet-bound Hanako-kun/Jibaku Shounen Hanako-kun
+No.7|Jibaku Shounen Band|o|AudioPreview221/v4/e2/38/9f/e2389f6c-c263-026e-0bae-b8ef38229199/mzaf_5792201737249042660.plus.aac.p.m4a|Music124/v4/7f/d5/05/7fd5050b-6d05-9b81-cd15-e64fa6cbc52d/PCCG_01887.jpg||1
+#Log Horizon|1|Log Horizon|
+database|MAN WITH A MISSION feat. TAKUMA (10-FEET)|o|AudioPreview221/v4/8f/d0/2a/8fd02a9f-4907-334b-529f-4858ae167889/mzaf_1315160812876137380.plus.aac.p.m4a|Music124/v4/4c/5e/a5/4c5ea582-2521-0c1f-5b42-302b3f4332a4/jacket_SRCL08402B00Z_550.jpg||1
+#Grand Blue|1|Grand Blue|Grand Blue Dreaming
+Grand Blue|Shonan no Kaze|o|AudioPreview221/v4/5f/71/18/5f711806-7e95-7887-b1cd-5527c19ec3ba/mzaf_4832267834227466333.plus.aac.p.m4a|Music113/v4/7a/fa/e2/7afae2f0-f4a7-2de3-bbf7-8ed04f4677cb/20UMGIM21312.rgb.jpg||1
+#Orange|1|Orange|
+Hikari no Hahen|Yuu Takahashi|o|AudioPreview211/v4/a2/4b/ad/a24bad07-71a0-ec26-bf07-4c99684fec89/mzaf_3716904103601967156.plus.aac.p.m4a|Music111/v4/5c/7f/86/5c7f8689-e046-f237-5c17-ecd5c9ae3c81/190295882501.jpg||1
+#SK8 the Infinity|1|SK8 the Infinity|SK8/SK∞
+Paradise|Rude-α|o|AudioPreview221/v4/96/6b/e6/966be662-96a8-3b4f-1d4e-80fd9a385e92/mzaf_1353821373665824705.plus.aac.p.m4a|Music125/v4/9d/f7/48/9df74890-cd63-23d1-5f61-03ae623a384c/4547366490107.jpg||1
+#Arifureta|1|Arifureta|From Commonplace to World's Strongest/Arifureta Shokugyou de Sekai Saikyou/Arifureta: From Commonplace to World's Strongest
+FLARE|Void_Chords feat. LIO|o|AudioPreview113/v4/6e/31/69/6e31696f-7b01-308b-fe3b-da8df416adfc/mzaf_16194756225920787090.plus.aac.p.m4a|Music123/v4/84/76/b1/8476b15a-c07f-cfbe-6f48-2fc7722539a6/LACM-14883.jpg||1
+#Magi|1|Magi|The Labyrinth of Magic/Alibaba/Aladdin/Magi: The Labyrinth of Magic
+V.I.P|SID|o|AudioPreview211/v4/28/21/50/282150df-2b53-8e23-3bf9-c56a90c93613/mzaf_6982911642087056831.plus.aac.p.m4a|Music114/v4/ca/90/a7/ca90a78c-8919-4426-2e22-3343f35dcc33/jacket_KSCL02385B00Z_550.jpg||1
+Matataku Hoshi no Shita de|Porno Graffitti|o|AudioPreview221/v4/c2/58/9e/c2589e82-90fc-09f8-4ff1-2cb34b31bb3a/mzaf_10709087011709126329.plus.aac.p.m4a|Music114/v4/9c/86/c0/9c86c0de-f5d8-94c6-e366-25954c51e8fa/jacket_SECL01294B00Z_550.jpg||2
+#Great Pretender|3|Great Pretender|
+G.P.|Yutaka Yamada|o|AudioPreview221/v4/f4/06/28/f4062877-01c3-8007-411f-75771146d0d2/mzaf_7907410445069186882.plus.aac.p.m4a|Music124/v4/36/66/c7/3666c721-91c2-65cb-7917-5dea8ee288a3/097657_J.jpg||1
+#Yuri!!! on Ice|2|Yuri!!! on Ice|
+History Maker|DEAN FUJIOKA|o|AudioPreview221/v4/2d/46/9f/2d469ff4-2034-21c5-82ec-9f83849387f2/mzaf_8836693281161716445.plus.aac.p.m4a|Music221/v4/a6/d7/41/a6d74192-4290-e482-718c-bdbc8248c912/25UM1IM01763.rgb.jpg||1
+#Kekkai Sensen|2|Kekkai Sensen|Blood Blockade Battlefront
+Hello,world!|BUMP OF CHICKEN|o|AudioPreview221/v4/e4/6b/ee/e46beed7-e20a-e59a-122f-92b60aa86704/mzaf_16307182281599858860.plus.aac.p.m4a|Music123/v4/78/17/37/781737af-765e-1aff-af77-8e220cd1aca1/TFCC-89540WW.jpg||1
+#Summer Time Render|1|Summer Time Render|Summer Time Rendering
+Hoshi ga Oyogu|Macaroni Empitsu|o|AudioPreview221/v4/8d/df/74/8ddf7439-56de-d9ed-2e45-b4dacc812c4c/mzaf_2079650199942433085.plus.aac.p.m4a|Music122/v4/a3/56/d7/a356d7b0-91b0-5588-5c20-6343f1c348b4/4517331073741.jpg||1
+Natsuyume Noisy|Asaka|o|AudioPreview221/v4/2b/ac/05/2bac05d1-d483-213e-d4b7-bef51f9b71cb/mzaf_13848853376005850540.plus.aac.p.m4a|Music211/v4/f4/d5/31/f4d5313b-b4a1-d563-aa60-41352c59c4b0/4570068325187_Cover.jpg||2
+#Ranking of Kings|2|Ranking of Kings|ousama ranking/Ousama Ranking
+BOY|King Gnu|o|AudioPreview221/v4/46/21/c7/4621c7bc-a782-e7d9-87b2-3fab95bf5688/mzaf_16127181856596463825.plus.aac.p.m4a|Music115/v4/0e/6c/e0/0e6ce062-b108-4f3b-ad26-78f25f33f717/4547366533187.jpg||1
+Hadaka no Yuusha|Vaundy|o|AudioPreview221/v4/fa/95/0e/fa950e53-0671-0ee5-ae63-5a567cfe04b5/mzaf_8355794668212170924.plus.aac.p.m4a|Music211/v4/3b/af/ea/3bafea38-8ce8-8a2e-0bba-50002c8ef1a9/PA00254380_0_262739_jacket.jpg||2
+#Clannad|2|Clannad|Clannad: After Story
+Toki o Kizamu Uta|Lia|o|AudioPreview211/v4/bf/1b/8c/bf1b8cb9-6ddc-c480-615a-2aa8e7dc33e2/mzaf_13248307489287356355.plus.aac.p.m4a|Music122/v4/b5/04/dd/b504dd0c-f503-34bc-36b4-e3937677812f/4933032006688_cover.png||2
+#Domestic Girlfriend|1|Domestic Girlfriend|Domestic na Kanojo
+Kawaki o Ameku|Minami|o|AudioPreview211/v4/9f/5b/42/9f5b426a-412b-7521-0675-212b1a1bf2c4/mzaf_7871027098730379402.plus.aac.p.m4a|Music116/v4/ab/d6/b1/abd6b1ab-8ced-121a-21ea-5399bb37f536/5054197950636.jpg||1
+#Nozaki-kun|1|Nozaki-kun|Monthly Girls' Nozaki-kun/Gekkan Shoujo Nozaki-kun
+Kimi ja Nakya Dame Mitai|Masayoshi Oishi|o|AudioPreview221/v4/bf/1a/63/bf1a634a-0196-523f-1b10-b6cfa56a6fe8/mzaf_13419621998027459975.plus.aac.p.m4a|Music221/v4/c2/93/13/c2931372-f783-41c5-43a2-775cc0e4ada1/PCSP_06419_A.jpg||1
+#Shikimori-san|2|Shikimori-san|Shikimori's Not Just a Cutie/Kawaii dake ja Nai Shikimori-san
+Honey Jet Coaster|nasuo☆|o|AudioPreview211/v4/ba/ed/c8/baedc88e-71fa-d35e-748e-e62b5c7c8dea/mzaf_5036450115359464419.plus.aac.p.m4a|Music221/v4/3b/ee/e6/3beee634-1b3d-8f25-45ea-ca11d22fd949/5021732640253.jpg||1
+#Yona, princesse de l'aube|1|Yona, princesse de l'aube|Yona of the Dawn/Akatsuki no Yona
+Akatsuki no Hana|Cyntia|o|AudioPreview221/v4/1c/a2/b4/1ca2b43e-5ad6-3381-491f-6113afe307e9/mzaf_5469368968306727809.plus.aac.p.m4a|Music1/v4/f8/f7/a1/f8f7a165-ce43-dd0a-db9f-d2c5f430d0b9/VEATP-32348.jpg||2
+#Angels of Death|1|Angels of Death|Satsuriku no Tenshi
+Vital|Masaaki Endoh|o|AudioPreview221/v4/ca/e5/9e/cae59ea6-31f2-8134-a931-9f1ac0f00baa/mzaf_5286216040021111702.plus.aac.p.m4a|Music221/v4/9d/51/5b/9d515bd2-d22a-7f15-490d-049ae5d88b41/4540774733293.png||1
+#Tengoku Daimakyo|1|Tengoku Daimakyo|Heavenly Delusion
+innocent arrogance|BiSH|o|AudioPreview221/v4/bc/13/71/bc13710c-b852-0006-192c-b9b31153f56b/mzaf_11059722975197214239.plus.aac.p.m4a|Music126/v4/22/2e/b1/222eb1b9-ca35-ce44-f9d0-f26052165786/ANTCD-A0000009735.jpg||1
+#Roshidere|1|Roshidere|Alya Sometimes Hides Her Feelings in Russian/Tokidoki Bosotto Russia-go/Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san
+1-ban Kagayaku Hoshi|Sumire Uesaka|o|AudioPreview116/v4/28/d8/e0/28d8e0db-7dee-74a8-4513-84403a9ff2eb/mzaf_7872756303304976497.plus.aac.p.m4a|Music116/v4/4d/d5/d9/4dd5d9e3-c386-2f30-6feb-e436176c2294/COKM-44335.jpg||1
+#March comes in like a lion|1|March comes in like a lion|3-gatsu no Lion/Sangatsu no Lion
+Answer|BUMP OF CHICKEN|o|AudioPreview125/v4/1d/c1/dc/1dc1dcba-4f5c-f8c2-94f5-253d72b1a27d/mzaf_15243866314390745994.plus.aac.p.m4a|Music19/v4/a7/37/47/a73747b3-3f7e-a5d8-2670-547a23c843e7/TFDS-00383WW.jpg||1
+Sayonara Bystander|YUKI|o|AudioPreview221/v4/17/d7/88/17d78818-80ac-4159-5223-f01523351902/mzaf_9588025620977026998.plus.aac.p.m4a|Music114/v4/ee/02/32/ee0232ae-1e1e-bced-7f5b-84e93510159b/jacket_ESXX01619B00Z_550.jpg||2
+#Lycoris Recoil|2|Lycoris Recoil|
+ALIVE|ClariS|o|AudioPreview211/v4/a4/bf/96/a4bf9699-fab3-70c1-b8eb-db0cf6fc47c0/mzaf_4845941458663947038.plus.aac.p.m4a|Music112/v4/45/9c/0f/459c0fa7-c0ef-9f85-55fb-3242f78e7865/4547366572568.jpg||1
+#My Love Story with Yamada-kun at Lv999|1|My Love Story with Yamada-kun at Lv999|Yamada-kun to Lv999 no Koi wo Suru
+Gradation|KANA-BOON feat. Yuuho Kitazawa|o|AudioPreview221/v4/89/1e/24/891e2407-7f8d-d84b-0bca-5910dd11a016/mzaf_4670534240274645297.plus.aac.p.m4a|Music116/v4/00/40/8b/00408b4e-3626-1e26-33f2-e7a9cf8a0646/4547366614367.jpg||1
+#The Case Study of Vanitas|1|The Case Study of Vanitas|Vanitas no Carte/Les Mémoires de Vanitas
+Sora to Utsuro|Sasanomaly|o|AudioPreview211/v4/82/d2/8b/82d28bf8-5daf-e8d7-d487-121c9d91fcc5/mzaf_14425646138954401313.plus.aac.p.m4a|Music125/v4/03/cd/51/03cd51a6-cecf-1ace-a7bc-650f1ebcc6e2/4547366525335.jpg||1
+#Nana|2|Nana|
+rose|ANNA inspi' NANA(BLACK STONES)|o|AudioPreview211/v4/b8/26/b8/b826b8e7-9c7d-c3e4-b7dd-b15497f3dfa9/mzaf_15121567752137615401.plus.aac.p.m4a|Music124/v4/95/c1/ad/95c1adca-d7ef-cd1a-6f01-f4adbca4bfdc/mzi.vzwwdyni.jpg||1
+LUCY|ANNA TSUCHIYA inspi' NANA(BLACK STONES)|o|AudioPreview211/v4/c4/09/50/c4095067-3cbd-03c8-1ec9-93ab39f285da/mzaf_15166169507491893384.plus.aac.p.m4a|Music7/v4/af/fa/30/affa30fa-bce2-2074-909b-b7c5acf7f64e/ANTCD-15088.jpg||3
+#Given|1|Given|
+Kizuato|Centimillimental|o|AudioPreview211/v4/74/33/f6/7433f68f-0153-4c4c-a860-af345c53eb8b/mzaf_17582351646984611971.plus.aac.p.m4a|Music124/v4/f3/fb/b9/f3fbb941-979e-5316-b882-cdf99818387f/jacket_ESXX02088B00Z_550.jpg||1
+#The World's Finest Assassin|2|The World's Finest Assassin|Sekai Saikou no Ansatsusha/Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru/The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat
+Dark seeks light|Yui Ninomiya|o|AudioPreview115/v4/7d/1e/cd/7d1ecdb9-98bc-9fec-c542-d2b251584a5b/mzaf_10129176476159140018.plus.aac.p.m4a|Music125/v4/94/e0/37/94e037e5-967e-3317-5f3b-7cf7fd60ec23/LZC-2034.jpg||1
+#Shimoneta|3|Shimoneta|Shimoneta to Iu Gainen ga Sonzai Shinai Taikutsu na Sekai/SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist
+B Chiku Sentai SOX|SOX|o|AudioPreview125/v4/a4/b5/2e/a4b52e52-d5ba-9589-23de-4d35cb8631e7/mzaf_805151717018184850.plus.aac.p.m4a|Music124/v4/16/65/8d/16658d3f-cb4f-ef57-a654-9d30aedd8c91/KICM-3293.jpg||1
+#Welcome to the NHK|1|Welcome to the NHK|NHK ni Youkoso/NHK ni Youkoso!
+Puzzle -extra hot mix-|ROUND TABLE featuring Nino|o|AudioPreview211/v4/f8/92/5d/f8925d62-2028-454e-523c-fa0e2d2fec1a/mzaf_15071680186292448694.plus.aac.p.m4a|Music/b3/39/4b/mzi.bzlawhan.jpg||2
+#Akashic Records of Bastard Magic Instructor|2|Akashic Records of Bastard Magic Instructor|Rokudenashi Majutsu Koushi/Rokuaka/Rokudenashi Majutsu Koushi to Akashic Records
+Blow out|Konomi Suzuki|o|AudioPreview211/v4/a0/b6/82/a0b6826c-5188-a832-5ee7-9bc0c85a7f95/mzaf_580680927727303760.plus.aac.p.m4a|Music114/v4/28/ea/2a/28ea2ac3-c063-69fc-aa8c-0bfca1a219ed/JK_ZMCZ-14221.jpg||1
+#Cautious Hero|1|Cautious Hero|Shinchou Yuusha/Cautious Hero: The Hero Is Overpowered but Overly Cautious
+TIT FOR TAT|MYTH & ROID|o|AudioPreview211/v4/e6/51/34/e6513454-3099-e4dd-1381-6ab2381c3d5d/mzaf_878363720380958687.plus.aac.p.m4a|Music113/v4/ee/f5/c5/eef5c5f5-a5d5-7a2a-49b5-d2ff2d404991/JK_ZMCZ-13571.jpg||1
+#Kiznaiver|2|Kiznaiver|
+LAY YOUR HANDS ON ME|BOOM BOOM SATELLITES|o|AudioPreview221/v4/fc/58/28/fc58280c-2459-dc7e-e81c-bc4451bd57f3/mzaf_3219439139891283480.plus.aac.p.m4a|Music124/v4/11/98/ed/1198edd5-802d-3bb2-f968-aae9b78ea7a7/jacket_SRXX01930B00Z_550.jpg||1
+#86|2|86|86 eighty six/eighty six/86 EIGHTY-SIX Part 2
+Kyoukaisen|amazarashi|o|AudioPreview211/v4/1e/2b/c1/1e2bc189-e0cb-a3cc-4dc0-716b0224f069/mzaf_1881911133802403387.plus.aac.p.m4a|Music125/v4/93/69/1a/93691ad8-42b0-edde-7d09-06dc084822b9/4547366532531.jpg||2
+#Les Brigades immunitaires|1|Les Brigades immunitaires|Cells at Work/Hataraku Saibou/Cells at Work!
+Mission! Ken・Kou・Dai・Ichi|Kana Hanazawa, Tomoaki Maeno…|o|AudioPreview211/v4/cd/d8/4e/cdd84ef8-d130-9e45-2a95-bb4b8da8b6fe/mzaf_5527110449744389983.plus.aac.p.m4a|Music114/v4/14/3b/bf/143bbf68-9d47-43fc-5a7c-5d29e1b3d4a7/jacket_SVWC70356B00Z_550.jpg||1
+#Shangri-La Frontier|2|Shangri-La Frontier|
+BROKEN GAMES|FZMZ|o|AudioPreview221/v4/0f/8f/56/0f8f56a1-a9e6-0a2d-50a7-2a727cca3933/mzaf_9897223487699056196.plus.aac.p.m4a|Music211/v4/0a/6b/24/0a6b24ba-c4d6-579c-1e54-f62ca699870a/4547366643879.jpg||1
+Danger Danger|FZMZ feat. icy|o|AudioPreview211/v4/b2/8d/44/b28d4489-cd20-6d2c-ab7d-5613d2e7be72/mzaf_9422311467601997662.plus.aac.p.m4a|Music221/v4/25/bc/c6/25bcc696-8fc7-c576-762b-72a3ee9fb15c/4547366662153.jpg||2
+#91 Days|1|91 Days|
+Signal|TK from Ling tosite sigure|o|AudioPreview211/v4/ba/b4/e4/bab4e442-4121-3001-e02c-46e480b09b0a/mzaf_1849070379551380847.plus.aac.p.m4a|Music124/v4/ca/e2/ff/cae2ff0b-cc5c-e191-639d-a8ea189e386e/jacket_AICL03152B00Z_550.jpg||1
+#Trinity Seven|3|Trinity Seven|
+Seven Doors|ZAQ|o|AudioPreview115/v4/d5/f6/8f/d5f68f0f-2fdd-b99d-2dfc-56da64752553/mzaf_13258260101016833320.plus.aac.p.m4a|Music114/v4/22/7d/41/227d41de-c1fd-fd0b-3446-168a80722a74/EYCA-10095.jpg||1
+#Kabaneri of the Iron Fortress|1|Kabaneri of the Iron Fortress|Koutetsujou no Kabaneri/Kabaneri
+KABANERI OF THE IRON FORTRESS|EGOIST|o|AudioPreview211/v4/ac/6d/c9/ac6dc9b6-3a6f-b7be-39a7-2ba0d30a5c9a/mzaf_16108792155269644644.plus.aac.p.m4a|Music114/v4/1b/e8/f9/1be8f962-5b86-5574-b5b6-0bc8ecf7d54e/jacket_SRCL09070B00Z_550.jpg||1
+#Black Bullet|2|Black Bullet|
+black bullet|fripSide|o|AudioPreview211/v4/ee/37/c9/ee37c944-37e9-a718-59f6-9a40cd4232c1/mzaf_3455970857903967014.plus.aac.p.m4a|Music221/v4/27/15/89/27158947-f9d6-38c5-bcb9-769085927acb/5021732647238.jpg||1
+#Mushishi|3|Mushishi|
+The Sore Feet Song|Ally Kerr|o|AudioPreview211/v4/f5/51/f9/f551f981-d0ea-65d2-371d-3bd470f01263/mzaf_1359872284048108303.plus.aac.p.m4a|Music3/v4/f9/bc/34/f9bc3452-16d1-dd9b-5b15-f90307977dae/dj.jgxzswna.jpg||1
+#Daily Lives of High School Boys|2|Daily Lives of High School Boys|Danshi Koukousei no Nichijou
+Shiny tale|Mix Speaker's,Inc.|o|AudioPreview71/v4/9e/7f/ea/9e7fea5b-1e19-6bbb-f411-6d32e3391e55/mzaf_1382617905618519334.plus.aac.p.m4a|Music/28/9e/95/mzi.rbeserxw.jpg||1
+#Dorohedoro|3|Dorohedoro|
+Welcome to Chaos|(K)NoW_NAME:Ayaka Tachibana|o|AudioPreview221/v4/ad/18/90/ad18903d-9f99-d6a0-5a5b-33351e1075aa/mzaf_2562851219116889707.plus.aac.p.m4a|Music221/v4/ec/ca/22/ecca2216-88f3-38cd-4489-2c66eb61d436/PA00227205_1_254694_jacket.jpg||1
+#A Certain Magical Index|1|A Certain|Toaru Majutsu no Index
+masterpiece|Mami Kawada|o|AudioPreview221/v4/0a/d0/a9/0ad0a926-539a-fc56-dbea-8b1e31bb05aa/mzaf_5088846439386307589.plus.aac.p.m4a|Music211/v4/21/f6/5c/21f65c65-dae4-7b55-a115-7613e9d54eb5/5021732650467.jpg||2
+PSI-missing|Mami Kawada|o|AudioPreview221/v4/6d/cd/cc/6dcdcc6e-8e5e-7bb3-f741-b6fbae53a02c/mzaf_13470611341589330014.plus.aac.p.m4a|Music221/v4/65/d3/e2/65d3e2b9-648f-0d13-cc6e-f4dceaef646f/5021732649744.jpg||1
+only my railgun|fripSide|o|AudioPreview221/v4/15/62/9f/15629f3b-0529-37ec-cd2a-c1565e5bc743/mzaf_3777364014956998446.plus.aac.p.m4a|Music211/v4/38/60/52/38605250-190a-edeb-5439-2710686db617/5021732653086.jpg||3
+LEVEL5 -judgelight-|fripSide|o|AudioPreview211/v4/63/2e/b8/632eb8ee-b786-a0fe-89d1-330b6d407a5d/mzaf_5031702939504950994.plus.aac.p.m4a|Music221/v4/1e/95/ef/1e95ef15-2d6a-e1a1-ef95-f7e8e6ffa2e0/5021732653246.jpg||4
+#Yamada-kun and the Seven Witches|2|Yamada-kun and the Seven Witches|Yamada-kun to 7-nin no Majo/Yamada and the Seven Witches
+Kuchizuke Diamond|WEAVER|o|AudioPreview221/v4/80/c4/90/80c4904b-7485-686d-bf5d-c279dd24188d/mzaf_10698822257358362061.plus.aac.p.m4a|Music221/v4/75/b5/f2/75b5f25d-eb56-cba4-0f8a-8f44fdb22531/25UMGIM99141.rgb.jpg||1
+#Sakamoto, pour vous servir !|1|Sakamoto, pour vous servir !|Haven't You Heard I'm Sakamoto/Sakamoto desu ga/Sakamoto desu ga?/Haven't You Heard? I'm Sakamoto
+COOLEST|CustomiZ|o|AudioPreview30/v4/9b/43/be/9b43be36-ddf3-a608-6633-c89c0d299751/mzaf_5016571398785839209.plus.aac.p.m4a|Music30/v4/72/8b/ef/728befc3-8ed7-148e-b941-573e4be4d45e/KICM1671.jpg||1
+#Saiki Kusuo|1|Saiki Kusuo|The Disastrous Life of Saiki K/Saiki K/Saiki Kusuo no Ψ-nan 2/The Disastrous Life of Saiki K.
+Oteage Psychics|Shiggy Jr.|o|AudioPreview125/v4/9b/5d/2f/9b5d2f78-fbdd-cba2-f19e-2da331c2ea46/mzaf_4997949966326788328.plus.aac.p.m4a|Music128/v4/54/a3/c4/54a3c409-c13d-9f34-7259-a7b1c66ee84a/VICL-65009.jpg||2
+#Baccano!|1|Baccano!|
+Gun's & Roses|Paradise Lunch|o|AudioPreview115/v4/aa/be/8f/aabe8ff2-4763-5fc9-29eb-58b1d2f70c82/mzaf_10236364583718893243.plus.aac.p.m4a|Music/9b/f1/a1/mzi.xqcdirie.jpg||1
+#Higehiro|2|Higehiro|Hige wo Soru/Hige wo Soru. Soshite Joshikousei wo Hirou./Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway
+Omoide Shiritori|DIALOGUE+|o|AudioPreview211/v4/92/a6/9a/92a69aff-d1eb-b8e1-6a0f-aa5977c1ddb0/mzaf_16538379923719774909.plus.aac.p.m4a|Music124/v4/ef/54/e1/ef54e1e7-cea5-e702-a4ae-42c0b0e012ae/PCSP_03419.jpg||1
+#Kiki la petite sorcière|2|Kiki la petite sorcière|kiki's delivery service/kiki/Majo no Takkyuubin/Kiki's Delivery Service
+Rouge no Dengon|Yumi Arai|o|AudioPreview221/v4/96/8c/d0/968cd00c-090a-7328-e85c-74a2b361f1e9/mzaf_3728665369494497505.plus.aac.p.m4a|Music128/v4/98/7c/15/987c1554-b1dd-5e00-c74b-97090c16ce1e/00602567988236.rgb.jpg||
+#Eromanga Sensei|3|Eromanga Sensei|
+Hitorigoto|ClariS|o|AudioPreview221/v4/67/dc/0e/67dc0e22-d874-027b-fdbc-4dd858cb8908/mzaf_1827860998393795365.plus.aac.p.m4a|Music124/v4/ad/ef/26/adef261d-e33b-969a-aeb9-cc851beac36c/jacket_VVCL01012B00Z_550.jpg||1
+#Bakemonogatari|2|Monogatari|monogatari/Nisemonogatari
+marshmallow justice|Eri Kitamura|o|AudioPreview114/v4/57/a2/f7/57a2f7b0-9e44-1770-9c62-8ccc1ca400be/mzaf_14943547307721078865.plus.aac.p.m4a|Music124/v4/ca/2c/06/ca2c066a-e118-b2b9-1bd0-a0a23b31bf10/jacket_ANQX00342B00Z_550.jpg||7
+perfect slumbers|Yui Horie|o|AudioPreview124/v4/3c/23/8c/3c238c67-be7f-9bae-cd6f-b495cdb79fcc/mzaf_14875530868929364182.plus.aac.p.m4a|Music114/v4/53/52/7d/53527d61-d457-cf18-e4c7-2a9568c31bc7/jacket_ANXX00394B00Z_550.jpg||9
+#Grimgar|2|Grimgar|Hai to Gensou no Grimgar/Grimgar of Fantasy and Ash
+Knew day|(K)NoW_NAME:Ayaka Tachibana|o|AudioPreview211/v4/39/58/c1/3958c1fc-9d58-1738-69c6-1efdca615754/mzaf_17975449746946219190.plus.aac.p.m4a|Music125/v4/1c/fd/c5/1cfdc500-8716-c91e-7fc3-6a087acd25ea/081447_J.jpg||1
+#Spice and Wolf|3|Spice and Wolf|ookami to koushinryou/Ookami to Koushinryou
+Tabi no Tochuu|Natsumi Kiyoura|o|AudioPreview221/v4/29/35/51/29355109-ca51-635b-5364-7165af118152/mzaf_4600357496636566660.plus.aac.p.m4a|Music/9a/cc/1a/mzi.fqlvskuk.jpg||1
+#Scum's Wish|2|Scum's Wish|Kuzu no Honkai
+Uso no Hibana|96neko|o|AudioPreview211/v4/51/ed/76/51ed763d-0d2d-b100-0d9b-e0a4f89e0975/mzaf_16924835042416131448.plus.aac.p.m4a|Music114/v4/0f/99/87/0f99875e-1689-639e-4e52-9ff6afa60714/jacket_SRXX02478B00Z_550.jpg||1
+#Free!|1|Free!|Iwatobi Swim Club/Free! -Iwatobi Swim Club-
+Rage on|OLDCODEX|o|AudioPreview211/v4/a1/8a/2b/a18a2b11-e78a-a734-9002-2c95a6a4a714/mzaf_12951810376310759472.plus.aac.p.m4a|Music211/v4/e3/4b/52/e34b5268-b3ee-d725-3c98-6164d8ca19e5/4562409338246.png||1
+#Vivy: Fluorite Eye's Song|1|Vivy: Fluorite Eye's Song|Vivy
+Sing My Pleasure|Kairi Yagi|o|AudioPreview124/v4/1a/0b/e5/1a0be5ab-12e7-8bb3-2fa6-5724a3dda437/mzaf_13480818112944396654.plus.aac.p.m4a|Music125/v4/c6/0d/25/c60d25de-ba5a-4c9e-820f-59c41b94cbb7/4534530130419.jpg||3
+Galaxy Anthem|Kairi Yagi|o|AudioPreview221/v4/47/6f/c5/476fc5f0-1d1b-1276-8fa7-f0bb7854d746/mzaf_17498873370367791027.plus.aac.p.m4a|Music125/v4/17/39/8f/17398fe9-62ab-76b8-cc21-a12d5f6438fb/4534530131744.jpg||4
+#The Angel Next Door|1|The Angel Next Door|Otonari no Tenshi-sama/Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken/The Angel Next Door Spoils Me Rotten
+Gift|Masayoshi Oishi|o|AudioPreview221/v4/64/93/2f/64932f0a-41ad-a5ce-844d-cfffa65ded53/mzaf_13734413509670003258.plus.aac.p.m4a|Music126/v4/d6/37/cb/d637cb73-d644-6645-5b5a-d46e4e65aa4f/PCCG_02223_A.jpg||1
+#Blend S|2|Blend S|
+Bon Appétit♡S|Blend・A|o|AudioPreview211/v4/9b/90/fb/9b90fbe9-f838-cc6a-6e49-da0edd46815d/mzaf_17237890243436134191.plus.aac.p.m4a|Music114/v4/f9/d0/f0/f9d0f0c2-35f2-2055-b73e-3d12b6a279de/jacket_SVWC70321B00Z_550.jpg||1
+#Higurashi|1|Higurashi|When They Cry/Hinamizawa/Naku Koro ni/Higurashi no Naku Koro ni
+Higurashi no Naku Koro ni|Eiko Shimamiya|o|AudioPreview211/v4/3a/8c/b1/3a8cb1bf-312a-308a-5083-202b1b6075a2/mzaf_16910748900243946768.plus.aac.p.m4a|Music211/v4/cc/d7/87/ccd787ea-dd35-bd00-dc07-90be16f70a7b/5021732642639.jpg||1
+#Inuyashiki|1|Inuyashiki|Inuyashiki Last Hero/INUYASHIKI LAST HERO
+My Hero|MAN WITH A MISSION|o|AudioPreview221/v4/72/5a/4b/725a4b74-2d64-8a34-c527-397525aebf6a/mzaf_4725464585544262449.plus.aac.p.m4a|Music124/v4/cb/3b/6d/cb3b6d27-6ae7-6d81-2952-6f789a5e6a1a/jacket_SRXX02722B00Z_550.jpg||1
+#K|2|K|K Project
+KINGS|angela|o|AudioPreview221/v4/ed/af/27/edaf275e-cb2b-f291-2687-7a954f6b9083/mzaf_2862431883901403121.plus.aac.p.m4a|Music/v4/01/1a/07/011a0786-4705-981c-987d-1255fbe370fd/KICM-3253.jpg||1
+#Divine Nanami|1|Divine Nanami|Kamisama Kiss/Kamisama Hajimemashita
+Kamisama Hajimemashita|Hanae|o|AudioPreview221/v4/43/6e/f2/436ef250-ead6-5179-efe8-2f188040e521/mzaf_11549232705463587673.plus.aac.p.m4a|Music124/v4/60/3c/ec/603cecd5-f028-5805-d5af-a034ee57dd80/05099972506257.jpg||1
+#Iruma à l'école des démons|1|Iruma à l'école des démons|Welcome to Demon School Iruma-kun/Mairimashita/Mairimashita! Iruma-kun/Welcome to Demon School! Iruma-kun
+Magical Babyrinth|DA PUMP|o|AudioPreview211/v4/4c/99/a3/4c99a30f-3552-f663-7d4b-edac3d455dcf/mzaf_15737931405745835958.plus.aac.p.m4a|Music113/v4/db/90/1d/db901d36-1ef9-f646-c10f-e160078fed19/dj.qskhvtlm.jpg||1
+#Trigun|2|Trigun|
+H.T.|Tsuneo Imahori|o|AudioPreview221/v4/da/e9/7b/dae97b82-9269-5fd1-b831-382ca7f3b582/mzaf_14939695371880560649.plus.aac.p.m4a|Music125/v4/63/5d/a5/635da54a-9878-46b2-6d38-6888dc3fd7aa/VEATP-33698.jpg||1
+#Takt Op. Destiny|2|Takt Op. Destiny|
+Takt|ryo (supercell) feat. Mafumafu, gaku|o|AudioPreview221/v4/f3/fe/a7/f3fea725-db3e-b361-836e-f33c89a28b8f/mzaf_3551299514243627633.plus.aac.p.m4a|Music125/v4/67/e2/eb/67e2eb1f-9260-17e6-a835-dd1f6b0ae8ad/859757400027_cover.jpg||1
+#A Place Further than the Universe|1|A Place Further than the Universe|Sora yori mo Tooi Basho/Yorimoi
+The Girls Are Alright!|saya|o|AudioPreview118/v4/d1/f1/2b/d1f12b18-246f-6215-c162-b7e84ca690e7/mzaf_2706334779641611168.plus.aac.p.m4a|Music118/v4/9b/35/22/9b35227f-6dca-d73c-4fa9-48ddea3bb657/JK_ZMCZ-11854.jpg||1
+#Au grand air|1|Au grand air|Laid-Back Camp/Yuru Camp/Yuru Camp△
+SHINY DAYS|Asaka|o|AudioPreview211/v4/bd/33/9a/bd339a08-344b-dfd6-b7a2-867ff0e6f293/mzaf_5491011567112588684.plus.aac.p.m4a|Music221/v4/37/60/8a/37608a3f-85ae-d03b-5f26-4dd8c043b03d/4573631454277_Cover.jpg||1
+#Amagi Brilliant Park|2|Amagi Brilliant Park|
+Extra Magic Hour|AKINO with bless4|o|AudioPreview221/v4/af/59/b4/af59b47d-eec4-4ec2-446f-6ec1146c9967/mzaf_5414201177045739088.plus.aac.p.m4a|Music124/v4/ce/23/39/ce23397c-37eb-781f-0325-b89e3046900b/VTCL-35194.jpg||1
+#Btooom!|1|Btooom!|
+No pain, No game|nano|o|AudioPreview211/v4/0b/ee/f5/0beef5ed-1b30-be58-ee94-956d07972ce1/mzaf_18040877250012533801.plus.aac.p.m4a|Music/v4/26/ba/64/26ba64eb-4cf0-b6c8-3c27-e6b6641c45fc/VTCL-35140.jpg||1
+Exist|nano|o|AudioPreview221/v4/77/69/7a/77697a4f-1930-4c0a-af38-498b5fd19d61/mzaf_3766108255981526014.plus.aac.p.m4a|Music/v4/26/ba/64/26ba64eb-4cf0-b6c8-3c27-e6b6641c45fc/VTCL-35140.jpg||2
+#La Voie du tablier|1|La Voie du tablier|The Way of the Househusband/Gokushufudou
+Shufu no Michi|Uchikubi Gokumon Doukoukai|o|AudioPreview211/v4/de/4b/4a/de4b4a72-8b51-ba6f-8e79-0ea635ea3b12/mzaf_8213446726536260797.plus.aac.p.m4a|Music124/v4/0c/93/1e/0c931e7b-ab3b-985b-95b7-b20270b4a217/196006070083.jpg||1
+#The Asterisk War|3|The Asterisk War|Gakusen Toshi Asterisk
+Brand-new World|Shiena Nishizawa|o|AudioPreview115/v4/fe/9b/fb/fe9bfb81-dcbf-d72f-d4ae-5082e6459299/mzaf_10870177414282920509.plus.aac.p.m4a|Music124/v4/d3/0a/aa/d30aaaff-156c-29f7-9d42-1951a42d588d/VEATP-34094.jpg||1
+#The Familiar of Zero|2|The Familiar of Zero|Zero no Tsukaima
+First kiss|ICHIKO|o|AudioPreview211/v4/1d/7a/f8/1d7af8cd-5c62-45f1-f033-fff2ce1c398a/mzaf_8046971559830226838.plus.aac.p.m4a|Music221/v4/2d/97/4b/2d974b29-41a9-3eed-f55e-250853b99fdb/EPCE-5604-5.jpg||1
+#Zombie Land Saga|1|Zombie Land Saga|
+Adabana Necromancy|FranChouChou|o|AudioPreview221/v4/b0/fc/90/b0fc9026-a7c2-8118-a7e0-0b255a833e08/mzaf_891336369298224327.plus.aac.p.m4a|Music124/v4/e5/70/23/e570237a-408e-3c0c-701e-ed42556afb13/EYCA-12097.jpg||2
+#Barakamon|1|Barakamon|
+Rashisa|SUPER BEAVER|o|AudioPreview211/v4/28/5c/ee/285ceea2-9724-3663-edc8-bc33e00d24fb/mzaf_8959682951771016391.plus.aac.p.m4a|Music124/v4/60/b5/55/60b555c4-c638-a16f-643d-747e8e01d58b/082697_J.jpg||1
+#Sound! Euphonium|2|Sound! Euphonium|Hibike Euphonium/Hibike! Euphonium
+DREAM SOLISTER|TRUE|o|AudioPreview221/v4/0c/fd/81/0cfd8132-f46f-10bf-238d-4ab40e22aee7/mzaf_15240485513902811164.plus.aac.p.m4a|Music221/v4/d4/20/b0/d420b070-b079-c5bc-9143-a51d57fe7779/4562409338512.png||1
+#Odd Taxi|1|Odd Taxi|
+ODDTAXI|Skirt to PUNPEE|o|AudioPreview221/v4/8c/00/5d/8c005d0c-9739-6667-f42a-040eb53bfad0/mzaf_928997701577885272.plus.aac.p.m4a|Music115/v4/b7/66/7e/b7667e25-f602-2e14-a24f-b01d12778542/PCSP_03507.jpg||1
+#Takopi|1|Takopi|Takopi's Original Sin/Takopii no Genzai
+Happy Lucky Chappy|ano|o|AudioPreview221/v4/df/fa/66/dffa665e-bcf4-5e66-48c1-07895f901996/mzaf_16895940887109032460.plus.aac.p.m4a|Music211/v4/3a/0d/70/3a0d70c3-67f7-5b44-bc3a-ba4db331d347/TFCC-81148WW.jpg||1
+#My Next Life as a Villainess|1|My Next Life as a Villainess|Otome Game no Hametsu/Bakarina/Hamefura/Otome Game no Hametsu Flag shika Nai Akuyaku Reijou ni Tensei shiteshimatta…
+Otome no Route wa Hitotsu ja Nai!|angela|o|AudioPreview115/v4/a5/cd/df/a5cddf0b-225c-aaa2-cab5-fc44e9233081/mzaf_7084788949564116141.plus.aac.p.m4a|Music123/v4/01/f1/76/01f17638-87d9-27c1-a720-b8feadc0bc36/dj.eznrqued.jpg||1
+#Lucky☆Star|1|Lucky☆Star|
+Motteke! Sailor Fuku|Aya Hirano, Emiri Katou…|o|AudioPreview221/v4/c8/b3/8a/c8b38afb-3dfe-3d56-4553-f88dc4265e05/mzaf_9851442787224234261.plus.aac.p.m4a|Music126/v4/7f/0f/e0/7f0fe074-1829-98d2-26fe-7e4e5ecd97f5/4540774403622.jpg||1
+#How Heavy Are the Dumbbells You Lift?|1|How Heavy Are the Dumbbells You Lift?|Dumbbell Nan Kilo Moteru/Dumbbell Nan Kilo Moteru?
+Onegai Muscle|Fairouz Ai & Kaito Ishikawa|o|AudioPreview211/v4/92/b4/39/92b439e2-a1f4-2afd-762c-41c809b10673/mzaf_5684760889878292413.plus.aac.p.m4a|Music124/v4/2a/54/ad/2a54ad4d-30ba-6405-a1ee-3e1b3cef1931/JK_ZMCZ-13191.jpg||1
+#Panty & Stocking|1|Panty & Stocking|Panty and Stocking with Garterbelt/Panty & Stocking with Garterbelt
+Theme for Panty & Stocking|Hoshina Anniversary|o|AudioPreview211/v4/7d/97/ea/7d97eafd-6c17-e262-5df8-2eb2fd3942ee/mzaf_15681343814153945136.plus.aac.p.m4a|Music125/v4/fc/03/e6/fc03e685-87e0-ae44-2250-680472a7260f/mzi.nsjsnnka.jpg||1`;
