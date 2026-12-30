@@ -1027,12 +1027,18 @@ html.scene .bar::before{inset:-2px -10px 0 -30px}
 }
 @media (prefers-reduced-motion:reduce){.mega :is(.ja,.oe),.unis.vient button,.vient>*,.lt.neuf i,.menu button,.menu::before,.menu::after,#porte.prete b{animation:none}.go,.chip,.vote,.card,#modes button,.dex button{transition:none}}
 html.poke .teams .team{background:none;border:0}
-.volu{position:relative;display:flex}
+.volu{display:flex}
+div:has(>.volu){position:relative}
 #son{padding:0;width:48px;min-height:44px;display:grid;place-items:center}
 #son svg{width:26px;height:26px;fill:#fff6e4;stroke:#fff6e4;stroke-width:2.4;stroke-linecap:square}
 #son .o1,#son .o2{fill:none}
 #son.bas1 .o2,#son.bas0 .o1{opacity:.22}
-#volB{position:absolute;right:0;top:50px;width:min(270px,72vw);display:grid;grid-template-columns:1fr 3ch;align-items:center;gap:12px;background:#0b0a0c;color:#ffeccb;padding:9px 16px 11px 18px;clip-path:polygon(0 7%,100% 0,98.5% 100%,1.5% 94%);font:400 21px/1 Anton,Impact,sans-serif}
+#volB{position:absolute;right:0;top:50px;z-index:5;width:min(350px,calc(100vw - 32px));background:#0b0a0c;color:#ffeccb;padding:16px 20px 20px 22px;clip-path:polygon(0 3%,100% 0,98.5% 100%,1.5% 97%)}
+#volL label{display:grid;grid-template-columns:92px minmax(0,1fr) 3ch;align-items:center;gap:12px;min-height:44px;font-weight:600}
+#volB output{font:400 20px/1 Anton,Impact,sans-serif}
+#salT{border-top:1px solid #ffeccb40;margin:8px 0 0;padding:14px 0 0;background:none;color:inherit}
+#salT small{color:#ffeccbb8}
+#salT input{accent-color:#e3101c}
 #volB[hidden]{display:none}
 #volB output{text-align:right}
 .regle{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;--r1:#e3101c;--r2:rgba(255,255,255,.26)}
@@ -1275,7 +1281,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
   <button class="retour" id="retour">Retour</button>
   <button class="brand" id="home" aria-label="Mimik, accueil"><svg class="logo" viewBox="-100 -50 1220 740" aria-hidden="true"><defs><clipPath id="kp1"><path d="M196 10 262 32 346 68 332 104 281 122 221 95z"/></clipPath><clipPath id="kp2"><path d="M704 -4 638 18 554 54 568 90 619 108 679 81z"/></clipPath></defs><g class="ja"><path d="M-125 298 -149 327 -75 448 28 541 181 623 395 667 638 665 832 612 986 526 1010 497 1077 397 1111 204 1099 199 1075 228 989 346 893 420 756 477 598 508 431 512 263 491 114 453 2 406 -107 285z" fill="#0b0a0c"/></g><path d="M915 64 851 145 866 63 745 90 741 96 738 98 738 100 736 100 736 102 731 107 729 110 728 111 728 113 726 113 724 117 721 119 710 209 637 228 670 117 692 92 726 -28 633 4 535 46 535 47 533 48 534 49 530 52 530 54 526 57 527 58 525 59 525 60 521 63 522 64 520 65 520 66 518 67 518 68 514 71 515 72 511 75 532 131 554 139 544 150 523 184 507 136 407 121 407 123 405 123 404 128 402 127 402 130 400 129 400 132 399 132 398 134 397 134 395 138 393 138 393 140 392 140 392 142 390 142 390 144 388 144 388 147 387 146 387 149 385 148 385 151 383 150 381 214 311 229 353 93 365 60 267 18 174 -14 175 -11 172 -11 173 -8 171 -9 171 -6 169 -7 170 -4 167 -5 168 -2 166 -3 166 -0 164 -1 165 2 162 1 163 4 160 3 161 6 159 5 160 8 157 7 158 10 155 10 156 13 154 12 154 15 152 14 153 17 150 16 185 135 203 143 183 177 165 106 54 76 52 80 51 80 51 83 49 82 49 85 47 84 47 87 46 86 45 89 44 88 44 91 42 91 42 93 40 93 40 95 39 95 39 97 37 97 35 101 34 101 34 104 32 103 32 106 30 105 21 251 0 454 24 438 19 465 203 524 405 552 578 549 781 506 954 417 956 414 959 411 959 410 961 409 961 408 963 406 964 403 968 400 968 399 978 388 942 271 924 271 910 219 1112 -40 1100 -53z" fill="#0b0a0c"/><g class="ja"><path d="M-96 318 -6 418 110 466 260 505 430 526 600 522 760 490 900 432 1004 352 1092 232 1064 392 1000 486 850 570 660 622 420 624 210 580 60 500 -40 410z" fill="#e3101c"/><path d="M-6 418 -96 318 -40 410 60 500 210 580 420 624 660 622 850 570 1000 486 1064 392 1068 369 1006 460 856 544 666 596 426 598 216 554 66 474 12 425z" fill="#9c0913"/><path d="M82 458 113 422 146 479 107 482zM153 481 215 425 231 501 206 509zM238 503 273 466 304 514 270 525zM311 515 367 439 394 526 362 537zM401 526 431 479 471 529 431 545zM476 529 532 454 560 527 534 544zM566 527 596 482 633 519 599 542zM640 518 678 425 725 501 688 526zM730 500 766 440 794 480 775 506zM799 478 816 393 872 448 834 482zM878 445 898 389 928 414 913 447z" fill="#ffeccb"/><path d="M107 482 146 479 113 422 110 427 138 476 103 479zM206 509 231 501 215 425 208 431 223 498 199 506zM270 525 304 514 273 466 269 470 296 511 264 522zM362 537 394 526 367 439 362 446 386 523 355 534zM431 545 471 529 431 479 428 483 463 526 425 542zM476 529 534 544 560 527 532 454 527 460 552 524 526 541 477 528zM599 542 633 519 596 482 594 485 625 516 592 539zM640 518 688 526 725 501 678 425 675 431 717 498 680 523 641 516zM730 500 775 506 794 480 766 440 763 445 786 477 767 503 731 498zM799 478 834 482 872 448 816 393 815 397 864 445 826 479 800 476zM878 445 913 447 928 414 898 389 897 392 920 411 905 444 879 443z" fill="#d8b98c"/></g><path d="M42 395 78 371 111 353 126 237 160 342 232 230 207 351 244 390 280 351 292 238 332 108 245 112 178 223 153 119 68 95 60 222zM322 242 306 350 333 387 371 346 395 226zM406 358 434 351 462 338 475 237 504 332 567 230 543 343 575 376 605 350 618 236 654 121 577 135 521 224 496 150 421 138 418 226zM648 240 632 352 658 394 695 353 722 222zM758 102 728 358 757 401 797 365 819 274 854 371 941 388 893 216 1079 -22 926 75 825 204 847 83z" fill="#ffeccb"/><path d="M174 206 153 119 146 117 169 214zM496 150 490 149 512 215 516 209zM320 109 283 229 271 342 235 381 244 390 280 351 292 238 332 108zM155 327 160 342 216 256 223 221zM453 329 425 342 407 347 406 358 434 351 462 338 473 251 466 228zM362 337 326 376 333 387 371 346 395 226 383 229zM117 228 102 344 69 362 44 378 42 395 78 371 111 353 124 250zM847 83 836 85 816 195 830 177zM1047 -2 884 207 932 379 851 363 854 371 941 388 893 216 1079 -22zM641 123 609 227 596 341 566 367 575 376 605 350 618 236 654 121zM504 332 550 256 558 221 499 316zM686 344 651 383 658 394 695 353 722 222 710 225zM788 356 750 390 757 401 797 365 817 283 810 265z" fill="#d8b98c"/><g class="oe" style="transform-origin:278px 66px"><path d="M181 -3 212 103 280 134 341 113 360 62 266 22 184 -6z" fill="#0b0a0c"/><path d="M196 10 262 32 346 68 332 104 281 122 221 95z" fill="#ffeccb"/><g clip-path="url(#kp1)"><g class="pu"><circle cx="278" cy="70" r="31" fill="#e3101c"/><path d="M278 36l10 34-10 34-10-34z" fill="#0b0a0c"/></g></g></g><g class="oe" style="transform-origin:622px 52px"><path d="M719 -17 716 -20 634 8 540 48 559 99 620 120 688 89z" fill="#0b0a0c"/><path d="M704 -4 638 18 554 54 568 90 619 108 679 81z" fill="#ffeccb"/><g clip-path="url(#kp2)"><g class="pu"><circle cx="622" cy="56" r="31" fill="#e3101c"/><path d="M622 22l10 34-10 34-10-34z" fill="#0b0a0c"/></g></g></g></svg></button>
   <div class="navR">
-    <div class="volu"><button class="ico" id="son" aria-label="Volume" aria-expanded="false" aria-controls="volB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4.5L13 4v16l-6.5-5H2z"/><path class="o1" d="M16 8.5q2.6 3.5 0 7"/><path class="o2" d="M19 5.5q5 6.5 0 13"/></svg></button><label id="volB" hidden><input type="range" class="regle" id="vol" min="0" max="100" aria-label="Volume du site"><output id="volN" for="vol"></output></label></div>
+    <div class="volu"><button class="ico" id="son" aria-label="Volume" aria-expanded="false" aria-controls="volB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4.5L13 4v16l-6.5-5H2z"/><path class="o1" d="M16 8.5q2.6 3.5 0 7"/><path class="o2" d="M19 5.5q5 6.5 0 13"/></svg></button><div id="volB" role="group" aria-label="Le son" hidden><div id="volL"></div><label class="tog" id="salT"><input type="checkbox" id="salZ"><span>Musique dans les salons<small>Beneath the Mask, Persona 5</small></span></label></div></div>
     <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
     <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
@@ -2347,11 +2353,19 @@ const SON = { ctx: null, pos: new Map(), tire: "", buf: new Map(), src: null, no
 const sonUrl = m => m.sp ? "https://p.scdn.co/mp3-preview/" + m.u : "https://audio-ssl.itunes.apple.com/itunes-assets/" + m.u;
 const pochette = m => m.sp ? "https://i.scdn.co/image/ab67616d00001e02" + m.c : "https://is1-ssl.mzstatic.com/image/thumb/" + m.c + "/300x300bb.jpg";
 const spotify = m => m.sp ? "https://open.spotify.com/track/" + m.sp : m.y ? "https://www.youtube.com/watch?v=" + m.y : "https://www.youtube.com/results?search_query=" + encodeURIComponent(OEU[m.o].n + " " + m.n);
-const FORT = window.FORT = () => ((S.vol ?? 67) / 67) ** 1.7;
+const FORT = window.FORT = k => ((S.vol ?? 67) / 67) ** 1.7 * (k ? ((S[k] ?? 100) / 100) ** 1.7 : 1);
 const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4 * FORT(); ytDit("setVolume", Math.round(Math.min(100, 100 * (S.zvol / 100) ** 1.5 * FORT()) * YT.fondu)); };
 const YT = { f: null, id: "", t: 0, p: 0, e: -1, no: 0, g: 0, hs: 0, fondu: 1, ko: "", pret: false };
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
-const ytDit = (func, ...args) => { if (YT.f && YT.f.contentWindow) YT.f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
+const appelle = window.ECOUTE = (f, id) => {
+  const dit = m => f.contentWindow.postMessage(JSON.stringify({ ...m, id, channel: "widget" }), "*");
+  let n = 0;
+  f.suite = () => { clearInterval(f.appel); f.pret = true; ["onStateChange", "onError", "onReady"].forEach(x => dit({ event: "command", func: "addEventListener", args: [x] })); };
+  f.appel = setInterval(() => { if (++n > 80 || !f.isConnected) clearInterval(f.appel); else dit({ event: "listening" }); }, 250);
+  dit({ event: "listening" });
+};
+addEventListener("message", e => { const f = [...document.querySelectorAll("iframe")].find(f => f.suite && !f.pret && f.contentWindow === e.source); if (f) f.suite(); });
+const ytDit = (func, ...args) => { if (YT.f && YT.f.pret && YT.f.contentWindow) YT.f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
 const ytPos = () => YT.t + (YT.e === 1 ? Math.min(1.5, (performance.now() - YT.p) / 1000) : 0);
 const aTout = i => MUS[i].y && !IOS && YT.hs < 2;
 const entier = i => aTout(i) ? i + "|0|9999|tout" : i + "|0|99|";
@@ -2380,7 +2394,7 @@ const ytCadre = (m, t, joue) => {
   YT.id = m.y; YT.pret = false;
   f.className = "zikT"; f.title = "Musique"; f.allow = "autoplay; encrypted-media"; f.tabIndex = -1;
   f.src = `https://www.youtube-nocookie.com/embed/${m.y}?enablejsapi=1&autoplay=${joue}&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=${Math.floor(t)}&origin=${encodeURIComponent(location.origin)}`;
-  f.onload = () => { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 3, channel: "widget" }), "*"); ["onStateChange", "onError", "onReady"].forEach(x => ytDit("addEventListener", x)); };
+  f.onload = () => appelle(f, 3);
   document.body.append(f);
 };
 const ytPrepare = m => { if (!YT.f) ytCadre(m, 0, 0); else if (YT.pret && YT.id !== m.y) { YT.id = m.y; ytDit("cueVideoById", m.y); } };
@@ -2813,7 +2827,7 @@ const gens = id => {
 };
 const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => [presse && (choix || uni(S.mode)) !== "an" ? choix || uni(S.mode) : "titre", isA(S.mode) ? "" : uni(S.mode) + "2", "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
 const ambiance = (k, id) => {
-  const s = V3.son, v = !SON.src && !document.querySelector(".zikV") && k && (id === "setup" || id === "salle" || id === "atelier" || page || (id === "end" && !enPoke())) ? id === "setup" && !pas || id === "end" ? [.5, 20000] : [.26, 1100] : null;
+  const s = V3.son, v = !FOND.on && !SON.src && !document.querySelector(".zikV") && k && (id === "setup" || id === "salle" || id === "atelier" || page || (id === "end" && !enPoke())) ? id === "setup" && !pas || id === "end" ? [.5, 20000] : [.26, 1100] : null;
   s.muet = !!S.muet;
   if (!s.c) return;
   clearTimeout(s.fin);
@@ -2821,7 +2835,72 @@ const ambiance = (k, id) => {
   if (v && !S.muet) { if (!s.s && !s.yon && !s.attend) s.joue(3.08); if (!s.attend) s.niveau(...v); }
   else { s.niveau(0); s.fin = setTimeout(() => s.stop(), 700); }
 };
+const FOND = { on: false, f: null, s: null, b: null, v: 0, i: 0, g: 0, ko: IOS, dit(func, ...args) { this.f && this.f.pret && this.f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); } };
+const fondDose = () => {
+  if (FOND.s) FOND.s.g.gain.value = FOND.v * FORT("vmu") * 1.1;
+  else FOND.dit("setVolume", Math.round(Math.min(100, 100 * FOND.v * FORT("vmu"))));
+};
+const fondGlisse = but => {
+  clearInterval(FOND.i);
+  FOND.i = setInterval(() => {
+    const d = but - FOND.v;
+    FOND.v = Math.abs(d) < .03 ? but : FOND.v + Math.sign(d) * .03;
+    fondDose();
+    if (FOND.v !== but) return;
+    clearInterval(FOND.i);
+    if (but) return;
+    FOND.dit("pauseVideo");
+    if (FOND.s) { FOND.s.stop(); FOND.s = null; }
+  }, 60);
+};
+const fondExtrait = async () => {
+  FOND.ko = true;
+  clearTimeout(FOND.g);
+  if (FOND.f) { FOND.f.remove(); FOND.f = null; }
+  const c = ctxSon();
+  c.resume();
+  try { FOND.b = FOND.b || await fetch("https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/65/fd/8d65fd60-eebc-4890-e4c3-9bf136aba233/mzaf_17639105284210262655.plus.aac.p.m4a").then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)); } catch (e) { return; }
+  if (!FOND.on || FOND.s) return;
+  const s = FOND.s = c.createBufferSource();
+  s.g = c.createGain();
+  s.buffer = FOND.b; s.loop = true;
+  s.connect(s.g).connect(c.destination);
+  fondDose();
+  s.start();
+};
+const fondLance = () => {
+  if (FOND.ko) return fondExtrait();
+  clearTimeout(FOND.g);
+  FOND.g = setTimeout(() => FOND.on && fondExtrait(), 20000);
+  if (FOND.f) return FOND.dit("playVideo");
+  const f = FOND.f = document.createElement("iframe");
+  f.className = "zikT"; f.title = "Beneath the Mask"; f.allow = "autoplay; encrypted-media"; f.tabIndex = -1;
+  f.src = `https://www.youtube-nocookie.com/embed/woz5qvDdMRM?enablejsapi=1&autoplay=1&loop=1&playlist=woz5qvDdMRM&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+  f.onload = () => appelle(f, 4);
+  document.body.append(f);
+};
+addEventListener("message", e => {
+  if (!FOND.f || e.source !== FOND.f.contentWindow || typeof e.data !== "string") return;
+  let d;
+  try { d = JSON.parse(e.data); } catch (x) { return; }
+  if (d.event === "onError") return FOND.on && fondExtrait();
+  if (d.event === "onReady" || d.event === "initialDelivery") fondDose();
+  const s = d.info && typeof d.info === "object" ? d.info.playerState : d.event === "onStateChange" ? d.info : undefined;
+  if (typeof s !== "number") return;
+  if (s === 1) { clearTimeout(FOND.g); fondDose(); if (!FOND.on && !FOND.v) FOND.dit("pauseVideo"); }
+});
+const fond = () => {
+  const jeu = !["setup", "salle", "end", "coin", "rank", "regles", "reglages", "atelier"].includes(shown),
+    veut = online() && S.sal !== false && !S.muet && !document.hidden && !RACINE.classList.contains("film") && !document.querySelector(".zikV") && shown !== "arene" && !(shown === "fun" && G && isZ(G.mode));
+  FOND.att = veut && navigator.userActivation && !navigator.userActivation.hasBeenActive;
+  const on = veut && !FOND.att;
+  if (on !== FOND.on) { FOND.on = on; if (on && !FOND.s) fondLance(); else if (!on) clearTimeout(FOND.g); }
+  if (on || FOND.v) fondGlisse(on ? jeu ? .22 : .42 : 0);
+};
+document.addEventListener("visibilitychange", fond);
+addEventListener("click", () => { if (FOND.att) decor(shown); if (FOND.s && SON.ctx.state !== "running") SON.ctx.resume(); });
 const decor = id => {
+  fond();
   if ((pas || !choix ? uni(S.mode) : choix) !== "soir") konoha(false);
   if (!V3 || RACINE.classList.contains("film")) return;
   let k = SCENE[id] && SCENE[id]();
@@ -4987,7 +5066,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=4"), script("modes.js?v=5"), script("combat.js?v=12"), style("combat.css?v=10")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=5"), script("combat.js?v=13"), style("combat.css?v=10")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -5050,7 +5129,7 @@ document.addEventListener("pointerup", e => {
   traceMel([]);
   if (i !== null && i !== a && G && G.mots && motMel(ligneMel(a, i)) >= 0) act("f", ["m", [a, i]]);
 });
-document.addEventListener("click", e => { const b = e.target.closest("[data-cri]"); if (!b) return; const a = new Audio(b.dataset.cri); a.volume = Math.min(1, FORT() * .6); a.play().catch(() => { b.textContent = "Cri indisponible"; }); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-cri]"); if (!b) return; const a = new Audio(b.dataset.cri); a.volume = Math.min(1, FORT("vbr") * .6); a.play().catch(() => { b.textContent = "Cri indisponible"; }); });
 $("fun").addEventListener("submit", e => {
   e.preventDefault();
   const f = e.target.closest("[data-f]"), i = f.querySelector("input,select");
@@ -5884,34 +5963,38 @@ const lisRegle = (m, tourne) => {
 };
 $("rgU").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (b && b.dataset.u !== uni(rgM)) { lisRegle({ soir: "uc", poke: PMODES[0], bt: ZMODES[0], an: AMODES[0] }[b.dataset.u], true); paint(); } });
 $("rgJ").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && b.dataset.m !== rgM) { lisRegle(b.dataset.m, true); paint(); } });
-const CURS = { vol: "Tout le site", zvol: "Blind test", vm: "Musique des combats", vb: "Bruitages des combats", vc: "Cris des Pokémon" };
+const VOLS = { vol: "Tout", vmu: "Musique", vbr: "Bruitages", zvol: "Blind test" };
+const CURS = { vol: "Tout le site", vmu: "Toute la musique", vbr: "Tous les bruitages", zvol: "Blind test", vm: "Musique des combats", vb: "Bruitages des combats", vc: "Cris des Pokémon" };
 function paintReglages() {
   const d = RACINE.classList.contains("dark");
-  if (!$("curs").children.length) $("curs").innerHTML = "<h3>Le son</h3>" + Object.entries(CURS).map(([k, t]) => `<label class="ligne"><span>${t}</span><input type="range" class="regle" data-v="${k}" min="0" max="100" aria-label="Volume : ${t}"><output></output></label>`).join("");
-  $("curs").querySelectorAll("input").forEach(i => { i.value = S[i.dataset.v] ?? { vm: 45, vb: 70, vc: 60 }[i.dataset.v]; jaugeM(i); });
+  if (!$("curs").children.length) $("curs").innerHTML = "<h3>Le son</h3>" + lignesV(CURS, "ligne");
+  calesV();
   $("jour").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.j === "dark") === d));
   $("zic").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!b.dataset.z === !S.muet));
   $("intr").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!b.dataset.z === !S.sansIntro));
   $("intr").parentElement.hidden = $("revoir2").hidden = !V3 || CALME;
 }
+const lignesV = (l, c) => Object.entries(l).map(([k, t]) => `<label class="${c}"><span>${t}</span><input type="range" class="regle" data-v="${k}" min="0" max="100" aria-label="Volume : ${t}"><output></output></label>`).join("");
+const calesV = () => document.querySelectorAll("[data-v].regle").forEach(i => { i.value = S[i.dataset.v] ?? { vmu: 100, vbr: 100, vm: 45, vb: 70, vc: 60 }[i.dataset.v]; jaugeM(i); });
 const jaugeM = i => { i.style.setProperty("--v", i.value + "%"); const o = i.nextElementSibling; if (o) o.textContent = i.value; };
 const regleSon = v => {
   S.vol = v;
-  if (V3) { V3.son.volume(v / 100); V3.F.vol = v / 100; }
+  if (V3) { V3.son.volume(v / 100, ((S.vmu ?? 100) / 100) ** 1.7, ((S.vbr ?? 100) / 100) ** 1.7); V3.F.vol = v / 100; }
   if (SON.vol) volume();
   if (cbt) cbt.fort();
-  const c = $("curs").querySelector("input");
-  if (c) { c.value = v; jaugeM(c); }
-  $("vol").value = v;
-  jaugeM($("vol"));
+  fondDose();
+  calesV();
   $("son").classList.toggle("bas0", v < 1);
   $("son").classList.toggle("bas1", v < 45);
 };
-$("curs").addEventListener("input", e => { const k = e.target.dataset.v, v = +e.target.value; jaugeM(e.target); if (k === "vol") regleSon(v); else { S[k] = v; if (k === "zvol" && SON.vol) volume(); } save(); });
-$("curs").addEventListener("change", () => { if (V3 && V3.son.c) V3.son.fx("choix"); });
-$("vol").addEventListener("input", e => { regleSon(+e.target.value); save(); });
+$("volL").innerHTML = lignesV(VOLS, "");
+[$("curs"), $("volL")].forEach(b => {
+  b.addEventListener("input", e => { S[e.target.dataset.v] = +e.target.value; regleSon(S.vol); save(); });
+  b.addEventListener("change", e => { if (V3 && V3.son.c && /^v(ol|br)$/.test(e.target.dataset.v)) V3.son.fx("choix"); });
+});
+$("salZ").onchange = e => { S.sal = e.target.checked; save(); decor(shown); };
 const volOuvert = on => { $("volB").hidden = !on; $("son").setAttribute("aria-expanded", on); };
-$("son").onclick = e => { e.stopPropagation(); volOuvert($("volB").hidden); if (!$("volB").hidden) $("vol").focus({ preventScroll: true }); };
+$("son").onclick = e => { e.stopPropagation(); volOuvert($("volB").hidden); if ($("volB").hidden) return; calesV(); $("salZ").checked = S.sal !== false; $("volL").querySelector("input").focus({ preventScroll: true }); };
 document.addEventListener("pointerdown", e => { if (!e.target.closest(".volu")) volOuvert(false); });
 $("jour").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) { nuit(b.dataset.j === "dark"); paintReglages(); } });
 $("zic").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b && !!b.dataset.z === !!S.muet) { muet(); paintReglages(); } });
@@ -6210,7 +6293,7 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=9").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=10").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));
@@ -6219,7 +6302,7 @@ import("./monde/monde.js?v=9").then(m => m.ouvre($("ville"), { base: "monde/", P
   if (porte && !S.muet) v.son.ytb();
   if (porte) await v.chauffe();
   V3 = v;
-  v.son.volume(S.vol / 100);
+  regleSon(S.vol);
   v.M.nd = ZMODES.length;
   v.dit = dit;
   $("ville").addEventListener("webglcontextlost", function relance() { setTimeout(() => { if (v.M.R.getContext().isContextLost()) shown === "setup" ? location.reload() : relance(); }, 3000); });

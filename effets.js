@@ -137,7 +137,7 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
       co.threshold.value = -14; co.ratio.value = 4; co.attack.value = .003; co.release.value = .16;
       bus = ctx.createGain(); bus.connect(co).connect(ctx.destination);
     }
-    bus.gain.value = (S.vb / 100) ** 1.5 * 1.3 * FORT();
+    bus.gain.value = (S.vb / 100) ** 1.5 * 1.3 * FORT("vbr");
   };
   const juste = b => {
     const d = b.getChannelData(0), w = Math.max(1, Math.floor(b.sampleRate * .05));
@@ -256,8 +256,8 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
   };
 
   let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", garde = 0, etat = -1, liste = [], boucle = 0;
-  const cmd = (f, a) => { if (cadreYt && cadreYt.contentWindow) cadreYt.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
-  const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()); cmd("setVolume", [Math.min(100, S.vm * FORT())]); if (au) au.volume = v; if (fan) fan.volume = v; };
+  const cmd = (f, a) => { if (cadreYt && cadreYt.pret && cadreYt.contentWindow) cadreYt.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
+  const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT("vmu")); cmd("setVolume", [Math.min(100, S.vm * FORT("vmu"))]); if (au) au.volume = v; if (fan) fan.volume = v; };
   const lance1 = () => { if (vu === joue) cmd("playVideo"); else { vu = joue; cmd("loadVideoById", [{ videoId: joue, suggestedQuality: "tiny" }]); } niveau(); };
   addEventListener("message", e => {
     if (!cadreYt || e.source !== cadreYt.contentWindow || typeof e.data !== "string") return;
@@ -276,7 +276,7 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     cadreYt = document.createElement("iframe");
     cadreYt.title = "Musique du combat"; cadreYt.allow = "autoplay; encrypted-media"; cadreYt.className = "ytb"; cadreYt.tabIndex = -1;
     cadreYt.src = "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0" + (/^http/.test(location.origin) ? "&origin=" + encodeURIComponent(location.origin) : "");
-    cadreYt.onload = () => { if (cadreYt && cadreYt.contentWindow) { cadreYt.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); ["onStateChange", "onError", "onReady"].forEach(x => cmd("addEventListener", [x])); niveau(); } };
+    cadreYt.onload = () => { if (cadreYt && cadreYt.contentWindow) window.ECOUTE(cadreYt, 1); };
     document.body.append(cadreYt);
   };
   const suivante = () => { if (!joue) return; if (!liste.length) return; [au.src, boucle] = liste.shift(); niveau(); au.play().catch(e => { if (e.name === "NotAllowedError") addEventListener("pointerdown", () => { if (joue && au.src) au.play().catch(() => {}); }, { once: true }); }); };
