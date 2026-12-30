@@ -47,8 +47,6 @@ html.ani:not(.scene) main:has(#setup[data-e="1"]:not([hidden])){padding:6px 0 0;
 .a-sab b{position:absolute;inset:0;background:#fff;z-index:2;transform:translateX(-105%)}
 .a-pix,.a-por{display:block;aspect-ratio:2/3;height:min(52vh,540px);max-width:100%;margin:0 auto;background:#0b0a0c}
 .a-por img{width:100%;height:100%;object-fit:cover;display:block}
-.a-leg{margin:10px 0 0;text-align:center;font:400 26px/1.1 var(--disp)}
-.a-leg small{display:block;font:600 15px/1.3 var(--txt);color:var(--mute);margin-top:3px}
 .a-res{margin:6px -6px 2px;padding:15% 14%;background:#ffeccb;color:#0b0a0c;font:400 clamp(23px,2.3vw,34px)/1.24 var(--disp);text-align:center;text-wrap:balance;clip-path:polygon(92.7% 57.3%,99.5% 76.9%,91.6% 79.2%,96.6% 86.9%,87.1% 87.0%,88.9% 95.0%,80.5% 90.2%,79.2% 98.6%,69.2% 91.8%,32.8% 99.8%,24.1% 91.1%,13.9% 96.3%,15.6% 88.1%,6.7% 93.4%,10.9% 83.1%,1.2% 81.4%,7.4% 72.8%,0.5% 44.6%,7.3% 29.7%,1.6% 16.1%,10.9% 16.6%,6.6% 8.6%,15.2% 12.2%,13.7% 2.9%,23.0% 8.3%,29.9% 1.2%,68.4% 7.8%,78.5% 1.4%,80.7% 10.2%,90.6% 6.3%,88.3% 13.9%,96.0% 10.4%,91.2% 21.4%,98.0% 22.9%)}
 .a-plan+.a-res{padding:9% 12%;font-size:20px;margin-top:10px}
 .a-emo{display:flex;justify-content:center;gap:.16em;background:radial-gradient(#ffeccb1f 30%,transparent 34%) 0 0/9px 9px,#0b0a0c;font-size:clamp(52px,14vw,92px);line-height:1;padding:.62em .1em .7em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -70,7 +68,6 @@ html.ani:not(.scene) main:has(#setup[data-e="1"]:not([hidden])){padding:6px 0 0;
 .a-img .faux span{background:#e3101c}
 .a-img .faux img,.a-img .perdu img{filter:grayscale(1) brightness(.6)}
 .a-img .moi::after{border:6px solid #ffeccb}
-.a-quatre button{aspect-ratio:16/9}
 .a-pers button{aspect-ratio:1/1.02}
 .a-duel{gap:12px;justify-content:center}
 .a-duel button{aspect-ratio:2/3}
@@ -87,6 +84,40 @@ html.ani:not(.scene) main:has(#setup[data-e="1"]:not([hidden])){padding:6px 0 0;
 .a-carte img{grid-column:1;grid-row:1/-1;height:128px;aspect-ratio:2/3;object-fit:cover}
 .a-carte b{font:400 25px/1.1 var(--disp)}
 .a-carte span{background:#e3101c;color:#ffeccb;font:400 28px/1 var(--disp);padding:3px 13px 6px}
+.a-duel[data-x]>b{top:52%;font-size:clamp(30px,4.6vw,72px)}
+.a-duel[data-x="0"]>b{left:75%}
+.a-duel[data-x="1"]>b{left:25%}
+.a-gag small{font:700 clamp(15px,1.4vw,20px)/1.15 var(--txt)}
+#fun:has(.a-mys) .a-por{height:min(34vh,300px)}
+.a-gag img{object-position:50% 15%}
+.a-gag .perdu span{background:#0b0a0c;color:#ffeccb99}
+.a-cas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.a-cas figure{position:relative;margin:0;aspect-ratio:1;background:repeating-linear-gradient(115deg,#ffeccb12 0 1px,transparent 1px 13px),#0b0a0c;overflow:hidden}
+.a-cas:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+.a-cas:has(>:nth-child(4):last-child) figure{aspect-ratio:1.4}
+.a-cas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.a-cas .neuf img{animation:a-entre .3s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes a-entre{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.a-cas figcaption{position:absolute;left:0;bottom:0;background:#0b0a0c;color:#ffeccb;font:700 14px/1.1 var(--txt);padding:5px 9px 6px}
+.a-dit{font-size:clamp(27px,2.9vw,46px);line-height:1.12}
+.a-dit::before{content:"« "}
+.a-dit::after{content:" »"}
+.a-mys{display:grid;gap:8px}
+.a-mys>div{display:grid;grid-template-columns:62px repeat(7,1fr);gap:3px;align-items:stretch}
+.a-mys img{grid-row:1/3;width:62px;height:100%;min-height:88px;object-fit:cover}
+.a-mys b{grid-column:2/-1;font:400 21px/1.1 var(--disp);padding:3px 6px 1px}
+.a-mys b small{font:600 14px/1 var(--txt);color:var(--mute);margin-left:10px}
+.a-mys span{display:block;background:#2a2527;color:#ffeccb;padding:6px 7px 7px;font:700 15px/1.15 var(--txt);overflow-wrap:anywhere}
+.a-mys span small{display:block;font:600 12px/1.2 var(--txt);opacity:.75}
+.a-mys span i{font-style:normal}
+.a-mys span s{opacity:.5}
+.a-mys .ok{background:#7fd0a0;color:#0b0a0c}
+.a-mys .pres{background:#ffb35c;color:#0b0a0c}
+.a-mys p{margin:4px 0 0}
+.a-ind{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}
+.a-ind>*{height:120px;margin:0;flex:none}
+.a-ind .a-emo{font-size:38px;align-items:center;padding:0 .4em}
+.a-ind .a-plan{aspect-ratio:16/9}
 .a-frise{display:flex;flex-wrap:wrap;gap:8px 5px;align-items:stretch}
 .a-frise figure{width:82px;display:flex;flex-direction:column;background:var(--paper);color:var(--text);border:2px solid var(--deep)}
 .a-frise figure{margin:0}
@@ -97,29 +128,15 @@ html.ani:not(.scene) main:has(#setup[data-e="1"]:not([hidden])){padding:6px 0 0;
 .a-frise .faux{background:#e3101c;color:#ffeccb}
 .a-frise button{flex:0 0 44px;min-height:120px;border:2px dashed var(--on);background:none;color:var(--on);font:400 17px/1 var(--disp);padding:0;cursor:pointer}
 @media (hover:hover){.a-frise button:hover{background:#e3101c;border-color:#e3101c;color:#ffeccb}}
-.a-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.a-mem button{position:relative;aspect-ratio:2/3;border:0;padding:0;background:none;color:#ffeccb;cursor:pointer}
-.a-mem button:disabled{cursor:default}
-.a-mem button>span{position:absolute;inset:0;overflow:hidden;background:#0b0a0c;border:3px solid #ffeccb}
-.a-mem i{position:absolute;inset:0;background:linear-gradient(115deg,#e3101c 49.7%,#0b0a0c 50% 54%,#b80c16 54.3%);display:grid;place-items:center}
-.a-mem i::after{content:"ア";font:900 clamp(24px,3vw,44px)/1 "Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;color:#ffeccb}
-.a-mem .vue i{display:none}
-.a-mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.a-mem b{position:absolute;left:0;right:0;bottom:0;background:#0b0a0ce6;font:600 12px/1.15 var(--txt);padding:4px 5px 5px;text-align:center}
-.a-mem b:empty{display:none}
-.a-mem .pris>span{border:5px solid var(--j)}
-.a-mem .neuf>span{animation:a-tourne .24s cubic-bezier(.3,.8,.4,1)}
-@keyframes a-tourne{from{transform:perspective(700px) rotateY(-88deg)}}
-@media (hover:hover){.a-mem button:not(:disabled):hover>span{border-color:#e3101c;transform:translateY(-4px)}}
 @media (min-width:1000px){
 html.ani:not(.scene) #fun{max-width:1240px;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
-html.ani:not(.scene) #fun:has(.a-quatre,.a-duel,.a-frise,.a-mem){grid-template-columns:minmax(0,1fr)}
-html.ani:not(.scene) #fun:has(.a-quatre,.a-duel,.a-frise,.a-mem)>*{grid-column:1/-1;grid-row:auto}
-html.ani:not(.scene) #fun:has(.a-quatre){max-width:min(1080px,calc((100vh - 292px)*1.77))}
+html.ani:not(.scene) #fun:has(.a-duel,.a-frise,.a-mys){grid-template-columns:minmax(0,1fr)}
+html.ani:not(.scene) #fun:has(.a-duel,.a-frise,.a-mys)>*{grid-column:1/-1;grid-row:auto}
 html.ani:not(.scene) #fun:has(.a-duel){max-width:min(860px,calc((100vh - 300px)*1.33))}
+html.ani:not(.scene) #fun:has(.a-gag){max-width:min(860px,calc((100vh - 390px)*1.33))}
 html.ani:not(.scene) #fun:has(.a-pix,.a-por){max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-html.ani #fun:has(.a-quatre,.a-duel,.a-mem) .speaker{padding:8px 14px 10px}
-.ani #fun:has(.a-quatre,.a-duel,.a-frise,.a-mem) #funBody{margin-top:12px}
+html.ani #fun:has(.a-duel) .speaker{padding:8px 14px 10px}
+.ani #fun:has(.a-duel,.a-frise,.a-mys) #funBody{margin-top:12px}
 .ani .a-carte img{height:min(31vh,250px)}
 .ani .a-carte b{font-size:46px}
 .ani .a-carte span{font-size:40px}
@@ -128,7 +145,6 @@ html.ani #fun:has(.a-quatre,.a-duel,.a-mem) .speaker{padding:8px 14px 10px}
 .a-frise figure small{font-size:13px}
 .a-frise button{flex-basis:52px;font-size:21px}
 .a-frise{justify-content:center}
-.a-mem{grid-template-columns:repeat(var(--c),1fr);gap:9px}
 }
 @media (max-width:999px){
 html.ani.poke #fun:has(.a-plan,.a-emo,.a-res,.a-pix,.choix) .speaker{display:flex;align-items:stretch;gap:2px;padding:9px 0 0}
@@ -136,18 +152,14 @@ html.ani.poke #fun:has(.a-plan,.a-emo,.a-res,.a-pix,.choix) .speaker>:not(#funBo
 html.ani.poke #fun:has(.a-plan,.a-emo,.a-res,.a-pix,.choix) .speaker>#funBox{margin:6px 0 0}
 .a-res{margin:8px 6px 0}
 .a-pix,.a-por{height:min(31vh,300px)}
-.ani #fun:has(.a-pers) .speaker{display:grid;grid-template-columns:104px 1fr;gap:2px 14px;padding:8px}
-.ani #fun:has(.a-pers) .speaker>*{grid-column:2}
-.ani #fun:has(.a-pers) #funBox{display:contents}
-.ani #fun:has(.a-pers) .a-por{grid-column:1;grid-row:1/span 6;height:auto;width:104px;margin:0}
-.ani #fun:has(.a-pers) .a-leg{grid-column:2;text-align:left;margin:0;font-size:22px}
 .a-pers button{aspect-ratio:1}
 .a-pers img{object-position:50% 20%}
+.a-mys>div{grid-template-columns:58px repeat(4,1fr)}
+.a-mys img{width:58px;grid-row:1/4}
+.a-mys span{font-size:13px;padding:4px 5px 5px}
+.a-mys span:nth-of-type(3){grid-column:span 2}
+.a-ind>*{height:92px}
 .a-frise figure{width:70px}
 .a-frise button{flex-basis:38px;min-height:104px;font-size:15px}
 }
-@media (max-width:600px){
-.a-quatre{grid-template-columns:1fr}
-.a-quatre button{aspect-ratio:auto;height:min(17.2vh,150px)}
-}
-@media (prefers-reduced-motion:reduce){.ani .dex button,.a-duel button,.a-mem .neuf>span{animation:none!important}.ani .dex i{transition:none}}
+@media (prefers-reduced-motion:reduce){.ani .dex button,.a-duel button{animation:none!important}.ani .dex i{transition:none}}

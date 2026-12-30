@@ -1556,10 +1556,10 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Trouvé tout de suite : 6 points. Chaque fois que tu demandes plus net, tu perds 1 point.</li>
         <li>À plusieurs, chacun avance à son rythme.</li>
       </ol>
-      <ol class="rules" id="rulesAint">
-        <li>Quatre images. Trois viennent du même animé, une vient d'ailleurs. Touche celle qui n'a rien à faire là.</li>
-        <li>Réponse exacte : 2 points. À plusieurs, le plus rapide à avoir juste prend 1 point de plus.</li>
-        <li>Sur un seul écran, vous criez la réponse et vous désignez celui qui a trouvé.</li>
+      <ol class="rules" id="rulesAcas">
+        <li>Les persos d'un animé arrivent un par un, du moins connu au plus connu. Trouve l'animé.</li>
+        <li>Trouvé avec un seul perso : 6 points. Chaque perso en plus coûte 1 point.</li>
+        <li>À plusieurs, chacun avance à son rythme et personne ne voit où en sont les autres.</li>
       </ol>
       <ol class="rules" id="rulesAres">
         <li>Un résumé affreux, mais vrai. Trouve de quel animé il parle.</li>
@@ -1571,13 +1571,14 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Réponse exacte : 2 points. À plusieurs, le plus rapide à avoir juste prend 1 point de plus.</li>
         <li>Sur un seul écran, vous criez la réponse et vous désignez celui qui a trouvé.</li>
       </ol>
-      <ol class="rules" id="rulesAvoi">
-        <li>Un perso s'affiche avec le nom de son animé. Parmi les quatre en dessous, un seul a le même doubleur japonais.</li>
+      <ol class="rules" id="rulesAgag">
+        <li>Deux persos de deux œuvres différentes. Touche celui qui peut détruire le plus gros : un immeuble, une ville, une planète…</li>
+        <li>C'est le potentiel de destruction des fiches du site, les mêmes que dans les enchères. Les techniques spéciales ne comptent pas.</li>
         <li>Réponse exacte : 2 points. À plusieurs, le plus rapide à avoir juste prend 1 point de plus.</li>
         <li>Sur un seul écran, vous criez la réponse et vous désignez celui qui a trouvé.</li>
       </ol>
-      <ol class="rules" id="rulesAplu">
-        <li>Deux animés. Trouve celui que le plus de gens ont dans leur liste sur AniList, le site où les fans notent ce qu'ils regardent.</li>
+      <ol class="rules" id="rulesArpl">
+        <li>Une réplique culte s'affiche, avec quatre persos. Touche celui qui l'a dite.</li>
         <li>Réponse exacte : 2 points. À plusieurs, le plus rapide à avoir juste prend 1 point de plus.</li>
         <li>Sur un seul écran, vous criez la réponse et vous désignez celui qui a trouvé.</li>
       </ol>
@@ -1586,10 +1587,11 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Bien placée : 1 point. Sinon, elle se range toute seule au bon endroit et tu ne marques rien.</li>
         <li>Deux animés de la même année : les deux places comptent. À plusieurs, chacun son tour.</li>
       </ol>
-      <ol class="rules" id="rulesAmem">
-        <li>Retourne deux cartes. Si elles vont ensemble, la paire est à toi.</li>
-        <li>Une paire, tu choisis ce que c'est : deux fois la même image, un perso et l'affiche de son animé, ou deux persos du même animé.</li>
-        <li>À plusieurs, si tu trouves tu rejoues, sinon tu passes la main. Seul, tu essaies de finir en peu de coups.</li>
+      <ol class="rules" id="rulesAmys">
+        <li>Un animé est caché. Propose un nom : le jeu compare le tien au mystère.</li>
+        <li>Vert, c'est pareil. Jaune, c'est presque ça. Les flèches disent si le mystère est au-dessus ou en dessous.</li>
+        <li>Au bout de 4, 7 et 10 essais, un indice arrive.</li>
+        <li>À plusieurs, chacun propose à son tour sur la même liste. Celui qui trouve gagne 3 points.</li>
       </ol>
       <ol class="rules" id="rulesAtou">
         <li>Des persos ou des animés tirés au hasard s'affrontent deux par deux. Vous gardez celui que vous préférez.</li>
@@ -2174,7 +2176,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80, vol: 67, am: "acap", aniv: [1, 2], anb: 10, arep: "choix", apai: 8, apr: "aff", aqoi: "p", atai: 16, avus: [] };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80, vol: 67, am: "acap", aniv: [1, 2], anb: 10, arep: "choix", amhw: false, aqoi: "p", atai: 16, avus: [] };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -2299,16 +2301,17 @@ const AINFO = {
   acap: ["La capture", "Une image. Quel animé ?", "Une image d'un épisode, et tu dis de quel animé elle vient."],
   asab: ["Coup de sabre", "Tranche pour voir", "L'image est cachée. Chaque coup de sabre en ouvre un bout, mais te coûte un point."],
   apix: ["En pixels", "C'est quel perso ?", "Un perso en gros carrés, de plus en plus net. Plus tu trouves tôt, plus ça rapporte."],
-  aint: ["L'image en trop", "Une des quatre ment", "Quatre images : trois du même animé, une venue d'ailleurs. Trouve-la."],
+  acas: ["Le casting", "Du figurant au héros", "Les persos d'un animé arrivent un par un, du moins connu au plus connu. Plus tu trouves tôt, plus ça rapporte."],
+  agag: ["Qui gagne ?", "Qui casse le plus gros ?", "Deux persos face à face. Lequel a le plus gros potentiel de destruction ?"],
+  arpl: ["La réplique", "Qui a dit ça ?", "Une réplique culte, quatre persos. Qui l'a dite ?"],
+  amys: ["Animé mystère", "Chaque essai t'en dit plus", "Propose un animé : tu vois ce qu'il a en commun avec celui qui est caché. Trouve-le en peu d'essais."],
   ares: ["Mal résumé", "C'est pas faux…", "Le pire résumé possible, mais tout est vrai. C'est quel animé ?"],
   aemo: ["En émojis", "Quatre émojis, un animé", "Un animé raconté en émojis. À toi de le reconnaître."],
-  avoi: ["La même voix", "Qui partage son doubleur ?", "Un perso, quatre autres : lequel a le même doubleur japonais ?"],
-  aplu: ["Le plus vu", "Lequel a le plus de fans ?", "Deux animés. Lequel est dans le plus de listes ?"],
   afri: ["La frise", "Avant ou après ?", "Place chaque animé au bon endroit dans le temps."],
-  amem: ["Les paires", "Retourne, retiens", "Un memory avec des persos et leurs animés."],
   atou: ["Le grand tournoi", "Il n'en restera qu'un", "Des persos ou des animés s'affrontent deux par deux. Lequel tu gardes ?"]
 };
 const AMODES = Object.keys(AINFO);
+["mode", "am"].forEach(k => { if (["aint", "avoi", "aplu", "amem"].includes(S[k])) S[k] = "acap"; });
 const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
@@ -2331,7 +2334,7 @@ const lisMusiques = () => {
 let musP = null;
 const musiques = () => musP || (musP = script("musiques.js?v=2").then(lisMusiques));
 let aniP = null, ANI = null;
-const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=1"), style("animes.css?v=1")]).then(() => { ANI = lisAnimes(); }));
+const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=2"), style("animes.css?v=2")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
 const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
 const plat = s => mou(String(s).toLowerCase().replace(/^the /, "").replace(/\b[ivx]+\b/g, r => ROM[r] || r));
 const NOMSO = new Map();
@@ -4809,19 +4812,25 @@ FUN.pnuz = {
   act: FUN.pcom.act, recap: FUN.pcom.recap
 };
 const lisAnimes = () => {
-  const PF = { c: "https://img1.ak.crunchyroll.com/i/", k: "https://media.kitsu.app/episodes/thumbnails/", g: "https://www.ghibli.jp/gallery/", y: "https://i.ytimg.com/vi/", a: "https://s4.anilist.co/file/anilistcdn/character/large/", m: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/", h: "https://" };
-  const url = u => PF[u[0]] + u.slice(2), W = [], P = [], NW = new Map();
+  const PF = { c: "https://img1.ak.crunchyroll.com/i/", k: "https://media.kitsu.app/episodes/thumbnails/", g: "https://www.ghibli.jp/gallery/", y: "https://i.ytimg.com/vi/", a: "https://s4.anilist.co/file/anilistcdn/character/large/", m: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/", b: "https://s4.anilist.co/file/anilistcdn/media/anime/banner/", x: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/", n: "https://s4.anilist.co/file/anilistcdn/media/manga/banner/", h: "https://" };
+  const url = u => PF[u[0]] + u.slice(2), W = [], P = [], REPL = [], NW = new Map();
   ANIMES.split("\n").forEach(r => {
     const c = r.slice(1).split("|"), w = W[W.length - 1];
-    if (r[0] === "#") W.push({ i: W.length, n: c[0], lv: +c[1], an: +c[2], pop: +c[3], aff: url(c[4]), al: c[5].split("/").filter(Boolean), p: c[6], e: c[7], im: [], ps: [] });
-    else if (r[0] === "=") w.im = r.slice(1).split(" ").map(url);
-    else { w.ps.push(P.length); P.push({ i: P.length, w: w.i, n: c[0], u: url(c[1]), v: c[2] }); }
+    if (r[0] === "#") W.push({ i: W.length, n: c[0], lv: +c[1], an: +c[2], pop: +c[3], aff: url(c[4]), al: c[5].split("/").filter(Boolean), p: c[6], e: c[7], st: c[8], g: c[9], so: c[10], f: c[11], no: +c[12], im: [], ps: [] });
+    else if (r[0] === "=") w.im = r.slice(1).split(" ").filter(Boolean).map(url);
+    else if (r[0] === '"') {
+      const [nom, o] = c[0].split("~");
+      if (o) P.push({ i: P.length, w: w.i, n: nom, u: picUrl(nom, o) });
+      REPL.push({ w: w.i, p: o ? P.length - 1 : w.ps[+nom], t: c[1] });
+    }
+    else { w.ps.push(P.length); P.push({ i: P.length, w: w.i, n: c[0], u: url(c[1]) }); }
   });
   W.forEach(w => [w.n, ...w.al].forEach(k => { k = plat(k); if (!NW.has(k)) NW.set(k, w.i); }));
   $("nomsAn").innerHTML = W.map(w => `<option value="${esc(w.n)}">`).join("");
 
   const NIV = { 1: "Les connus", 2: "Plus pointus", 3: "Les pépites" }, VIDE_A = "Pas assez d'animés à ce niveau : ajoutes-en un.";
-  const dispo = () => W.filter(w => !S.aniv.length || S.aniv.includes(w.lv));
+  const dispo = () => W.filter(w => (w.f !== "K" || S.amhw) && (!S.aniv.length || S.aniv.includes(w.lv)));
+  const GENRE = { a: "Action", b: "Aventure", c: "Comédie", d: "Drame", e: "Ecchi", f: "Fantasy", g: "Horreur", h: "Magical girl", i: "Mecha", j: "Musique", k: "Mystère", l: "Psychologique", m: "Romance", n: "SF", o: "Tranche de vie", p: "Sport", q: "Surnaturel", r: "Thriller" }, SOURCE = { m: "Manga", l: "Roman", o: "Original", j: "Jeu vidéo", v: "Visual novel", w: "Webtoon" }, FORMAT = { S: "Série", F: "Film", K: "Manhwa" };
   const frais = (l, k) => {
     const m = shuffle(l.slice()), r = m.filter(w => !S.avus.includes(w.n)).concat(m.filter(w => S.avus.includes(w.n))).slice(0, k);
     S.avus = S.avus.concat(r.map(w => w.n)).slice(-60);
@@ -4830,28 +4839,44 @@ const lisAnimes = () => {
   };
   const un = l => l[rand(l.length)], tete = w => w.ps.slice(0, 5);
   const autresW = (w, k, l) => shuffle(l.filter(x => x.i !== w.i)).slice(0, k);
-  const PTS = { asab: 1, apix: 1 };
+  const PTS = { asab: 1, apix: 1, acas: 1 }, cast = w => w.ps.slice(0, 6).reverse(), pas = q => G.mode === "acas" ? cast(W[q.w]).length - 1 : 5, scene = q => W[q.w].im[q.m] || W[q.w].aff;
 
   const T = {
-    acap: { q: "C'est quel animé ?", deal: (w, l) => ({ w: w.i, m: rand(w.im.length), c: S.arep === "choix" ? shuffle([w, ...autresW(w, 3, l)]).map(x => x.i) : null }) },
-    asab: { q: "C'est quel animé ?", plus: "Un coup de plus", deal: (w, l) => T.acap.deal(w, l) },
+    acap: { q: "C'est quel animé ?", ok: w => w.im.length, deal: (w, l) => ({ w: w.i, m: rand(w.im.length || 1), c: S.arep === "choix" ? shuffle([w, ...autresW(w, 3, l)]).map(x => x.i) : null }) },
+    acas: { q: "C'est quel animé ?", ok: w => w.ps.length > 3, plus: "Un perso de plus", deal: (w, l) => T.acap.deal(w, l) },
+    asab: { q: "C'est quel animé ?", ok: w => w.im.length, plus: "Un coup de plus", deal: (w, l) => T.acap.deal(w, l) },
     apix: { q: "C'est qui ?", plus: "Plus net", perso: 1, deal: (w, l) => { const p = un(tete(w)); return { w: w.i, p, c: shuffle([p, ...autresW(w, 3, l.filter(x => x.ps.length)).map(x => un(tete(x)))]) }; }, ok: w => w.ps.length },
-    ares: { q: "C'est quel animé ?", deal: (w, l) => T.acap.deal(w, l) },
-    aemo: { q: "C'est quel animé ?", deal: (w, l) => T.acap.deal(w, l) },
-    aint: { q: "Laquelle n'a rien à faire là ?", ok: w => w.im.length > 3, deal: (w, l) => { const o = autresW(w, 1, l)[0], t = shuffle([...shuffle(w.im.map((_, i) => i)).slice(0, 3).map(i => [w.i, i]), [o.i, rand(o.im.length)]]); return { w: w.i, o: o.i, t, x: t.findIndex(z => z[0] === o.i) }; } },
-    avoi: { q: "Qui a la même voix ?", deal: null },
-    aplu: { q: "Lequel est le plus regardé ?", deal: (w, l) => { const o = un(l.filter(x => Math.max(x.pop, w.pop) / Math.min(x.pop, w.pop) > 1.25)); return o && { w: w.i, d: shuffle([w.i, o.i]) }; } }
+    ares: { q: "C'est quel animé ?", ok: w => w.p, deal: (w, l) => T.acap.deal(w, l) },
+    aemo: { q: "C'est quel animé ?", ok: w => w.e, deal: (w, l) => T.acap.deal(w, l) },
+    arpl: { q: "Qui a dit ça ?", tout: l => repliques(l) },
+    agag: { q: "Qui casse le plus gros ?", tout: () => duels() }
   };
-  const voix = l => {
-    const g = {}, ici = new Set(l.map(w => w.i));
-    P.forEach(p => { if (p.v && ici.has(p.w)) (g[p.v] = g[p.v] || []).push(p); });
-    return shuffle(Object.values(g).filter(t => new Set(t.map(p => p.w)).size > 1)).slice(0, +S.anb).map(t => {
-      const a = un(t), b = un(t.filter(p => p.w !== a.w)), pr = [a.w, b.w], r = [b.i];
-      shuffle(P.filter(p => ici.has(p.w) && p.v && p.v !== a.v)).forEach(p => { if (r.length < 4 && !pr.includes(p.w)) { r.push(p.i); pr.push(p.w); } });
-      return { w: a.w, p: a.i, b: b.i, c: shuffle(r) };
+  const repliques = l => {
+    const ici = new Set(l.map(w => w.i)), pers = l.filter(w => w.ps.length);
+    return shuffle(REPL.filter(r => ici.has(r.w))).slice(0, +S.anb).map(r => {
+      const memes = W[r.w].ps.filter(p => p !== r.p), c = [r.p, ...(memes.length ? [un(memes.slice(0, 5))] : [])];
+      autresW(W[r.w], 4 - c.length, pers).forEach(w => c.push(un(tete(w))));
+      return { w: r.w, p: r.p, t: REPL.indexOf(r), c: shuffle(c) };
     });
   };
-  const bon = (q, d) => G.mode === "aint" ? d === q.x : G.mode === "avoi" ? d === q.b : G.mode === "aplu" ? d === (W[q.d[0]].pop > W[q.d[1]].pop ? q.d[0] : q.d[1]) : G.mode === "apix" ? d === q.p : d === q.w;
+  const RANG = ["Human level", "Building level", "City level", "Mountain level", "Country level", "Continent level", "Planetary", "Solar System level", "Galactic", "Universal", "Multiversal", "Outerversal"];
+  const duels = () => {
+    const I = typeof INFO === "object" ? INFO : {}, g = {}, vus = new Set(), qs = [];
+    Object.keys(ENCH).filter(t => !["Pokémon", "Jeux vidéo", "Films & dessins animés"].includes(t) && (S.amhw || t !== "Manhwa")).forEach(t => ENCH[t].forEach(s => {
+      const { w, o } = parseBid(t, s), k = w + "|" + o, r = RANG.indexOf((I[k] || [])[0]);
+      if (r >= 0 && !vus.has(k) && picUrl(w, o)) { vus.add(k); (g[o] = g[o] || []).push([w, o, r]); }
+    }));
+    const oeuvres = Object.keys(g);
+    vus.clear();
+    for (let i = 0; i < 4000 && qs.length < +S.anb && oeuvres.length > 1; i++) {
+      const a = un(g[un(oeuvres)]), b = un(g[un(oeuvres)]), e = Math.abs(a[2] - b[2]);
+      if (a[1] === b[1] || !e || e > 3 || vus.has(a[0] + a[1]) || vus.has(b[0] + b[1])) continue;
+      vus.add(a[0] + a[1]); vus.add(b[0] + b[1]);
+      qs.push({ d: [a, b], x: +(b[2] > a[2]) });
+    }
+    return qs;
+  };
+  const bon = (q, d) => G.mode === "agag" ? d === q.x : d === (T[G.mode].perso || G.mode === "arpl" ? q.p : q.w);
 
   const fente = (g, k) => {
     let s = (g % 99991) * 7 + k * 131 + 13;
@@ -4864,14 +4889,15 @@ const lisAnimes = () => {
   const visuel = (q, rep, h) => {
     const w = W[q.w], m = G.mode;
     if (m === "acap") return plan(w.im[q.m]);
+    if (m === "acas") return `<div class="a-cas">${cast(w).map((p, i) => i <= h ? `<figure${i === h && !rep ? ' class="neuf"' : ""}><img src="${esc(P[p].u)}" alt="" data-n="?">${rep ? `<figcaption>${esc(P[p].n)}</figcaption>` : ""}</figure>` : "<figure></figure>").join("")}</div>`;
+    if (m === "arpl") return `<blockquote class="a-res a-dit">${esc(REPL[q.t].t)}</blockquote>`;
     if (m === "asab") return rep ? plan(w.im[q.m]) : `<div class="a-plan a-sab" data-h="${h}">${fente(G.id, G.k).slice(0, h + 1).map(([z, f, l], i) => `<i${i === h ? ' class="neuf"' : ""} data-z="${z}" style="clip-path:${f};background-image:url('${esc(w.im[q.m])}')"></i>${i === h ? `<b style="clip-path:${l}"></b>` : ""}`).join("")}</div>`;
     if (m === "apix") return rep ? porte(q.p) : `<canvas class="a-pix" width="460" height="690" data-u="${esc(P[q.p].u)}" data-b="${[8, 12, 17, 25, 38, 64][h]}"></canvas>`;
-    if (m === "ares") return (rep ? plan(w.im[q.m]) : "") + `<blockquote class="a-res">${esc(w.p)}</blockquote>`;
-    if (m === "aemo") return (rep ? plan(w.im[q.m]) : "") + `<div class="a-emo">${esc(w.e)}</div>`;
-    if (m === "avoi") return porte(q.p) + `<p class="a-leg">${esc(P[q.p].n)}<small>${esc(w.n)}</small></p>`;
+    if (m === "ares") return (rep ? plan(scene(q)) : "") + `<blockquote class="a-res">${esc(w.p)}</blockquote>`;
+    if (m === "aemo") return (rep ? plan(scene(q)) : "") + `<div class="a-emo">${esc(w.e)}</div>`;
     return "";
   };
-  const aVoir = q => q ? [["acap", "asab", "ares", "aemo"].includes(G.mode) ? W[q.w].im[q.m] : "", q.p !== undefined ? P[q.p].u : "", ...(q.t || []).map(([w, i]) => W[w].im[i]), ...(G.mode === "avoi" ? q.c.map(p => P[p].u) : []), ...(q.d || []).map(w => W[w].aff)].filter(Boolean) : [];
+  const aVoir = q => q ? [...(["acap", "asab", "ares", "aemo"].includes(G.mode) ? [scene(q)] : []), ...(q.p !== undefined ? [P[q.p].u] : []), ...(G.mode === "arpl" ? q.c.map(p => P[p].u) : []), ...(G.mode === "acas" ? cast(W[q.w]).map(p => P[p].u) : []), ...(q.d || []).map(([p, o]) => picUrl(p, o))] : [];
   const forme = `<form class="clueForm" data-f="r" data-ani><input class="field" list="nomsAn" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Nom de l'animé" aria-label="Nom de l'animé"><button class="mini">OK</button></form><p class="ko" role="status"></p>`;
   let cleV = "", debutV = 0;
   const ms = () => Math.round(performance.now() - debutV), nb = x => x.toLocaleString("fr"), sec = i => (G.rep[i].t / 1000).toFixed(1).replace(".", ",") + " s";
@@ -4880,34 +4906,33 @@ const lisAnimes = () => {
     deal() {
       const l = dispo(), t = T[m], voi = !online() && n() > 1;
       if (l.length < 5) return VIDE_A;
-      const qs = m === "avoi" ? voix(l) : frais(l.filter(w => !t.ok || t.ok(w)), +S.anb).map(w => t.deal(w, l)).filter(Boolean);
+      const qs = t.tout ? t.tout(l) : frais(l.filter(w => !t.ok || t.ok(w)), +S.anb).map(w => t.deal(w, l)).filter(Boolean);
       if (qs.length < 3) return VIDE_A;
       return { qs, k: 0, pts: R.names.map(() => 0), rep: {}, bons: [], quoi: quoi(), voix: voi, phase: "q" };
     },
     paint(on, me) {
-      const q = G.qs[G.k], w = W[q.w], t = T[m], rep = G.phase === "rep", solo = n() === 1, h = PTS[m] ? rep ? 5 : etape() : 0, A = G.rep[on ? me : 0], joueur = !on || me >= 0, fait = !rep && on && me in G.rep, peut = !rep && !G.voix && joueur && !fait, reste = G.k < G.qs.length - 1, cle = G.id + "-" + G.k;
+      const q = G.qs[G.k], w = W[q.w], t = T[m], rep = G.phase === "rep", solo = n() === 1, h = PTS[m] ? rep ? 5 : Math.min(etape(), pas(q)) : 0, A = G.rep[on ? me : 0], joueur = !on || me >= 0, fait = !rep && on && me in G.rep, peut = !rep && !G.voix && joueur && !fait, reste = G.k < G.qs.length - 1, cle = G.id + "-" + G.k;
       if (cle !== cleV) { cleV = cle; debutV = performance.now(); }
       aVoir(G.qs[G.k + 1]).forEach(u => { new Image().src = u; });
       const qui = d => rep && !solo ? R.names.map((_, j) => G.rep[j] && G.rep[j].d === d ? esc(name(j)) : "").filter(Boolean).join(", ") : "";
-      const cl = d => rep && bon(q, d) ? "bon" : rep && A && A.d === d ? "faux" : fait && A.d === d ? "moi" : "";
+      const cl = d => rep && bon(q, d) ? "bon" : rep && A && A.d === d ? "faux" : rep && m === "agag" ? "perdu" : fait && A.d === d ? "moi" : "";
       const im = (d, u, x, s) => `<button data-a="r" data-d="${d}" class="${cl(d)}"${peut ? "" : " disabled"}><img src="${esc(u)}" alt="" data-n="${esc(x || "?")}">${x || s ? `<span>${esc(x)}${s ? `<small>${esc(s)}</small>` : ""}</span>` : ""}${qui(d) ? `<em>${qui(d)}</em>` : ""}</button>`;
       let body = "";
-      if (m === "aint") body = `<div class="a-img a-quatre">${q.t.map(([x, i], k) => im(k, W[x].im[i], rep ? W[x].n : "")).join("")}</div>`;
-      else if (m === "avoi") body = `<div class="a-img a-pers">${q.c.map(p => im(p, P[p].u, P[p].n, rep ? P[p].v : W[P[p].w].n)).join("")}</div>`;
-      else if (m === "aplu") body = `<div class="a-img a-duel">${q.d.map(x => im(x, W[x].aff, W[x].n, rep ? nb(W[x].pop) + " fans" : "")).join("")}</div>`;
+      if (m === "arpl") body = `<div class="a-img a-pers">${q.c.map(p => im(p, P[p].u, P[p].n, W[P[p].w].n)).join("")}</div>`;
+      else if (m === "agag") body = `<div class="a-img a-duel a-gag"${rep ? ` data-x="${q.x}"` : ""}>${q.d.map(([p, o, r], k) => im(k, picUrl(p, o), p, rep ? RANG[r] : o)).join("")}<b>${rep ? "K.O." : "VS"}</b></div>`;
       else if (q.c && !G.voix) body = `<div class="choix">${q.c.map((d, k) => `<button data-a="r" data-d="${d}" class="${cl(d)}"${peut ? "" : " disabled"}><i>${k + 1}</i>${esc(t.perso ? P[d].n : W[d].n)}<small>${qui(d)}</small></button>`).join("")}</div>`;
       else if (peut) body = forme;
       if (rep && G.voix) body += quiATrouve(G.qui) + btn("Personne", "ok", -1, "link") + (G.qui === undefined ? "" : tableau(G.pts));
       else if (rep && !solo) body += box(R.names.map((_, i) => row(i, name(i) + (G.gain1[i] && G.rep[i] && !PTS[m] ? " · " + sec(i) : ""), (G.gain1[i] ? "+" + G.gain1[i] + " · " : "") + G.pts[i] + " pt" + (G.pts[i] > 1 ? "s" : ""))).join(""));
       else if (!solo && !peut) body += tableau(G.pts);
-      const sol = m === "aint" ? W[q.o].n : m === "avoi" ? P[q.b].n : m === "aplu" ? (W[q.d[0]].pop > W[q.d[1]].pop ? W[q.d[0]] : W[q.d[1]]).n : t.perso ? P[q.p].n : w.n;
+      const sol = m === "agag" ? q.d[q.x][0] : t.perso || m === "arpl" ? P[q.p].n : w.n;
       return {
         title: TITLES[m], step: (G.k + 1) + " / " + G.qs.length, who: -1, small: 1,
         pill: rep ? (G.voix || !A ? "" : G.gain1[on ? me : 0] ? "Trouvé" + (PTS[m] ? ", +" + (6 - A.h) : "") : A.d < 0 ? "Passé" : "Raté") : PTS[m] ? (6 - h) + " point" + (h < 5 ? "s" : "") + " à prendre" : "",
         name: rep ? sol : t.q,
-        text: rep ? (m === "aint" ? "Les trois autres, c'est " + w.n + "." : m === "avoi" ? "La voix de " + P[q.p].v + "." : t.perso ? w.n : m === "aplu" ? "D'après les listes des membres d'AniList." : "Sorti en " + w.an + ".") : G.voix ? "Criez la réponse." : "",
+        text: rep ? (m === "agag" ? (INFO[q.d[q.x][0] + "|" + q.d[q.x][1]] || [])[1] || "" : t.perso || m === "arpl" ? w.n : "Sorti en " + w.an + ".") : G.voix ? "Criez la réponse." : "",
         box: visuel(q, rep, h), body,
-        btns: rep ? (G.voix && G.qui === undefined ? "" : btnPret(me, reste)) : ((peut || G.voix) && PTS[m] && h < 5 ? `<button class="go" data-l="${G.k * 10 + h + 1}">${t.plus} <small>(−1 point)</small></button>` : "") + (G.voix ? btn("Voir la réponse", "voir") : peut ? btn("Je passe", "r", -1, "link") : isHost() ? btn("Voir la réponse sans attendre", "voir", undefined, "link") : ""),
+        btns: rep ? (G.voix && G.qui === undefined ? "" : btnPret(me, reste)) : ((peut || G.voix) && PTS[m] && h < pas(q) ? `<button class="go" data-l="${G.k * 10 + h + 1}">${t.plus} <small>(−1 point)</small></button>` : "") + (G.voix ? btn("Voir la réponse", "voir") : peut ? btn("Je passe", "r", -1, "link") : isHost() ? btn("Voir la réponse sans attendre", "voir", undefined, "link") : ""),
         hint: rep && online() && !solo ? pasPrets() : rep || G.voix || solo ? (solo && G.k + rep ? G.pts[0] + " point" + (G.pts[0] > 1 ? "s" : "") : "") : fait || !joueur ? "En attente de : " + R.names.map((_, i) => i in G.rep || parti(i) ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
       };
     },
@@ -4943,7 +4968,7 @@ const lisAnimes = () => {
       G.k--;
       fin(G.pts, G.quoi + "|" + S.arep + G.qs.length, G.qs.length * (PTS[m] ? 6 : 2));
     },
-    recap: () => `<ul class="pistes">${G.qs.map((q, k) => { const b = G.bons[k] || [], w = W[q.w], p = q.p !== undefined && P[q.p]; return `<li><img src="${esc(p ? p.u : w.aff)}" alt="" loading="lazy"><span>${esc(p ? p.n : w.n)}<small>${esc(p ? w.n : w.an)}</small></span><b>${b.length ? n() === 1 ? "Trouvé" : esc(b.map(name).join(", ")) : "Raté"}</b></li>`; }).join("")}</ul>`
+    recap: () => `<ul class="pistes">${G.qs.map((q, k) => { const b = G.bons[k] || [], w = W[q.w], p = q.p !== undefined && P[q.p], g = q.d && q.d[q.x]; return `<li><img src="${esc(g ? picUrl(g[0], g[1]) : p ? p.u : w.aff)}" alt="" loading="lazy"><span>${esc(g ? g[0] + " bat " + q.d[1 - q.x][0] : p ? p.n : w.n)}<small>${esc(g ? RANG[g[2]] : m === "arpl" ? REPL[q.t].t : p ? w.n : w.an)}</small></span><b>${b.length ? n() === 1 ? "Trouvé" : esc(b.map(name).join(", ")) : "Raté"}</b></li>`; }).join("")}</ul>`
   });
   Object.keys(T).forEach(m => { FUN[m] = question(m); });
 
@@ -4983,36 +5008,48 @@ const lisAnimes = () => {
       },
       recap: () => `<ul class="pistes">${G.l.map(i => `<li><img src="${esc(W[i].aff)}" alt="" loading="lazy"><span>${esc(W[i].n)}</span><b>${W[i].an}</b></li>`).join("")}</ul>`
     },
-    amem: {
+    amys: {
       deal(start) {
-        const k = +S.apai, l = frais(dispo().filter(w => w.ps.length > 1), k);
-        if (l.length < k) return VIDE_A;
-        const c = l.flatMap((w, p) => { const a = shuffle(tete(w)); return S.apr === "duo" ? [[P[a[0]].u, P[a[0]].n, p], [P[a[1]].u, P[a[1]].n, p]] : S.apr === "aff" ? [[P[a[0]].u, P[a[0]].n, p], [w.aff, w.n, p]] : [[P[a[0]].u, P[a[0]].n, p], [P[a[0]].u, P[a[0]].n, p]]; });
-        return { c: shuffle(c), w: l.map(w => w.i), sel: [], pris: {}, turn: start, coups: 0, pts: R.names.map(() => 0), der: "", dur: S.apr };
+        const l = dispo().filter(w => w.g && w.no);
+        return l.length < 5 ? VIDE_A : { w: frais(l, 1)[0].i, ess: [], turn: start, ok: -1, phase: "run", quoi: quoi() };
+      },
+      cases(q, w) {
+        const nb = (x, y, pres, t) => [t, x === y ? "ok" : Math.abs(x - y) <= pres ? "pres" : "non", x === y ? "" : y > x ? "↑" : "↓"], mil = x => x < 1000 ? x : Math.round(x / 1000) + " k", com = [...q.g].filter(c => w.g.includes(c));
+        return [
+          ["Année", ...nb(q.an, w.an, 2, q.an)],
+          ["Studio", q.st || "?", q.st === w.st ? "ok" : "non", ""],
+          ["Genres", [...q.g].map(c => w.g.includes(c) ? GENRE[c] : `<s>${GENRE[c]}</s>`).join(", "), com.length === q.g.length && q.g.length === w.g.length ? "ok" : com.length ? "pres" : "non", ""],
+          ["Source", SOURCE[q.so] || "Autre", q.so === w.so ? "ok" : "non", ""],
+          ["Format", FORMAT[q.f], q.f === w.f ? "ok" : "non", ""],
+          ["Note", ...nb(q.no, w.no, 3, q.no + " / 100")],
+          ["Fans", ...nb(q.pop, w.pop, w.pop * .2, mil(q.pop))]
+        ];
       },
       paint(on, m) {
-        const fini = Object.keys(G.pris).length === G.c.length, solo = n() === 1, moi = !fini && (!on || m === G.turn);
+        const w = W[G.w], k = G.ess.length, t = (G.turn + k) % n(), solo = n() === 1, rep = G.phase === "rep", can = !rep && (!on || t === m);
+        const A = [w.e && `<div class="a-emo">${esc(w.e)}</div>`, w.ps.length > 1 && porte(cast(w)[0]), w.im[0] && plan(w.im[0])].filter(Boolean).map((x, i) => [i * 3 + 4, x]), nx = A.find(x => x[0] > k);
         return {
-          title: "Les paires", step: G.coups + " coup" + (G.coups > 1 ? "s" : ""), pill: "", who: solo || fini ? -1 : G.turn, small: 1,
-          name: fini ? "Tout est trouvé" : solo ? "Retrouve les paires" : name(G.turn) + " retourne", text: G.der || { img: "Deux fois la même image.", aff: "Un perso et l'affiche de son animé.", duo: "Deux persos du même animé." }[G.dur], box: "",
-          body: `<div class="a-mem" style="--c:${G.c.length / 2}">${G.c.map(([u, t], i) => { const x = i in G.pris, v = x || G.sel.includes(i); return `<button data-a="c" data-d="${i}" aria-label="${v ? esc(t) : "Carte " + (i + 1)}" class="${v ? "vue" : ""}${x ? " pris" : ""}${G.sel[G.sel.length - 1] === i || x && !G.sel.length && G.paire && G.paire.includes(i) ? " neuf" : ""}"${x ? ` style="--j:${COLORS[(R.looks[G.pris[i]] || {}).c || 0]}"` : ""}${v || !moi ? " disabled" : ""}><span><i></i><img src="${v ? esc(u) : ""}" alt="" ${v ? "" : "hidden"}><b>${v ? esc(t) : ""}</b></span></button>`; }).join("")}</div>` + tableau(G.pts),
-          btns: fini ? btn("Voir le résultat", "next") : "", hint: fini || moi ? "" : "Au tour de " + name(G.turn) + "."
+          title: "Animé mystère", step: k ? k + (k > 1 ? " essais" : " essai") : "", pill: "", who: solo || rep && G.ok < 0 ? -1 : rep ? G.ok : t, small: 1,
+          name: rep ? w.n : can ? (on || solo ? "" : name(t) + ", ") + (on || solo ? "Propose" : "propose") + " un animé" : "C'est à " + name(t),
+          text: rep ? (G.ok < 0 ? "Personne n'a trouvé." : (solo ? "Trouvé" : name(G.ok) + " a trouvé") + " en " + k + " essai" + (k > 1 ? "s." : ".")) : k ? "" : "N'importe lequel pour commencer : tu verras ce qu'il a en commun avec celui qui est caché.",
+          box: (rep ? `<div class="a-por"><img src="${esc(w.aff)}" alt="" data-n="${esc(w.n)}"></div>` : (k > 3 ? `<div class="a-ind">${A.filter(x => k >= x[0]).map(x => x[1]).join("")}</div>` : "")) + (can ? forme : ""),
+          body: `<div class="a-mys">${G.ess.slice().reverse().map(x => { const q = W[x.d]; return `<div><img src="${esc(q.aff)}" alt="" loading="lazy"><b>${esc(q.n)}${solo ? "" : `<small>${esc(name(x.i))}</small>`}</b>${this.cases(q, w).map(([l, v, c, f]) => `<span class="${c}"><small>${l}</small>${v}${f ? ` <i>${f}</i>` : ""}</span>`).join("")}</div>`; }).join("")}${k ? `<p class="hint">Vert : pareil. Jaune : presque. ↑ le mystère a plus, ↓ il a moins. Genre barré : il ne l'a pas.${nx && !rep ? " Un indice arrive à " + nx[0] + " essais." : ""}</p>` : ""}</div>`,
+          btns: rep ? btn("Voir le résultat", "next") : k ? btn(solo ? "Je donne ma langue au chat" : "Personne ne trouve", "pass", undefined, "link") : "", hint: ""
         };
       },
       act(k, d, who) {
-        const w = online() ? who : G.turn, fini = Object.keys(G.pris).length === G.c.length;
-        if (k === "next" && fini) return n() === 1 ? win({}, "Fini en " + G.coups + " coups", journal(["amem", G.c.length, G.dur].join("|"), G.coups, false), 0) : fin(G.pts);
-        if (k !== "c" || fini || w !== G.turn || !G.c[d] || d in G.pris || G.sel.length < 2 && G.sel.includes(d)) return;
-        if (G.sel.length === 2) G.sel = [];
-        G.sel.push(d); G.der = ""; delete G.paire;
-        if (G.sel.length < 2) return commit("fun");
-        G.coups++;
-        const [a, b] = G.sel, p = G.c[a][2];
-        if (p === G.c[b][2]) { G.pris[a] = G.pris[b] = w; G.pts[w]++; G.sel = []; G.paire = [b]; G.der = W[G.w[p]].n + (n() === 1 ? "." : " : la paire est pour " + name(w) + "."); }
-        else if (n() > 1) { G.der = "Raté pour " + name(w) + "."; G.turn = (w + 1) % n(); }
-        commit("fun");
+        const t = (G.turn + G.ess.length) % n(), w = W[G.w];
+        if (k === "nom" && G.phase === "run" && W[d] && !G.ess.some(x => x.d === d) && (!online() || who === t)) {
+          G.ess.push({ i: t, d });
+          if (d === G.w) { G.ok = t; G.phase = "rep"; }
+          return commit("fun");
+        }
+        if (k === "pass" && G.phase === "run") { G.phase = "rep"; return commit("fun"); }
+        if (k !== "next" || G.phase !== "rep") return;
+        const e = G.ess.length, solo = n() === 1;
+        win(G.ok >= 0 && !solo ? { [G.ok]: 3 } : {}, G.ok < 0 ? "C'était " + w.n : solo ? "Trouvé en " + e + " essai" + (e > 1 ? "s" : "") : name(G.ok) + " gagne", G.ok < 0 ? "Le mystère reste entier." : "C'était " + w.n + ".", G.ok, G.ok >= 0 && solo ? journal("amys|" + G.quoi, e, false) : "");
       },
-      recap: () => `<ul class="pistes">${G.w.map(i => `<li><img src="${esc(W[i].aff)}" alt="" loading="lazy"><span>${esc(W[i].n)}</span><b></b></li>`).join("")}</ul>`
+      recap: () => `<ul class="pistes">${[{ d: G.w }, ...G.ess.filter(x => x.d !== G.w)].map((x, i) => `<li class="${i ? "" : "intrus"}"><img src="${esc(W[x.d].aff)}" alt="" loading="lazy"><span>${esc(W[x.d].n)}<small>${W[x.d].an}</small></span><b>${i ? "" : "Le mystère"}</b></li>`).join("")}</ul>`
     },
     atou: {
       deal() {
@@ -5045,17 +5082,17 @@ const lisAnimes = () => {
     }
   });
 
-  const quoi = () => S.aniv.length && S.aniv.length < 3 ? S.aniv.slice().sort().map(k => NIV[k]).join(", ") : "Tous les animés";
+  const quoi = () => (S.mode === "agag" ? "" : S.aniv.length && S.aniv.length < 3 ? S.aniv.slice().sort().map(k => NIV[k]).join(", ") : "Tous les animés") + (S.amhw ? " + manhwas" : "");
   const regle = () => {
     const m = S.mode, nbq = "<h3>Combien de questions</h3>" + seg("anb", [[10, "10"], [15, "15"], [20, "20"]], S.anb), rep = quiJoue() === "tel" ? "" : "<h3>Pour répondre</h3>" + seg("arep", [["choix", "4 choix"], ["ecrit", "Écrire le nom"]], S.arep);
-    $("regl").innerHTML = { afri: "", amem: "<h3>Combien de paires</h3>" + seg("apai", [[6, "6"], [8, "8"], [10, "10"]], S.apai) + "<h3>Une paire, c'est quoi</h3>" + seg("apr", [["img", "La même image"], ["aff", "Perso et affiche"], ["duo", "Deux persos"]], S.apr), atou: "<h3>On départage</h3>" + seg("aqoi", [["p", "Des persos"], ["w", "Des animés"]], S.aqoi) + "<h3>Combien</h3>" + seg("atai", [[8, "8"], [16, "16"], [32, "32"]], S.atai) }[m] ?? (["acap", "asab", "ares", "aemo"].includes(m) ? rep : "") + nbq;
+    $("regl").innerHTML = ({ afri: "", amys: "", atou: "<h3>On départage</h3>" + seg("aqoi", [["p", "Des persos"], ["w", "Des animés"]], S.aqoi) + "<h3>Combien</h3>" + seg("atai", [[8, "8"], [16, "16"], [32, "32"]], S.atai) }[m] ?? (["acap", "asab", "acas", "ares", "aemo"].includes(m) ? rep : "") + nbq) + coche("amhw", "Avec les manhwas", "Lookism, Omniscient Reader, Eleceed… en plus des animés.");
     $("themeH").textContent = "Quels animés ?";
-    $("themeHelp").textContent = dispo().length + " dans la sélection";
-    $("themes").innerHTML = `<div class="chips sm">${Object.entries(NIV).map(([v, t]) => `<button class="chip" data-z="aniv" data-v="${v}" aria-pressed="${S.aniv.includes(+v)}">${t}<small>${W.filter(w => w.lv === +v).length}</small></button>`).join("")}</div>`;
+    $("themeHelp").textContent = m === "agag" ? "" : dispo().length + " dans la sélection";
+    $("themes").innerHTML = `<div class="chips sm">${Object.entries(NIV).map(([v, t]) => `<button class="chip" data-z="aniv" data-v="${v}" aria-pressed="${S.aniv.includes(+v)}">${t}<small>${W.filter(w => w.lv === +v && (w.f !== "K" || S.amhw)).length}</small></button>`).join("")}</div>`;
   };
 
-  const VUES = [["Le Voyage de Chihiro", 9], ["Demon Slayer", 6], ["Naruto", 11], ["Gintama", 7], ["One Punch Man", 4], ["Assassination Classroom", 8], ["Chainsaw Man", 5], ["Jujutsu Kaisen", 3], ["Dragon Ball", 0], ["Demon Slayer", 2], ["Hajime no Ippo", 11]];
-  const vues = Object.fromEntries(AMODES.map((m, i) => [m, (W.find(w => w.n === VUES[i][0]) || W[i]).im[VUES[i][1]]]));
+  const VUES = { acap: ["Le Voyage de Chihiro", 9], asab: ["Demon Slayer", 6], apix: ["Naruto", 11], acas: ["Gintama", 7], agag: ["Jujutsu Kaisen", 3], arpl: ["Chainsaw Man", 5], amys: ["Demon Slayer", 2], ares: ["One Punch Man", 4], aemo: ["Assassination Classroom", 8], afri: ["Dragon Ball", 0], atou: ["Hajime no Ippo", 11] };
+  const vues = Object.fromEntries(AMODES.map(m => [m, W[NW.get(plat(VUES[m][0]))].im[VUES[m][1]]]));
   const planche = () => AMODES.map((m, i) => `<button data-m="${m}" aria-pressed="${m === S.mode}" style="--n:${i}"><i style="background-image:url('${esc(vues[m])}')"></i><span>${AINFO[m][0]}</span><small>${AINFO[m][1]}</small></button>`).join("");
 
   const nets = new Map();
@@ -5080,14 +5117,19 @@ const lisAnimes = () => {
     b.animate([{ transform: "translateX(-105%)" }, { transform: "none", offset: .45 }, { transform: "none", opacity: 0 }], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1)", fill: "forwards" });
   };
   const ecrit = (f, i) => {
-    const k = plat(i.value), ko = f.nextElementSibling, q = G.qs[G.k];
+    const k = plat(i.value), ko = f.nextElementSibling, q = G.qs && G.qs[G.k];
     let d = NW.has(k) ? NW.get(k) : -1, e = k.length > 7 ? 3 : k.length > 4 ? 2 : 1;
     if (d < 0) NW.forEach((o, x) => { const z = ecart(k, x, 2); if (z < e) { e = z; d = o; } });
     if (d < 0) { ko.textContent = "« " + i.value.trim() + " » : je ne connais pas, choisis dans la liste."; return i.select(); }
     i.value = "";
+    if (G.mode === "amys") {
+      if (G.ess.some(x => x.d === d)) ko.textContent = W[d].n + " : déjà essayé.";
+      else act("f", ["nom", d]);
+      return;
+    }
     if (d === q.w) return act("f", ["r", d, { h: etape(), t: ms() }]);
     const t = "Non, pas " + W[d].n + ".";
-    if (PTS[G.mode] && etape() < 5) metLo(G.k * 10 + etape() + 1);
+    if (PTS[G.mode] && etape() < pas(q)) metLo(G.k * 10 + etape() + 1);
     $("fun").querySelector(".ko").textContent = t;
   };
   return { W, P, regle, quoi, planche, apres, ecrit, ecoute: () => ({ h: etape(), t: ms() }) };
@@ -5683,7 +5725,7 @@ function paint() {
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI.quoi()] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI ? ANI.quoi() : ""] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
