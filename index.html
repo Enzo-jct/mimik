@@ -723,11 +723,12 @@ html.trois #setup[data-e="0"]>.vue{position:fixed;inset:0;height:auto;min-height
 html.trois.accueil main{padding-top:max(18px,env(safe-area-inset-top))}
 html.trois #setup[data-e="0"]:not(.lance)>:is(.unis,.pied){display:none}
 html.trois #setup[data-e="0"]:not(.lance)>.presse{display:block}
-.presse{position:relative;z-index:2;align-self:center;margin:auto 0 max(9vh,env(safe-area-inset-bottom));border:0;background:none;color:#0b0a0c;font:400 min(13vw,76px)/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:.14em .5em .2em;cursor:pointer;isolation:isolate;transform:rotate(-4deg)}
+.presse{position:relative;z-index:2;align-self:center;margin:auto 0 max(9vh,env(safe-area-inset-bottom));border:0;background:none;color:#0b0a0c;font:400 min(10.4vw,66px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;padding:.14em .5em .2em;cursor:pointer;isolation:isolate;transform:rotate(-4deg)}
 .presse::before,.presse::after{content:"";position:absolute;inset:0;z-index:-1;background:#ffeccb;clip-path:polygon(0 16%,100% 0,97% 84%,2.4% 100%)}
 .presse::after{inset:-.09em -.2em -.12em -.16em;z-index:-2;background:#0b0a0c;clip-path:polygon(0 6%,98% 0,100% 92%,1.4% 100%)}
 .presse b{font-weight:400;animation:bat 1.0256s steps(1) infinite}
 .presse i{position:fixed;inset:-60vmax;cursor:pointer}
+.arrive .presse{opacity:0}
 @keyframes bat{70%{opacity:.18}}
 html.trois.accueil .mega{animation:pose .34s cubic-bezier(.2,1.1,.3,1) backwards}
 @keyframes pose{from{transform:translate(38vw,-9vh) rotate(9deg) scale(1.5);opacity:0}}
@@ -1177,7 +1178,7 @@ html:not(.trois) .fentes{display:flex;justify-content:center;gap:6px;margin-top:
   <h1 class="mega" aria-label="Mimik"><svg viewBox="0 0 600 300" aria-hidden="true"><path d="M204 22 262 46 300 4 322 50 392 26 372 92 430 128 366 156 386 236 318 202 280 262 258 200 186 226 212 156 160 112 222 90z" fill="#e3101c" stroke="#0b0a0c" stroke-width="22" stroke-linejoin="miter" paint-order="stroke"/><text transform="translate(10 238) rotate(-7) skewX(-7)" font-size="226">M</text><text transform="translate(168 214) rotate(4)" font-size="172">I</text><text transform="translate(226 220) rotate(-4) skewX(-4)" font-size="198">M</text><text transform="translate(392 222) rotate(-9)" font-size="150">I</text><text transform="translate(440 250) rotate(5) skewX(-9)" font-size="262">K</text></svg></h1>
   <div class="vue"></div>
   <nav class="unis" id="unis" aria-label="Choisis une section"><button data-u="soir">Jeux de glucides<small>17 jeux</small></button><button data-u="poke"><i aria-hidden="true">×</i>Pokémon<small>16 jeux</small></button><button data-u="bt"><i aria-hidden="true">×</i>Blind test<small>8 jeux</small></button></nav>
-  <button class="presse" id="presse"><i></i><b>Press start</b></button>
+  <button class="presse" id="presse"><i></i><b>Press any button</b></button>
   <div class="pied">
     <form id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="J'ai un code" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button>Rejoindre</button></form>
     <button class="petit" id="revoir" hidden>Revoir l'intro</button>
@@ -2052,7 +2053,7 @@ const nomForm = (f, liste, c) => `<form class="clueForm" data-f="${f}" data-nom$
 const PINFO = {
   pst: ["Le défi des stats", 68, "1 à 5", "Les stats"],
   pdu: ["Duel de stats", 448, "1 à 5"],
-  phau: ["Qui a le plus ?", 321, "1 à 5"],
+  phau: ["Qui a le plus ?", 130, "1 à 5"],
   pqui: ["Quel Pokémon ?", 132, "1 à 5", "Deviner"],
   pmys: ["Pokémon mystère", 570, "1 à 5"],
   pqec: ["Qui est-ce ?", 352, "1 à 5"],
@@ -2487,7 +2488,8 @@ const ambiance = (k, id) => {
   s.muet = !!S.muet;
   if (!s.c) return;
   clearTimeout(s.fin);
-  if (v && !S.muet) { if (!s.s) s.joue(3.08); s.niveau(...v); }
+  if (!(id === "setup" && !pas && !presse && !page)) s.passe();
+  if (v && !S.muet) { if (!s.s && !s.yon && !s.attend) s.joue(3.08); if (!s.attend) s.niveau(...v); }
   else { s.niveau(0); s.fin = setTimeout(() => s.stop(), 700); }
 };
 const decor = id => {
@@ -5340,6 +5342,7 @@ const avance = async () => {
   for (const n of l) { await dort(90); if (!ICONES.has(n)) ICONES.set(n, V3.M.icone(n)); }
 };
 const film = async () => {
+  if (!S.muet) { V3.son.ytb(); V3.son.amorce(); }
   $("porte")?.remove();
   V3.F.qui(S.me.look);
   V3.suit(null);
@@ -5360,6 +5363,8 @@ const film = async () => {
     stop.remove();
     RACINE.classList.remove("film");
     sessionStorage.setItem("uc-vu", 1);
+    $("setup").classList.add("arrive");
+    setTimeout(() => $("setup").classList.remove("arrive"), 1750);
     pas = 0;
     presse = false;
     drawUnis();
@@ -5375,12 +5380,13 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=4").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=5").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));
   v.M.emballages([...$("modes").querySelectorAll("button")].map(b => b.firstChild.textContent.trim()));
   v.F.zone = () => { const z = (vuZ || $("ville")).getBoundingClientRect(); return { x: z.left, y: z.top, w: z.width, h: z.height }; };
+  if (porte && !S.muet) v.son.ytb();
   if (porte) await v.chauffe();
   V3 = v;
   v.son.volume(S.vol / 100);
