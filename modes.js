@@ -182,6 +182,7 @@ window.MODES = Y => {
       <h3>La coupe</h3><div class="cous">${Object.keys(COUPES).filter(k => !vieux(k)).map(tuile).join("")}</div>
       <h3>Par génération <small>sprites, règles et musiques d'époque</small></h3><div class="cous ge">${Object.keys(COUPES).filter(vieux).map(tuile).join("")}</div>
       <h3>Les règles folles <small>autant que tu veux</small></h3><div class="regs">${Object.entries(REGLES).map(([k, r]) => `<button data-c="reg" data-d="${k}" aria-pressed="${g.reg.includes(k)}"${ho ? "" : " disabled"}><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>
+      <h3>La map</h3>${Y.maps()}
       <div class="at2 deux">${nbo && ho ? `<div class="sheet"><h3>Niveau de l'ordi</h3>${seg("lvl", [[0, "Tranquille"], [1, "Normal"], [2, "Costaud"]], g.lvl)}</div>` : ""}<div class="sheet son"><h3>Le son</h3>${reglo()}</div></div>
       <div class="bar"><p class="hint">${online() && att.length < H.length ? "En attente de " + esc(X.and(att.map(name))) + "." : g.note || ""}</p>${!online() || H.includes(me()) ? `<button class="go${moi ? " alt" : ""}" data-c="pret">${online() ? moi ? "Prêt ! Toucher pour annuler" : "Je suis prêt" : "Au combat !"}</button>` : ""}</div></div>`;
     if (g.rou && g.rou !== vu && !matchMedia("(prefers-reduced-motion:reduce)").matches) anime(g, rl);
