@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a0c">
-<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux de glucides entre potes, plus tout un univers Pokémon : défi des stats, Pokémon mystère, grille de types, boosters, et un univers Blind test : OST de jeux vidéo, openings et OST d'animés. Sur un seul téléphone ou à distance avec un code de salon.">
+<meta name="description" content="Mimik : Undercover, Spyfall, Enchères, Mytho, Buzzer, Bataille, La bombe et dix autres jeux de glucides entre potes, plus tout un univers Pokémon : défi des stats, Pokémon mystère, grille de types, boosters, un univers Blind test : OST de jeux vidéo, openings et OST d'animés, et une section Animés. Sur un seul téléphone ou à distance avec un lien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mimik">
+<meta property="og:title" content="Mimik, les jeux de glucides entre potes">
+<meta property="og:description" content="Undercover, combats Pokémon, blind test, animés : 52 jeux, chacun sur son téléphone. Touche pour rejoindre.">
+<meta property="og:url" content="https://enzo-jct.github.io/mimik/">
+<meta property="og:image" content="https://enzo-jct.github.io/mimik/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Mimik</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a0c'/%3E%3Cpath d='M32 2l7 17 18-7-7 18 14 9-17 5 2 18-17-11-17 11 2-18-17-5 14-9-7-18 18 7z' fill='%23e3101c'/%3E%3Cpath d='M15 48V17h9l8 14 8-14h9v31h-8V31l-9 14-9-14v17z' fill='%23ffeccb' stroke='%230b0a0c' stroke-width='3' paint-order='stroke'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -942,6 +951,15 @@ html:not(.poke) .vote .pion{width:84px;height:84px;margin-top:-4px}
 .board li{font-size:17px}
 .board .track{height:16px;background:var(--soft);transform:skewX(-14deg)}
 .board .pts{font:400 21px/1 var(--disp)}
+#lien{width:100%;margin:10px 0 2px}
+#invite{margin:auto;width:min(400px,calc(100vw - 28px));padding:26px 22px 14px;border:0;background:#0b0a0c;color:#ffeccb;overflow:visible;isolation:isolate}
+#invite::before{content:"";position:absolute;inset:-9px -7px -8px -10px;z-index:-1;background:#e3101c;clip-path:polygon(0 2%,99% 0,100% 97%,2% 100%)}
+#invite::after{content:"";position:absolute;inset:0;z-index:-1;background:#0b0a0c}
+#invite::backdrop{background:#0b0a0cd9}
+#invite p{font:400 40px/1 Anton,Impact,sans-serif;margin:0 0 18px}
+#invite label{display:block;font-weight:600;margin-bottom:8px}
+#invite .field{width:100%;margin-bottom:16px}
+#invite .link{display:block;margin:10px auto 0;color:#ffeccb}
 .codeLine .disp{color:var(--ink);background:var(--yellow);padding:2px 10px 5px;transform:rotate(-2deg);letter-spacing:.06em}
 html.dark .codeLine .disp{color:#0b0a0c!important}
 .lobby li{background:var(--soft)}
@@ -1319,6 +1337,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
     </div>
     <div id="netOn" hidden>
       <p class="codeLine">Code à donner à tes potes <b class="disp" id="roomCode"></b></p>
+      <button class="mini" id="lien">Envoyer le lien du salon</button>
       <ul class="lobby" id="lobbyList"></ul>
       <label class="tog" id="duoTog"><input type="checkbox" id="duoChk"><span>Duo<small>Deux teams : chacun rejoint la sienne, et on joue à 4 aux jeux qui se jouent à deux.</small></span></label>
       <div id="duoBox"></div>
@@ -1907,6 +1926,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
   </div>
 </section>
 
+<dialog id="invite"><form method="dialog"><p id="inviteT"></p><label for="inviteN">C'est quoi ton pseudo ?</label><input class="field" id="inviteN" maxlength="16" placeholder="Ton pseudo" autocomplete="off" enterkeyhint="go" required><button class="go">Rejoindre</button></form><button class="link" id="inviteX">Annuler</button></dialog>
 <section id="salle" hidden>
   <div class="vue"></div>
   <div class="bas">
@@ -6102,8 +6122,30 @@ $("joinForm").addEventListener("submit", e => {
   e.preventDefault();
   const code = $("joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (code.length !== 4) { netMsg("Le code fait 4 caractères."); return; }
-  connect(code, "guest");
+  invite(code);
 });
+const invite = code => {
+  if (ACC.user || S.me.name.trim()) return connect(code, "guest");
+  $("inviteT").textContent = "Salon " + code;
+  $("invite").dataset.code = code;
+  $("invite").showModal();
+};
+$("invite").addEventListener("submit", () => {
+  S.me.name = $("inviteN").value.trim();
+  save();
+  connect($("invite").dataset.code, "guest");
+});
+$("inviteN").addEventListener("input", e => e.target.setCustomValidity(e.target.value.trim() ? "" : "Écris ton pseudo."));
+$("inviteX").onclick = () => $("invite").close();
+$("lien").onclick = async () => {
+  const url = location.origin + location.pathname + "?salon=" + NET.code, b = $("lien");
+  try {
+    if (navigator.share && matchMedia("(hover:none)").matches) return await navigator.share({ title: "Mimik", text: "Rejoins mon salon sur Mimik", url });
+    await navigator.clipboard.writeText(url);
+    b.textContent = "Lien copié, colle-le à tes potes";
+    setTimeout(() => { b.textContent = "Envoyer le lien du salon"; }, 2600);
+  } catch (e) { if (e.name !== "AbortError") prompt("Copie ce lien :", url); }
+};
 $("leave").onclick = quit;
 $("salleLeave").onclick = quit;
 $("salleMe").onclick = () => openEditor(-1);
@@ -6161,7 +6203,9 @@ const film = async () => {
   });
 };
 $("revoir").onclick = film;
-const porte = !S.sansIntro && !CALME && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
+const LIEN = (new URLSearchParams(location.search).get("salon") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+if (LIEN) history.replaceState(history.state, "", location.pathname);
+const porte = LIEN.length !== 4 && !S.sansIntro && !CALME && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
 if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
@@ -6197,7 +6241,8 @@ addEventListener("pointerdown", () => { if (V3 && !S.muet && !V3.son.c && !$("po
 regleSon(S.vol);
 addEventListener("click", e => { if (V3 && V3.son.c && (!enPoke() || RACINE.classList.contains("ani")) && e.target.closest("button,.chip,label") && !e.target.closest(".volu")) V3.son.fx(e.target.closest(".go,#unis,#modes") ? "clac" : e.target.closest("#retour") ? "retour" : "choix"); });
 paint();
-if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
+if (LIEN.length === 4) { presse = true; drawUnis(); invite(LIEN); }
+else if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
 }
 </script>
 </body>
