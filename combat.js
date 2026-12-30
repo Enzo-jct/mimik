@@ -1,5 +1,5 @@
 window.COMBAT = X => {
-  const { $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, quiEst, silence } = X;
+  const { $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, quiEst, silence } = X;
   const { Dex, Battle, State, toID } = PSIM;
   const calme = matchMedia("(prefers-reduced-motion:reduce)"), SC = SCENE({ calme });
   const SD = "https://play.pokemonshowdown.com/", G = () => X.G;
@@ -182,7 +182,7 @@ window.COMBAT = X => {
       if (k === "pret") {
         if (!online()) return demarre();
         g.ok[j] = !g.ok[j];
-        return g.ordre.filter(humain).every(z => g.ok[z]) ? demarre() : commit("arene");
+        return g.ordre.filter(humain).every(z => g.ok[z] || parti(z)) ? demarre() : commit("arene");
       }
       return;
     }
@@ -841,6 +841,7 @@ window.COMBAT = X => {
     }
     const f = formules(a), Z = choix.g === "zmove" ? a.canZMove : null;
     return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?${G().fmt === "chasse" && G().ordre.length > 2 ? ` Ta proie : <b>${esc(maitre(ennemis(i)[0]))}</b>.` : ""}</p>${non}<div class="cps">${a.moves.map((m, z) => {
+      if (m.id === "recharge") return `<button class="atk" style="--t:#4a4d58;--n:10" data-c="cp" data-d="${z}"><kbd>${z + 1}</kbd>${gros("Se reposer")}<span class="nf">Sa dernière attaque l'a épuisé, il passe ce tour.</span></button>`;
       const M = D().moves.get(m.id), y = m.id === "terablast" && (p.terastallized || choix.g === "terastallize") ? TYE[ti(p.teraType)] : M.type, c = ti(y), e = en.length === 1 ? effet(m.id, p, en[0][0], en[0][1]) : "", off = m.disabled || m.pp === 0 || Z && !Z[z];
       const nom = Z && Z[z] ? nC(Z[z].move) : nC(m.id), d = esc((C.get(m.id) || {}).d || "");
       return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""}>${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? d : TYX[c][0] + " · " + pct(M)}</span>${m.maxpp ? `<em>${!calme.matches && ampleur(CB.c[i].eq[+p.name], M) ? GP : ""}<b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}${depli(M, p, en)}</button>`;
