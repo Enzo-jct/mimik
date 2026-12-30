@@ -474,15 +474,11 @@ html.poke.dark .jauge,html.poke.dark .gs{border-color:var(--line)}
 .mots .none{border:0;padding:0;font:400 15px/1.3 var(--txt);color:var(--mute);background:none}
 #bidReveal .brs,#bidReveal .ecr,#bidReveal .gros{flex:1 0 100%;margin:0}
 #bidReveal .gros .mini{margin:0}
-html.poke #duel:not(.fin) .team li{flex-wrap:wrap;gap:2px 6px}
-html.poke #duel:not(.fin) .spr{width:32px;height:32px}
-html.poke #duel.fin{grid-template-columns:1fr}
-html.poke #duel.fin ul{grid-template-columns:1fr 1fr;gap:0 12px}
+html.poke #duel .team li{flex-wrap:wrap;gap:2px 6px}
+html.poke #duel .spr{width:32px;height:32px}
 html.poke .team .ty{color:#ffeccb;font-size:11px;padding:3px 5px}
 html.poke .team .tys{margin-top:3px;flex-wrap:wrap;gap:3px}
 @media (min-width:1000px){
-html.poke #duel.fin{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
-html.poke #duel.fin ul{grid-template-columns:1fr}
 html.poke #setup .bar{background:none}
 html.poke .colB>:first-child{margin-top:0}
 html.poke #fun{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-content:start}
@@ -874,6 +870,39 @@ html.dark .go{--o:#ffeccb}
 @media (hover:hover){.go:not(:disabled):hover{transform:translateY(-2px) rotate(-1deg) scale(1.015)}}
 .go:not(:disabled):active{transform:translateY(3px) scale(.985)}
 .go:disabled{--f:#d8cbb2;color:#6b6054;cursor:not-allowed}
+#bid.equipes{display:block}
+#bid.equipes #duel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.eqf{background:#0b0a0c;color:#ffeccb;padding:12px 14px 14px;border-left:6px solid #e3101c}
+.eqt{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #ffeccb33}
+.eqt .pion{width:40px;height:40px;flex:none}
+.eqt b{flex:1;font:400 26px/1.05 Anton,Impact,sans-serif;overflow-wrap:anywhere}
+.eqt span{font:400 22px/1 Anton,Impact,sans-serif;text-align:right}
+.eqf small{display:block;font:500 12px/1.3 "Familjen Grotesk",sans-serif;color:#ffeccbb8}
+.eqf ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.eqf li{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center}
+.eqf li img{width:100%;max-width:132px;aspect-ratio:1;object-fit:contain}
+.eqf li>b{font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+.eqf li>span{display:flex;align-items:center;justify-content:center;gap:4px}
+.eqf li i.ty{width:22px;height:22px;padding:3px;display:grid;place-items:center}
+.eqf li i.ty svg{width:16px;height:16px;margin:0}
+.eqf li small{margin-left:4px}
+.eqf .vide{grid-column:1/-1;padding:18px 0;color:#ffeccbb8}
+#bid.equipes .speaker{background:none;border:0;box-shadow:none;padding:12px 0 0;margin:0;min-height:0}
+#bid.equipes .speaker::before,#bid.equipes .speaker::after,#bid.equipes :is(#bidPill,#bidPion,#bidName){display:none}
+#bid.equipes #bidText{background:#0b0a0c;color:#ffeccb;margin:0;padding:10px 14px;font-size:16px}
+#bid.equipes #judge{position:static;background:none;padding:14px 0 24px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#bid.equipes #judge .hint{background:#0b0a0c;padding:8px 14px}
+@media(min-width:900px){
+#bid.equipes #duel[data-n="2"]{grid-template-columns:1fr 1fr}
+#bid.equipes #duel:not([data-n="2"]) .eqf{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:0 20px;padding:8px 16px}
+#bid.equipes #duel:not([data-n="2"]) .eqt{display:grid;grid-template-columns:40px 1fr;border:0;padding:0}
+#bid.equipes #duel:not([data-n="2"]) .eqt span{text-align:left}
+#bid.equipes #duel:not([data-n="2"]) ul{grid-template-columns:repeat(6,minmax(0,1fr));margin:0}
+#bid.equipes #duel:not([data-n="2"]) li img{max-width:92px}
+#bid.equipes #judge{grid-template-columns:2fr repeat(5,1fr);align-items:center}
+#bid.equipes #judge>:is([data-j="c"],.hint,.link){grid-column:auto}
+#bid.equipes #judge{grid-template-columns:2fr 1.4fr;grid-auto-flow:column;grid-auto-columns:1fr}
+}
 .judge .go{font-size:21px;padding:16px 6px 18px}
 .mini{border:0;background:var(--c1,var(--yellow));clip-path:polygon(0 7%,100% 0,97.5% 100%,2% 94%);font:700 16px/1 var(--txt)}
 #mkRoom{--c1:var(--pink)}
@@ -5239,13 +5268,18 @@ const teamHtml = (i, total) => { const bid = PAY(G.mode), now = G.phase === "ask
   <ul>${G.team[i].map(c => c.pk ? ligneDraft(c) : `<li${c.bonus ? ' class="bonus"' : ""}>${pic(c.w, c.o, "thumb")}<span>${esc(c.w)}<small>${esc(c.o)}</small>${info(c.w, c.o)}</span>${bid ? `<b>${c.bonus ? "bonus" : c.lot ? "lot" : M(c.price || 0)}</b>` : ""}</li>`).join("") || '<li class="none">Personne encore</li>'}</ul>
   ${G.pk && G.show && G.team[i].length ? `<p class="tot">Total des stats <b>${G.team[i].reduce((a, c) => a + somme6(c), 0)}</b></p>` : ""}${total && bid ? `<p class="tot">Reste en poche <b>${M(G.money[i])}</b></p>` : ""}</div>`; };
 
+const equipeFin = i => `<div class="eqf"><div class="eqt">${pion(i)}<b>${esc(name(i))}</b><span>${G.team[i].reduce((a, c) => a + somme6(c), 0)}<small>de stats</small></span><span>${M(G.money[i])}<small>en poche</small></span></div>
+  <ul>${G.team[i].map(c => `<li><img src="${PFX["p:"]}${c.pk}.png" alt="" loading="lazy"><b>${esc(c.w)}</b><span>${PKI.get(c.pk).t.map(t => `<i class="ty" style="--t:${TY[t][1]}" title="${TY[t][0]}">${icoT(t)}</i>`).join("")}<small>${M(c.price || 0)}</small></span></li>`).join("") || '<li class="vide">Aucun Pokémon acheté</li>'}</ul></div>`;
 let amt = 10;
 const full = i => G.team[i].length >= SIZE();
 const minBid = () => G.phase === "open" ? STEP() : G.bid + STEP();
 function paintBid() {
   const on = online(), m = me();
-  $("duel").innerHTML = R.names.map((_, i) => teamHtml(i, false)).join("");
-  $("duel").classList.toggle("fin", !!G.pk && G.phase === "judge");
+  const fin = !!G.pk && G.phase === "judge";
+  if (fin && !$("bid").classList.contains("equipes")) scrollTo(0, 0);
+  $("bid").classList.toggle("equipes", fin);
+  $("duel").dataset.n = n();
+  $("duel").innerHTML = R.names.map((_, i) => fin ? equipeFin(i) : teamHtml(i, false)).join("");
   const box = (who, pill, text) => { $("bidPill").textContent = pill; $("bidPion").innerHTML = pion(who); $("bidName").textContent = name(who) + relayTag(who); $("bidText").textContent = text; };
   $("bidCtl").hidden = true;
   $("bidGo").hidden = $("bidPass").hidden = true;
