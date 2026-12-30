@@ -820,7 +820,9 @@ window.COMBAT = X => {
       return panneau();
     }
   };
-  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; return `<button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i class="stm" style="--s:${STA[m.st][1]}">${bitI(STX[m.st][1])}${STX[m.st][0]}</i>` : ""}</span></button>`; };
+  const offs = {};
+  const eqDe = (s, z) => +CB.b.sides[s].activeRequest.side.pokemon[z].ident.split(": ")[1];
+  const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; offs[z] = off ? "" : k; return `<div class="swb"><button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i class="stm" style="--s:${STA[m.st][1]}">${bitI(STX[m.st][1])}${STX[m.st][0]}</i>` : ""}</span></button><button class="fbt" data-c="fi" data-pl="${s}-r${z}" aria-label="Fiche de ${esc(nP(m))}">Fiche</button></div>`; };
   const actions = i => {
     const b = CB.b, s = b.sides[i], r = s.activeRequest, multi = G().ordre.filter(humain).length > 1 && !online(), qd = multi ? maitre(i) + " : " : "";
     if (multi && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
@@ -867,16 +869,19 @@ window.COMBAT = X => {
   };
   const fiche = () => {
     if (dessus === "ter") return ficheTer();
-    const [s, c] = dessus.split("-").map(Number), m = actif(s, c);
+    const [s0, c] = dessus.split("-"), s = +s0, z = c[0] === "r" ? +c.slice(1) : -1, rq = CB.b.sides[s].activeRequest, m = z < 0 ? actif(s, +c) : rq && rq.side.pokemon[z] ? CB.c[s].eq[eqDe(s, z)] : null;
     if (!m) { dessus = ""; return ""; }
-    const p = CB.b.sides[s].pokemon.find(q => +q.name === m.i), moi = s === cote(), ty = (m.tera && m.tera !== "Stellar" ? [m.tera] : p.illusion && !moi ? tyM(m) : p.getTypes()), pk = pkDe(m.sp), x = plein(G().eq[G().ordre[s]][m.i]);
+    const p = CB.b.sides[s].pokemon.find(q => +q.name === m.i), moi = z >= 0 || s === cote(), ty = (m.tera && m.tera !== "Stellar" ? [m.tera] : p.illusion && !moi ? tyM(m) : p.getTypes()), pk = pkDe(m.sp), x = plein(G().eq[G().ordre[s]][m.i]);
     const fb = TYE.slice(0, 18).map(t => [t, immu(t, ty) ? 2 ** effi(t, ty) : 0]), li = (f, t) => { const l = fb.filter(z => f(z[1])); return l.length ? `<p><small>${t}</small>${l.map(z => bad(ti(z[0])) + (z[1] === 4 || z[1] === .25 ? "<b>×" + (z[1] === 4 ? 4 : "¼") + "</b>" : "")).join("")}</p>` : ""; };
+    const en = moi && !(rq && rq.teamPreview) ? ennemis(s).flatMap(k => CB.b.sides[k].active.map((q, j) => [q, k, actif(k, j)])).filter(q => q[0] && !q[0].fainted && q[2]) : [], sur = en.length > 1, vu = id => en.map(([q, k, w]) => [effet(id, p, q, k), nP(w)]).filter(q => q[0]).map(([e, n]) => `<u class="${e}">${EFT[e]}${sur ? " sur " + esc(n) : ""}</u>`).join("");
+    const face = en.map(([, , w]) => { const l = (w.tera && w.tera !== "Stellar" ? [w.tera] : tyM(w)).map(t => [t, immu(t, ty) ? 2 ** effi(t, ty) : 0]); return `<p class="fac">${mug(w)}<span>Face à <b>${esc(nP(w))}</b>, ${l.map(([t, x]) => `${bad(ti(t))} <b class="${x > 1 ? "mal" : x < 1 ? "bien" : ""}">${x ? "×" + (x === .5 ? "½" : x === .25 ? "¼" : x) : "aucun effet"}</b>`).join(" ")}</span></p>`; }).join("");
+    const rg = z < 0 ? [] : rq.side.pokemon.map((_, k) => k).filter(k => k in offs), pas = d => s + "-r" + rg[(rg.indexOf(z) + d + rg.length) % rg.length];
     const v = Object.keys(m.cp), sp = b => Math.floor(Math.floor((2 * b + 31 + 63) * m.lv / 100 + 5) * 1.1), bp = pk.s[5];
     const ef = (m.st ? effetL([STX[m.st][1], STA[m.st][1]], STX[m.st][0], "", STX[m.st][3]) : "") + m.vol.filter(w => VOL[w]).map(w => effetL(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(p.volatiles[w]) : "", VOX[w][2])).join("");
     const bs = Object.keys(BO).filter((k, i) => i < 5 || m.bo[k]).map((k, i) => { const w = m.bo[k] || 0, b = i < 5 ? pk.s[i + 1] : 0; return `<li class="${w > 0 ? "up" : w < 0 ? "dn" : ""}"><small>${i < 5 ? STN[i + 1] : BO[k][0].replace(/^(L'|La )/, "")}</small><i style="--w:${b ? Math.min(100, b / 1.8) : 50}%;--c:${b ? ton(b) : "#8d909c"}"></i><b>${b ? moi ? p.getStat(k, false, true) : b : ""}</b>${w ? `<em>${mult(k, w)}</em>` : "<em></em>"}</li>`; }).join("");
-    const cp = (moi ? p.moveSlots.map(z => [z.id, z.pp + "/" + z.maxpp]) : v.map(z => [z, ""])).map(([z, n]) => { const M = D().moves.get(z), y = ti(M.type); return `<li style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(z))}</b><em>${n}</em><small>${esc((C.get(z) || {}).d || "")}</small></li>`; }).join("");
+    const cp = (moi ? p.moveSlots.map(z => [z.id, z.pp + "/" + z.maxpp]) : v.map(z => [z, ""])).map(([z, n]) => { const M = D().moves.get(z), y = ti(M.type); return `<li style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(z))}</b><em>${n}</em><small>${moi ? `<span>${pct(M)}</span>${vu(z)}` : ""}${esc((C.get(z) || {}).d || "")}</small></li>`; }).join("");
     const tal = moi ? toID(p.ability) : m.tal ? toID(m.tal) : "", ob = moi ? toID(p.item) : m.item ? toID(m.item) : "", dit = (t, n, d) => `<div class="fid"><small>${t}</small><b>${n}</b>${d ? `<p>${esc(d)}</p>` : ""}</div>`;
-    return `<div class="fic gde" data-o="${s}-${c}" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><div class="fia"><img src="${art(pk.id)}" alt=""><h3 style="--n:${nP(m).length}">${gros(nP(m))}</h3><span class="tys">${ty.map(t => bad(ti(t))).join("")}</span><div class="fiv"><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><b>${m.pv && moi ? m.pv.replace("/", " / ") + " PV" : Math.ceil(m.hp) + " %"}</b></div>${ef ? `<ul class="efs">${ef}</ul>` : ""}</div><div class="fib"><div class="fit"><h4>${moi ? "Ses stats" : "Ses stats de base"}</h4><ul class="sts">${bs}</ul></div><div class="fit fai">${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}</div><div class="fit duo2">${dit("Talent", tal ? nT(tal) : "Inconnu", tal ? (T.get(tal) || {}).d : x.p.tal.map(nT).join(", "))}${dit("Objet", ob ? icone(ob) + nO(ob) : moi ? "Aucun" : m.item === null ? "Inconnu" : "Plus rien", ob ? ((O.get(ob) || {}).d || "").replace(/^Objet à tenir\. /, "") : "")}${dit("Vitesse", moi ? p.getStat("spe", false, false) : "au plus " + sp(bp), moi ? "" : "Sans compter un objet ou un bonus")}</div><div class="fit"><h4>${moi ? "Ses attaques" : "Attaques déjà vues"}</h4>${cp ? `<ul class="fcp">${cp}</ul>` : `<p>Aucune pour l'instant.</p>`}</div></div></div>`;
+    return `<div class="fic gde" data-o="${s}-${c}" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><div class="fia"><img src="${art(pk.id)}" alt=""><h3 style="--n:${nP(m).length}">${gros(nP(m))}</h3><span class="tys">${ty.map(t => bad(ti(t))).join("")}</span><div class="fiv"><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><b>${m.pv && moi ? m.pv.replace("/", " / ") + " PV" : Math.ceil(m.hp) + " %"}</b></div>${ef ? `<ul class="efs">${ef}</ul>` : ""}${face}${z < 0 ? "" : `<div class="fiq"><button class="bt" data-c="fi" data-pl="${pas(-1)}" data-f="-1" aria-label="Pokémon d'avant"><b>‹</b></button>${offs[z] ? `<button class="bt gd" data-c="${offs[z]}" data-d="${z}"><b>Envoyer</b></button>` : `<p>${m.ko ? "K.O." : "Impossible de l'envoyer"}</p>`}<button class="bt" data-c="fi" data-pl="${pas(1)}" data-f="1" aria-label="Pokémon d'après"><b>›</b></button></div>`}</div><div class="fib"><div class="fit"><h4>${moi ? "Ses stats" : "Ses stats de base"}</h4><ul class="sts">${bs}</ul></div><div class="fit fai">${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}</div><div class="fit duo2">${dit("Talent", tal ? nT(tal) : "Inconnu", tal ? (T.get(tal) || {}).d : x.p.tal.map(nT).join(", "))}${dit("Objet", ob ? icone(ob) + nO(ob) : moi ? "Aucun" : m.item === null ? "Inconnu" : "Plus rien", ob ? ((O.get(ob) || {}).d || "").replace(/^Objet à tenir\. /, "") : "")}${dit("Vitesse", moi ? p.getStat("spe", false, false) : "au plus " + sp(bp), moi ? "" : "Sans compter un objet ou un bonus")}</div><div class="fit"><h4>${moi ? "Ses attaques" : "Attaques déjà vues"}</h4>${cp ? `<ul class="fcp">${cp}</ul>` : `<p>Aucune pour l'instant.</p>`}</div></div></div>`;
   };
   const finHtml = () => {
     const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : (c < 0 ? w.some(i => humain(g.ordre[i])) : w.includes(c)) ? "Victoire" : "Défaite", tr = m && joueur(m).transformed;
@@ -976,10 +981,11 @@ window.COMBAT = X => {
     else {
       const v = CB.envoi, i = v && v.f === CB.fait && Date.now() - v.t < 4500 ? undefined : tour(), c = cote(), att = G().ordre.map((_, z) => z).filter(z => attend(z) && !G().att[z] && !auto(z) && (i !== undefined || z !== c));
       e = i === undefined ? "att" : "choix";
-      if (dessus) h = fiche();
-      if (i !== undefined) h += actions(i);
-      else h += `<p class="q">${att.length ? "En attente de " + esc(X.and(att.map(maitre))) + "…" : online() ? "C'est parti…" : "L'ordi réfléchit…"}</p>${c >= 0 && G().att[c] ? promis(c) : ""}${c >= 0 && G().att[c] ? `<button class="bt" data-c="annule"><b>Changer mon choix</b></button>` : ""}${online() && hote(me()) && att.length ? `<button class="lk" data-c="auto" data-d="${att[0]}">${esc(maitre(att[0]))} ne répond plus ? Laisser l'ordi jouer</button>` : ""}`;
+      Object.keys(offs).forEach(k => delete offs[k]);
+      if (i !== undefined) h = actions(i);
+      else h = `<p class="q">${att.length ? "En attente de " + esc(X.and(att.map(maitre))) + "…" : online() ? "C'est parti…" : "L'ordi réfléchit…"}</p>${c >= 0 && G().att[c] ? promis(c) : ""}${c >= 0 && G().att[c] ? `<button class="bt" data-c="annule"><b>Changer mon choix</b></button>` : ""}${online() && hote(me()) && att.length ? `<button class="lk" data-c="auto" data-d="${att[0]}">${esc(maitre(att[0]))} ne répond plus ? Laisser l'ordi jouer</button>` : ""}`;
     }
+    if (dessus && !CB.joue && !CB.b.ended) h = fiche() + h;
     if (!d.closest(".cb").querySelector(".prv").hidden) e = "prv";
     if (d._h !== h) { const i = choix ? choix.i : cote(); lie(d, h, (/^<div class="fic"/.test(h) ? "fiche" : !/choix|prv/.test(e) ? e : h.includes('class="cib"') ? "cib" : h.includes('class="sws"') ? "sws" : h.includes('class="cps"') ? "atk" : "main") + ":" + i + ":" + (choix ? Math.min(choix.l.length, CB.b.activePerHalf - 1) : 0), e); d._h = h; }
     d.closest(".cb").dataset.e = e;
@@ -1118,6 +1124,7 @@ window.COMBAT = X => {
     if (CB.joue || i === undefined) return;
     if (k === "main") { CB.main = +d; choix = null; return panneau(); }
     if (!choix) return panneau();
+    if (k === "prem" || k === "sw") dessus = "";
     if (k === "prem") { choix.t.push(+d); const s = CB.b.sides[i]; if (choix.t.length < Math.min(s.active.length, s.pokemon.length)) return panneau(); return envoie(i, "team " + choix.t.concat(s.pokemon.map((_, z) => z).filter(z => !choix.t.includes(z))).map(z => z + 1).join("")); }
     if (k === "sac") { sac = !sac; return panneau(); }
     if (k === "gim") { choix.g = choix.g === d ? "" : d; return panneau(); }
@@ -1151,10 +1158,15 @@ window.COMBAT = X => {
   $("arene").addEventListener("pointerout", e => { const x = e.pointerType === "mouse" && e.target.closest(".pan .atk"); if (x && !x.contains(e.relatedTarget)) replie(); });
   $("arene").addEventListener("pointerdown", e => { tenu = null; const x = CB && e.pointerType !== "mouse" && e.target.closest(".pan .atk"); if (x) deplie(x, 380, () => { tenu = x; if (navigator.vibrate) navigator.vibrate(12); }); else if (CB && e.pointerType !== "mouse") replie(); });
   ["pointerup", "pointercancel"].forEach(t => $("arene").addEventListener(t, e => { if (e.pointerType !== "mouse" && !tenu) clearTimeout(pli); }));
-  $("arene").addEventListener("contextmenu", e => { if (CB && e.target.closest(".pan .atk")) e.preventDefault(); });
+  $("arene").addEventListener("contextmenu", e => { if (CB && e.target.closest(".pan .atk")) e.preventDefault(); const f = CB && e.target.closest(".swb"); if (f) { e.preventDefault(); f.querySelector(".fbt").click(); } });
   $("arene").addEventListener("click", e => { const x = tenu; tenu = null; if (x && e.target.closest(".atk") === x) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   addEventListener("resize", () => { const x = CB && $("arene").querySelector(".vise"); if (x) vise(x); });
   document.addEventListener("keydown", e => {
+    if (X.vue() === "arene" && CB && !CB.joue && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) {
+      const f = $("arene").querySelector(".fic.gde"), q = f ? { ArrowLeft: '[data-f="-1"]', ArrowRight: '[data-f="1"]', Escape: ".bt[data-c=fi]", f: ".bt[data-c=fi]" }[e.key.length > 1 ? e.key : e.key.toLowerCase()] : 0, b = f ? q && f.querySelector(q) : e.key.toLowerCase() === "f" && ($("arene").querySelector(".swb:hover .fbt") || $("arene").querySelector(".swb:has(.vise) .fbt"));
+      if (b) { e.preventDefault(); return b.click(); }
+      if (f) return;
+    }
     if (X.vue() === "arene" && CB && !CB.joue && /^Arrow/.test(e.key) && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
       const l = [...$("arene").querySelectorAll(CHOIX)], i = l.findIndex(x => x.classList.contains("vise")), g = l[i] && l[i].classList.contains("sw") ? 2 : 1, z = l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + { ArrowDown: g, ArrowUp: -g, ArrowRight: 1, ArrowLeft: -1 }[e.key]))];
       if (z) { e.preventDefault(); if (z !== l[i]) bruit("clic"); z.focus({ preventScroll: true }); vise(z); deplie(z, 900); }
