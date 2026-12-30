@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("uc-fond")!=="light")document.documentElement.classList.add("dark");const m=JSON.parse(localStorage.getItem("undercover2")||"{}").mode;if(/^z/.test(m))document.documentElement.classList.add("poke","bt");else if(/^p(?!laf)/.test(m))document.documentElement.classList.add("poke")}catch(e){}</script>
+<script>try{if(localStorage.getItem("uc-fond")!=="light")document.documentElement.classList.add("dark");const m=JSON.parse(localStorage.getItem("undercover2")||"{}").mode;if(/^z/.test(m))document.documentElement.classList.add("poke","zik");else if(/^p(?!laf)/.test(m))document.documentElement.classList.add("poke")}catch(e){}</script>
 <style>
 :root{color-scheme:light;font-synthesis:none;--acc:#ff8f2b;--sel:#0b0a0c;--selt:#ffeccb;--rouge:#e3101c;--on:#ffeccb;--on2:#ffd9bd;--veil:rgba(11,10,12,.3);--hi:#ffeccb;--bg:#7a0d15;--blue:#a80f1a;--deep:#0b0a0c;--paper:#eadbc1;--text:#0b0a0c;--field:#f5e9d3;--soft:#dccaac;--line:#bfab8b;--rules:#2a2326;--ink:#0b0a0c;--pink:#0b0a0c;--yellow:var(--acc);--red:#e3101c;--mute:#6a5c58;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -212,6 +212,12 @@ details.sheet[open] .seats{margin-top:12px}
 .navR{display:flex;gap:8px;align-items:center}
 .ico{position:relative;min-height:42px;min-width:42px;border:2px solid var(--on);border-radius:12px;background:transparent;color:var(--on);font:700 15px/1 var(--txt);padding:0 12px;cursor:pointer}
 .ico b{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:var(--ink);font-size:13px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--ink)}
+.compte{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none}
+.compte[hidden]{display:none}
+.compte b{grid-area:1/1;font:400 min(30vh,46vw)/1 var(--disp);width:1.15em;padding:.02em 0 .1em;text-align:center;background:#0b0a0c;color:#ffeccb;clip-path:polygon(5% 9%,100% 0,94% 93%,0 100%);animation:compte .75s both}
+.compte i{grid-area:1/1;font-size:min(30vh,46vw);width:1.24em;height:1.2em;background:#e3101c;clip-path:polygon(0 0,93% 7%,100% 100%,8% 91%);animation:compte .75s both}
+@keyframes compte{0%{opacity:0;transform:rotate(var(--r)) scale(1.35)}16%{opacity:1;transform:rotate(var(--r)) scale(1)}82%{opacity:1;transform:rotate(var(--r)) scale(1)}100%{opacity:0;transform:rotate(var(--r)) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.compte :is(b,i){animation:none;transform:rotate(var(--r))}}
 .zikV,.zikT{position:fixed;left:0;bottom:0;width:200px;height:113px;border:0;opacity:0;pointer-events:none;z-index:-1}
 .zikV.voit{opacity:1;pointer-events:auto;z-index:30;left:12px;bottom:12px;width:160px;height:100px}
 #secret{position:fixed;left:0;top:0;width:28px;height:28px;border:0;padding:0;background:none;opacity:0;cursor:default;z-index:3}
@@ -566,18 +572,18 @@ html.poke #fun:has(.vs) .bar{max-width:520px;width:100%;justify-self:center}
 .ct .im{height:120px}
 .ct .im img{height:114px}
 }
-html.bt{--acc:#27d3f5}
-html.bt .nav{--rouge:var(--bg)}
-html.bt .dex{background:none;border:0;padding-right:18px;overflow:hidden}
-html.bt .dex button{position:relative;grid-template-columns:auto 1fr auto;gap:12px;min-height:46px;margin-top:3px;padding:0 16px 0 24px;border:0;background:var(--t);color:var(--e,#0b0a0c);font:700 23px/1 var(--disp);transition:transform .18s}
-html.bt .dex button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 2px,transparent 2px 5px)}
-html.bt .dex .no{font:700 13px/1 var(--disp);color:inherit;opacity:.85}
-html.bt .dex button[aria-pressed=true] .no::before{content:none}
-html.bt .dex small{font:600 14px/1 var(--txt);color:inherit}
-html.bt .dex button[aria-pressed=true]{background:var(--t);color:var(--e,#0b0a0c);transform:translateX(18px);box-shadow:inset 0 0 0 3px #0b0a0c}
-html.bt.dark .dex button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
-html.bt .dex button[aria-pressed=true] :is(.no,small){color:inherit}
-@media (hover:hover){html.bt .dex button[aria-pressed=false]:hover{transform:translateX(8px)}}
+html.zik{--acc:#27d3f5}
+html.zik .nav{--rouge:var(--bg)}
+html.zik .dex{background:none;border:0;padding-right:18px;overflow:hidden}
+html.zik .dex button{position:relative;grid-template-columns:auto 1fr auto;gap:12px;min-height:46px;margin-top:3px;padding:0 16px 0 24px;border:0;background:var(--t);color:var(--e,#0b0a0c);font:700 23px/1 var(--disp);transition:transform .18s}
+html.zik .dex button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 2px,transparent 2px 5px)}
+html.zik .dex .no{font:700 13px/1 var(--disp);color:inherit;opacity:.85}
+html.zik .dex button[aria-pressed=true] .no::before{content:none}
+html.zik .dex small{font:600 14px/1 var(--txt);color:inherit}
+html.zik .dex button[aria-pressed=true]{background:var(--t);color:var(--e,#0b0a0c);transform:translateX(18px);box-shadow:inset 0 0 0 3px #0b0a0c}
+html.zik.dark .dex button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+html.zik .dex button[aria-pressed=true] :is(.no,small){color:inherit}
+@media (hover:hover){html.zik .dex button[aria-pressed=false]:hover{transform:translateX(8px)}}
 html.poke #funBox>:is(.cd,.lect,.etat){order:-1}
 .cd{position:relative;height:min(190px,25vh);aspect-ratio:1.5;align-self:center;margin:4px 0 0}
 .cd .boite{position:absolute;inset:0 auto 0 0;aspect-ratio:1;border:2px solid var(--deep);border-left:14px solid var(--deep);background:var(--rouge);color:#0b0a0c;display:grid;place-items:center;overflow:hidden}
@@ -679,9 +685,9 @@ html.poke #fun:has(.duel){max-width:1180px}
 .pistes li:has(img) .joue{order:1;border-width:0 0 0 2px}
 html.poke #fun:has(.mem){max-width:620px}
 }
-@media (prefers-reduced-motion:reduce){.disque,.eg i{animation:none!important}html.bt .dex button{transition:none}}
+@media (prefers-reduced-motion:reduce){.disque,.eg i{animation:none!important}html.zik .dex button{transition:none}}
 
-html.poke:not(.bt) .back{background:linear-gradient(var(--rouge) 47%,#0b0a0c 47% 53%,#fff 53%)}
+html.poke:not(.zik) .back{background:linear-gradient(var(--rouge) 47%,#0b0a0c 47% 53%,#fff 53%)}
 html{overflow-x:clip}
 #ville{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:none}
 html.scene #ville{display:block}
@@ -765,23 +771,23 @@ html.trois.accueil .mega{animation:pose .34s cubic-bezier(.2,1.1,.3,1) backwards
 html:not(.scene) .sect{margin-top:8px}
 #modes{display:grid;margin:0 0 28px}
 #modes b{font:600 15px/1 var(--txt);color:var(--hi);padding:20px 0 5px 2px}
-#modes button,html.poke:not(.bt) .dex button{position:relative;isolation:isolate;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:var(--on);font:400 clamp(31px,8.8vw,42px)/1 var(--disp);text-align:left;padding:8px 4px 10px;cursor:pointer;transition:transform .16s cubic-bezier(.2,1.5,.4,1),color .1s}
-#modes button small,html.poke:not(.bt) .dex button small{font:600 14px/1 var(--txt);opacity:.85;white-space:nowrap;color:inherit}
-#modes button::before,html.poke:not(.bt) .dex button::before{content:"";position:absolute;inset:1px -14px 1px -12px;z-index:-1;background:var(--acc);clip-path:polygon(0 16%,100% 0,98.4% 86%,1.4% 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .17s cubic-bezier(.3,1.3,.5,1)}
-:is(#modes,html.poke:not(.bt) .dex) button:is([aria-pressed=true],:focus-visible)::before{transform:none}
-:is(#modes,html.poke:not(.bt) .dex) button:is([aria-pressed=true],:focus-visible){color:#0b0a0c;outline:0;transform:translateX(10px)}
-@media (hover:hover){:is(#modes,html.poke:not(.bt) .dex) button:hover::before{transform:none}:is(#modes,html.poke:not(.bt) .dex) button:hover{color:#0b0a0c;transform:translateX(10px)}}
-html.poke:not(.bt) .dex{background:none;border:0;margin:0 0 28px;display:grid}
-html.poke:not(.bt) .dex button{align-items:center;justify-content:flex-start;font-weight:700;font-size:clamp(22px,6.4vw,30px);min-height:52px;padding:0 4px}
-html.poke:not(.bt) .dex .no{display:none}
-html.poke:not(.bt) .dex img{width:48px;height:48px;margin:-4px 0}
-html.poke:not(.bt) .dex button small{margin-left:auto}
-html.poke:not(.bt) .dex h3{background:none;border:0;padding:16px 0 4px;font:600 15px/1 var(--txt);color:var(--hi)}
-html.bt .dex{margin:4px 0 28px}
+#modes button,html.poke:not(.zik) .dex button{position:relative;isolation:isolate;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:var(--on);font:400 clamp(31px,8.8vw,42px)/1 var(--disp);text-align:left;padding:8px 4px 10px;cursor:pointer;transition:transform .16s cubic-bezier(.2,1.5,.4,1),color .1s}
+#modes button small,html.poke:not(.zik) .dex button small{font:600 14px/1 var(--txt);opacity:.85;white-space:nowrap;color:inherit}
+#modes button::before,html.poke:not(.zik) .dex button::before{content:"";position:absolute;inset:1px -14px 1px -12px;z-index:-1;background:var(--acc);clip-path:polygon(0 16%,100% 0,98.4% 86%,1.4% 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .17s cubic-bezier(.3,1.3,.5,1)}
+:is(#modes,html.poke:not(.zik) .dex) button:is([aria-pressed=true],:focus-visible)::before{transform:none}
+:is(#modes,html.poke:not(.zik) .dex) button:is([aria-pressed=true],:focus-visible){color:#0b0a0c;outline:0;transform:translateX(10px)}
+@media (hover:hover){:is(#modes,html.poke:not(.zik) .dex) button:hover::before{transform:none}:is(#modes,html.poke:not(.zik) .dex) button:hover{color:#0b0a0c;transform:translateX(10px)}}
+html.poke:not(.zik) .dex{background:none;border:0;margin:0 0 28px;display:grid}
+html.poke:not(.zik) .dex button{align-items:center;justify-content:flex-start;font-weight:700;font-size:clamp(22px,6.4vw,30px);min-height:52px;padding:0 4px}
+html.poke:not(.zik) .dex .no{display:none}
+html.poke:not(.zik) .dex img{width:48px;height:48px;margin:-4px 0}
+html.poke:not(.zik) .dex button small{margin-left:auto}
+html.poke:not(.zik) .dex h3{background:none;border:0;padding:16px 0 4px;font:600 15px/1 var(--txt);color:var(--hi)}
+html.zik .dex{margin:4px 0 28px}
 .vient>*{animation:entre .3s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(min(var(--n,0),14)*24ms)}
 @keyframes entre{from{transform:translateX(-46vw) skewX(-14deg);opacity:0}}
 .titre{display:grid;gap:4px;margin-top:-8px}
-html.poke:not(.bt) .titre{margin-top:6px}
+html.poke:not(.zik) .titre{margin-top:6px}
 .titre h1{font-size:clamp(50px,15vw,86px);line-height:.95}
 .titre .sub{color:var(--on);max-width:44ch}
 .titre .count{justify-self:start;background:var(--ink);color:#ffeccb;padding:3px 9px 4px;transform:rotate(-1.5deg);font-size:18px}
@@ -897,7 +903,7 @@ html:not(.poke) .back::after{content:"";position:absolute;inset:-20% -10%;backgr
 .who .name{font-size:clamp(54px,17vw,92px)}
 .who .sub{font-weight:600;color:var(--on)}
 :is(#vote,#rank,#grp,#compte,#ask) h2{font-size:clamp(40px,11.5vw,76px);line-height:1}
-html.poke:not(.bt) .titre h1{font-size:clamp(40px,11.6vw,64px)}
+html.poke:not(.zik) .titre h1{font-size:clamp(40px,11.6vw,64px)}
 html.scene .who{margin-top:-14px}
 .vote{border-radius:0;background:var(--veil);transition:transform .14s cubic-bezier(.2,1.7,.4,1)}
 .vote[aria-pressed=true]{transform:rotate(-2deg) scale(1.05)}
@@ -1044,11 +1050,11 @@ html.trois.scene.poke #setup[data-e="1"] .dex h3{display:none}
 html.trois.scene.poke #setup[data-e="1"] .dex button{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:calc(var(--u,100px)*.97);height:calc(var(--u,100px)*.97);min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#0b0a0c;text-align:center;transition:none;will-change:transform;touch-action:manipulation}
 html.trois.scene.poke #setup[data-e="1"] .dex button::before{content:none}
 html.trois.scene.poke #setup[data-e="1"] .dex button:focus-visible{outline:0}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button{justify-content:flex-end;width:max(calc(var(--u,100px)*1.02),84px);height:max(calc(var(--u,100px)*.94),76px)}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex :is(img,small,.no){display:none}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button span:not(.no){background:#0b0a0c;color:#ffeccb;font:400 clamp(13.5px,calc(var(--u,100px)*.142),25px)/1 Anton,Impact,sans-serif;white-space:nowrap;padding:.24em .5em .34em;clip-path:polygon(0 9%,100% 0,97.5% 100%,2.5% 93%);transition:transform .14s cubic-bezier(.2,1.3,.4,1)}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active) span:not(.no){background:#e3101c;color:#ffeccb;transform:scale(1.14) rotate(-2deg)}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button.vif{z-index:2}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dex button{justify-content:flex-end;width:max(calc(var(--u,100px)*1.02),84px);height:max(calc(var(--u,100px)*.94),76px)}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dex :is(img,small,.no){display:none}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dex button span:not(.no){background:#0b0a0c;color:#ffeccb;font:400 clamp(13.5px,calc(var(--u,100px)*.142),25px)/1 Anton,Impact,sans-serif;white-space:nowrap;padding:.24em .5em .34em;clip-path:polygon(0 9%,100% 0,97.5% 100%,2.5% 93%);transition:transform .14s cubic-bezier(.2,1.3,.4,1)}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active) span:not(.no){background:#e3101c;color:#ffeccb;transform:scale(1.14) rotate(-2deg)}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dex button.vif{z-index:2}
 html.trois.scene.bt #setup[data-e="1"] .dex{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 html.trois.scene.bt #setup[data-e="1"] .dex:active{cursor:grabbing}
 html.trois.scene.bt #setup[data-e="1"] .dex button{border-radius:0;color:#0b0a0c;font:400 clamp(14px,calc(var(--u,80px)*.182),32px)/1.02 Anton,Impact,sans-serif;padding:0 calc(var(--u,80px)*.04);touch-action:none}
@@ -1161,7 +1167,7 @@ html.trois.scene #atelier .bas>div[hidden]{display:none}
 #coin .sect,html.trois.scene #setup[data-e="1"] .sect{left:max(20px,env(safe-area-inset-left));top:86px;font-size:30px}
 html.trois.scene.poke #setup[data-e="1"] .vue{left:14vw;right:2vw;top:44px;height:calc(100vh - 46px)}
 html.trois.scene.bt #setup[data-e="1"] .vue{left:26vw;right:0;top:2px;height:calc(100vh - 4px)}
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dit:not(:empty){display:none}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dit:not(:empty){display:none}
 html.trois.scene.bt #setup[data-e="1"] .dit:not(:empty){left:max(20px,env(safe-area-inset-left));top:146px;width:27vw;font-size:14px;padding:10px 14px 12px}
 html.trois.scene .fentes{left:53vw;right:max(10px,env(safe-area-inset-right));top:56px;gap:6px}
 .fentes button{width:66px}
@@ -1178,7 +1184,7 @@ html:not(.dark) section:not(#coin):not(#setup) .sect{--f:#0b0a0c;--o:#ffeccb}
 @media (min-width:1000px),(orientation:landscape) and (max-height:560px) and (min-width:560px){html.scene #rank{max-width:min(900px,46vw);margin:0}}
 #rankSub{margin:0 0 12px}
 @media (max-width:999px){
-html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dit:not(:empty){display:none}
+html.trois.scene.poke:not(.zik) #setup[data-e="1"] .dit:not(:empty){display:none}
 html.trois #rgJ{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}
 html.trois #rgJ button{flex:none}
 }
@@ -1688,6 +1694,7 @@ html:not(.trois) .fentes{display:flex;justify-content:center;gap:6px;margin-top:
 </section>
 
 <datalist id="nomsPk"></datalist><datalist id="nomsOe"></datalist>
+<div class="compte" id="compte" aria-hidden="true" hidden></div>
 <section id="fun" hidden>
   <div class="round">
     <h2 id="funTitle"></h2>
@@ -2195,8 +2202,8 @@ const sonUrl = m => m.sp ? "https://p.scdn.co/mp3-preview/" + m.u : "https://aud
 const pochette = m => m.sp ? "https://i.scdn.co/image/ab67616d00001e02" + m.c : "https://is1-ssl.mzstatic.com/image/thumb/" + m.c + "/300x300bb.jpg";
 const spotify = m => m.sp ? "https://open.spotify.com/track/" + m.sp : m.y ? "https://www.youtube.com/watch?v=" + m.y : "https://www.youtube.com/results?search_query=" + encodeURIComponent(OEU[m.o].n + " " + m.n);
 const FORT = window.FORT = () => ((S.vol ?? 67) / 67) ** 1.7;
-const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4 * FORT(); ytDit("setVolume", Math.round(Math.min(100, 100 * (S.zvol / 100) ** 1.5 * FORT()))); };
-const YT = { f: null, id: "", t: 0, p: 0, e: -1, no: 0, g: 0, hs: 0, pret: false };
+const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4 * FORT(); ytDit("setVolume", Math.round(Math.min(100, 100 * (S.zvol / 100) ** 1.5 * FORT()) * YT.fondu)); };
+const YT = { f: null, id: "", t: 0, p: 0, e: -1, no: 0, g: 0, hs: 0, fondu: 1, ko: "", pret: false };
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
 const ytDit = (func, ...args) => { if (YT.f && YT.f.contentWindow) YT.f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
 const ytPos = () => YT.t + (YT.e === 1 ? Math.min(1.5, (performance.now() - YT.p) / 1000) : 0);
@@ -2215,25 +2222,29 @@ const ytLance = (spec, t) => {
   const m = MUS[spec.split("|")[0]], no = SON.no;
   clearTimeout(YT.g);
   YT.g = setTimeout(() => { if (no === SON.no && !SON.src) { YT.hs++; ytRate(); } }, 8000);
-  SON.x = null; YT.t = t; YT.p = performance.now(); YT.e = 3; YT.no = no;
-  if (!YT.f) {
-    const f = YT.f = document.createElement("iframe");
-    YT.id = m.y; YT.pret = false;
-    f.className = "zikT"; f.title = "Musique"; f.allow = "autoplay; encrypted-media"; f.tabIndex = -1;
-    f.src = `https://www.youtube-nocookie.com/embed/${m.y}?enablejsapi=1&autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=${Math.floor(t)}&origin=${encodeURIComponent(location.origin)}`;
-    f.onload = () => { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 3, channel: "widget" }), "*"); ["onStateChange", "onError", "onReady"].forEach(x => ytDit("addEventListener", x)); };
-    return void document.body.append(f);
-  }
+  SON.x = null; YT.t = t; YT.p = performance.now(); YT.e = 3; YT.no = no; YT.fondu = 0;
+  volume();
+  if (YT.ko === m.y) return ytRate();
+  if (!YT.f) return ytCadre(m, t, 1);
   if (!YT.pret) return void (YT.suite = [m.y, t]);
   if (YT.id === m.y) { ytDit("seekTo", t, true); ytDit("playVideo"); } else { YT.id = m.y; ytDit("loadVideoById", m.y, t); }
 };
+const ytCadre = (m, t, joue) => {
+  const f = YT.f = document.createElement("iframe");
+  YT.id = m.y; YT.pret = false;
+  f.className = "zikT"; f.title = "Musique"; f.allow = "autoplay; encrypted-media"; f.tabIndex = -1;
+  f.src = `https://www.youtube-nocookie.com/embed/${m.y}?enablejsapi=1&autoplay=${joue}&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&start=${Math.floor(t)}&origin=${encodeURIComponent(location.origin)}`;
+  f.onload = () => { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 3, channel: "widget" }), "*"); ["onStateChange", "onError", "onReady"].forEach(x => ytDit("addEventListener", x)); };
+  document.body.append(f);
+};
+const ytPrepare = m => { if (!YT.f) ytCadre(m, 0, 0); else if (YT.pret && YT.id !== m.y) { YT.id = m.y; ytDit("cueVideoById", m.y); } };
 addEventListener("message", e => {
   if (!YT.f || e.source !== YT.f.contentWindow || typeof e.data !== "string") return;
   let d;
   try { d = JSON.parse(e.data); } catch (x) { return; }
   const o = d.info && typeof d.info === "object" ? d.info : {}, s = o.playerState !== undefined ? o.playerState : d.event === "onStateChange" ? d.info : undefined, joue = YT.no === SON.no && SON.spec.endsWith("|tout");
   if (!YT.pret && (d.event === "onReady" || d.event === "initialDelivery")) { YT.pret = true; if (SON.ctx) volume(); if (YT.suite) { YT.id = YT.suite[0]; ytDit("loadVideoById", ...YT.suite); YT.suite = null; } }
-  if (d.event === "onError" && joue) return ytRate();
+  if (d.event === "onError") { if (joue) return ytRate(); YT.ko = YT.id; return; }
   if (o.currentTime !== undefined) { YT.t = o.currentTime; YT.p = performance.now(); }
   if (typeof s !== "number") return;
   YT.e = s;
@@ -2245,7 +2256,8 @@ addEventListener("message", e => {
     SON.src = { stop: () => ytDit("pauseVideo") };
     SON.etat = "";
     if (!SON.debut) SON.debut = performance.now();
-    volume();
+    const no = SON.no;
+    for (let k = 1; k < 9; k++) setTimeout(() => { if (no === SON.no) { YT.fondu = k / 8; volume(); } }, k * 90);
     onde();
   }
   if (s === 0 && SON.src) { SON.src = null; SON.pos.delete(SON.spec); onde(); }
@@ -2293,8 +2305,34 @@ const ouEst = spec => SON.src && SON.spec === spec && SON.tire !== spec ? spec.e
 const coupe = () => {
   SON.no++;
   if (SON.src) SON.pos.set(SON.spec, ouEst(SON.spec));
-  if (SON.src) { SON.src.onended = null; SON.src.stop(); SON.src = null; }
+  if (SON.src) {
+    SON.src.onended = null;
+    const g = SON.src.fondu, t = g && SON.ctx.currentTime;
+    if (g) { if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); g.setTargetAtTime(0, t, .07); SON.src.stop(t + .35); } else SON.src.stop();
+    SON.src = null;
+  }
+  clearTimeout(SON.cpt);
+  $("compte").hidden = true;
   SON.etat = "";
+};
+const decompte = spec => {
+  coupe();
+  const no = SON.no, i = +spec.split("|")[0];
+  SON.spec = spec; SON.x = null; SON.etat = "compte"; SON.pos.delete(spec);
+  konoha(false);
+  ctxSon();
+  onde();
+  if (spec.endsWith("|tout")) ytPrepare(MUS[i]); else charge(i);
+  const bat = k => {
+    if (no !== SON.no) return;
+    if (!k) return lance(spec);
+    $("compte").innerHTML = `<i></i><b>${k}</b>`;
+    $("compte").style.setProperty("--r", [0, -3, 4, -5][k] + "deg");
+    $("compte").hidden = false;
+    if (V3 && V3.son.c) V3.son.fx("clac");
+    SON.cpt = setTimeout(bat, 750, k - 1);
+  };
+  SON.cpt = setTimeout(bat, 600, 3);
 };
 const lance = async (spec, reprise) => {
   coupe();
@@ -2315,20 +2353,22 @@ const lance = async (spec, reprise) => {
   const s = c.createBufferSource(), g = c.createGain();
   s.buffer = fx === "env" ? envers(x) : x.b;
   s.playbackRate.value = SON.v = fx === "lent" ? .55 : fx === "vite" ? 1.9 : 1;
-  g.gain.value = x.g;
   s.connect(g).connect(SON.vol);
   const fin = Math.min(x.b.duration, +de + +dur), dep = reprise > +de && reprise < fin - .2 ? reprise : +de;
   s.start(0, dep, fin - dep);
+  g.gain.setValueAtTime(0, c.currentTime);
+  g.gain.linearRampToValueAtTime(x.g, c.currentTime + Math.min(.7, (fin - dep) / s.playbackRate.value / 5));
+  s.fondu = g.gain;
   SON.src = s; SON.t0 = c.currentTime; SON.de = dep; SON.etat = "";
   if (!SON.debut) SON.debut = performance.now();
   s.onended = () => { SON.src = null; SON.pos.delete(spec); onde(); };
   onde();
 };
-const auto = (cle, spec, garde) => {
+const auto = (cle, spec, garde, vite) => {
   if (SON.cle === cle) return;
   SON.cle = cle; SON.debut = 0;
   if (garde && (SON.src || SON.etat === "charge") && SON.spec.split("|")[0] === spec.split("|")[0]) return;
-  lance(spec, garde ? SON.pos.get(spec) : undefined);
+  if (garde || vite) lance(spec, garde ? SON.pos.get(spec) : undefined); else decompte(spec);
 };
 const ecoute = () => ({ t: SON.debut ? Math.round(performance.now() - SON.debut) : 99999, h: etape() });
 const ETATS = { charge: "Chargement…", bloque: "Appuie sur ▶ pour lancer le son.", ko: "Cet extrait ne se charge pas : passe au suivant." };
@@ -2375,7 +2415,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-son]");
   if (b) return SON.src && SON.spec === b.dataset.son ? (coupe(), onde()) : lance(b.dataset.son, SON.pos.get(b.dataset.son));
   if (SON.etat === "bloque") return lance(SON.spec);
-  if (document.documentElement.classList.contains("bt") && ctxSon().state !== "running") ctxSon().resume();
+  if (document.documentElement.classList.contains("zik") && ctxSon().state !== "running") ctxSon().resume();
 });
 document.addEventListener("input", e => { if (e.target.dataset.vol === undefined) return; S.zvol = +e.target.value; document.querySelectorAll("[data-vol]").forEach(i => { i.value = S.zvol; jaugeM(i); }); ctxSon(); volume(); save(); });
 document.addEventListener("keydown", e => {
@@ -2480,7 +2520,18 @@ const fin = (pts, quoi, sur) => {
   win(Object.fromEntries(b.map(i => [i, b.length === 1 ? 3 : 2])), !b.length ? "Zéro pointé" : b.length === 1 ? name(b[0]) + " gagne" : "Égalité", !b.length ? "Personne n'a marqué." : and(b.map(name)) + " : " + pts[b[0]] + " point" + (pts[b[0]] > 1 ? "s" : "") + ".", b.length === 1 ? b[0] : -1);
 };
 const tableau = pts => n() < 2 ? "" : box(R.names.map((_, i) => row(i, name(i), pts[i] + " pt" + (pts[i] > 1 ? "s" : ""))).join(""));
-const quiATrouve = () => `<p class="hint">Qui a trouvé ?</p><div class="votes">${R.names.map((_, i) => btn(pion(i) + `<span>${esc(name(i))}</span>`, "ok", i, "vote")).join("")}</div>`;
+const pretes = (k, who) => {
+  if (k === "force") return who === 0;
+  if (k !== "next") return false;
+  if (!online() || n() < 2) return true;
+  if (who >= 0) (G.pr = G.pr || {})[who] = 1;
+  if (Object.keys(G.pr || {}).length >= n()) return true;
+  commit("fun");
+  return false;
+};
+const btnPret = (m, reste) => !online() || n() < 2 ? btn(!reste ? "Voir le résultat" : n() > 1 ? "On est prêts" : "Prêt", "next") : (m >= 0 && !(G.pr && m in G.pr) ? btn("Prêt", "next") : "") + (isHost() ? btn("Continuer sans attendre", "force", undefined, "link") : "");
+const pasPrets = () => "Pas encore prêts : " + R.names.map((_, i) => G.pr && i in G.pr ? "" : name(i)).filter(Boolean).join(", ") + ".";
+const quiATrouve = q => `<p class="hint">Qui a trouvé ?</p><div class="votes">${R.names.map((_, i) => btn(pion(i) + `<span>${esc(name(i))}</span>`, "ok", i, "vote").replace("<button", `<button aria-pressed="${q === i}"`)).join("")}</div>`;
 const VIDE = "Aucun Pokémon avec ces filtres : enlève-en un.";
 let chrT = 0, chrK = "";
 const GENS = ["p2t", "pnum", "pgri"], BASE = [...GENS, "pmys", "pmel"];
@@ -2634,7 +2685,7 @@ const decor = id => {
   V3.F.vol = S.vol / 100;
   V3.F.sert(id === "setup" || !G ? isGuest() ? LOBBY.mode : S.mode : G.mode);
   V3.F.tour = id === "atelier" ? t => Math.sin(t * .7) * .7 : null;
-  if (k === "loge" || k === "rangs") V3.F.loger(l, id === "atelier" || k === "rangs" ? "c" : LIEU[enPoke() ? RACINE.classList.contains("bt") ? "bt" : "poke" : "soir"], l.length === 1 ? COLORS[l[0].look.c] : "");
+  if (k === "loge" || k === "rangs") V3.F.loger(l, id === "atelier" || k === "rangs" ? "c" : LIEU[enPoke() ? RACINE.classList.contains("zik") ? "bt" : "poke" : "soir"], l.length === 1 ? COLORS[l[0].look.c] : "");
   const b = k === "poke2" || k === "bt2" ? $("dex") : k === "soir2" ? $("modes") : k === "coin" ? $("poteau") : null;
   if (b) V3.suit([...b.querySelectorAll("button")], b);
   CALME ? V3.fixe(k) : V3.scene(k);
@@ -2822,7 +2873,7 @@ $("modes").addEventListener("click", e => {
 const habille = u => {
   const c = document.documentElement.classList;
   c.toggle("poke", u !== "soir");
-  c.toggle("bt", u === "bt");
+  c.toggle("zik", u === "bt");
   document.querySelector('meta[name="theme-color"]').content = "#0b0a0c";
 };
 const va = e => {
@@ -2911,7 +2962,7 @@ $("dex").addEventListener("click", e => { const b = e.target.closest("[data-m]")
 $("dex").addEventListener("pointerover", e => { if (e.pointerType === "mouse") survole([...$("dex").querySelectorAll("button")].indexOf(e.target.closest("button"))); });
 $("dex").addEventListener("pointerleave", () => survole(-1));
 $("dex").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) survole([...$("dex").querySelectorAll("button")].indexOf(e.target)); });
-$("dex").addEventListener("pointerdown", e => { glisse = 0; if (V3 && RACINE.classList.contains("bt") && pas === 1) doigt = { a: angle(e), x: e.clientX, y: e.clientY, t: performance.now(), v: 0 }; });
+$("dex").addEventListener("pointerdown", e => { glisse = 0; if (V3 && RACINE.classList.contains("zik") && pas === 1) doigt = { a: angle(e), x: e.clientX, y: e.clientY, t: performance.now(), v: 0 }; });
 addEventListener("pointermove", e => {
   if (!doigt || !V3) return;
   glisse = Math.max(glisse, Math.hypot(e.clientX - doigt.x, e.clientY - doigt.y));
@@ -2924,7 +2975,7 @@ addEventListener("pointermove", e => {
   doigt.t = t;
 });
 ["pointerup", "pointercancel"].forEach(k => addEventListener(k, () => { if (!doigt) return; if (V3) { V3.F.tient = false; if (glisse > 9) V3.F.vrot = Math.max(-9, Math.min(9, doigt.v)); } doigt = null; }));
-$("dex").addEventListener("wheel", e => { if (V3 && RACINE.classList.contains("bt")) V3.F.vrot = Math.max(-5, Math.min(5, V3.F.vrot + e.deltaY * .006)); }, { passive: true });
+$("dex").addEventListener("wheel", e => { if (V3 && RACINE.classList.contains("zik")) V3.F.vrot = Math.max(-5, Math.min(5, V3.F.vrot + e.deltaY * .006)); }, { passive: true });
 const montre = b => { const l = [...$("modes").querySelectorAll("button")]; l.forEach(x => x.classList.toggle("vif", x === b)); if (V3) V3.F.sur = l.indexOf(b); dit(l.indexOf(b)); };
 $("modes").addEventListener("pointerover", e => { if (e.pointerType === "mouse") montre(e.target.closest("button")); });
 $("modes").addEventListener("pointerleave", () => montre(null));
@@ -4281,7 +4332,7 @@ const devine = z => ({
     if (z.int) body = `<ul class="pistes">${q.l.map((i, k) => { const x = MUS[i]; return rep ? `<li class="${k === q.x ? "intrus" : ""}"><img src="${pochette(x)}" alt=""><span>${esc(deQui(x))}<small>${esc(cartel(x))}</small></span><button class="joue" data-son="${entier(i)}" aria-label="Écouter"></button>${barre(entier(i))}</li>` : `<li><button class="joue" data-son="${i}|0|99|" aria-label="Écouter l'extrait ${k + 1}"></button><span>Extrait ${k + 1}</span>${peut ? `<button class="mini" data-a="r" data-d="${k}">C'est l'intrus</button>` : A && on && A.d === k ? "<b>Ton choix</b>" : ""}${barre(i + "|0|99|")}</li>`; }).join("")}</ul>${reglV()}`;
     else if (q.c && !G.voix) body = `<div class="choix">${q.c.map((i, k) => { const moi = A && A.d === i, ok = rep && this.bon(q, i); return `<button data-a="r" data-d="${i}" class="${ok ? "bon" : rep && moi ? "faux" : moi ? "moi" : ""}"${peut ? "" : " disabled"}><i>${k + 1}</i>${esc(nomC(i))}<small>${rep && !solo ? R.names.map((x, j) => G.rep[j] && G.rep[j].d === i ? esc(name(j)) : "").filter(Boolean).join(", ") : ""}</small></button>`; }).join("")}</div>`;
     else if (peut) body = oeuForm;
-    if (rep && G.voix) body += quiATrouve();
+    if (rep && G.voix) body += quiATrouve(G.qui) + btn("Personne", "ok", -1, "link") + (G.qui === undefined ? "" : tableau(G.pts));
     else if (rep && !solo) body += box(R.names.map((_, i) => row(i, name(i) + (G.gain1[i] && G.rep[i] ? " · " + enS((G.rep[i].t / 1000).toFixed(1)) : ""), (G.gain1[i] ? "+" + G.gain1[i] + " · " : "") + G.pts[i] + " pt" + (G.pts[i] > 1 ? "s" : ""))).join(""));
     else if (!solo && !peut) body += tableau(G.pts);
     const gagne = rep && A && G.gain1[on ? m : 0], reste = G.k < G.qs.length - 1;
@@ -4292,8 +4343,8 @@ const devine = z => ({
       text: rep ? (z.int ? "" : z.spe ? M.a : cartel(M)) : z.int ? "Trouve celui qui vient d'ailleurs." : G.voix ? "Criez la réponse." : "",
       box: z.int ? "" : cd(rep && M) + lecteur(spec) + (rep || !z.sec && !z.fx ? tout(q.m) : "") + (rep ? `<p class="liens">${lienS(M)}</p>` : ""),
       body,
-      btns: rep ? (G.voix ? btn("Personne", "ok", -1, "link") : btn(reste ? "Suivant" : "Voir le résultat", "next")) : plus + (G.voix ? btn("Voir la réponse", "voir") : peut ? btn("Je passe", "r", -1, "link") : isHost() ? btn("Voir la réponse sans attendre", "voir", undefined, "link") : ""),
-      hint: rep || G.voix || solo ? (solo && G.k + rep ? G.pts[0] + " point" + (G.pts[0] > 1 ? "s" : "") : "") : fait || !joueur ? "En attente de : " + R.names.map((x, i) => i in G.rep ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
+      btns: rep ? (G.voix && G.qui === undefined ? "" : btnPret(m, reste)) : plus + (G.voix ? btn("Voir la réponse", "voir") : peut ? btn("Je passe", "r", -1, "link") : isHost() ? btn("Voir la réponse sans attendre", "voir", undefined, "link") : ""),
+      hint: rep && online() && !solo ? pasPrets() : rep || G.voix || solo ? (solo && G.k + rep ? G.pts[0] + " point" + (G.pts[0] > 1 ? "s" : "") : "") : fait || !joueur ? "En attente de : " + R.names.map((x, i) => i in G.rep ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
     };
   },
   act(k, d, who, x) {
@@ -4304,8 +4355,14 @@ const devine = z => ({
     }
     if (k === "voir" && G.phase === "q" && (G.voix || who === 0)) return this.voir(h);
     if (G.phase !== "rep") return;
-    if (k === "ok" && G.voix) { if (d >= 0 && d < n()) { G.pts[d] += z.sec ? 6 - G.h : 2; G.bons[G.k] = [d]; } return this.suite(); }
-    if (k === "next" && !G.voix) this.suite();
+    if (k === "ok" && G.voix) {
+      const v = z.sec ? 6 - G.h : 2, ok = d >= 0 && d < n();
+      if (G.qui >= 0) G.pts[G.qui] -= v;
+      if (ok) G.pts[d] += v;
+      G.qui = ok ? d : -1; G.bons[G.k] = ok ? [d] : [];
+      return commit("fun");
+    }
+    if (!(G.voix && G.qui === undefined) && pretes(k, who)) this.suite();
   },
   voir(h) {
     const q = G.qs[G.k], ok = R.names.map((_, i) => i).filter(i => G.rep[i] && this.bon(q, G.rep[i].d)), vite = Math.min(...ok.map(i => G.rep[i].t));
@@ -4317,6 +4374,7 @@ const devine = z => ({
     commit("fun");
   },
   suite() {
+    delete G.pr; delete G.qui;
     G.rep = {}; G.phase = "q"; G.k++;
     if (G.k < G.qs.length) return commit("fun");
     G.k--;
@@ -4349,7 +4407,7 @@ Object.assign(FUN, {
     },
     paint(on, m) {
       const fini = Object.keys(G.pris).length === G.c.length, solo = n() === 1, moi = !fini && (!on || m === G.turn), d = G.sel[G.sel.length - 1];
-      if (G.vu) auto(G.id + "-" + G.vu, G.c[G.son].m + "|0|6|");
+      if (G.vu) auto(G.id + "-" + G.vu, G.c[G.son].m + "|0|6|", false, true);
       return {
         title: "Memory", step: G.coups + " coup" + (G.coups > 1 ? "s" : ""), pill: "", who: solo || fini ? -1 : G.turn, small: 1,
         name: fini ? "Tout est trouvé" : solo ? "Retrouve les paires" : name(G.turn) + " retourne", text: G.der, box: `<p class="etat" role="status"></p>`,
@@ -4383,15 +4441,15 @@ Object.assign(FUN, {
     },
     paint(on, m) {
       const M = MUS[G.qs[G.k]], O = OEU[M.o], mise = G.phase === "mise", rep = G.phase === "rep", moi = !on || m === (mise ? G.turn : G.par), sec = enS(SUR[G.b]), spec = [M.i, 0, rep ? 99 : SUR[G.b], ""].join("|");
-      if (mise) charge(M.i); else auto([G.id, G.k, G.phase].join("-"), spec);
+      if (mise) charge(M.i); else auto([G.id, G.k, G.phase].join("-"), spec, false, rep);
       return {
         title: "La surenchère", step: (G.k + 1) + " / " + G.qs.length, pill: rep ? "" : { j: "OST de jeu vidéo", o: "Opening d'animé", a: "OST d'animé" }[M.k], who: mise ? G.turn : G.par, small: rep,
         name: rep ? deQui(M) : name(mise ? G.turn : G.par),
         text: rep ? cartel(M) + ". " + (G.ok ? name(G.par) + " l'a trouvé en " + sec + "." : name(G.par) + " s'est raté" + (G.essai ? " en disant « " + G.essai + " »" : "") + ".") : mise ? "Son nom commence par « " + O.n.replace(/^(Le |La |L'|Les |The )/, "")[0] + " ». " + (G.par >= 0 ? name(G.par) + " dit le trouver en " + sec + "." : "En combien de secondes tu le trouves ?") : "À toi de prouver que tu le trouves en " + sec + ".",
         box: mise ? "" : cd(rep && M) + lecteur(spec) + (rep ? tout(M.i) : "") + (rep ? `<p class="liens">${lienS(M)}</p>` : ""),
         body: (mise ? `<div class="paris">${SUR.map((s, i) => `<button data-a="b" data-d="${i}"${moi && i > G.b ? "" : " disabled"}>${enS(s)}</button>`).join("")}</div>` : !rep && on && moi ? oeuForm : "") + tableau(G.pts),
-        btns: rep ? btn(G.k < G.qs.length - 1 ? "Morceau suivant" : "Voir le résultat", "next") : mise ? (moi && G.par >= 0 ? btn("Vas-y " + esc(name(G.par)) + ", prouve-le", "go") : "") : !on ? btn("Trouvé", "j", 1) + btn("Raté", "j", 0, "go alt") : moi ? btn("Je sèche", "r", -1, "link") : "",
-        two: !rep && !mise && !on, hint: moi || rep ? (!rep && !mise && !on ? "Il répond à voix haute, les autres jugent." : "") : "Au tour de " + name(mise ? G.turn : G.par) + "."
+        btns: rep ? btnPret(m, G.k < G.qs.length - 1) : mise ? (moi && G.par >= 0 ? btn("Vas-y " + esc(name(G.par)) + ", prouve-le", "go") : "") : !on ? btn("Trouvé", "j", 1) + btn("Raté", "j", 0, "go alt") : moi ? btn("Je sèche", "r", -1, "link") : "",
+        two: !rep && !mise && !on, hint: rep && online() ? pasPrets() : moi || rep ? (!rep && !mise && !on ? "Il répond à voix haute, les autres jugent." : "") : "Au tour de " + name(mise ? G.turn : G.par) + "."
       };
     },
     act(k, d, who) {
@@ -4404,7 +4462,8 @@ Object.assign(FUN, {
       if (k === "go" && G.phase === "mise" && w === G.turn && G.par >= 0) { G.phase = "joue"; return commit("fun"); }
       if (k === "j" && G.phase === "joue" && !online()) return fini(d === 1);
       if (k === "r" && G.phase === "joue" && online() && w === G.par) { G.essai = OEU[d] ? OEU[d].n : ""; return fini(d >= 0 && juste(MUS[G.qs[G.k]].o, d)); }
-      if (k !== "next" || G.phase !== "rep") return;
+      if (G.phase !== "rep" || !pretes(k, who)) return;
+      delete G.pr;
       if (G.k === G.qs.length - 1) return fin(G.pts);
       G.k++; G.dep = G.turn = (G.dep + 1) % n(); G.b = G.par = -1; G.essai = ""; G.phase = "mise";
       commit("fun");
@@ -4420,21 +4479,24 @@ Object.assign(FUN, {
       return { tour: pioche(nb, l), suiv: [], sortis: [], v: {}, no: 0, der: "" };
     },
     paint(on, m) {
-      const k = G.suiv.length * 2, p = [G.tour[k], G.tour[k + 1]], vote = on ? m >= 0 && !(m in G.v) : true;
+      const k = G.suiv.length * 2, p = [G.tour[k], G.tour[k + 1]], fini = G.g !== undefined, vote = !fini && (on ? m >= 0 && !(m in G.v) : true);
       auto(G.id + "-" + G.no, entier(p[0]));
       p.forEach(i => MUS[i].y || charge(i));
       return {
         title: TOURS[G.tour.length], step: "Duel " + (G.suiv.length + 1) + " / " + G.tour.length / 2, pill: "", who: -1, small: 1, name: "Laquelle tu gardes ?", text: G.der, box: `<p class="etat" role="status"></p>`,
-        body: `<div class="duel">${p.map((i, c) => { const x = MUS[i]; return `<div class="${on && m in G.v && G.v[m] !== c ? "perdu" : ""}"><div class="im"><img src="${pochette(x)}" alt=""><button class="joue" data-son="${entier(i)}" aria-label="Écouter ${esc(x.n)}"></button></div>${barre(entier(i))}<p>${esc(deQui(x))}<small>${aTout(i) ? esc(cartel(x)) : `<a href="${esc(spotify(x))}" target="_blank" rel="noopener">${esc(cartel(x))}</a>`}</small></p>${btn("Je la garde", "v", c)}</div>`; }).join("")}</div>`.replace(/<button class="go"/g, vote ? "$&" : "$& disabled") + reglV(),
-        btns: on && isHost() && !vote ? btn("Trancher sans attendre", "tranche", undefined, "link") : "", hint: on && !vote ? "En attente de : " + R.names.map((x, i) => i in G.v ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
+        body: `<div class="duel">${p.map((i, c) => { const x = MUS[i]; return `<div class="${fini ? G.g !== c ? "perdu" : "" : on && m in G.v && G.v[m] !== c ? "perdu" : ""}"><div class="im"><img src="${pochette(x)}" alt=""><button class="joue" data-son="${entier(i)}" aria-label="Écouter ${esc(x.n)}"></button></div>${barre(entier(i))}<p>${esc(deQui(x))}<small>${aTout(i) ? esc(cartel(x)) : `<a href="${esc(spotify(x))}" target="_blank" rel="noopener">${esc(cartel(x))}</a>`}</small></p>${btn("Je la garde", "v", c)}</div>`; }).join("")}</div>`.replace(/<button class="go"/g, vote ? "$&" : "$& disabled") + reglV(),
+        btns: fini ? btnPret(m, 1) : on && isHost() && !vote ? btn("Trancher sans attendre", "tranche", undefined, "link") : "", hint: fini ? pasPrets() : on && !vote ? "En attente de : " + R.names.map((x, i) => i in G.v ? "" : name(i)).filter(Boolean).join(", ") + "." : ""
       };
     },
     act(k, d, who) {
       const w = online() ? who : 0;
-      if (k === "v" && (d === 0 || d === 1) && w >= 0) { G.v[w] = d; if (online() && Object.keys(G.v).length < n()) return commit("fun"); }
+      if (G.g !== undefined) { if (!pretes(k, who)) return; }
+      else if (k === "v" && (d === 0 || d === 1) && w >= 0) { G.v[w] = d; if (online() && Object.keys(G.v).length < n()) return commit("fun"); }
       else if (k !== "tranche" || who !== 0 || !Object.keys(G.v).length) return;
-      const i = G.suiv.length * 2, un = Object.values(G.v).filter(x => x === 1).length, ze = Object.values(G.v).length - un, g = un === ze ? rand(2) : +(un > ze), a = G.tour[i + g], b = G.tour[i + 1 - g];
-      G.der = online() && n() > 1 ? deQui(MUS[a]) + (un === ze ? " passe au tirage au sort, " : " passe, ") + Math.max(un, ze) + " à " + Math.min(un, ze) + "." : "";
+      const i = G.suiv.length * 2, un = Object.values(G.v).filter(x => x === 1).length, ze = Object.values(G.v).length - un, g = G.g !== undefined ? G.g : un === ze ? rand(2) : +(un > ze), a = G.tour[i + g], b = G.tour[i + 1 - g];
+      if (G.g === undefined) G.der = online() && n() > 1 ? deQui(MUS[a]) + (un === ze ? " passe au tirage au sort, " : " passe, ") + Math.max(un, ze) + " à " + Math.min(un, ze) + "." : "";
+      if (G.g === undefined && online() && n() > 1) { G.g = g; return commit("fun"); }
+      delete G.g; delete G.pr; G.der = "";
       G.suiv.push(a); G.sortis.unshift(b); G.v = {}; G.no++;
       if (G.suiv.length * 2 === G.tour.length) { G.tour = G.suiv; G.suiv = []; }
       if (G.tour.length > 1) return commit("fun");
@@ -4475,7 +4537,7 @@ FUN.pnuz = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=4"), script("effets.js?v=4"), script("modes.js?v=5"), script("combat.js?v=9"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=8"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=4"), script("modes.js?v=5"), script("combat.js?v=10"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=9"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
