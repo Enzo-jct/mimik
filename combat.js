@@ -549,7 +549,7 @@ window.COMBAT = X => {
 
   const FX = EFFETS({ S, SC, scene: () => $("arene").querySelector(".scn"), vite: () => !!CB && CB.vite, calme, dodo, bouge }), { fx, grain, gerbe, al, bruit, PAL } = FX;
   if (!S.pmu && S.vm) FX.branche();
-  const crie = (m, bas) => { if (S.pmu || !S.vc || CB.vite) return; const a = new Audio(cri(pkDe(m.sp))); a.volume = (S.vc / 100) ** 1.4 * .75; if (bas) { a.preservesPitch = false; a.playbackRate = .72; } a.play().catch(() => {}); };
+  const crie = (m, bas) => { if (S.pmu || !S.vc || CB.vite) return; const a = new Audio(cri(pkDe(m.sp))); a.volume = Math.min(1, (S.vc / 100) ** 1.4 * .75 * FORT()); if (bas) { a.preservesPitch = false; a.playbackRate = .72; } a.play().catch(() => {}); };
   const PISTES = ["bw-rival", "bw-subway-trainer", "bw-trainer", "bw2-kanto-gym-leader", "bw2-rival", "dpp-rival", "dpp-trainer", "hgss-johto-trainer", "hgss-kanto-trainer", "oras-rival", "oras-trainer", "sm-rival", "sm-trainer", "xy-rival", "xy-trainer"];
   const musique = () => {
     if (S.pmu || !S.vm || X.vue() !== "arene" || !CB || !G() || G().phase !== "combat" || CB.b.ended && !CB.joue) return FX.stop(X.vue() !== "arene");
@@ -1151,6 +1151,7 @@ window.COMBAT = X => {
   const api = {
     agit,
     calme: musique,
+    fort: () => FX.niveau(),
     peint() {
       const g = G(), a = $("arene"), k = g.phase + (g.phase === "combat" ? g.cid : ""), r = ecran && ecran !== k && !calme.matches && !document.hidden && a.offsetParent ? rideau() : null;
       ecran = k;

@@ -959,6 +959,189 @@ html.poke:not(.bt) .go:not(.alt):not(:disabled),html.poke:not(.bt) #mkRoom{color
 html.bt #mkRoom{--c1:var(--ink);color:#fff}
 html.bt.dark #mkRoom{--c1:var(--rouge);color:#10211b}
 html.poke .teams .team{background:none;border:0}
+.volu{position:relative;display:flex}
+#son{padding:0;width:48px;min-height:44px;display:grid;place-items:center}
+#son svg{width:26px;height:26px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:square}
+#son .o1,#son .o2{fill:none}
+#son.bas1 .o2,#son.bas0 .o1{opacity:.22}
+#volB{position:absolute;right:0;top:50px;width:min(270px,72vw);display:grid;grid-template-columns:1fr 3ch;align-items:center;gap:12px;background:#121212;color:#fff;padding:9px 16px 11px 18px;clip-path:polygon(0 7%,100% 0,98.5% 100%,1.5% 94%);font:400 21px/1 Anton,Impact,sans-serif}
+#volB[hidden]{display:none}
+#volB output{text-align:right}
+.regle{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;--r1:var(--hi);--r2:rgba(255,255,255,.26)}
+.regle::-webkit-slider-runnable-track{height:12px;background:linear-gradient(90deg,var(--r1) var(--v,50%),var(--r2) 0);transform:skewX(-14deg)}
+.regle::-moz-range-track{height:12px;background:linear-gradient(90deg,var(--r1) var(--v,50%),var(--r2) 0);transform:skewX(-14deg)}
+.regle::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:30px;margin-top:-9px;background:#fff;border:3px solid #121212;border-radius:0}
+.regle::-moz-range-thumb{width:9px;height:24px;background:#fff;border:3px solid #121212;border-radius:0}
+.sheet .regle{--r1:var(--pink);--r2:var(--line)}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,46%);align-items:center;gap:4px 14px;min-height:50px;font:600 16px/1.2 var(--txt)}
+.curs .ligne{grid-template-columns:minmax(0,1fr) minmax(110px,44%) 3ch}
+.curs output{font:400 20px/1 var(--disp);text-align:right}
+#revoir2{margin-top:14px}
+
+.ong{display:flex;gap:5px;margin:8px 0 14px}
+.ong button{flex:1 1 auto;border:0;background:var(--deep);color:#fff;font:400 19px/1 var(--disp);padding:12px 8px 14px;cursor:pointer;clip-path:polygon(0 9%,100% 0,97% 100%,3% 93%)}
+.ong button[aria-pressed=true]{background:#fff;color:#121212}
+html.dark .ong button{background:#2b2f45}
+html.dark .ong button[aria-pressed=true]{background:var(--hi)}
+#rankTabs{padding:0;background:none;gap:5px}
+#rankTabs button{font-size:19px}
+#rankTabs button[aria-pressed=true]{background:#fff;color:#121212}
+html.dark #rankTabs button[aria-pressed=true]{background:var(--hi)}
+
+.flot{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.flot button{position:absolute;left:0;top:0;height:calc(var(--u,90px)*.62);border:0;padding:0;background:none;color:transparent;font:400 12px/1 var(--txt);cursor:pointer;pointer-events:auto;will-change:transform}
+.flot button:focus-visible{outline:3px solid #121212;outline-offset:4px}
+#coin .sect,html.trois.scene.poke #setup[data-e="1"] .sect{position:fixed;left:max(16px,calc(50vw - 254px));top:calc(max(10px,env(safe-area-inset-top)) + 56px);margin:0;z-index:3;pointer-events:none}
+html.trois.scene #coin .vue{position:fixed;inset:calc(max(10px,env(safe-area-inset-top)) + 100px) 0 14px;height:auto;min-height:0;width:auto}
+
+html.trois.scene.poke #setup[data-e="1"] .vue{position:fixed;inset:calc(max(10px,env(safe-area-inset-top)) + 122px) 6px 0;height:auto;min-height:0;width:auto}
+html.trois.scene.bt #setup[data-e="1"] .vue{inset:calc(max(10px,env(safe-area-inset-top)) + 100px) 0 118px}
+html.trois.scene.poke #setup[data-e="1"] .bas{padding:0;isolation:auto;position:static}
+html.trois.scene.poke #setup[data-e="1"] .bas::before,html.trois.scene.poke #setup[data-e="1"] .bas::after{content:none}
+html.trois.scene.poke #setup[data-e="1"] .dex{display:block;position:fixed;inset:0;z-index:2;margin:0;padding:0;border:0;background:none;overflow:hidden}
+html.trois.scene.poke #setup[data-e="1"] .dex h3{display:none}
+html.trois.scene.poke #setup[data-e="1"] .dex button{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:calc(var(--u,100px)*.97);height:calc(var(--u,100px)*.97);min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#121212;text-align:center;transition:none;will-change:transform;touch-action:manipulation}
+html.trois.scene.poke #setup[data-e="1"] .dex button::before{content:none}
+html.trois.scene.poke #setup[data-e="1"] .dex button:focus-visible{outline:0}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex img{width:calc(var(--u,100px)*.68);height:calc(var(--u,100px)*.68);margin:0 0 calc(var(--u,100px)*-.09);transition:transform .16s cubic-bezier(.2,1.8,.4,1);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button span:not(.no){position:relative;max-width:100%;background:#fff;color:#16181d;font:700 clamp(12.5px,calc(var(--u,100px)*.107),23px)/1.05 var(--disp);padding:.32em .6em .4em;clip-path:polygon(0 10%,100% 0,97.5% 100%,2.5% 92%)}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex small{position:absolute;right:4%;top:12%;margin:0;background:#16181d;color:#fff;opacity:1;font:600 clamp(11px,calc(var(--u,100px)*.075),15px)/1 var(--txt);padding:.25em .4em .3em}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active) span:not(.no){background:#ffcb05}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active) img{transform:translateY(-9%) scale(1.16)}
+html.trois.scene.bt #setup[data-e="1"] .dex{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+html.trois.scene.bt #setup[data-e="1"] .dex:active{cursor:grabbing}
+html.trois.scene.bt #setup[data-e="1"] .dex button{border-radius:50%;color:var(--e,#10211b);font:700 clamp(14px,calc(var(--u,80px)*.178),34px)/.98 var(--disp);padding:0 calc(var(--u,80px)*.07);touch-action:none}
+html.trois.scene.bt #setup[data-e="1"] .dex .no{display:none}
+html.trois.scene.bt #setup[data-e="1"] .dex small{font:600 clamp(11px,calc(var(--u,80px)*.088),17px)/1 var(--txt);margin-top:.45em;opacity:.85}
+html.trois.scene.bt #setup[data-e="1"] .dex button:focus-visible{outline:3px solid #fff}
+.dit{display:none}
+html.trois.scene.poke #setup[data-e="1"] .dit:not(:empty){display:block;position:fixed;z-index:3;margin:0;background:#121212;color:#fff;font:400 15px/1.35 var(--txt);padding:12px 18px 14px;clip-path:polygon(0 6%,100% 0,98.5% 96%,1.5% 100%);pointer-events:none}
+.dit b{display:block;font:700 26px/1 var(--disp);color:var(--hi);margin-bottom:5px}
+html.trois.scene.bt #setup[data-e="1"] .dit:not(:empty){left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:98px}
+
+:is(#modes) button.vif::before{transform:none!important}
+#modes button.vif{color:#121212;transform:translateX(10px)}
+#modes:has(.vif) button[aria-pressed=true]:not(.vif):not(:hover){color:var(--on);transform:none}
+#modes:has(.vif) button[aria-pressed=true]:not(.vif):not(:hover)::before{transform:scaleX(0)}
+
+.marche{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:6px}
+.marche li{background:var(--deep);color:#fff;padding:16px;font-weight:600}
+.marche .r{position:relative;isolation:isolate;display:grid;grid-template-columns:36px 48px 1fr auto;align-items:center;gap:10px;min-height:58px;padding:0 16px 0 12px;clip-path:polygon(0 5%,100% 0,98.5% 97%,1% 100%);animation:entre .3s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--n)*34ms)}
+.marche .r::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);z-index:-1;background:#ff5fa2;opacity:.42;transform:skewX(-14deg);transform-origin:0 100%}
+.marche b{font:400 31px/1 var(--disp);text-align:center}
+.marche .r:nth-child(1) b{color:#ffd23f}
+.marche .r:nth-child(3) b{color:#9db0ff}
+.marche .pion{width:48px;height:48px;align-self:end}
+.marche span{font:400 21px/1.1 var(--disp);overflow-wrap:anywhere}
+.marche strong{font:400 27px/1 var(--disp)}
+.marche small{font:600 13px/1 var(--txt);margin-left:4px}
+.marche .me{background:#ffd23f;color:#121212}
+.marche .me b,.marche .r.me:nth-child(1) b{color:#121212}
+html.dark .marche li:not(.me){background:#2b2f45}
+
+#regles .chips{margin:0 0 4px}
+#rgT{font-size:32px;margin-bottom:4px}
+#rgS{margin:0 0 12px;color:var(--mute)}
+
+#atelier{position:relative}
+.ident{display:grid;grid-template-columns:minmax(130px,1fr) auto;gap:12px;align-items:center;margin-top:4px}
+#atelier .nameIn{margin:0;font:400 25px/1 var(--disp);padding:8px 12px 10px}
+#acPts{display:flex;gap:14px}
+#acPts span{font:600 12px/1 var(--txt);color:var(--on2)}
+#acPts b{display:block;font:400 25px/1.1 var(--disp);color:#fff}
+#acPts:empty{display:none}
+.fentes{display:none}
+html.trois .fentes{position:absolute;z-index:2;left:0;right:0;top:0;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:space-between;gap:8px;pointer-events:none}
+.fentes button{pointer-events:auto;width:70px;border:0;padding:0;background:#121212;color:#fff;cursor:pointer;display:grid;justify-items:center;clip-path:polygon(0 4%,100% 0,97% 100%,3% 97%);transition:transform .14s cubic-bezier(.2,1.8,.4,1)}
+.fentes button>:first-child{width:56px;height:52px;margin:5px 0 0;object-fit:contain}
+.fentes button span{font:600 12px/1 var(--txt);padding:2px 0 6px}
+.fentes button[aria-selected=true]{background:#ffd23f;color:#121212;transform:scale(1.07)}
+.etiq{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font:600 14px/1 var(--txt);color:var(--on2)}
+.etiq b{font:400 24px/1 var(--disp);color:#fff}
+.sac{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px;align-content:start}
+.sac button{position:relative;aspect-ratio:1;border:0;background:var(--deep);padding:0;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+html.dark .sac button{background:#2b2f45}
+.sac button>*{width:84%;height:84%;object-fit:contain;transition:transform .14s cubic-bezier(.2,1.8,.4,1)}
+.sac .pion{width:100%;height:100%}
+.sac button[aria-pressed=true]{background:#ffd23f}
+.sac button[aria-pressed=true]::after{content:"";position:absolute;right:0;top:0;border:9px solid #121212;border-color:#121212 #121212 transparent transparent}
+@media (hover:hover){.sac button:hover>*{transform:scale(1.13)}}
+.sac .teinte,.fentes .teinte{display:block;clip-path:polygon(6% 0,100% 6%,94% 100%,0 94%)}
+.sac .teinte{width:74%;height:74%}
+.sac .vide,.fentes .vide{display:block;background:linear-gradient(to top left,transparent 47%,currentColor 47% 53%,transparent 53%);opacity:.5}
+.sac .vide{width:48%;height:48%;color:#fff}
+.sac button[aria-pressed=true] .vide{color:#121212}
+#atelier .sheet{margin-top:6px}
+
+@media (max-width:999px) and (orientation:portrait),(max-width:559px){
+html.trois.scene:not(.poke) #setup[data-e="1"],html.trois.scene #atelier{position:fixed;inset:calc(max(10px,env(safe-area-inset-top)) + 56px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));max-width:540px;margin-inline:auto}
+html.trois.scene:not(.poke) #setup[data-e="1"] .vue{height:33%;min-height:150px}
+html.trois.scene #atelier .vue{height:34%;min-height:216px}
+html.trois.scene:not(.poke) #setup[data-e="1"] .bas,html.trois.scene #atelier .bas{min-height:0}
+html.trois.scene #setup[data-e="1"] #modes{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 18px 26px 16px;scrollbar-width:none;align-content:start}
+html.trois.scene #atelier .bas>div:not(.ident,.ong,.bar,.stage){flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -10px;padding:0 10px 12px;scrollbar-width:none}
+html.trois.scene #atelier .bas>div[hidden]{display:none}
+html.trois.scene #atelier .bar{position:relative;flex:none;padding-top:8px}
+html.trois.scene #atelier .go{font-size:23px;padding:12px 12px 15px}
+#rank .vue,#reglages .vue,#regles .vue{height:46vh}
+}
+@media (min-width:1000px),(orientation:landscape) and (max-height:560px) and (min-width:560px){
+#coin .sect,html.trois.scene.poke #setup[data-e="1"] .sect{left:clamp(40px,5vw,96px);top:84px}
+html.trois.scene #coin .vue{inset:3vh 0 2vh 0;left:0;top:3vh;height:95vh}
+html.trois.scene.poke #setup[data-e="1"] .vue{inset:auto;left:19vw;right:0;top:40px;height:calc(100vh - 44px)}
+html.trois.scene.bt #setup[data-e="1"] .vue{left:18vw;right:0;top:10px;height:calc(100vh - 14px)}
+html.trois.scene.poke #setup[data-e="1"] .dit:not(:empty){left:clamp(40px,5vw,96px);right:auto;top:176px;bottom:auto;width:min(290px,20vw);min-height:0;font-size:16px;padding:16px 20px 18px}
+html.trois.scene .fentes{position:fixed;left:max(760px,54vw);right:3vw;top:15vh;gap:16px}
+.fentes button{width:104px}
+.fentes button>:first-child{width:84px;height:78px;margin-top:9px}
+.fentes button span{font-size:14px;padding:3px 0 9px}
+html.scene #atelier{height:calc(100vh - 96px);flex:none}
+html.scene #atelier .bas{min-height:0}
+html.trois.scene #atelier .bas>div:not(.ident,.ong,.bar,.stage){flex:1 1 0;min-height:0;overflow-y:auto;margin:0 -12px;padding:0 12px 16px;scrollbar-width:thin}
+html.trois.scene #atelier .bas>div[hidden]{display:none}
+.sac{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+#rgT{font-size:40px}
+#regles .rules{font-size:17px}
+}
+@media (orientation:landscape) and (max-height:560px) and (min-width:560px) and (max-width:999px){
+#coin .sect,html.trois.scene.poke #setup[data-e="1"] .sect{left:max(20px,env(safe-area-inset-left));top:86px;font-size:30px}
+html.trois.scene.poke #setup[data-e="1"] .vue{left:14vw;right:2vw;top:44px;height:calc(100vh - 46px)}
+html.trois.scene.bt #setup[data-e="1"] .vue{left:26vw;right:0;top:2px;height:calc(100vh - 4px)}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dit:not(:empty){display:none}
+html.trois.scene.bt #setup[data-e="1"] .dit:not(:empty){left:max(20px,env(safe-area-inset-left));top:146px;width:27vw;font-size:14px;padding:10px 14px 12px}
+html.trois.scene .fentes{left:53vw;right:max(10px,env(safe-area-inset-right));top:56px;gap:6px}
+.fentes button{width:66px}
+.fentes button>:first-child{width:50px;height:44px;margin-top:4px}
+.fentes button span{font-size:12px;padding:1px 0 5px}
+html.scene #atelier{height:auto}
+html.trois.scene #atelier .bas>div:not(.ident,.ong,.bar,.stage){overflow:visible}
+html.trois.scene #atelier .bar{position:sticky;bottom:0}
+.sac{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:5px}
+}
+@media (prefers-reduced-motion:reduce){.marche .r{animation:none}}
+#coin .sect{--f:#fff}
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dit b{color:#ffcb05}
+@media (min-width:1000px),(orientation:landscape) and (max-height:560px) and (min-width:560px){html.scene #rank{max-width:min(620px,46vw);margin:0}}
+#rankSub{margin:0 0 12px}
+@media (max-width:999px){
+html.trois.scene.poke:not(.bt) #setup[data-e="1"] .dit:not(:empty){display:none}
+html.trois #rgJ{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}
+html.trois #rgJ button{flex:none}
+}
+#atPaires .mini{margin-top:12px}
+#atelier .bar:has(#atRandom[hidden]){grid-template-columns:1fr}
+html.trois.scene #atelier .bas>div{scrollbar-color:var(--on2) transparent}
+@media (max-width:559px) and (max-height:720px) and (orientation:portrait){
+html.trois.scene #atTitre{display:none}
+html.trois.scene #atelier .vue{height:31%;min-height:192px}
+.fentes{gap:5px}
+.fentes button{width:58px}
+.fentes button>:first-child{width:44px;height:40px;margin-top:3px}
+.fentes button span{padding:1px 0 4px}
+#atelier .nameIn{font-size:21px;padding:5px 10px 7px}
+#atelier .ong{margin:6px 0 8px}
+}
+html:not(.trois) .fentes{display:flex;justify-content:center;gap:6px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -969,6 +1152,7 @@ html.poke .teams .team{background:none;border:0}
   <button class="retour" id="retour">Retour</button>
   <button class="brand" id="home" aria-label="Mimik, accueil"><span class="logo" aria-hidden="true">m<i>ı</i>m<i>ı</i>k</span></button>
   <div class="navR">
+    <div class="volu"><button class="ico" id="son" aria-label="Volume" aria-expanded="false" aria-controls="volB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4.5L13 4v16l-6.5-5H2z"/><path class="o1" d="M16 8.5q2.6 3.5 0 7"/><path class="o2" d="M19 5.5q5 6.5 0 13"/></svg></button><label id="volB" hidden><input type="range" class="regle" id="vol" min="0" max="100" aria-label="Volume du site"><output id="volN" for="vol"></output></label></div>
     <button class="zik" id="zik" aria-label="Musique" aria-pressed="false">♪</button>
     <button class="ico" id="chatBtn" hidden>Chat<b id="unread" hidden></b></button>
     <button class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
@@ -1012,6 +1196,7 @@ html.poke .teams .team{background:none;border:0}
     <button data-m="bomb" aria-pressed="false">La bombe</button>
   </div>
   <div class="dex e1" id="dex" hidden></div>
+  <p class="dit e1" id="dit"></p>
   <div class="titre e2">
     <h1 id="title">Undercover</h1>
     <span class="count" id="nb"></span>
@@ -1496,49 +1681,49 @@ html.poke .teams .team{background:none;border:0}
   </div>
 </section>
 
-<section id="compte" hidden>
-  <div class="top"><h1>Mon compte</h1></div>
-  <p class="sub">Avec un compte, tes points en salon comptent pour le classement.</p>
-  <div class="sheet" id="acOff">
-    <h3>Connexion <small>pas d'e-mail, juste un pseudo</small></h3>
-    <form class="acForm" id="acForm">
-      <input class="field" id="acPseudo" maxlength="16" placeholder="Pseudo" autocomplete="username" aria-label="Pseudo">
-      <input class="field" id="acPass" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password" aria-label="Mot de passe">
-      <div class="duo2"><button class="mini" id="acIn">Se connecter</button><button class="mini" type="button" id="acNew">Créer mon compte</button></div>
-    </form>
-    <p class="or">Retiens bien ton mot de passe : sans e-mail, on ne peut pas le récupérer.</p>
-  </div>
-  <div class="sheet" id="acOn" hidden>
-    <div class="meRow acMe"><button class="face" id="acFace" aria-label="Personnaliser ton perso"></button><div><b id="acName"></b><span id="acPts"></span></div></div>
-    <p class="or" style="text-align:left">Touche ton perso pour le personnaliser.</p>
-    <button class="reset" id="acOut">Se déconnecter</button>
-  </div>
-  <div class="sheet" id="acProp" hidden>
-    <h3>Ajouter une paire <small>deux persos qui se ressemblent vraiment</small></h3>
-    <form class="acForm" id="propForm">
-      <label>Perso 1</label>
-      <div class="duo2"><input class="field" id="pa" maxlength="40" placeholder="Nom" aria-label="Nom du perso 1"><input class="field" id="pao" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 1"></div>
-      <label>Perso 2</label>
-      <div class="duo2"><input class="field" id="pb" maxlength="40" placeholder="Nom" aria-label="Nom du perso 2"><input class="field" id="pbo" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 2"></div>
-      <input class="field" id="pwhy" maxlength="120" placeholder="Pourquoi ils se ressemblent (facultatif)" aria-label="Pourquoi ils se ressemblent">
-      <button class="mini">Proposer la paire</button>
-    </form>
-    <ul class="lobby props" id="propList"></ul>
-  </div>
-  <p class="err" id="acErr"></p>
-  <div class="bar"><button class="go alt" id="acBack">Retour</button></div>
+<section id="coin" hidden>
+  <div class="vue"></div>
+  <h1 class="sect dalle" data-brut>Menu</h1>
+  <nav class="flot" id="poteau" aria-label="Menu"></nav>
 </section>
 
 <section id="rank" hidden>
-  <div class="top"><h1>Classement</h1></div>
-  <div class="modes" id="rankTabs">
+  <div class="vue"></div>
+  <div class="bas">
+  <h1 class="sect dalle" data-brut>Classement</h1>
+  <div class="ong" id="rankTabs">
     <button data-r="w" aria-pressed="true">Semaine</button>
     <button data-r="m" aria-pressed="false">Mois</button>
-    <button data-r="t" aria-pressed="false">Depuis toujours</button>
+    <button data-r="t" aria-pressed="false">Toujours</button>
   </div>
   <p class="sub" id="rankSub"></p>
-  <div class="sheet"><ul class="lobby rank" id="rankList"></ul></div>
-  <div class="bar"><button class="go alt" id="rankBack">Retour</button></div>
+  <ol class="marche" id="rankList"></ol>
+  </div>
+</section>
+
+<section id="regles" hidden>
+  <div class="vue"></div>
+  <div class="bas">
+  <h1 class="sect dalle" data-brut>Règles</h1>
+  <div class="ong" id="rgU"><button data-u="soir">Glucides</button><button data-u="poke">Pokémon</button><button data-u="bt">Blind test</button></div>
+  <div class="chips sm" id="rgJ"></div>
+  <div class="sheet"><h3 id="rgT"></h3><p id="rgS"></p><ol class="rules" id="rgL"></ol></div>
+  </div>
+</section>
+
+<section id="reglages" hidden>
+  <div class="vue"></div>
+  <div class="bas">
+  <h1 class="sect dalle" data-brut>Réglages</h1>
+  <div class="sheet curs" id="curs"></div>
+  <div class="sheet">
+    <h3>Le site</h3>
+    <div class="ligne"><span>Ambiance</span><div class="seg" id="jour"><button data-j="light">Jour</button><button data-j="dark">Nuit</button></div></div>
+    <div class="ligne"><span>Musique du menu</span><div class="seg" id="zic"><button data-z="1">Oui</button><button data-z="">Non</button></div></div>
+    <div class="ligne"><span>Intro à chaque visite</span><div class="seg" id="intr"><button data-z="1">Oui</button><button data-z="">Non</button></div></div>
+    <button class="mini" id="revoir2" hidden>Revoir l'intro</button>
+  </div>
+  </div>
 </section>
 
 <section id="frk" hidden>
@@ -1593,17 +1778,49 @@ html.poke .teams .team{background:none;border:0}
 
 <section id="atelier" hidden>
   <div class="vue"></div>
+  <div class="fentes" id="fentes" role="tablist" aria-label="Ce que porte ton perso"></div>
   <div class="bas">
-  <h2>Relooke ton agent</h2>
+  <h1 class="sect dalle" id="atTitre" data-brut>Mon perso</h1>
   <div class="stage" id="atPreview"></div>
-  <input class="field nameIn" id="atName" maxlength="16" autocomplete="off" aria-label="Prénom">
-  <div class="sheet" id="atRows">
-    <h3>Couleur</h3><div class="pick" id="row-c"></div>
-    <h3>Sur la tête</h3><div class="pick" id="row-hat"></div>
-    <h3>Les yeux</h3><div class="pick" id="row-eyes"></div>
-    <h3>La bouche</h3><div class="pick" id="row-mouth"></div>
-    <h3>Le détail qui tue</h3><div class="pick" id="row-acc"></div>
+  <div class="ident"><input class="field nameIn" id="atName" maxlength="16" autocomplete="off" aria-label="Prénom"><span id="acPts"></span></div>
+  <div class="ong" id="atOng"><button data-o="habits">Habits</button><button data-o="compte">Compte</button><button data-o="paires">Paires</button></div>
+  <div id="atHabits">
+    <p class="etiq" id="atEtiq" role="status"></p>
+    <div class="sac" id="atRows"></div>
   </div>
+  <div id="atCompte" hidden>
+  <div class="sheet" id="acOff">
+    <h3>Connexion <small>pas d'e-mail, juste un pseudo</small></h3>
+    <form class="acForm" id="acForm">
+      <input class="field" id="acPseudo" maxlength="16" placeholder="Pseudo" autocomplete="username" aria-label="Pseudo">
+      <input class="field" id="acPass" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password" aria-label="Mot de passe">
+      <div class="duo2"><button class="mini" id="acIn">Se connecter</button><button class="mini" type="button" id="acNew">Créer mon compte</button></div>
+    </form>
+    <p class="or">Retiens bien ton mot de passe : sans e-mail, on ne peut pas le récupérer.</p>
+  </div>
+  <div class="sheet" id="acOn" hidden>
+    <h3 id="acName"></h3>
+    <p>Tes points en salon comptent pour le classement.</p>
+    <button class="mini" id="acRang">Voir le classement</button>
+    <button class="reset" id="acOut">Se déconnecter</button>
+  </div>
+  </div>
+  <div id="atPaires" hidden>
+  <div class="sheet" id="acProp0"><h3>Ajouter une paire</h3><p>Il faut un compte pour proposer deux persos qui se ressemblent.</p><button class="mini" id="acVers">Me connecter</button></div>
+  <div class="sheet" id="acProp" hidden>
+    <h3>Ajouter une paire <small>deux persos qui se ressemblent vraiment</small></h3>
+    <form class="acForm" id="propForm">
+      <label>Perso 1</label>
+      <div class="duo2"><input class="field" id="pa" maxlength="40" placeholder="Nom" aria-label="Nom du perso 1"><input class="field" id="pao" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 1"></div>
+      <label>Perso 2</label>
+      <div class="duo2"><input class="field" id="pb" maxlength="40" placeholder="Nom" aria-label="Nom du perso 2"><input class="field" id="pbo" maxlength="40" placeholder="Œuvre" aria-label="Œuvre du perso 2"></div>
+      <input class="field" id="pwhy" maxlength="120" placeholder="Pourquoi ils se ressemblent (facultatif)" aria-label="Pourquoi ils se ressemblent">
+      <button class="mini">Proposer la paire</button>
+    </form>
+    <ul class="lobby props" id="propList"></ul>
+  </div>
+  </div>
+  <p class="err" id="acErr"></p>
   <div class="bar pair">
     <button class="go alt" id="atRandom">Au hasard</button>
     <button class="go" id="atDone">C'est moi</button>
@@ -1740,7 +1957,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80 };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80, vol: 67 };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -1920,7 +2137,8 @@ const SON = { ctx: null, buf: new Map(), src: null, no: 0, cle: "", spec: "", x:
 const sonUrl = m => m.sp ? "https://p.scdn.co/mp3-preview/" + m.u : "https://audio-ssl.itunes.apple.com/itunes-assets/" + m.u;
 const pochette = m => m.sp ? "https://i.scdn.co/image/ab67616d00001e02" + m.c : "https://is1-ssl.mzstatic.com/image/thumb/" + m.c + "/300x300bb.jpg";
 const spotify = m => m.sp ? "https://open.spotify.com/track/" + m.sp : "https://www.youtube.com/results?search_query=" + encodeURIComponent(OEU[m.o].n + " " + m.n);
-const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4; };
+const FORT = window.FORT = () => ((S.vol ?? 67) / 67) ** 1.7;
+const volume = () => { SON.vol.gain.value = (S.zvol / 100) ** 2 * 1.4 * FORT(); };
 const ctxSon = () => {
   if (SON.ctx) return SON.ctx;
   const c = SON.ctx = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor();
@@ -2210,6 +2428,7 @@ const lettres = el => {
   el.innerHTML = `<span class="lt${neuf ? " neuf" : ""}" aria-hidden="true">${t.split(/ (?![?!:])/).map(m => `<span>${[...m].map(c => { const k = h(), f = /[\p{L}\d]/u.test(c) ? k < .13 ? "k" : k < .26 ? "j" : "" : ""; return `<i class="${f}" style="--i:${i++};--r:${(h() * 9 - 4.5).toFixed(1)}deg;--y:${(h() * .1 - .05).toFixed(3)}em;--s:${(.94 + h() * .16).toFixed(2)}">${esc(c)}</i>`; }).join("")}</span>`).join(" ")}</span>`;
 };
 const tranche = () => {
+  if (V3 && V3.son.c) V3.son.fx("swoosh");
   if (CALME) return;
   document.querySelector(".coupe")?.remove();
   const d = document.createElement("div"), c = { soir: ["#ffd23f", "#ff5fa2"], poke: ["#ffcb05", "#d3202c"], bt: ["#ffc93c", "#ff6b2c"] }[enPoke() ? RACINE.classList.contains("bt") ? "bt" : "poke" : "soir"];
@@ -2222,14 +2441,15 @@ const show = id => {
   const e = id === "setup" ? pas : 0, neuf = shown !== id || etage !== e, avant = shown;
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== id);
   $(id).querySelectorAll(":is(h1,h2):not(.mega)").forEach(lettres);
-  $("retour").classList.toggle("on", id === "setup" && pas > 0);
+  $("retour").classList.toggle("on", id === "setup" && pas > 0 || id === "atelier" || !!page);
+  RACINE.classList.toggle("page", !!page || id === "atelier");
   RACINE.classList.toggle("accueil", id === "setup" && !pas);
   if (!neuf) return;
   window.scrollTo(0, 0);
   shown = id;
   etage = e;
   if (avant && avant !== id && id !== "arene" && avant !== "arene") tranche();
-  const l = id === "setup" && pas === 1 ? isU(S.mode) ? $("dex") : $("modes") : id === "setup" && !pas && avant ? $("unis") : null;
+  const l = id === "setup" && pas === 1 ? isU(S.mode) ? RACINE.classList.contains("trois") ? null : $("dex") : $("modes") : id === "setup" && !pas && avant ? $("unis") : null;
   if (!l || CALME) return;
   [...l.children].forEach((x, i) => x.style.setProperty("--n", i));
   l.classList.remove("vient");
@@ -2238,6 +2458,7 @@ const show = id => {
   setTimeout(() => l.classList.remove("vient"), 900);
 };
 const gens = id => {
+  if (id === "rank") return Array.isArray(rankRows) ? rankRows.slice(0, 3).map((u, i) => ({ look: { ...S.me.look, ...u.look }, e: "p" + i })) : [];
   if (id === "atelier") return [{ look: lookOf() }];
   if (id === "salle") return (LOBBY.lobby || []).map(p => ({ look: p.look }));
   if (id === "setup") return online() ? NET.lobby.map(p => ({ look: p.look })) : isU(S.mode) && quiJoue() !== "tel" ? [{ look: S.me.look }] : S.players.slice(0, MAXP(S.mode)).map((_, i) => ({ look: S.looks[i] }));
@@ -2245,27 +2466,34 @@ const gens = id => {
   const i = id === "pass" ? passIdx() : id === "last" ? G.spy : G.order[G.k];
   return i >= 0 ? [{ look: R.looks[i] || {}, e: id === "play" ? "parle" : "" }] : [];
 };
-const SCENE = { setup: () => ["titre", uni(S.mode), "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
+const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => ["titre", { soir: "soir", poke: "poke2", bt: "bt2" }[uni(S.mode)], "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
 const ambiance = (k, id) => {
-  const s = V3.son, v = !SON.src && k && (id === "setup" || id === "salle" || id === "atelier" || (id === "end" && !enPoke())) ? k === "titre" || id === "end" ? [.5, 20000] : [.26, 1100] : null;
+  const s = V3.son, v = !SON.src && k && (id === "setup" || id === "salle" || id === "atelier" || page || (id === "end" && !enPoke())) ? k === "titre" || id === "end" ? [.5, 20000] : [.26, 1100] : null;
   s.muet = !!S.muet;
   if (!s.c) return;
   clearTimeout(s.fin);
-  if (v && !S.muet) { if (!s.s) s.joue(5.7193); s.niveau(...v); }
+  if (v && !S.muet) { if (!s.s) s.joue(17.058); s.niveau(...v); }
   else { s.niveau(0); s.fin = setTimeout(() => s.stop(), 700); }
 };
 const decor = id => {
   if (!V3 || RACINE.classList.contains("film")) return;
   let k = SCENE[id] && SCENE[id]();
-  const l = k === "loge" ? gens(id).filter(g => g.look) : [];
+  const l = k === "loge" || k === "rangs" ? gens(id).filter(g => g.look) : [];
   if (k === "loge" && !l.length) k = "";
   RACINE.classList.toggle("scene", !!k);
   ambiance(k, id);
   vuZ = k ? $(id).querySelector(".vue") : null;
+  V3.suit(null);
   if (!k) { V3.pause(); V3.k = null; return; }
   V3.F.qui(S.me.look);
+  V3.F.sur = -1;
+  V3.M.nuit = RACINE.classList.contains("dark");
+  V3.F.vol = S.vol / 100;
+  V3.F.sert(id === "setup" || !G ? isGuest() ? LOBBY.mode : S.mode : G.mode);
   V3.F.tour = id === "atelier" ? t => Math.sin(t * .7) * .7 : null;
-  if (k === "loge") V3.F.loger(l, LIEU[enPoke() ? RACINE.classList.contains("bt") ? "bt" : "poke" : "soir"], l.length === 1 ? COLORS[l[0].look.c] : "");
+  if (k === "loge" || k === "rangs") V3.F.loger(l, id === "atelier" || k === "rangs" ? "c" : LIEU[enPoke() ? RACINE.classList.contains("bt") ? "bt" : "poke" : "soir"], l.length === 1 ? COLORS[l[0].look.c] : "");
+  const b = k === "poke2" || k === "bt2" ? $("dex") : k === "coin" ? $("poteau") : null;
+  if (b) V3.suit([...b.querySelectorAll("button")], b);
   CALME ? V3.fixe(k) : V3.scene(k);
 };
 
@@ -2449,8 +2677,14 @@ const va = e => {
   if (e > pas || !history.state) history.pushState({ e }, "");
   goHome(e);
 };
-addEventListener("popstate", e => { if (shown === "setup" && pas) goHome(Math.min(pas - 1, e.state ? e.state.e : 0)); });
-$("retour").onclick = () => va(pas - 1);
+addEventListener("popstate", e => {
+  const x = e.state || {};
+  if (atelierOn) return finAtelier();
+  if (page) { page = x.p in PAINT ? x.p : ""; return paint(); }
+  if (shown === "setup" && pas) goHome(Math.min(pas - 1, x.e || 0));
+});
+const recule = () => history.state && history.state.p ? history.back() : atelierOn ? finAtelier() : (page = "", paint());
+$("retour").onclick = () => atelierOn || page ? recule() : va(pas - 1);
 const choisit = m => { S.mode = m; save(); pushLobby(); va(2); };
 $("unis").addEventListener("click", e => {
   const b = e.target.closest("[data-u]"), u = b && b.dataset.u;
@@ -2458,14 +2692,47 @@ $("unis").addEventListener("click", e => {
   if (u !== uni(S.mode)) { S[DERN[uni(S.mode)]] = S.mode; S.mode = S[DERN[u]]; save(); pushLobby(); }
   va(1);
 });
-$("unis").addEventListener("pointerover", e => { const b = e.target.closest("[data-u]"); if (b && e.pointerType === "mouse" && V3 && !pas && shown === "setup") { clearTimeout(vuT); vuT = setTimeout(() => !pas && shown === "setup" && V3.scene(b.dataset.u), 90); } });
+$("unis").addEventListener("pointerover", e => { const b = e.target.closest("[data-u]"); if (b && e.pointerType === "mouse" && V3 && !CALME && !pas && shown === "setup") { clearTimeout(vuT); vuT = setTimeout(() => !pas && shown === "setup" && V3.scene(b.dataset.u), 90); } });
 $("unis").addEventListener("pointerleave", () => { clearTimeout(vuT); vuT = setTimeout(() => !pas && shown === "setup" && V3 && V3.scene("titre"), 260); });
 let vuT = 0;
+let dexH = "";
 const drawDex = qui => {
-  $("dex").innerHTML = isZ(S.mode) ? ZMODES.map((m, i) => `<button data-m="${m}" aria-pressed="${m === S.mode}" style="--t:${ZINFO[m][2]}${ZINFO[m][3] ? ";--e:" + ZINFO[m][3] : ""}"><span class="no">MMK-${String(i + 1).padStart(3, "0")}</span><span>${ZINFO[m][0]}</span><small>${ZINFO[m][1]}</small></button>`).join("") : PMODES.map((m, i) => (PINFO[m][3] ? `<h3>${PINFO[m][3]}<small>joueurs</small></h3>` : "") + `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
+  const h = isZ(S.mode) ? ZMODES.map((m, i) => `<button data-m="${m}" aria-pressed="${m === S.mode}" style="--t:${ZINFO[m][2]}${ZINFO[m][3] ? ";--e:" + ZINFO[m][3] : ""}"><span class="no">MMK-${String(i + 1).padStart(3, "0")}</span><span>${ZINFO[m][0]}</span><small>${ZINFO[m][1]}</small></button>`).join("") : PMODES.map((m, i) => (PINFO[m][3] ? `<h3>${PINFO[m][3]}<small>joueurs</small></h3>` : "") + `<button data-m="${m}" aria-pressed="${m === S.mode}"><span class="no">${String(i + 1).padStart(3, "0")}</span><img src="${sprite(PINFO[m][1])}" alt=""><span>${PINFO[m][0]}</span><small>${PINFO[m][2]}</small></button>`).join("");
+  if (h !== dexH) $("dex").innerHTML = (dexH = h).replace(/ \?/g, " ?");
   $("whoSeg").innerHTML = [["seul", "Seul"], ["tel", "Sur un seul écran"], ["net", "À distance"]].filter(([k]) => k !== "seul" || SOLOP(S.mode)).map(([k, t]) => `<button data-w="${k}" aria-pressed="${k === qui}">${t}</button>`).join("");
 };
-$("dex").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) choisit(b.dataset.m); });
+const dit = i => { const b = i >= 0 && $("dex").querySelectorAll("button")[i]; $("dit").innerHTML = b ? `<b>${TITLES[b.dataset.m]}</b> ${SUBS[b.dataset.m]}` : ""; };
+const survole = i => { if (V3) V3.F.sur = i; $("dex").querySelectorAll("button").forEach((b, k) => b.classList.toggle("vif", k === i)); if (CALME) dit(i); };
+let doigt = null, glisse = 0;
+const angle = e => { const z = $("setup").querySelector(".vue").getBoundingClientRect(); return Math.atan2(e.clientY - z.top - z.height / 2, e.clientX - z.left - z.width / 2); };
+$("dex").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && !(glisse > 9)) choisit(b.dataset.m); });
+$("dex").addEventListener("pointerover", e => { if (e.pointerType === "mouse") survole([...$("dex").querySelectorAll("button")].indexOf(e.target.closest("button"))); });
+$("dex").addEventListener("pointerleave", () => survole(-1));
+$("dex").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) survole([...$("dex").querySelectorAll("button")].indexOf(e.target)); });
+$("dex").addEventListener("pointerdown", e => { glisse = 0; if (V3 && RACINE.classList.contains("bt") && pas === 1) doigt = { a: angle(e), x: e.clientX, y: e.clientY, t: performance.now(), v: 0 }; });
+addEventListener("pointermove", e => {
+  if (!doigt || !V3) return;
+  glisse = Math.max(glisse, Math.hypot(e.clientX - doigt.x, e.clientY - doigt.y));
+  if (glisse < 9) return;
+  const a = angle(e), t = performance.now(), d = Math.atan2(Math.sin(a - doigt.a), Math.cos(a - doigt.a));
+  V3.F.tient = true;
+  V3.F.rot -= d;
+  doigt.v = doigt.v * .6 + d / Math.max(8, t - doigt.t) * 400;
+  doigt.a = a;
+  doigt.t = t;
+});
+["pointerup", "pointercancel"].forEach(k => addEventListener(k, () => { if (!doigt) return; if (V3) { V3.F.tient = false; if (glisse > 9) V3.F.vrot = Math.max(-9, Math.min(9, doigt.v)); } doigt = null; }));
+$("dex").addEventListener("wheel", e => { if (V3 && RACINE.classList.contains("bt")) V3.F.vrot = Math.max(-5, Math.min(5, V3.F.vrot + e.deltaY * .006)); }, { passive: true });
+let platT = 0;
+const sert = b => { $("modes").querySelectorAll("button").forEach(x => x.classList.toggle("vif", x === b)); clearTimeout(platT); platT = setTimeout(() => V3 && b && V3.F.sert(b.dataset.m), 70); };
+$("modes").addEventListener("pointerover", e => { const b = e.target.closest("button"); if (b && e.pointerType === "mouse") sert(b); });
+$("modes").addEventListener("focusin", e => { if (e.target.matches("button:focus-visible")) sert(e.target); });
+$("modes").addEventListener("scroll", () => {
+  const l = $("modes"), z = l.getBoundingClientRect(), k = z.top + z.height * (.12 + .76 * l.scrollTop / Math.max(1, l.scrollHeight - l.clientHeight));
+  let m = 1e9, v = null;
+  l.querySelectorAll("button").forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - k); if (d < m) { m = d; v = b; } });
+  if (v && !v.classList.contains("vif")) sert(v);
+}, { passive: true });
 $("whoSeg").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) { S.pwho = b.dataset.w; save(); drawSetup(); } });
 const seg = (k, l, v) => `<div class="seg">${l.map(([x, t]) => `<button data-r="${k}" data-v="${x}" aria-pressed="${String(x) === String(v)}">${t}</button>`).join("")}</div>`;
 const coche = (k, t, s) => `<label class="tog sm" style="margin:0"><input type="checkbox" data-r="${k}"${S[k] ? " checked" : ""}><span>${t}<small>${s}</small></span></label>`;
@@ -2524,42 +2791,66 @@ $("seats").addEventListener("click", e => {
   if (e.target.closest("#addSeat")) { S.players.push(""); S.looks.push(randomLook()); save(); drawSeats(); decor("setup"); $("p" + (S.players.length - 1)).focus(); }
 });
 
-let edit = 0;
+let edit = 0, fente = "hat", onglet = "habits";
+const FENTES = { hat: "Tête", eyes: "Yeux", mouth: "Bouche", acc: "Détail", c: "Couleur" }, ICONES = new Map();
 const lookOf = () => edit === -1 ? S.me.look : S.looks[edit];
-function openEditor(i) {
+const icone = (k, v, a) => {
+  if (k === "c") return `<i class="teinte" style="background:${COLORS[v]}"></i>`;
+  const p = PARTS[k][v];
+  if (!p.d) return `<i class="vide"></i>`;
+  if (V3 && (k === "hat" || k === "acc")) { if (!ICONES.has(p.n)) ICONES.set(p.n, V3.M.icone(p.n)); if (ICONES.get(p.n)) return `<img src="${ICONES.get(p.n)}" alt="">`; }
+  if (k === "acc" && !/Cicatrice|Croix/.test(p.n)) return avatar({ ...a, acc: v, hat: PARTS.hat.findIndex(x => x.n === "Rien") });
+  return `<svg viewBox="17.5 15.5 29 29" aria-hidden="true"><circle cx="32" cy="30" r="13" fill="${COLORS[a.c] || COLORS[0]}"/>${p.d}</svg>`;
+};
+const nomPiece = (k, v) => k === "c" ? "Couleur " + (v + 1) : PARTS[k][v].n;
+function openEditor(i, o = "habits") {
+  menuOpen(false);
   edit = i;
+  onglet = o;
+  if (!atelierOn) history.pushState({ p: "atelier", e: pas, de: page }, "");
   atelierOn = true;
+  habille("soir");
+  acErr("");
   $("atName").value = i === -1 ? S.me.name : S.players[i];
   $("atName").placeholder = i === -1 ? "Ton pseudo" : "Joueur " + (i + 1);
-  $("atName").disabled = i === -1 && !!ACC.user;
+  $("atTitre").textContent = i === -1 ? "Mon perso" : "Son perso";
+  $("atOng").hidden = i !== -1;
+  if (i === -1) { fb().catch(() => {}); if (ACC.user && props === null) loadProps(); }
   drawEditor();
+  paintAcc();
   show("atelier");
   decor("atelier");
 }
 function drawEditor() {
-  const a = lookOf();
-  const keep = [...document.querySelectorAll(".pick")].map(r => r.scrollLeft);
+  const a = lookOf(), n = fente === "c" ? COLORS.length : PARTS[fente].length;
   $("atPreview").innerHTML = avatar(a);
-  $("row-c").innerHTML = COLORS.map((c, k) =>
-    `<button class="sw" data-k="c" data-v="${k}" aria-pressed="${a.c === k}" aria-label="Couleur ${k + 1}" style="background:${c}"></button>`).join("");
-  Object.keys(PARTS).forEach(key => {
-    $("row-" + key).innerHTML = PARTS[key].map((p, k) =>
-      `<button data-k="${key}" data-v="${k}" aria-pressed="${a[key] === k}">${avatar({ ...a, [key]: k })}<span>${p.n}</span></button>`).join("");
-  });
-  document.querySelectorAll(".pick").forEach((r, j) => r.scrollLeft = keep[j]);
+  ["habits", "compte", "paires"].forEach(o => $("at" + o[0].toUpperCase() + o.slice(1)).hidden = o !== onglet);
+  $("atOng").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === onglet));
+  $("atRandom").hidden = onglet !== "habits";
+  $("fentes").innerHTML = Object.entries(FENTES).map(([k, t]) => `<button role="tab" data-f="${k}" aria-selected="${k === fente && onglet === "habits"}" aria-label="${t} : ${esc(nomPiece(k, a[k]))}">${icone(k, a[k], a)}<span>${t}</span></button>`).join("");
+  $("atEtiq").innerHTML = `${FENTES[fente]}<b>${esc(nomPiece(fente, a[fente]))}</b>`;
+  const y = $("atRows").scrollTop;
+  $("atRows").innerHTML = [...Array(n).keys()].map(v => `<button data-k="${fente}" data-v="${v}" aria-pressed="${a[fente] === v}" aria-label="${esc(nomPiece(fente, v))}" title="${esc(nomPiece(fente, v))}">${icone(fente, v, a)}</button>`).join("");
+  $("atRows").scrollTop = y;
 }
+$("fentes").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { fente = b.dataset.f; onglet = "habits"; $("atRows").scrollTop = 0; drawEditor(); } });
+$("atOng").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (b) { onglet = b.dataset.o; acErr(""); drawEditor(); } });
 $("atRows").addEventListener("click", e => {
   const b = e.target.closest("[data-k]");
   if (!b) return;
   lookOf()[b.dataset.k] = +b.dataset.v;
   save(); drawEditor(); decor("atelier");
+  $("atRows").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true });
 });
 $("atName").addEventListener("input", e => {
   if (edit === -1) S.me.name = e.target.value; else S.players[edit] = e.target.value;
   save();
 });
 $("atRandom").onclick = () => { if (edit === -1) S.me.look = randomLook(); else S.looks[edit] = randomLook(); save(); drawEditor(); decor("atelier"); };
-$("atDone").onclick = () => { atelierOn = false; if (edit === -1) saveLook(); meChanged(); paint(); };
+const finAtelier = () => { atelierOn = false; if (edit === -1) saveLook(); meChanged(); paint(); };
+$("atDone").onclick = () => recule();
+$("acRang").onclick = () => { finAtelier(); openPage("rank"); };
+$("acVers").onclick = () => { onglet = "compte"; drawEditor(); };
 
 $("themes").addEventListener("click", e => {
   const b = e.target.closest("[data-t]");
@@ -3988,7 +4279,7 @@ FUN.pnuz = {
 };
 let cbt = null, cbtP = null;
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=3"), script("effets.js?v=3"), script("modes.js?v=3"), script("combat.js?v=6"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=6"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=3"), script("effets.js?v=4"), script("modes.js?v=3"), script("combat.js?v=7"), new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "combat.css?v=6"; l.onload = ok; l.onerror = ko; document.head.append(l); })]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, TYB, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, total, six, camps, boss, quiEst, mou, and, silence: () => { if (document.querySelector(".zikV")) $("zik").click(); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -4050,7 +4341,7 @@ document.addEventListener("pointerup", e => {
   traceMel([]);
   if (i !== null && i !== a && G && G.mots && motMel(ligneMel(a, i)) >= 0) act("f", ["m", [a, i]]);
 });
-document.addEventListener("click", e => { const b = e.target.closest("[data-cri]"); if (b) new Audio(b.dataset.cri).play().catch(() => { b.textContent = "Cri indisponible"; }); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-cri]"); if (!b) return; const a = new Audio(b.dataset.cri); a.volume = Math.min(1, FORT() * .6); a.play().catch(() => { b.textContent = "Cri indisponible"; }); });
 $("fun").addEventListener("submit", e => {
   e.preventDefault();
   const f = e.target.closest("[data-f]"), i = f.querySelector("input,select");
@@ -4540,11 +4831,11 @@ $("again").onclick = () => act("again");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) b.dataset.j === "c" ? act("combat") : act("judge", +b.dataset.j); });
 
-const PAINT = { fun: paintFun, arene: paintArene, frk: paintFrk, compte: paintAcc, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
+const PAINT = { fun: paintFun, arene: paintArene, frk: paintFrk, coin: paintCoin, regles: paintRegles, reglages: paintReglages, rank: paintRank, setup: drawSetup, salle: drawSalle, pass: paintPass, play: paintPlay, ask: paintAsk, vote: paintVote, last: paintLast, end: paintEnd, bid: paintBid, grp: paintGrp };
 function paint() {
-  if (atelierOn) return;
+  if (atelierOn) { paintAcc(); return drawChat(); }
   drawChat();
-  if (page) { PAINT[page](); show(page); decor(page); return cbt && cbt.calme(); }
+  if (page) { habille("soir"); PAINT[page](); show(page); decor(page); return cbt && cbt.calme(); }
   const atHome = home || view === "lobby" || !G;
   if (!OEU.length && isZ(!atHome ? G.mode : isGuest() ? LOBBY.mode || S.mode : S.mode)) return void musiques().then(paint, () => { musP = null; S.mode = DERN.soir; if (atHome) paint(); });
   if (!atHome && peekIdx !== null && TEAM(G.mode) && !G.card) peekIdx = null;
@@ -4723,7 +5014,7 @@ function menuOpen(on) {
   if (!on) return;
   const it = [["home", "Accueil"], ["compte", ACC.user ? "Mon compte · " + ACC.pseudo : "Se connecter"], ["rank", "Classement"]];
   if (G && (home || view === "lobby")) it.push(["resume", "Reprendre la partie"]);
-  it.push(["rules", "Règles"]);
+  it.push(["regles", "Règles"], ["reglages", "Réglages"]);
   it.push(["theme", document.documentElement.classList.contains("dark") ? "Mode clair" : "Mode sombre"]);
   if (V3) it.push(["muet", S.muet ? "Remettre la musique" : "Couper la musique"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
@@ -4733,13 +5024,80 @@ function menuOpen(on) {
   $("menu").querySelector("button").focus();
 }
 const goHome = (e = 0) => { atelierOn = false; peekIdx = null; home = true; page = ""; pas = e; paint(); };
+const coinListe = () => {
+  const dedans = !(home || view === "lobby" || !G), it = [["compte", "Mon perso"], ["rank", "Classement"], ["regles", "Règles"], ["reglages", "Réglages"]];
+  if (G && !dedans) it.push(["resume", "Reprendre la partie"]);
+  it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
+  if (dedans || pas) it.push(["home", "Accueil"]);
+  if (G && !isGuest()) it.push(["stop", "Arrêter la partie", 1]);
+  if (online()) it.push(["quit", isHost() ? "Fermer le salon" : "Quitter le salon", 1]);
+  return it;
+};
+function paintCoin() {
+  const it = coinListe(), h = it.map(([k, t]) => `<button data-go="${k}">${t}</button>`).join("");
+  if ($("poteau").dataset.h === h && V3.M.fleches) return;
+  $("poteau").dataset.h = h;
+  $("poteau").innerHTML = h;
+  V3.M.panneaux(it.map(([, t, d], i) => d ? { t, c: "#ff4b3e", e: "#ffffff" } : { t, c: ["#ffd23f", "#ffffff", "#8fa2ff"][i % 3] }));
+}
+["pointerover", "focusin"].forEach(k => $("poteau").addEventListener(k, e => { if (V3 && (k === "focusin" || e.pointerType === "mouse")) V3.F.sur = [...$("poteau").children].indexOf(e.target.closest("button")); }));
+$("poteau").addEventListener("pointerleave", () => { if (V3) V3.F.sur = -1; });
+let rgM = "";
+function paintRegles() {
+  const m = rgM, u = uni(m), l = u === "poke" ? PMODES : u === "bt" ? ZMODES : Object.keys(TITLES).filter(x => !isU(x));
+  $("rgU").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.u === u));
+  $("rgJ").innerHTML = l.map(x => `<button class="chip" data-m="${x}" aria-pressed="${x === m}">${esc(TITLES[x])}</button>`).join("");
+  $("rgT").textContent = TITLES[m];
+  $("rgS").textContent = SUBS[m] || "";
+  $("rgL").innerHTML = $(RK(m)).innerHTML;
+}
+const lisRegle = (m, tourne) => {
+  rgM = m;
+  if (V3) { V3.M.page({ t: TITLES[m], s: SECT[uni(m)], c: { soir: "#ff5fa2", poke: "#ff4b3e", bt: "#17a075" }[uni(m)], r: [...$(RK(m)).children].map(x => x.textContent) }, tourne && !CALME); if (tourne) V3.son.fx("page"); }
+};
+$("rgU").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (b && b.dataset.u !== uni(rgM)) { lisRegle({ soir: "uc", poke: PMODES[0], bt: ZMODES[0] }[b.dataset.u], true); paint(); } });
+$("rgJ").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && b.dataset.m !== rgM) { lisRegle(b.dataset.m, true); paint(); } });
+const CURS = { vol: "Tout le site", zvol: "Blind test", vm: "Musique des combats", vb: "Bruitages des combats", vc: "Cris des Pokémon" };
+function paintReglages() {
+  const d = RACINE.classList.contains("dark");
+  if (!$("curs").children.length) $("curs").innerHTML = "<h3>Le son</h3>" + Object.entries(CURS).map(([k, t]) => `<label class="ligne"><span>${t}</span><input type="range" class="regle" data-v="${k}" min="0" max="100" aria-label="Volume : ${t}"><output></output></label>`).join("");
+  $("curs").querySelectorAll("input").forEach(i => { i.value = S[i.dataset.v] ?? { vm: 45, vb: 70, vc: 60 }[i.dataset.v]; jaugeM(i); });
+  $("jour").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.j === "dark") === d));
+  $("zic").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!b.dataset.z === !S.muet));
+  $("intr").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!b.dataset.z === !S.sansIntro));
+  $("intr").parentElement.hidden = $("revoir2").hidden = !V3 || CALME;
+}
+const jaugeM = i => { i.style.setProperty("--v", i.value + "%"); const o = i.nextElementSibling; if (o) o.textContent = i.value; };
+const regleSon = v => {
+  S.vol = v;
+  if (V3) { V3.son.volume(v / 100); V3.F.vol = v / 100; }
+  if (SON.vol) volume();
+  if (cbt) cbt.fort();
+  const c = $("curs").querySelector("input");
+  if (c) { c.value = v; jaugeM(c); }
+  $("vol").value = v;
+  jaugeM($("vol"));
+  $("son").classList.toggle("bas0", v < 1);
+  $("son").classList.toggle("bas1", v < 45);
+};
+$("curs").addEventListener("input", e => { const k = e.target.dataset.v, v = +e.target.value; jaugeM(e.target); if (k === "vol") regleSon(v); else { S[k] = v; if (k === "zvol" && SON.vol) volume(); } save(); });
+$("curs").addEventListener("change", () => { if (V3 && V3.son.c) V3.son.fx("choix"); });
+$("vol").addEventListener("input", e => { regleSon(+e.target.value); save(); });
+const volOuvert = on => { $("volB").hidden = !on; $("son").setAttribute("aria-expanded", on); };
+$("son").onclick = e => { e.stopPropagation(); volOuvert($("volB").hidden); if (!$("volB").hidden) $("vol").focus({ preventScroll: true }); };
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".volu")) volOuvert(false); });
+$("jour").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) { nuit(b.dataset.j === "dark"); paintReglages(); } });
+$("zic").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b && !!b.dataset.z === !!S.muet) { muet(); paintReglages(); } });
+$("intr").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) { S.sansIntro = !b.dataset.z; save(); paintReglages(); } });
+$("revoir2").onclick = () => { page = ""; pas = 0; home = true; film(); };
+const nuit = d => { RACINE.classList.toggle("dark", d); if (V3) { V3.M.nuit = d; if (CALME) decor(shown); } try { localStorage.setItem("uc-theme", d ? "dark" : "light"); } catch (e) {} };
 const resume = () => { home = false; page = ""; paint(); };
 function quit() {
   if (confirm(isHost() ? "Fermer le salon ? La partie s'arrête pour tout le monde." : "Quitter le salon ?")) leave();
 }
-$("burger").onclick = e => { e.stopPropagation(); menuOpen($("menu").hidden); };
+$("burger").onclick = e => { e.stopPropagation(); if (!V3) return menuOpen($("menu").hidden); if (page === "coin" && !atelierOn || history.state?.de === "coin") return recule(); if (atelierOn) finAtelier(); openPage("coin"); };
 document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest("#menu")) menuOpen(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { menuOpen(false); if (!$("chat").hidden) $("chatClose").click(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { menuOpen(false); volOuvert(false); if ($("chat").hidden && (page || atelierOn)) recule(); if (!$("chat").hidden) $("chatClose").click(); } });
 let taps = [];
 $("home").onclick = () => {
   const t = Date.now();
@@ -4755,7 +5113,7 @@ $("home").onclick = () => {
 };
 $("resume").onclick = resume;
 $("salleResume").onclick = resume;
-$("menu").addEventListener("click", e => {
+const menuVa = e => {
   const b = e.target.closest("[data-go]");
   if (!b) return;
   const k = b.dataset.go;
@@ -4764,17 +5122,17 @@ $("menu").addEventListener("click", e => {
   else if (k === "muet") muet();
   else if (k === "resume") resume();
   else if (k === "chat") openChat();
-  else if (k === "compte" || k === "rank") openPage(k);
+  else if (["compte", "rank", "regles", "reglages"].includes(k)) openPage(k);
   else if (k === "quit") quit();
-  else if (k === "theme") { const d = document.documentElement.classList.toggle("dark"); try { localStorage.setItem("uc-theme", d ? "dark" : "light"); } catch (e) {} }
-  else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; pas = 2; commit("lobby"); } }
+  else if (k === "theme") nuit(!RACINE.classList.contains("dark"));
+  else if (k === "stop") { if (confirm("Arrêter la partie en cours ?")) { G = null; home = false; page = ""; pas = 2; commit("lobby"); } }
   else {
     goHome(2);
-    const t = k === "net" ? $("netSheet") : isGuest() ? $("salleRulesBox") : $("rulesBox");
-    if (t.tagName === "DETAILS") t.open = true;
-    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("netSheet").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-});
+};
+$("menu").addEventListener("click", menuVa);
+$("poteau").addEventListener("click", menuVa);
 $("duoChk").onchange = e => { S.duo = e.target.checked; save(); if (isHost()) commit(view); };
 $("motsChk").onchange = e => { S.mots = e.target.checked; save(); };
 $("piegeChk").onchange = e => { S.piege = e.target.checked; save(); };
@@ -4837,9 +5195,7 @@ async function login(create) {
 $("acForm").addEventListener("submit", e => { e.preventDefault(); login(false); });
 $("acNew").onclick = () => login(true);
 $("acOut").onclick = async () => { const r = await fb(); await r.A.signOut(r.auth); props = null; };
-$("acFace").onclick = () => openEditor(-1);
 $("acLink").onclick = () => openPage("compte");
-$("acBack").onclick = $("rankBack").onclick = () => { page = ""; acErr(""); paint(); };
 
 function saveLook() {
   if (!ACC.user) return;
@@ -4859,20 +5215,23 @@ function countEnd() {
 let props = null, rankTab = "w", rankRows = null;
 function openPage(k) {
   menuOpen(false);
-  page = k; acErr("");
+  volOuvert(false);
+  if (k === "compte") return openEditor(-1, ACC.user || page === "coin" ? "habits" : "compte");
+  history.pushState({ p: k, e: pas, de: page }, "");
+  page = k;
   if (k === "rank") loadRank();
-  if (k === "compte") { fb().catch(() => acErr("Les comptes arrivent très bientôt.")); if (ACC.user) loadProps(); }
+  if (k === "regles") lisRegle(G && view !== "lobby" ? G.mode : isGuest() && LOBBY.mode || S.mode);
   paint();
 }
 function paintAcc() {
-  const on = !!ACC.user;
-  $("acOff").hidden = on;
+  const on = !!ACC.user, d = new Date(), P = ACC.prof;
+  $("acOff").hidden = $("acProp0").hidden = on;
   $("acOn").hidden = $("acProp").hidden = !on;
+  $("atName").disabled = edit === -1 && on;
+  if (on && edit === -1) $("atName").value = ACC.pseudo;
+  $("acPts").innerHTML = on && edit === -1 ? [["Semaine", wk(d)], ["Mois", mo(d)], ["Total", "total"]].map(([t, k]) => `<span>${t}<b>${ptsOf(P, k)}</b></span>`).join("") : "";
   if (!on) return;
-  const d = new Date(), P = ACC.prof;
-  $("acFace").innerHTML = avatar(S.me.look);
-  $("acName").textContent = ACC.pseudo;
-  $("acPts").textContent = "Semaine " + ptsOf(P, wk(d)) + " pts · Mois " + ptsOf(P, mo(d)) + " pts · Total " + ptsOf(P, "total") + " pts";
+  $("acName").textContent = "Connecté : " + ACC.pseudo;
   const st = { ok: "Ajoutée au jeu", non: "Refusée" };
   $("propList").innerHTML = props === null ? "" : props.length ? props.map(x => `<li>${esc(x.a.replace("|", " (") + ")")} / ${esc(x.b.replace("|", " (") + ")")}<small>${st[x.etat] || "En attente : je regarde ça bientôt"}</small></li>`).join("") : '<li class="none">Aucune paire proposée pour l\'instant.</li>';
 }
@@ -4882,7 +5241,7 @@ async function loadProps() {
     const s = await r.F.getDocs(r.F.query(r.F.collection(r.db, "proposals"), r.F.where("uid", "==", ACC.user.uid)));
     props = s.docs.map(x => x.data()).sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
   } catch (e) { props = []; }
-  if (page === "compte") paint();
+  if (atelierOn) paintAcc();
 }
 $("propForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -4906,14 +5265,16 @@ async function loadRank() {
     const s = await r.F.getDocs(r.F.query(r.F.collection(r.db, "users"), r.F.orderBy(f, "desc"), r.F.limit(30)));
     rankRows = s.docs.map(x => ({ id: x.id, ...x.data(), pts: x.data()[f] })).filter(u => u.pts > 0);
   } catch (e) { rankRows = e.message === "off" ? "off" : "err"; }
-  if (page === "rank") paint();
+  if (page !== "rank") return;
+  if (V3) { V3.M.plaques(Array.isArray(rankRows) ? rankRows.slice(0, 3).map(u => ({ nom: String(u.pseudo || "").slice(0, 16), pts: u.pts + " pt" + (u.pts > 1 ? "s" : "") })) : []); V3.t = 0; }
+  paint();
 }
 function paintRank() {
   $("rankTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === rankTab));
   $("rankSub").textContent = { w: "Remis à zéro chaque lundi.", m: "Remis à zéro le 1er du mois.", t: "Tous les points depuis la création du compte." }[rankTab] + " Seules les parties en salon comptent.";
-  const R2 = rankRows;
-  $("rankList").innerHTML = R2 === null ? "<li>Chargement…</li>" : R2 === "off" ? "<li>Les comptes arrivent très bientôt.</li>" : R2 === "err" ? "<li>Classement indisponible pour l'instant.</li>" : !R2.length ? "<li>Personne n'a encore marqué.</li>"
-    : R2.map((u, k) => `<li class="${ACC.user && u.id === ACC.user.uid ? "me" : ""}"><b>${k + 1}</b>${avatar(u.look || {})}<span>${esc(u.pseudo)}</span><span class="tag">${u.pts} pt${u.pts > 1 ? "s" : ""}</span></li>`).join("");
+  const R2 = rankRows, mx = Array.isArray(R2) && R2.length ? R2[0].pts : 1;
+  $("rankList").innerHTML = R2 === null ? "<li>Chargement…</li>" : R2 === "off" ? "<li>Les comptes arrivent très bientôt.</li>" : R2 === "err" ? "<li>Classement indisponible pour l'instant.</li>" : !R2.length ? "<li>Personne n'a encore marqué. La première place est à prendre.</li>"
+    : R2.map((u, k) => `<li class="r${ACC.user && u.id === ACC.user.uid ? " me" : ""}" style="--n:${Math.min(k, 14)};--p:${Math.max(4, u.pts / mx * 100)}%"><b>${k + 1}</b>${avatar(u.look || {})}<span>${esc(u.pseudo)}</span><strong>${u.pts}<small>pt${u.pts > 1 ? "s" : ""}</small></strong></li>`).join("");
 }
 $("rankTabs").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rankTab = b.dataset.r; loadRank(); paint(); });
 if (S.acct && FB.apiKey) fb().catch(() => {});
@@ -4944,8 +5305,17 @@ window.addEventListener("pagehide", () => { if (NET.cli) { if (isHost()) send("s
 $("modes").querySelectorAll("button").forEach(b => { const m = b.dataset.m, x = m === "frk" || m === "bl" ? 2 : m === "uc" || m === "spy" || m in FUN ? 5 : 3, n = m === "uc" || m === "spy" || m === "plaf" ? 3 : 2; b.insertAdjacentHTML("beforeend", `<small>${n === x ? n : n + " à " + x} joueurs</small>`); });
 const muet = () => { S.muet = !S.muet; save(); V3 && V3.son.ouvre().then(() => decor(shown)); $("muet").textContent = S.muet ? "Musique coupée" : "Couper la musique"; };
 $("muet").onclick = muet;
+const avance = async () => {
+  const l = [...PARTS.hat, ...PARTS.acc].map(p => p.n), dort = ms => new Promise(r => setTimeout(r, ms));
+  await dort(1500);
+  while (RACINE.classList.contains("film") || document.hidden) await dort(500);
+  await V3.avance();
+  for (const n of l) { await dort(90); if (!ICONES.has(n)) ICONES.set(n, V3.M.icone(n)); }
+};
 const film = async () => {
   $("porte")?.remove();
+  V3.F.qui(S.me.look);
+  V3.suit(null);
   RACINE.classList.add("film", "scene");
   const d = document.createElement("div"), stop = document.createElement("button"), nom = (t, c) => { d.innerHTML = `<div class="nomF ${c === "euh" ? "euh" : ""}">${c === "euh" ? `<span>${t}</span>` : t.split(" ").map(m => `<b>${[...m].map((x, i) => `<span class="${i % 3 === 1 ? "u-" + c : ""}" style="animation-delay:${i * 28}ms;rotate:${(i * 37 % 13) - 6}deg">${x}</span>`).join("")}</b>`).join(" ")}</div>`; };
   stop.id = "passeFilm";
@@ -4962,7 +5332,7 @@ const film = async () => {
     d.remove();
     stop.remove();
     RACINE.classList.remove("film");
-    S.intro = 1;
+    sessionStorage.setItem("uc-vu", 1);
     pas = 0;
     save();
     shown = "x";
@@ -4971,29 +5341,34 @@ const film = async () => {
   });
 };
 $("revoir").onclick = film;
-const porte = !S.intro && !CALME && !sessionStorage.getItem("uc-salon");
+const porte = !S.sansIntro && !CALME && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
 if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=1").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=2").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche("JEUX DE GLUCIDES");
   v.F.zone = () => { const z = (vuZ || $("ville")).getBoundingClientRect(); return { x: z.left, y: z.top, w: z.width, h: z.height }; };
   if (porte) await v.chauffe();
   V3 = v;
+  v.son.volume(S.vol / 100);
+  v.M.disques(ZMODES.map(m => ZINFO[m][2]));
+  v.dit = dit;
   RACINE.classList.add("trois");
   $("revoir").hidden = CALME;
   $("muet").hidden = false;
   $("muet").textContent = S.muet ? "Musique coupée" : "Couper la musique";
   const p = $("porte");
+  avance();
   if (!p) return decor(shown);
   p.classList.add("prete");
   p.querySelector("b").textContent = "Touche l'écran";
   p.onclick = film;
 }).catch(e => { $("porte")?.remove(); });
 addEventListener("pointerdown", () => { if (V3 && !S.muet && !V3.son.c && !$("porte") && !RACINE.classList.contains("film") && SCENE[shown]) V3.son.ouvre().then(() => decor(shown)); }, { capture: true });
-addEventListener("click", e => { if (V3 && V3.son.c && !enPoke() && e.target.closest("button,.chip,label")) V3.son.fx(e.target.closest(".go,#unis,#modes") ? "clac" : e.target.closest("#retour") ? "retour" : "choix"); });
+regleSon(S.vol);
+addEventListener("click", e => { if (V3 && V3.son.c && !enPoke() && e.target.closest("button,.chip,label") && !e.target.closest(".volu")) V3.son.fx(e.target.closest(".go,#unis,#modes") ? "clac" : e.target.closest("#retour") ? "retour" : "choix"); });
 paint();
 if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
 }
