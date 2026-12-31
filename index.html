@@ -2316,6 +2316,7 @@ const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am" };
+const VER = 5;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -2332,9 +2333,9 @@ const lisMusiques = () => {
   SPECIA.push(...OEU.filter(o => o.m.length >= 8));
 };
 let musP = null;
-const musiques = () => musP || (musP = script("musiques.js?v=4").then(lisMusiques));
+const musiques = () => musP || (musP = script("musiques.js?v=" + VER).then(lisMusiques));
 let aniP = null, ANI = null;
-const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=2"), style("animes.css?v=3")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
+const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=" + VER), style("animes.css?v=3")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
 const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
 const plat = s => mou(String(s).toLowerCase().replace(/^the /, "").replace(/\b[ivx]+\b/g, r => ROM[r] || r));
 const NOMSO = new Map();
@@ -5725,7 +5726,7 @@ function paint() {
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI ? ANI.quoi() : ""] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI ? ANI.quoi() : ""] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep, ver: VER } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
@@ -5883,6 +5884,11 @@ function onState(m, vieux) {
   NET.heard = true;
   if (!m) return leave("Le salon a été fermé.");
   if (m.L && m.L.h === NET.id) return prend(m);
+  if (m.L && !m.rel && m.L.ver > VER && sessionStorage.getItem("uc-maj") !== String(m.L.ver)) {
+    sessionStorage.setItem("uc-maj", m.L.ver);
+    return location.reload();
+  }
+  if (m.L && !m.rel && m.L.ver !== VER && LOBBY.ver === undefined && !LOBBY.h) annonce(m.L.ver > VER ? "Ta page n'est pas à jour : recharge-la." : "La page de l'hôte n'est pas à jour : il doit la recharger.");
   if (!vieux && !m.rel) vivant();
   const releve = LOBBY.h && m.L.h !== LOBBY.h;
   const lb = m.L && m.L.lobby;
