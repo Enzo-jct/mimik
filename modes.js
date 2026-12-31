@@ -176,7 +176,7 @@ window.MODES = Y => {
     const g = G(), ho = hote(me()), H = g.ordre.filter(humain), att = H.filter(z => !g.ok[z]), moi = online() ? g.ok[me()] : false, rl = rouleaux(g), nbo = g.ordre.some(z => !humain(z)), pl = g.reg.length > 3 ? g.reg.slice(3).map(k => REGLES[k][0]).join(", ") : "";
     const tuile = k => `<button class="cou" data-c="cou" data-d="${k}" aria-pressed="${g.cou === k}"${ho ? "" : " disabled"}><img src="${sprite(COUPES[k][2])}" alt=""><b>${COUPES[k][0]}</b><small>${COUPES[k][1]}</small></button>`;
     const camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), o = g.ordre, aff = Y.affiche(camp);
-    $("arene").innerHTML = `<div class="at fou"><div class="round"><h2>Combats délirants</h2></div><div class="aff">${aff}</div>
+    const page = `<div class="at fou"><div class="round"><h2>Combats délirants</h2></div><div class="aff">${aff}</div>
       <div class="mch"><div class="rlx">${rl.map(([t, i], z) => `<div class="rl${z ? "" : " un"}"><small>${z ? "Règle" : "Coupe"}</small>${i ? `<img src="${sprite(i)}" alt="">` : ""}<b>${t}</b></div>`).join("")}</div>${pl ? `<p>Et aussi : ${pl}.</p>` : ""}${ho ? `<button class="lev" data-c="roue">Tirer au sort</button>` : ""}</div>
       ${Y.formats()}
       <h3>La coupe</h3><div class="cous">${Object.keys(COUPES).filter(k => !vieux(k)).map(tuile).join("")}</div>
@@ -185,6 +185,7 @@ window.MODES = Y => {
       <h3>La map</h3>${Y.maps()}
       <div class="at2 deux">${nbo && ho ? `<div class="sheet"><h3>Niveau de l'ordi</h3>${seg("lvl", [[0, "Tranquille"], [1, "Normal"], [2, "Costaud"]], g.lvl)}</div>` : ""}${ho ? `<div class="sheet"><h3>De l'aide</h3><label class="tog sm"><input type="checkbox" data-op="deg"${g.deg ? " checked" : ""}><span>Dégâts estimés<small>En restant sur une attaque, on voit à peu près ce qu'elle enlève.</small></span></label></div>` : ""}<div class="sheet son"><h3>Le son</h3>${reglo()}</div></div>
       <div class="bar"><p class="hint">${online() && att.length < H.length ? "En attente de " + esc(X.and(att.map(name))) + "." : g.note || ""}</p>${!online() || H.includes(me()) ? `<button class="go${moi ? " alt" : ""}" data-c="pret">${online() ? moi ? "Prêt ! Toucher pour annuler" : "Je suis prêt" : "Au combat !"}</button>` : ""}</div></div>`;
+    if ($("arene").querySelector(".fou")) X.change($("arene"), page); else $("arene").innerHTML = page;
     if (g.rou && g.rou !== vu && !matchMedia("(prefers-reduced-motion:reduce)").matches) anime(g, rl);
     vu = g.rou || 0;
   };

@@ -89,7 +89,8 @@ window.COMBAT = X => {
     if (!paliers.has(c)) { const l = Array.from({ length: 200 }, () => valeur(tire(e.k))).sort((a, b) => a - b); paliers.set(c, NOTES.map(z => l[z[1] * 200 | 0])); }
     return NOTES[paliers.get(c).findIndex((p, i) => i === 4 || v >= p)];
   };
-  const roule = j => { const g = G(); g.eq[j] = g.eq[j].map(e => { if (humain(j)) return { ...tire(e.k), n: 3 }; const l = [0, 1, 2].map(() => tire(e.k)).sort((a, b) => valeur(b) - valeur(a)); return { ...l[0], n: 0 }; }); };
+  const mieux = k => [0, 1, 2, 3].map(() => tire(k)).sort((a, b) => valeur(b) - valeur(a))[0];
+  const roule = j => { const g = G(); if (g.exp) g.rel = { ...g.rel, [j]: 5 }; g.eq[j] = g.eq[j].map(e => { if (humain(j) && !g.exp) return { ...tire(e.k), n: 3 }; return { ...mieux(e.k), n: 0 }; }); };
 
   const humain = j => j >= 0 && j < G().h;
   const auto = i => !humain(G().ordre[i]) || (G().auto || []).includes(i);
@@ -133,7 +134,7 @@ window.COMBAT = X => {
     }
     chefDevant();
     if (G().fmt === "double") G().ordre.forEach(j => { if (G().eq[j].length < 2) G().eq[j].push({ k: 129 }); });
-    Object.assign(G(), { phase: "combat", cid: rand(1e9), graine: [0, 0, 0, 0].map(() => 1 + rand(65534)), coups: [], att: {}, auto: [] });
+    Object.assign(G(), { phase: "combat", chr: 0, cid: rand(1e9), graine: [0, 0, 0, 0].map(() => 1 + rand(65534)), coups: [], att: {}, auto: [] });
     avance();
   };
   const avance = () => {
@@ -157,7 +158,7 @@ window.COMBAT = X => {
       if (k === "fmt" && hote(who) && FMT[d]) { X.camps(g, d); chefDevant(); return commit("arene"); }
       if (k === "nb" && hote(who)) { g.nb = g.nb === 4 ? 3 : 4; X.camps(g, g.fmt); return commit("arene"); }
       if (k === "boss" && hote(who) && g.fmt === "raid" && g.h < 4) { g.eq[3] = X.boss(); return commit("arene"); }
-      if (k === "opt" && hote(who) && d && typeof d === "object") { if (d.lieu === "" || SC.LIEUX[d.lieu]) g.lieu = d.lieu; ["niv", "tera", "deg"].forEach(z => { if (typeof d[z] === "boolean") g[z] = d[z]; }); if ([0, 1, 2].includes(d.lvl)) g.lvl = d.lvl; if (typeof d.tir === "boolean") { g.tir = d.tir; g.ok = {}; g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); } return commit("arene"); }
+      if (k === "opt" && hote(who) && d && typeof d === "object") { if (d.lieu === "" || SC.LIEUX[d.lieu]) g.lieu = d.lieu; ["niv", "tera", "deg"].forEach(z => { if (typeof d[z] === "boolean") g[z] = d[z]; }); if ([0, 1, 2].includes(d.lvl)) g.lvl = d.lvl; if (PREP[d.prep]) { d.tir = d.prep !== "main"; g.exp = d.prep === "exp"; } if (typeof d.tir === "boolean") { g.tir = d.tir; g.ok = {}; g.eq = g.eq.map(l => l.map(e => ({ k: e.k }))); } return commit("arene"); }
       if (k === "paire" && hote(who)) {
         const o = g.ordre;
         if (g.fmt === "raid") { g.ordre = [...o.slice(1), o[0]]; chefDevant(); }
@@ -167,6 +168,16 @@ window.COMBAT = X => {
         return commit("arene");
       }
       if (!g.eq[j] || !humain(j)) return;
+      if (g.tir && g.exp && k === "chg") {
+        const e = g.eq[j][d[1]];
+        if (!e || !((g.rel || {})[j] > 0)) return;
+        g.rel[j]--;
+        g.eq[j][d[1]] = { ...mieux(e.k), n: 0 };
+        delete g.ok[j];
+        return commit("arene");
+      }
+      if (k === "press" && online() && !g.chr && g.ok[j]) { g.chr = 1 + rand(1e9); return commit("arene"); }
+      if (k === "temps" && g.chr && hote(who)) return demarre();
       if (g.tir && k === "roule") {
         const e = g.eq[j][d[1]], v = Array.isArray(d[2]) ? d[2].filter(z => LIGNES.includes(z)) : [];
         if (!e || !(e.n > 0) || v.length > 7) return;
@@ -885,7 +896,13 @@ window.COMBAT = X => {
   };
   const finHtml = () => {
     const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : (c < 0 ? w.some(i => humain(g.ordre[i])) : w.includes(c)) ? "Victoire" : "Défaite", tr = m && joueur(m).transformed;
-    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}">${m ? `<img class="art" src="${art(tr ? m.k : pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${g.fmt === "royal" ? `<ol class="cla">${score().map(z => `<li><b>${esc(maitre(z.i))}</b><span>${z.ko} K.O. + ${z.viv} debout</span><em>${z.ko + z.viv}</em></li>`).join("")}</ol>` : ""}${m ? `<p class="mvp"><b>${esc(tr ? m.nom || PKI.get(m.k).n : nP(m))}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) && G().mode === "pnuz" ? `<button class="bt gd" data-c="fini"><b>Continuer</b></button>` : hote(me()) ? `<button class="bt gd" data-c="rev"><b>${G().mode === "pfou" ? "Encore un" : "Revanche"}</b></button><button class="bt" data-c="ret"><b>${G().mode === "pfou" ? "Changer les règles" : G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
+    const v3 = X.troisD() && w.length;
+    return `<div class="fin ${t === "Défaite" ? "perdu" : ""}${v3 ? " v3d" : ""}">${v3 ? '<i class="v3f"></i>' : m ? `<img class="art" src="${art(tr ? m.k : pkDe(m.sp).id)}" alt="">` : ""}<h3>${gros(t)}</h3><p class="vic">${w.length ? esc(X.and(w.map(maitre))) + (w.length > 1 ? " gagnent" : " gagne") + " !" : "Tout le monde est au tapis"}</p>${g.fmt === "royal" ? `<ol class="cla">${score().map(z => `<li><b>${esc(maitre(z.i))}</b><span>${z.ko} K.O. + ${z.viv} debout</span><em>${z.ko + z.viv}</em></li>`).join("")}</ol>` : ""}${m ? `<p class="mvp">${v3 ? `<img src="${sprite(tr ? m.k : pkDe(m.sp).id)}" alt="">` : ""}<b>${esc(tr ? m.nom || PKI.get(m.k).n : nP(m))}</b> ${esc(de(maitre(m.s)))}, ${k[1]} K.O.</p>` : ""}<div class="act">${hote(me()) && G().mode === "pnuz" ? `<button class="bt gd" data-c="fini"><b>Continuer</b></button>` : hote(me()) ? `<button class="bt gd" data-c="rev"><b>${G().mode === "pfou" ? "Encore un" : "Revanche"}</b></button><button class="bt" data-c="ret"><b>${G().mode === "pfou" ? "Changer les règles" : G().tir ? "Nouveau tirage" : "Changer les équipes"}</b></button><button class="bt" data-c="fini"><b>Terminer</b></button>` : `<p class="q">En attente de ${esc(name(0))} pour la suite.</p>`}</div></div>`;
+  };
+  const sacre = d => {
+    const g = G(), w = gagnants(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], s = k && w.includes(+k[0].split("-")[0]) ? +k[0].split("-")[0] : w[0], f = d.querySelector(".v3f");
+    if (!f || !X.victoire(f, g.ordre[s], g.cid)) return;
+    if (!calme.matches) { bruit("voile"); setTimeout(() => f.isConnected && bruit("fissure"), 1290); }
   };
   const apercu = () => {
     const d = $("arene").querySelector(".prv"), av = CB.b.sides.some(s => s.activeRequest && s.activeRequest.teamPreview);
@@ -987,7 +1004,7 @@ window.COMBAT = X => {
     }
     if (dessus && !CB.joue && !CB.b.ended) h = fiche() + h;
     if (!d.closest(".cb").querySelector(".prv").hidden) e = "prv";
-    if (d._h !== h) { const i = choix ? choix.i : cote(); lie(d, h, (/^<div class="fic"/.test(h) ? "fiche" : !/choix|prv/.test(e) ? e : h.includes('class="cib"') ? "cib" : h.includes('class="sws"') ? "sws" : h.includes('class="cps"') ? "atk" : "main") + ":" + i + ":" + (choix ? Math.min(choix.l.length, CB.b.activePerHalf - 1) : 0), e); d._h = h; }
+    if (d._h !== h) { const i = choix ? choix.i : cote(); lie(d, h, (/^<div class="fic"/.test(h) ? "fiche" : !/choix|prv/.test(e) ? e : h.includes('class="cib"') ? "cib" : h.includes('class="sws"') ? "sws" : h.includes('class="cps"') ? "atk" : "main") + ":" + i + ":" + (choix ? Math.min(choix.l.length, CB.b.activePerHalf - 1) : 0), e); d._h = h; if (e === "fin") sacre(d); }
     d.closest(".cb").dataset.e = e;
   };
 
@@ -1039,6 +1056,24 @@ window.COMBAT = X => {
       ${li("a", `<small>Talent</small><b>${esc(nT(x.a))}</b><em>${esc(T.get(x.a).d)}</em>`)}${li("o", `<small>Objet</small><b>${icone(x.o)}${esc(nO(x.o))}</b><em>${esc(((O.get(x.o) || {}).d || "").replace(/^Objet à tenir\. /, ""))}</em>`)}${li("r", `<small>Stats</small><b>${esc(REPS[x.r][0])}</b><span class="sta">${st.map((v, z) => `<span><small>${STN[z]}</small><i style="--w:${Math.min(100, v / (z ? 5.2 : 7))}%;--c:${REPS[x.r][1][z] > 200 ? "#ffcb05" : "#8d909c"}"></i><b>${v}</b></span>`).join("")}</span>`)}${G().tera ? li("t", `<small>Téracristal</small><b>${rond(x.t)}${TYX[x.t][0]}</b>`) : ""}
       ${M.map((m, z) => li(z, `${rond(ti(m.type))}<b>${esc(nC(m.id))}</b><em>${TYX[ti(m.type)][0]} · ${pct(m)}</em>`)).join("")}</div></div>`;
   };
+  const PREP = { exp: "Express", tir: "Réglages fins", main: "Tout à la main" };
+  const express = (eq, j) => {
+    if (eq.some(e => e.n === undefined)) return '<p class="hint">Le tirage arrive…</p>';
+    const r = (G().rel || {})[j] || 0;
+    return `<div class="xpr">${eq.map((e, i) => {
+      const x = plein(e), n = noter(e), nv = neufs && neufs.i === i;
+      return `<article class="xp${nv ? " nv" : ""}" style="--t:${TYX[PKI.get(e.k).t[0]][1]}"><header><img src="${sprite(e.k)}" alt=""><div><b>${esc(x.n)}</b>${tyr(PKI.get(e.k).t.map(t => TYE[t]))}</div><strong style="--t:${n[2]}" aria-label="Note ${n[0]}">${n[0]}</strong></header><p>${icone(x.o)}<span>${esc(nO(x.o))}<small>${esc(nT(x.a))} · ${esc(REPS[x.r][0])}</small></span></p><ul>${x.m.map(m => { const M = Dex.moves.get(m); return `<li>${rond(ti(M.type))}<span>${esc(nC(m))}</span><em>${M.category === "Status" ? "–" : M.basePower || "?"}</em></li>`; }).join("")}</ul><button data-c="chg" data-d="${i}"${r ? "" : " disabled"}>Changer</button></article>`;
+    }).join("")}</div>`;
+  };
+  let chr = { id: 0, f: 0 }, vuL = "";
+  const compteur = () => {
+    const g = G(), d = $("arene").querySelector(".chr");
+    if (!g || !g.chr || g.phase !== "equipe") { chr.id = 0; return; }
+    if (chr.id !== g.chr) { chr = { id: g.chr, f: Date.now() + 6e4, i: setInterval(() => compteur(), 500) }; }
+    const s = Math.max(0, Math.ceil((chr.f - Date.now()) / 1000));
+    if (d) d.textContent = s + " s";
+    if (!s) { clearInterval(chr.i); if (hote(me())) act("f", ["temps", me()]); }
+  };
   const rejet = (eq, j) => {
     const i = eq[E.i] ? E.i : 0, e = eq[i], g = garde[j + "-" + i] || [], n = e.n || 0;
     return `<button class="go jn" data-c="roule"${n && g.length < 8 ? "" : " disabled"}>${n ? g.length ? "Relancer le reste" : "Tout relancer" : "Plus de relance"}<span class="jet" aria-label="${n} relance${n > 1 ? "s" : ""}">${[0, 1, 2].map(z => `<i${z < n ? ' class="on"' : ""}></i>`).join("")}</span></button>`;
@@ -1060,19 +1095,23 @@ window.COMBAT = X => {
     if (moi && !g.tir && !eq[E.i]) E.i = 0;
     const K = Object.keys(LIEUN), L = g.lieu || K[[...String(g.id)].reduce((a, z) => a + z.charCodeAt(0), 0) % K.length], av = fond && fond !== L && !calme.matches ? fond : "", e0 = moi && !g.tir ? eq[E.i] : null, x0 = e0 && plein(e0), n0 = $("arene").querySelector(".edi,.lcp"), haut = n0 ? n0.scrollTop : 0, mh = ($("arene").querySelector(".mps") || {}).scrollLeft || 0, neuf = E.i + "-" + (e0 ? e0.k : "") !== vuP;
     fond = L; vuP = E.i + "-" + (e0 ? e0.k : "");
-    $("arene").innerHTML = `<div class="at prp${g.tir ? " tr" : ""}${neuf ? " nv" : ""}"><div class="fd" aria-hidden="true">${av ? `<i style="background-image:url(decors/${av}.webp)"></i>` : ""}<i class="${av ? "vient" : ""}" style="background-image:url(decors/${L}.webp)"></i></div>
+    const page = `<div class="at prp${g.tir ? " tr" : ""}${neuf ? " nv" : ""}"><div class="fd" aria-hidden="true">${av ? `<i style="background-image:url(decors/${av}.webp)"></i>` : ""}<i class="${av ? "vient" : ""}" style="background-image:url(decors/${L}.webp)"></i></div>
       <div class="ph"><div class="pt"><div class="round"><h2>${g.tir ? "Le tirage" : "Prépare ton équipe"}</h2></div><div class="aff">${aff}</div></div>
       <div class="pf">${formats()}</div></div>
       ${!online() && H.length > 1 ? `<div class="seg pj">${H.map(z => `<button data-c="jou" data-d="${z}" aria-pressed="${z === j}">${esc(name(z))}</button>`).join("")}</div>` : ""}
-      ${moi && g.tir ? `<div class="ptr"><p class="hint gch">Touche ce que tu veux garder, relance le reste. Trois relances par Pokémon.</p>${fiches(eq, j)}</div>` : moi ? `<div class="scp"><ul class="eqp">${eq.map((e, i) => { const x = plein(e); return `<li><button data-c="ed" data-d="${i}" aria-pressed="${E.i === i}" style="--t:${TYX[PKI.get(e.k).t[0]][1]}"><img class="spr" src="${sprite(e.k)}" alt=""><span><b>${esc(x.n)}</b>${tyr(PKI.get(e.k).t.map(t => TYE[t]))}</span>${icone(x.o)}</button></li>`; }).join("")}</ul>${heros(e0, x0)}${editeur(e0, x0)}</div>` : `<p class="hint">Tu regardes, le combat va commencer.</p>`}
+      ${moi && g.tir && g.exp ? `<div class="ptr"><p class="hint gch">Ton équipe est prête à jouer. Tu peux changer un Pokémon qui ne te va pas, <b>cinq fois en tout</b>.<span class="jet">${[0, 1, 2, 3, 4].map(z => `<i${z < ((g.rel || {})[j] || 0) ? ' class="on"' : ""}></i>`).join("")}</span></p>${express(eq, j)}</div>` : moi && g.tir ? `<div class="ptr"><p class="hint gch">Touche ce que tu veux garder, relance le reste. Trois relances par Pokémon.</p>${fiches(eq, j)}</div>` : moi ? `<div class="scp"><ul class="eqp">${eq.map((e, i) => { const x = plein(e); return `<li><button data-c="ed" data-d="${i}" aria-pressed="${E.i === i}" style="--t:${TYX[PKI.get(e.k).t[0]][1]}"><img class="spr" src="${sprite(e.k)}" alt=""><span><b>${esc(x.n)}</b>${tyr(PKI.get(e.k).t.map(t => TYE[t]))}</span>${icone(x.o)}</button></li>`; }).join("")}</ul>${heros(e0, x0)}${editeur(e0, x0)}</div>` : `<p class="hint">Tu regardes, le combat va commencer.</p>`}
       <div class="pm"><h3>La map${ho ? "" : ` <small>${esc(name(0))} choisit</small>`}</h3>${maps()}</div>
-      <div class="bar"><p class="hint">${online() && att.length < H.length ? "En attente de " + esc(X.and(att.map(name))) + "." : g.note || ""}</p><div class="bas2"><details class="rgs"${E.r ? " open" : ""}><summary class="go alt">Réglages</summary><div class="rgp">${ho ? `<div class="sheet"><h3>Le combat</h3>${nbo ? `<p class="lb">Niveau de l'ordi</p><div class="seg">${["Tranquille", "Normal", "Costaud"].map((t, i) => `<button data-c="lvl" data-d="${i}" aria-pressed="${i === g.lvl}">${t}</button>`).join("")}</div>` : ""}<label class="tog sm"><input type="checkbox" data-op="tir"${g.tir ? " checked" : ""}><span>Tirage au sort<small>Talent, stats, objet et attaques tombent au hasard. Sinon, tout se choisit à la main.</small></span></label><label class="tog sm"><input type="checkbox" data-op="tera"${g.tera ? " checked" : ""}><span>Téracristallisation<small>Une fois par combat, un Pokémon change de type.</small></span></label><label class="tog sm"><input type="checkbox" data-op="deg"${g.deg ? " checked" : ""}><span>Dégâts estimés<small>En restant sur une attaque, on voit à peu près ce qu'elle enlève.</small></span></label><label class="tog sm"><input type="checkbox" data-op="niv"${g.niv ? " checked" : ""}><span>Niveaux équilibrés<small>Comme sur Showdown : les Pokémon faibles sont à un niveau plus haut. Sinon, tout le monde est niveau 100.</small></span></label></div>` : ""}
-      ${moi && !g.de ? `<div class="sheet"><h3>Mon équipe</h3><div class="duo2"><button class="mini" data-c="tir">${g.tir ? "Six autres" : "Au hasard"}</button>${g.tir ? "" : `<button class="mini" data-c="garde">Garder celle-ci</button>`}</div>${S.peq ? `<button class="lk" data-c="repr">Reprendre mon équipe gardée</button>` : ""}<details class="info"><summary>Coller une équipe Showdown</summary><textarea class="field" rows="5" data-sd placeholder="Garchomp @ Rocky Helmet…" aria-label="Équipe au format Showdown"></textarea><div class="duo2"><button class="mini" data-c="colle">Prendre cette équipe</button><button class="mini" data-c="copie">Copier la mienne</button></div><p class="ko" role="status"></p></details></div>` : ""}<div class="sheet son"><h3>Le son</h3>${reglo()}</div></div></details>${moi && g.tir ? rejet(eq, j) : ""}${joue2 && moi || !online() ? `<button class="go${g.ok[j] ? " alt" : ""}" data-c="pret">${online() ? g.ok[j] ? "Prêt ! Toucher pour annuler" : "Je suis prêt" : "Au combat !"}</button>` : ""}</div></div></div>`;
+      <div class="bar"><p class="hint">${g.chr ? '<b class="chr"></b> avant le combat. ' : ""}${online() && att.length < H.length ? "En attente de " + esc(X.and(att.map(name))) + "." : g.note || ""}</p><div class="bas2"><details class="rgs"${E.r ? " open" : ""}><summary class="go alt">Réglages</summary><div class="rgp">${ho ? `<div class="sheet"><h3>Le combat</h3>${nbo ? `<p class="lb">Niveau de l'ordi</p><div class="seg">${["Tranquille", "Normal", "Costaud"].map((t, i) => `<button data-c="lvl" data-d="${i}" aria-pressed="${i === g.lvl}">${t}</button>`).join("")}</div>` : ""}<p class="lb">Préparation</p><div class="seg">${Object.entries(PREP).map(([z, t]) => `<button data-c="prep" data-d="${z}" aria-pressed="${z === (g.tir ? g.exp ? "exp" : "tir" : "main")}">${t}</button>`).join("")}</div><label class="tog sm"><input type="checkbox" data-op="tera"${g.tera ? " checked" : ""}><span>Téracristallisation<small>Une fois par combat, un Pokémon change de type.</small></span></label><label class="tog sm"><input type="checkbox" data-op="deg"${g.deg ? " checked" : ""}><span>Dégâts estimés<small>En restant sur une attaque, on voit à peu près ce qu'elle enlève.</small></span></label><label class="tog sm"><input type="checkbox" data-op="niv"${g.niv ? " checked" : ""}><span>Niveaux équilibrés<small>Comme sur Showdown : les Pokémon faibles sont à un niveau plus haut. Sinon, tout le monde est niveau 100.</small></span></label></div>` : ""}
+      ${moi && !g.de ? `<div class="sheet"><h3>Mon équipe</h3><div class="duo2"><button class="mini" data-c="tir">${g.tir ? "Six autres" : "Au hasard"}</button>${g.tir ? "" : `<button class="mini" data-c="garde">Garder celle-ci</button>`}</div>${S.peq ? `<button class="lk" data-c="repr">Reprendre mon équipe gardée</button>` : ""}<details class="info"><summary>Coller une équipe Showdown</summary><textarea class="field" rows="5" data-sd placeholder="Garchomp @ Rocky Helmet…" aria-label="Équipe au format Showdown"></textarea><div class="duo2"><button class="mini" data-c="colle">Prendre cette équipe</button><button class="mini" data-c="copie">Copier la mienne</button></div><p class="ko" role="status"></p></details></div>` : ""}<div class="sheet son"><h3>Le son</h3>${reglo()}</div></div></details>${moi && g.tir && !g.exp ? rejet(eq, j) : ""}${online() && moi && g.ok[j] && att.length && !g.chr ? '<button class="go alt" data-c="press">Presser les autres</button>' : ""}${joue2 && moi || !online() ? `<button class="go${g.ok[j] ? " alt" : ""}" data-c="pret">${online() ? g.ok[j] ? "Prêt ! Toucher pour annuler" : "Je suis prêt" : "Au combat !"}</button>` : ""}</div></div></div>`;
+    if (neuf || !$("arene").querySelector(".prp")) $("arene").innerHTML = page; else X.change($("arene"), page);
+    neufs = null;
+    compteur();
     const n1 = $("arene").querySelector(".edi"), m1 = $("arene").querySelector(".mps");
     if (n1 && !neuf) n1.scrollTop = haut;
-    m1.scrollLeft = mh;
-    if (!mh && g.lieu) { const z = m1.querySelector("[aria-pressed=true]"); m1.scrollLeft = z.offsetLeft - m1.clientWidth / 2; }
-    $("arene").querySelector(".rgs").addEventListener("toggle", e => { E.r = e.target.open; });
+    if (m1.scrollLeft !== mh) m1.scrollLeft = mh;
+    if (!mh && g.lieu && vuL !== g.lieu) { const z = m1.querySelector("[aria-pressed=true]"); m1.scrollLeft = z.offsetLeft - m1.clientWidth / 2; }
+    vuL = g.lieu;
+    $("arene").querySelector(".rgs").ontoggle = e => { E.r = e.target.open; };
   };
 
   const volet = cb => { const on = cb.classList.toggle("ouv"), j = cb.querySelector(".jrl"); cb.querySelector(".mn").setAttribute("aria-expanded", on); j.scrollTop = j.scrollHeight; };
@@ -1090,6 +1129,9 @@ window.COMBAT = X => {
       if (["fmt", "paire", "nb", "boss"].includes(k)) return act("f", [k, d]);
       if (k === "lieu") { bruit("clic"); return act("f", ["opt", { lieu: d }]); }
       if (k === "lvl") return act("f", ["opt", { lvl: +d }]);
+      if (k === "prep") return act("f", ["opt", { prep: d }]);
+      if (k === "press") return act("f", ["press", j]);
+      if (k === "chg") { neufs = { i: +d }; return act("f", ["chg", [j, +d]]); }
       if (k === "jou") { neufs = null; E = { j: +d, i: -1, c: -1 }; return atelier(); }
       if (k === "ong") { E = { ...E, i: +d }; return atelier(); }
       if (k === "gar" || k === "roule") {
@@ -1206,6 +1248,7 @@ window.COMBAT = X => {
     peint() {
       const g = G(), a = $("arene"), k = g.phase + (g.phase === "combat" ? g.cid : ""), r = ecran && ecran !== k && !calme.matches && !document.hidden && a.offsetParent ? rideau() : null;
       ecran = k;
+      if (!(g.phase === "combat" && CB && CB.b.ended)) X.victoire(null);
       if (r || a.querySelector(".cb") || calme.matches) api.peins(); else glisse(() => api.peins());
       if (r) r();
     },

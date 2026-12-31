@@ -24,6 +24,8 @@
 :root{color-scheme:light;font-synthesis:none;--acc:#ff8f2b;--sel:#0b0a0c;--selt:#ffeccb;--rouge:#e3101c;--on:#ffeccb;--on2:#ffd9bd;--veil:rgba(11,10,12,.3);--hi:#ffeccb;--bg:#7a0d15;--blue:#a80f1a;--deep:#0b0a0c;--paper:#eadbc1;--text:#0b0a0c;--field:#f5e9d3;--soft:#dccaac;--line:#bfab8b;--rules:#2a2326;--ink:#0b0a0c;--pink:#0b0a0c;--yellow:var(--acc);--red:#e3101c;--mute:#6a5c58;--disp:Anton,Impact,"Arial Narrow",sans-serif;--txt:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{touch-action:manipulation;overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){input:not([type=range],[type=checkbox],[type=radio]),select,textarea{font-size:16px!important}}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--txt);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:540px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 section{flex:1;display:flex;flex-direction:column}
@@ -452,6 +454,7 @@ html.poke.dark .jauge,html.poke.dark .gs{border-color:var(--line)}
 .brs .tt{border-top:1px solid var(--line);padding-top:5px}
 .gros{margin:4px 0}
 .gros b{display:block;font:700 clamp(30px,8.5vw,42px)/1.05 var(--disp);overflow-wrap:anywhere}
+.ecr.flou img{filter:blur(13px)}.ecr.zoom{overflow:hidden}.ecr.zoom img{scale:4.6;transform-origin:var(--x) var(--y)}.gros b .ty{display:inline-flex;color:#fff;font-size:17px;margin:2px 0;vertical-align:middle}.gros b small{font-size:15px;margin-left:3px}
 .gros span{display:block;color:var(--mute);font-size:16px;margin-top:4px}
 .nume b{font-size:clamp(48px,15vw,68px);font-variant-numeric:tabular-nums}
 .duoty{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px;border-bottom:2px solid var(--deep)}
@@ -2177,7 +2180,7 @@ const avatar = a => {
 const roll = list => Math.floor(Math.random() * list.length);
 const randomLook = () => ({ c: roll(COLORS), hat: roll(PARTS.hat), eyes: roll(PARTS.eyes), mouth: roll(PARTS.mouth), acc: roll(PARTS.acc) });
 
-const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80, vol: 67, am: "acap", aniv: [1, 2], anb: 10, arep: "choix", amhw: false, aqoi: "p", atai: 16, avus: [] };
+const S = { mode: "uc", players: ["", "", "", ""], looks: [], themes: Object.keys(PAIRS), bidThemes: Object.keys(ENCH), used: [], usedSpy: [], scores: {}, me: null, mute: false, indThemes: [], frkThemes: [], six: false, ordThemes: Object.keys(ORDRE), quizThemes: [], mindThemes: Object.keys(TELEPATHIE), citeThemes: Object.keys(CITE), topThemes: Object.keys(TOPS).concat("Dragon Ball", "One Piece", "Naruto", "Bleach", "Jujutsu Kaisen", "Demon Slayer", "Hunter x Hunter"), usedOrd: [], usedQuiz: [], dev: "alea", mm: "uc", pm: "pst", pgen: [], ptyp: [], pfam: [], pup: true, pdif: 1, pcible: null, pvoir: false, pchr: false, pqi: ["stats", "ombre", "talent", "jp", "cri"], pencl: "talent", penci: null, prep: "exp", pcmp: "profil", pdiag: true, pnoms: false, pcol: [], pwho: "seul", plog: {}, pzik: true, pson: true, pvit: false, pdet: false, peq: null, zm: "zcl", zgen: [], zniv: [1, 2], zfx: ["env", "lent", "vite", "etouf", "aigu"], znb: 10, zrep: "choix", zpai: 6, zcor: false, ztai: 16, zspec: "NieR: Automata", zvus: [], zvol: 80, vol: 67, am: "acap", aniv: [1, 2], anb: 10, arep: "choix", amhw: false, aqoi: "p", atai: 16, avus: [] };
 const SOLO = "Mangas entiers";
 try { Object.assign(S, JSON.parse(localStorage.getItem("undercover2") || "{}")); } catch (e) {}
 S.players.forEach((_, i) => { if (!S.looks[i]) S.looks[i] = { c: i % COLORS.length, hat: 0, eyes: 0, mouth: 0, acc: 0 }; });
@@ -2320,7 +2323,7 @@ const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am" };
-const VER = 8;
+const VER = 9;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -2657,8 +2660,8 @@ $("themes").addEventListener("click", e => {
 });
 const SOLOP = m => isU(m) && !["pmot", "penc", "zsur"].includes(m);
 const quiJoue = () => online() ? "net" : S.pwho === "seul" && !SOLOP(S.mode) ? "tel" : S.pwho;
-const INDICES = { stats: "Ses stats", ombre: "Sa silhouette", talent: "Son talent", jp: "Son nom japonais", num: "Son numéro", cri: "Son cri", vu: "Rien de caché" };
-const QUI_IND = ["stats", "ombre", "talent", "jp", "cri"], ENC_IND = ["talent", "jp", "stats", "ombre", "num", "vu"];
+const INDICES = { stats: "Ses stats", ombre: "Sa silhouette", talent: "Son talent", jp: "Son nom japonais", num: "Son numéro", cri: "Son cri", types: "Ses types", zoom: "Un bout de lui", flou: "Lui, mais flou", mel: "Son nom mélangé", taille: "Sa taille et son poids", top: "Sa meilleure et sa pire stat", faib: "Ses faiblesses", id: "Génération et couleur", vu: "Rien de caché" };
+const QUI_IND = ["stats", "ombre", "talent", "jp", "cri", "zoom", "flou", "mel", "taille", "faib"], ENC_IND = ["talent", "jp", "stats", "ombre", "num", "cri", "types", "zoom", "flou", "mel", "taille", "top", "faib", "id", "vu"], encI = () => ENC_IND.filter(k => (S.penci || [S.pencl]).includes(k));
 
 const dansGen = p => !S.pgen.length || S.pgen.includes(p.g);
 const mega = p => /[mz]/.test(p.c);
@@ -2709,7 +2712,20 @@ const grille = (cols, w, p, voir, sel) => `<div class="gs${cols.length > 1 ? "" 
 const suivant = id => { if (id) new Image().src = dessin(id); };
 const ligneP = (p, txt, tag, petit) => `<li><img class="spr" src="${sprite(p.id)}" alt=""><span>${esc(txt)}${petit ? `<small>${esc(petit)}</small>` : ""}</span><b>${esc(tag)}</b></li>`;
 const mini = l => `<div class="lot">${l.slice(0, 12).map(p => `<span><img class="spr" src="${sprite(p.id)}" alt="">${esc(p.n)}</span>`).join("")}</div>${l.length > 12 ? `<p class="hint">Et ${l.length - 12} autres.</p>` : ""}`;
-const indice = (p, k, ct) => k === "stats" ? barres(p) : k === "ombre" ? ecran(p, "ombre") : k === "jp" ? `<div class="gros"><b>${esc(p.jp)}</b><span lang="ja">${esc(p.ka)}</span></div>` : k === "talent" ? `<div class="gros"><b>${esc(ct === undefined ? p.a.join(" / ") : p.a[ct] || "?")}</b><span>${ct === undefined && p.a.length > 1 ? "Ses talents possibles" : "Son talent"}</span></div>` : k === "num" ? `<div class="gros"><b>${num(p.d)}</b><span>Son numéro de Pokédex</span></div>` : k === "cri" ? `<div class="gros"><button class="mini" type="button" data-cri="${cri(p)}">▶ Écouter son cri</button></div>` : ecran(p) + `<div class="gros"><b>${esc(p.n)}</b></div>`;
+const melange = (t, g) => { const l = [...t.toUpperCase().replace(/[^A-ZÀ-Ý]/g, "")]; for (let i = l.length - 1; i > 0; i--) { g = (g * 7919 + 13) % 10007; const j = g % (i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l.join(""); };
+const faibles = p => TY.map((_, i) => [i, p.t.reduce((m, u) => m * (EFF[i][u] === "5" ? .5 : +EFF[i][u]), 1)]).filter(z => z[1] > 1).sort((a, b) => b[1] - a[1]);
+const gros2 = (b, s) => `<div class="gros"><b>${b}</b><span>${s}</span></div>`;
+const INDX = {
+  types: p => gros2(p.t.map(badge).join(" "), p.t.length > 1 ? "Ses deux types" : "Un seul type"),
+  zoom: p => `<div class="ecr zoom" style="--t:${TY[p.t[0]][1]};--x:${30 + p.id * 37 % 41}%;--y:${24 + p.id * 53 % 40}%"><img src="${dessin(p.id)}" alt=""></div>`,
+  flou: p => ecran(p, "flou"),
+  mel: p => gros2(esc(melange(p.n.replace(/^(Méga|Primo|Ultra)-/, ""), p.id)), "Les lettres de son nom, dans le désordre"),
+  taille: p => gros2(metres(p) + ", " + kilos(p) + " kg", "Sa taille et son poids"),
+  top: p => { const o = [0, 1, 2, 3, 4, 5].sort((a, b) => p.s[b] - p.s[a]); return gros2(STN[o[0]] + " " + p.s[o[0]], "Sa meilleure stat. La pire : " + STN[o[5]] + ", " + p.s[o[5]]); },
+  faib: p => gros2(faibles(p).map(([t, x]) => badge(t) + (x > 2 ? "<small>×4</small>" : "")).join(" ") || "Aucune", "Ce qui lui fait mal"),
+  id: p => gros2("Génération " + p.g, COUL[p.co] + ", " + (p.t.length > 1 ? "deux types" : "un seul type") + ", " + ["", "pas une évolution", "première évolution", "deuxième évolution"][p.st || 1])
+};
+const indice = (p, k, ct) => INDX[k] ? INDX[k](p) : k === "stats" ? barres(p) : k === "ombre" ? ecran(p, "ombre") : k === "jp" ? `<div class="gros"><b>${esc(p.jp)}</b><span lang="ja">${esc(p.ka)}</span></div>` : k === "talent" ? `<div class="gros"><b>${esc(ct === undefined ? p.a.join(" / ") : p.a[ct] || "?")}</b><span>${ct === undefined && p.a.length > 1 ? "Ses talents possibles" : "Son talent"}</span></div>` : k === "num" ? `<div class="gros"><b>${num(p.d)}</b><span>Son numéro de Pokédex</span></div>` : k === "cri" ? `<div class="gros"><button class="mini" type="button" data-cri="${cri(p)}">▶ Écouter son cri</button></div>` : ecran(p) + `<div class="gros"><b>${esc(p.n)}</b></div>`;
 const fiche = p => `<details class="info"><summary>Ses stats</summary>${barres(p)}</details>`;
 const fin = (pts, quoi, sur) => {
   if (n() === 1) return win({}, pts[0] + " / " + sur, journal([G.mode, quoi].join("|"), pts[0], true), 0);
@@ -2862,7 +2878,20 @@ const gens = id => {
   const i = id === "pass" ? passIdx() : id === "last" ? G.spy : G.order[G.k];
   return i >= 0 ? [{ look: R.looks[i] || {}, e: id === "play" ? "parle" : "" }] : [];
 };
-const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => [presse ? choix || uni(S.mode) : "titre", uni(S.mode) + "2", "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
+const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => [presse ? choix || uni(S.mode) : "titre", uni(S.mode) + "2", "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge", arene: () => VIC ? "vic" : "" };
+let VIC = null;
+const victoire = (el, i, pose) => {
+  if (!V3) return false;
+  const cv = V3.M.cv;
+  if (!el) { if (VIC) { VIC = null; document.body.prepend(cv); V3.M.taille(); V3.pause(); V3.k = null; RACINE.classList.remove("scene"); } return false; }
+  VIC = { look: R.looks[i] || {} };
+  V3.F.vic = { pose };
+  el.append(cv);
+  V3.M.taille();
+  V3.k = null;
+  decor("arene");
+  return true;
+};
 const ambiance = (k, id) => {
   const s = V3.son, v = !FOND.on && !SON.src && !document.querySelector(".zikV") && k && (id === "setup" || id === "salle" || id === "atelier" || page || (id === "end" && !enPoke())) ? id === "setup" && !pas || id === "end" ? [.5, 20000] : [.26, 1100] : null;
   s.muet = !!S.muet;
@@ -2937,6 +2966,7 @@ const fond = () => {
 document.addEventListener("visibilitychange", fond);
 addEventListener("click", () => { if (FOND.att) decor(shown); if (FOND.s && SON.ctx.state !== "running") SON.ctx.resume(); });
 const decor = id => {
+  if (VIC && id !== "arene") victoire(null);
   fond();
   if ((pas || !choix ? uni(S.mode) : choix) !== "soir") konoha(false);
   if (!V3 || RACINE.classList.contains("film")) return;
@@ -2948,7 +2978,7 @@ const decor = id => {
   vuZ = k ? $(id).querySelector(".vue") : null;
   V3.suit(null);
   if (!k) { V3.pause(); V3.k = null; return; }
-  V3.F.qui(S.me.look);
+  V3.F.qui(VIC ? VIC.look : S.me.look);
   V3.F.sur = -1;
   V3.M.sombre = RACINE.classList.contains("dark");
   V3.F.vol = S.vol / 100;
@@ -3263,7 +3293,7 @@ function drawFiltres() {
   if (m === "pst") r = "<h3>Objectif</h3>" + sens + seg("pdif", [[0, "Facile"], [1, "Corsé"], [2, "Infernal"]], S.pcible ? "" : S.pdif) + (l.length ? `<div class="but"><button class="mini" data-r="moins" aria-label="10 de moins">−10</button><b>${butTxt(S.pup, but())}<small>au total sur six stats</small></b><button class="mini" data-r="plus" aria-label="10 de plus">+10</button></div>` : "") + voir;
   if (m === "pdu") r = "<h3>Qui gagne ?</h3>" + sens + coche("pchr", "Chrono de 10 secondes", "Trop lent, et la stat est prise au hasard.") + voir;
   if (m === "pqui") r = `<h3>Indices <small>coche ceux que tu veux</small></h3><div class="chips sm">${QUI_IND.map(k => `<button class="chip" data-r="pqi" data-v="${k}" aria-pressed="${S.pqi.includes(k)}">${INDICES[k]}</button>`).join("")}</div>`;
-  if (m === "penc") r = `<h3>Ce qu'on voit du Pokémon</h3><div class="chips sm">${ENC_IND.map(k => `<button class="chip" data-r="pencl" data-v="${k}" aria-pressed="${S.pencl === k}">${INDICES[k]}</button>`).join("")}</div>`;
+  if (m === "penc") r = `<h3>Ce qu'on voit du Pokémon <small>plusieurs cochés : ça change à chaque carte</small></h3><div class="chips sm">${ENC_IND.map(k => `<button class="chip" data-r="pencl" data-v="${k}" aria-pressed="${encI().includes(k)}">${INDICES[k]}</button>`).join("")}</div><h3>Avant le combat</h3>` + seg("prep", [["exp", "Express"], ["tir", "Réglages fins"], ["main", "Tout à la main"]], S.prep) + `<p class="hint">${{ exp: "Objets et attaques sont déjà choisis, tu peux changer cinq fois. Une minute et c'est parti.", tir: "Trois relances sur chaque Pokémon, en gardant ce que tu veux. Compte vingt minutes.", main: "Tout se choisit comme sur Showdown. C'est le plus long." }[S.prep]}</p>`;
   if (m === "pmys") r = "<h3>On compare</h3>" + seg("pcmp", [["profil", "Son profil"], ["stats", "Ses six stats"]], S.pcmp);
   if (m === "pmel") r = "<h3>La grille</h3>" + coche("pdiag", "Noms en diagonale et à l'envers", "Sinon, seulement de gauche à droite et de haut en bas.") + coche("pnoms", "Cacher les noms", "Tu vois juste les images : à toi de savoir comment ils s'appellent.");
   if (m === "pboo") r = `<h3>Ton classeur <small>${S.pcol.length.toLocaleString("fr")} sur ${PK.length.toLocaleString("fr")}</small></h3>` + (S.pcol.length ? `<details class="info"><summary>Voir mes Pokémon</summary><div class="lot cl">${PK.filter(p => S.pcol.includes(p.id)).map(p => `<span><img class="spr" loading="lazy" src="${sprite(p.id)}" alt="">${esc(p.n)}</span>`).join("")}</div></details>` : "");
@@ -3284,6 +3314,7 @@ $("regl").addEventListener("click", e => {
   if (k === "moins" || k === "plus") S.pcible = Math.min(1200, Math.max(60, but() + (k === "plus" ? 10 : -10)));
   else if (k === "pup") { S.pup = v === "1"; S.pcible = null; }
   else if (k === "pdif") { S.pdif = +v; S.pcible = null; }
+  else if (k === "pencl") { const l = bascule(encI(), v); if (l.length) S.penci = l; }
   else if (k === "pqi" || k === "zfx") S[k] = bascule(S[k], v);
   else S[k] = v;
   save(); drawThemes();
@@ -3461,10 +3492,10 @@ function deal(flash) {
     if (sec.length < n()) return fail("Coche au moins un thème.");
     G = { ...base, mode: "dev", rule, fam, let: "ABCDEFGILMNOPRSTV"[rand(17)], sec, groups: sec.map(c => c.w + " (" + c.o + ")"), asker: start, q: 0 };
   } else if (S.mode === "penc") {
-    const l = reserve().filter(p => S.pencl !== "talent" || p.a.length);
+    const l = reserve(), ci = encI();
     if (!l.length) return fail(VIDE);
-    const deck = tire(l, 8 * n()).map(id => { const p = PKI.get(id); return { w: p.n, o: "Pokémon", pk: id, ck: S.pencl, ct: rand(p.a.length || 1) }; });
-    G = { ...base, mode: "bl", pk: 1, show: S.pencl === "vu", deck, total: deck.length, money: R.names.map(() => 30), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: null };
+    const deck = tire(l, 8 * n()).map(id => { const p = PKI.get(id), c0 = ci[rand(ci.length)]; return { w: p.n, o: "Pokémon", pk: id, ck: c0 === "talent" && !p.a.length ? "stats" : c0, ct: rand(p.a.length || 1) }; });
+    G = { ...base, mode: "bl", pk: 1, show: ci.join() === "vu", deck, total: deck.length, money: R.names.map(() => 30), team: R.names.map(() => []), drawer: start, card: null, bid: 0, bidder: -1, turn: start, asker: -1, out: [], phase: "draw", drawn: 0, note: "", spare: null };
     return commit("bid");
   } else if (S.mode in FUN) {
     const g = FUN[S.mode].deal(start);
@@ -5142,8 +5173,8 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=5"), script("combat.js?v=13"), style("combat.css?v=11")]).then(() => {
-  cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost });
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=6"), script("combat.js?v=14"), style("combat.css?v=12")]).then(() => {
+  cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
 function paintArene() {
@@ -5152,6 +5183,35 @@ function paintArene() {
   combat();
 }
 
+const rhabille = (a, b) => {
+  let x = a.firstChild, y = b.firstChild;
+  while (y) {
+    const s = y.nextSibling, n = x && x.nextSibling;
+    if (!x) a.append(y);
+    else if (x.nodeName !== y.nodeName || y.nodeType === 1 && y.classList.contains("nv")) x.replaceWith(y);
+    else if (y.nodeType !== 1) { if (x.data !== y.data) x.data = y.data; }
+    else if (!x.isEqualNode(y) && !(/^H[12]$/.test(x.nodeName) && x.textContent === y.textContent)) {
+      for (const { name: k, value: v } of [...y.attributes]) if (x.getAttribute(k) !== v) x.setAttribute(k, v);
+      for (const { name: k } of [...x.attributes]) if (!y.hasAttribute(k) && !(k === "open" && x.nodeName === "DETAILS")) x.removeAttribute(k);
+      if (x.nodeName !== "TEXTAREA") rhabille(x, y);
+    }
+    x = n; y = s;
+  }
+  while (x) { const n = x.nextSibling; x.remove(); x = n; }
+};
+const change = (el, html) => {
+  const b = document.createElement("template");
+  b.innerHTML = html;
+  rhabille(el, b.content);
+  el.querySelectorAll("input:is([type=checkbox],[type=radio])").forEach(e => { e.checked = e.hasAttribute("checked"); });
+};
+const tiens = () => {
+  const r = shown && $(shown), y = scrollY, l = r ? [...r.querySelectorAll("*")].filter(e => e.scrollTop || e.scrollLeft).map(e => [e, e.className, e.scrollTop, e.scrollLeft, typeof e.className === "string" && e.className ? [...r.getElementsByClassName(e.className)].indexOf(e) : -1]) : [];
+  return () => {
+    l.forEach(([e, c, t, g, i]) => { const n = e.isConnected ? e : i < 0 ? null : r.getElementsByClassName(c)[i]; if (n && (n.scrollTop !== t || n.scrollLeft !== g)) { n.scrollTop = t; n.scrollLeft = g; } });
+    if (scrollY !== y) scrollTo(0, y);
+  };
+};
 const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
 function paintFun() {
   const x = FUN[G.mode].paint(online(), me());
@@ -5323,7 +5383,7 @@ const minBid = () => G.phase === "open" ? STEP() : G.bid + STEP();
 function paintBid() {
   const on = online(), m = me();
   const fin = !!G.pk && G.phase === "judge";
-  if (fin && !$("bid").classList.contains("equipes")) scrollTo(0, 0);
+  if (fin && !$("bid").classList.contains("equipes")) setTimeout(() => scrollTo(0, 0));
   $("bid").classList.toggle("equipes", fin);
   $("duel").dataset.n = n();
   $("duel").innerHTML = R.names.map((_, i) => fin ? equipeFin(i) : teamHtml(i, false)).join("");
@@ -5562,7 +5622,7 @@ function apply(type, d, who) {
       return commit("bid");
     case "combat":
       if (view !== "bid" || !G.pk || G.phase !== "judge") return;
-      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: true, h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, FMT0());
+      G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: S.prep !== "main", exp: S.prep === "exp", h: n(), eq: G.team.map(t => t.length ? t.map(c => ({ k: c.pk })) : [{ k: 129 }]), niv: false, tera: true, lvl: 1, note: G.team.some(t => !t.length) ? "Équipe vide : un Magicarpe offert par la maison." : "" }, FMT0());
       return commit("arene");
     case "qnext":
       if (view !== "grp") return;
@@ -5722,8 +5782,10 @@ function paint() {
     if (SON.src || SON.etat) { coupe(); SON.cle = ""; }
     if (YT.f) { YT.f.remove(); YT.f = YT.suite = null; }
   }
+  const reste = shown === v && (v !== "setup" || etage === pas) && tiens();
   PAINT[v]();
   show(v);
+  if (reste) reste();
   decor(v);
   if (cbt) cbt.calme();
 }
@@ -6379,12 +6441,12 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=11").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=12").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));
   v.M.emballages([...$("modes").querySelectorAll("button")].map(b => b.firstChild.textContent.trim()));
-  v.F.zone = () => { const z = (vuZ || $("ville")).getBoundingClientRect(); return { x: z.left, y: z.top, w: z.width, h: z.height }; };
+  v.F.zone = () => { const z = (vuZ || v.M.cv).getBoundingClientRect(); return { x: z.left, y: z.top, w: z.width, h: z.height }; };
   if (porte && !S.muet) v.son.ytb();
   if (porte) await v.chauffe();
   V3 = v;

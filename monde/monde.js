@@ -671,7 +671,7 @@ class Film {
   bornes(i) { return [this.plans[i][0], i + 1 < this.plans.length ? this.plans[i + 1][0] : IMPACT]; }
   net() {
     const { M } = this, o = M.vo, p = M.po; o.uA.value = o.uB.value = o.uF.value = o.uBar.value = 0; o.uC.value.set(.5, .5); U.uSil.value = 0; U.uRue.value = 1; U.uBn.value.set(20, 210); U.uB.value.set(26, 190); M.tends(null); M.guir.visible = true; M.traits.forEach(x => x.visible = false); M.poudre.visible = M.bok.visible = M.tache.visible = false; M.seul = null; M.foule.visible = true; if (M.G.d) M.G.d.visible = false; M.foule.material.uniforms.uVide.value.set(0, 0, 2.6, 1); p.uDir.value.set(0, 0); p.uZoom.value = p.uNoir.value = p.uNet.value.x = p.uVig.value = 0; p.uSat.value = 1; p.uBloom.value = 0; p.uCz.value.set(.5, .5); this.dec = [0, 0]; this.a.tis.sol = undefined; this.amis.forEach(a => a.monde.visible = false); this.murs = null; const Z = M.G.a; if (Z) { Z.visible = false; const r = M.robot; r.corps.visible = r.trappe.visible = true; if (M.crocs) M.crocs.visible = false; if (M.postes) Object.values(M.postes).forEach(q => q.visible = false); } this.a.g.scale.setScalar(1);
-    if (this.gros) this.gros.visible = false; if (M.poteau) [M.poteau, M.podium, M.confet, M.livre, M.astres, M.barreG].forEach(x => x.visible = false); M.vider && M.vider();
+    if (this.pkb) this.pkb.forEach(o => o.visible = false); if (this.gros) this.gros.visible = false; if (M.poteau) [M.poteau, M.podium, M.confet, M.livre, M.astres, M.barreG].forEach(x => x.visible = false); M.vider && M.vider();
   }
   nuit(b = .5, v = .55) { const { M } = this; M.monde("v"); M.po.uBloom.value = b; M.po.uVig.value = v; }
   film(t, dt) {
@@ -693,6 +693,7 @@ class Film {
     if (k === "loge") return this.loge(t, T0, bat);
     if (k === "rangs") return this.rangs(t, T0, bat);
     if (k === "titre") return this.titre(t, T0, bat);
+    if (k === "vic") return this.victoire(t);
     if (k === "soir" || k === "soir2") return this.distributeur(t, T0, bat, k === "soir2");
     if (k === "poke") return this.vient === "poke2" && t < .95 ? this.bouleV(OUV - t * 2.27, bat, true) : this.fermee(t, bat);
     if (k === "poke2") return this.prairie(t, T0, bat);
@@ -953,6 +954,36 @@ class Son {
 }
 const FORCE = { choix: .55, clac: .75, retour: .55, swoosh: .5, page: .8, bouton: 1.1, loquet: 1.1, ball: .75, moteur: .8, chute: .75, grappin: .2, lache: .2, pose: .5, logo: .4, reveil: .22, pas: .26, gueule: .3, croc: .42, glou: .5 };
 const REPERES = [[.01, "vol"], [.3, "file"], [1.12, "file"], [1.85, "file"], [2.9, "file"], [3.3, "grappin"], [4.2, "file"], [5.02, "file"], [5.75, "file"], [LACHE, "lache"], [COUPE + .15, "pose"], [IMPACT - .1, "logo"]];
+Object.assign(Film.prototype, {
+  boulet() {
+    const { M } = this; if (this.pkb) return this.pkb;
+    const s = (a, b, c) => peau(new T.SphereGeometry(1, 40, 18, 0, PI * 2, a, b).toNonIndexed(), c), y = (r, e, c, z) => { const g = new T.CylinderGeometry(r, r, e, 30); g.rotateX(PI / 2); g.translate(0, 0, z); return peau(g.toNonIndexed(), c); }, an = new T.CylinderGeometry(1.012, 1.012, .17, 48, 1, true);
+    const g = colle([s(0, PI / 2, "#e3101c"), s(PI / 2, PI / 2, "#fff6e2"), peau(an.toNonIndexed(), "#121212"), y(.31, .1, "#121212", .99), y(.2, .14, "#fff6e2", 1.0)]);
+    this.pkb = [0, 1].map(() => { const o = M.pose(g, M.ma, 0, 0, 0, 1, 0, 0, 0, M.bb); o.visible = false; M.sc.add(o); return o; });
+    return this.pkb;
+  },
+  victoire(t) {
+    const { M, a } = this, v = this.vic || {}, p = M.po, tel = M.asp < .8, T1 = 1.3, f2 = t > T1, s = t - T1, e = sort(s / .32), Z = 28, [bal, gro] = this.boulet(), n = VICT[v.pose % VICT.length || 0], c = C(M.D.COLORS[a.look.c] || "#e3101c");
+    M.monde("c"); this.dt && a.rouge(0); a.monde.visible = true; M.seul = null; bal.visible = gro.visible = false; M.im.visible = M.solP.visible = !f2;
+    if (f2) { const k = c.r * .3 + c.g * .59 + c.b * .11 > .62 ? .82 : 1; PAL.ciel.value.copy(c).multiplyScalar(k); PAL.ciel2.value.copy(c).multiplyScalar(k * .62); PAL.lune.value.set("#fff6e2"); } else { palette("n"); PAL.lune.value.copy(c); }
+    const ry = PI + (f2 ? n.r2 : n.r1), F = V(Math.sin(ry), 0, Math.cos(ry)), G = V(F.z, 0, -F.x), L = (x, y, z) => V(0, HR + y, Z).addScaledVector(F, x).addScaledVector(G, z);
+    a.place(0, HR, Z, 0, ry, 0).pose("Idle_Loop", 1.2 + t * .5); n.f({ a, L, t, s, f2, k: dou((t - .15) / .8), bal, gro, tete: (x, y = 0, z = 0) => a.tourne("neck", x * .4, y * .4, z * .4).tourne("head", x * .6, y * .6, z * .6), main: (c2, x, y, z, px, py, pz, w = 1) => a.ik("upper_arm." + c2, "forearm." + c2, "hand." + c2, L(x, y, z), L(px, py, pz)), vers: (c2, x, y, z, w = 1) => a.vise(["hand." + c2], L(x, y, z), w), tient: r => { a.monde.updateMatrixWorld(true); const q = a.os3("hand.R", V()), d = a.os3("forearm.R", V()); bal.visible = true; bal.scale.setScalar(r); bal.position.copy(q).addScaledVector(q.clone().sub(d).normalize(), .1 + r * .75); bal.rotation.set(-.2, PI - .35, .25); } });
+    a.tis.vent.set(f2 ? 16 + Math.sin(t * 3) * 5 : 4, 2, f2 ? 8 : 2);
+    const [x1, y1, d1, h1, o1] = n.c1, [x2, y2, d2, h2, o2] = n.c2;
+    if (!f2) { const u = lim(t / T1), d = d1 * (1.12 - .16 * u); this.dec = [0, 0]; M.vise(V(-x1 * d - .04 * u, HR + y1, Z - d), V(0, HR + h1, Z), 36, o1 + u * .03); p.uZoom.value = -.12 * dou((t - T1 + .12) / .12); p.uVig.value = .7; M.astre(300, 62, HR + 90, -.32); }
+    else { const w = Math.exp(-s * 9), d = d2 * (tel ? .9 : 1) * (1.05 - .05 * e - Math.min(s, 6) * .006); this.dec = tel ? [n.tx || 0, -.06] : [.4, 0]; M.vise(V(-x2 * d + mer(s) * w * .05, HR + y2 + mer(s + 3) * w * .04, Z - d), V(0, HR + h2, Z), 46 + w * 34, o2 - w * .12); p.uZoom.value = -.3 * w * (s < .5 ? 1 : 0); p.uNoir.value = 0; M.astre(300, (tel ? 86 : 112) * elan(s, 6, 1), HR + (n.lu || 60), n.az || 0); }
+    p.uBloom.value = 0;
+  }
+});
+const VICT = [
+  { n: "cravate", r1: .3, r2: .34, c1: [.12, 1.34, .8, 1.4, -.07], c2: [.16, 1.2, 1.02, 1.6, .11], f({ a, main, vers, tete, k, t, f2 }) { const q = f2 ? 1 : k, m = Math.sin(lim((t - .55) / .5) * PI) * .05; a.tourne("spine.003", -.06, .1, 0); tete(-.06 - .16 * q, -.2 * q, -.1 * q); main("R", .15, 1.35 + .03 * q, -.13, .05, .8, -.9); vers("R", .13, 1.45, .06); main("L", .17, 1.18 - m - .04 * q, .13, .05, .7, .9); vers("L", .16, 1.24 - m, -.08); } },
+  { n: "balle", r1: -.3, r2: -.3, c1: [-.3, 1.45, 1.1, 1.42, .08], tx: .42, c2: [-.02, 1.2, 1.16, 1.52, -.12], f({ a, main, tete, k, t, s, f2, tient }) { const q = f2 ? 1 : dou((t - .2) / .7); a.tourne("spine.003", .04, .14, 0); tete(-.06, -.1, .1); main("L", .0, .93, .24, -.7, 1.1, .9); main("R", .3 + .14 * q, 1.12 + .16 * q, -.2 - .06 * q, 0, .6, -1.2); tient(.07); } },
+  { n: "chapeau", r1: .2, r2: .4, c1: [.05, 1.5, .85, 1.6, .06], c2: [.12, 1.24, 1.06, 1.66, .13], f({ a, main, vers, tete, k, f2, s }) { const q = f2 ? 1 : k; a.tourne("spine.003", .06, .16, 0); tete(.3 * q - (f2 ? .2 * dou((s - .1) / .5) : 0), -.16, .1 * q); main("R", .16, 1.6 + .1 * q, -.32, -.1, 1.2, -1); vers("R", .16, 1.86, -.12); main("L", .0, .93, .24, -.7, 1.1, .9); } },
+  { n: "dos", r1: PI - .45, r2: PI - .75, c1: [.3, 1.35, 1.2, 1.42, -.08], tx: -.3, c2: [.1, 1.3, 1.1, 1.62, -.12], f({ a, main, vers, tete, k, f2, tient }) { const q = f2 ? 1 : k; a.tourne("spine.003", 0, .3 * q, 0); tete(-.06, -1.35 * q, .08 * q); main("L", -.02, .93, .22, -.7, 1.1, .9); main("R", .1 - .16 * q, 1.1 + .3 * q, -.36, -.2, .7, -1.2); vers("R", -.2, 1.7, -.36, q); tient(.075); } },
+  { n: "bras", r1: .1, r2: -.26, c1: [-.2, 1.2, .9, 1.36, .05], c2: [-.12, 1.22, 1.02, 1.6, -.11], f({ a, main, vers, tete, k, f2 }) { const q = f2 ? 1 : k; a.tourne("spine.003", -.1 * q, 0, 0); tete(.16 - .34 * q, .14, .06); main("R", .2, 1.2, .1, .1, .9, -.9); vers("R", .1, 1.24, .34); main("L", .24, 1.14, -.1, .1, .9, .9); vers("L", .12, 1.16, -.34); } },
+  { n: "doigt", r1: .24, r2: .2, c1: [.35, 1.3, 1.1, 1.42, .1], c2: [-.12, 1.26, 1.1, 1.63, .15], f({ a, main, vers, tete, k, t, f2 }) { const q = f2 ? 1 : dou((t - .5) / .35); a.pose("Pistol_Aim_Neutral", .2, { os: /^$/, mains: true }); a.tourne("spine.003", .06, -.18 * q, 0); tete(.02, .1, -.12); main("R", .16 + .3 * q, 1.15 + .08 * q, -.24 - .08 * q, 0, .8, -1); vers("R", 2, 1.4, -.62); main("L", .02, .98, .2, -.4, .9, 1.1); } },
+  { n: "assis", r1: .5, r2: .44, c1: [.4, 1.0, 1.5, .95, -.06], c2: [.24, .7, 1.9, 1.2, .09], f({ a, L, main, vers, tete, k, t, gro }) { gro.visible = true; gro.scale.setScalar(.42); gro.position.copy(L(-.1, .42, 0)); gro.rotation.set(-.12, PI + .5, .2); a.pose("Sitting_Idle_Loop", t * .6); a.N.hips.position.y += .36; a.tourne("spine.001", .16, 0, 0).tourne("thigh.R", -.1, 0, 0); tete(-.12, -.1, .16); main("R", .26, 1.2, -.1, .5, .6, -.7); vers("R", .16, 1.42, -.02); } }
+];
 class Regie {
   constructor(cv, D, look) { this.els = null; this.D = D; this.M = new Monde(cv, D); this.F = new Film(this.M, look); this.son = new Son(D.base); this.F.son = n => this.son.fx(n); this.F.spec = () => this.son.bandes(); this.F.rythme = (k, dt) => { if (k !== 1 || this.rk !== 1) this.son.vite(this.rk = k, dt); }; this.k = null; this.av = null; this.t = 0; this.tv = 9; this.ms = 12; this.sub = false; addEventListener("resize", () => this.taille()); this.boucle = this.boucle.bind(this); this.F.ferme = -1; addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; this.F.px = e.clientX / innerWidth * 2 - 1; this.F.py = 1 - e.clientY / innerHeight * 2; this.F.pt = performance.now(); }, { passive: true }); document.addEventListener("visibilitychange", () => { if (!document.hidden) this.der = 0; if (this.son.c) document.hidden ? this.son.c.suspend() : this.son.c.resume(); if (this.son.yon) this.son.dis(document.hidden ? "pauseVideo" : "playVideo"); }); }
   taille() { this.M.taille(); }
