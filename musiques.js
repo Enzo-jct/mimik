@@ -4889,4 +4889,7 @@ Overture of the Summer Wars|Akihiko Matsumoto|a|AudioPreview211/v4/8b/33/ac/8b33
 Kito Kito|Takagi Masakatsu|a|AudioPreview221/v4/e2/69/32/e2693244-c124-e654-4c10-66d93cbb89fc/mzaf_12539184225063658714.plus.aac.p.m4a|Music114/v4/51/7c/60/517c6024-f369-7176-6c08-f5e08a10d5d4/886448177289.jpg||
 #La Traversée du temps|1|La Traversée du temps|The Girl Who Leapt Through Time/Toki wo Kakeru Shoujo
 Garnet|Hanako Oku|a|AudioPreview211/v4/2b/5a/e3/2b5ae31e-5604-0a90-2b3e-0a47d06b61d7/mzaf_14898536056857539269.plus.aac.p.m4a|Music211/v4/67/36/b6/6736b66e-4993-fff2-045a-30b037e55801/PCSP_06944_A.jpg||
-Kawaranai Mono|Hanako Oku|a|AudioPreview221/v4/30/29/57/302957ce-d059-4349-d6d3-e1252d7408f9/mzaf_8537768324612322861.plus.aac.p.m4a|Music/v4/b0/c0/b4/b0c0b489-6566-b007-7971-86a0c138f2ce/PCCA_03691_itunes.png||`;
+Kawaranai Mono|Hanako Oku|a|AudioPreview221/v4/30/29/57/302957ce-d059-4349-d6d3-e1252d7408f9/mzaf_8537768324612322861.plus.aac.p.m4a|Music/v4/b0/c0/b4/b0c0b489-6566-b007-7971-86a0c138f2ce/PCCA_03691_itunes.png||
+#Dragon Raja|2|Dragon Raja|Long Zu/Ryuzoku/Dragon Raja The Blazing Dawn/Dragon Raja The Mourner's Eyes
+Ivory Tower|Hiroyuki Sawano feat. SennaRin|o|AudioPreview211/v4/26/d5/d2/26d5d2b9-390f-34f2-8673-0f5f79a17125/mzaf_18283118369310818774.plus.aac.p.m4a|Music221/v4/da/99/ba/da99ba66-ac6b-d44f-485a-698dce948b4e/0198448663908_cover.png||1||177
+WE ARE MADE|Shiro Sagisu|o|AudioPreview211/v4/e4/ac/e6/e4ace628-6619-916e-6fb6-6901376471c3/mzaf_6104235544228330876.plus.aac.p.m4a|Music221/v4/ab/0d/a5/ab0da52b-1aeb-176e-0815-eac2653deb23/4550712721817_cover.png||2||228`;

@@ -2316,7 +2316,7 @@ const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am" };
-const VER = 5;
+const VER = 6;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
