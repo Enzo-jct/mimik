@@ -17,10 +17,26 @@ window.MODES = Y => {
     meteo: ["Météo folle", "Le temps et le terrain changent à chaque tour.", 1],
     bombe: ["K.O. explosifs", "Un Pokémon qui tombe emporte un quart des PV d'en face.", 1],
     crit: ["Tout est critique", "Chaque coup porté est un coup critique.", 1],
-    lent: ["Monde à l'envers", "Les plus lents jouent en premier, tout le combat.", 1]
+    lent: ["Monde à l'envers", "Les plus lents jouent en premier, tout le combat.", 1, "ordre"],
+    pile: ["Pile ou face", "La vitesse ne sert plus à rien : l'ordre est tiré au sort à chaque tour.", 1, "ordre"],
+    des: ["Dés pipés", "Un dé à chaque coup : de quatre fois moins à trois fois plus de dégâts.", 1],
+    rafale: ["Rafales", "Chaque attaque frappe entre deux et cinq fois, un peu moins fort.", 1],
+    patate: ["Patate chaude", "Quelqu'un tient une bombe. Touche un adversaire pour la lui refiler avant qu'elle pète.", 1],
+    russe: ["Roulette russe", "Un tir à la fin de chaque tour. Une balle, six chambres, une seule victime.", 1],
+    chaise: ["Chaises musicales", "À la fin du tour, tout le monde rentre et quelqu'un d'autre prend la place.", 1],
+    meta: ["Métamorphoses", "À la fin du tour, chacun devient un autre Pokémon, avec ses attaques.", 1, "coups"],
+    talent: ["Talents tournants", "Un nouveau talent pour chacun à la fin de chaque tour.", 1],
+    colis: ["Colis surprise", "Un nouvel objet pour chacun à la fin de chaque tour.", 1],
+    butin: ["Butin", "Un K.O. rapporte une attaque volée au vaincu, jusqu'à six.", 1, "coups"],
+    neige: ["Boule de neige", "Chaque K.O. fait monter toutes les stats du vainqueur.", 1],
+    remonte: ["Remontada", "Plus ton équipe est en retard, plus elle tape fort.", 1],
+    vamp: ["Vampires", "Chaque attaque rend la moitié de ce qu'elle enlève.", 1],
+    zone: ["La zone", "À partir du quatrième tour, tout le monde perd des PV. De plus en plus.", 1],
+    cache: ["Attaques cachées", "Tu ne vois le nom d'une attaque qu'après l'avoir lancée.", 0]
   };
   const COUPES = {
     tout: ["Tout le monde", "Six Pokémon au hasard, niveaux équilibrés.", 151], leg: ["Légendaires", "Que des dieux, dans les deux camps.", 383], mega: ["Tous méga", "Six Méga-Évolutions par équipe.", 10034], mono: ["Un seul type", "Chaque équipe tire son type.", 700], clone: ["Clones", "Tout le monde a six fois le même.", 132], bebe: ["Bébés", "Ceux qui n'ont pas encore évolué.", 175], nuls: ["Les nuls", "Les pires stats du Pokédex.", 191], magi: ["Magicarpe", "Six Magicarpe, avec des attaques volées ailleurs.", 129],
+    vrac: ["Le vrac", "De Magicarpe à Arceus, tous au même niveau. Aucune justice.", 493], epoq: ["Voyage dans le temps", "Chaque Pokémon arrive avec son équipement d'une génération différente.", 251], miroir: ["Miroir", "Les deux camps ont exactement la même équipe.", 122], champ: ["Champions", "L'équipe d'un grand dresseur, tirée au sort.", 445], start: ["Starters", "Que des starters, tous évolués.", 257], lourd: ["Poids lourds", "Deux cents kilos minimum.", 143], mini: ["Minuscules", "Cinquante centimètres maximum.", 778],
     g1: ["Génération 1", "Rouge et Bleu.", 6], g2: ["Génération 2", "Or et Argent.", 249], g3: ["Génération 3", "Rubis et Saphir.", 384], g4: ["Génération 4", "Diamant et Perle.", 445], g5: ["Génération 5", "Noir et Blanc.", 643], g6: ["Génération 6", "X et Y.", 658], g7: ["Génération 7", "Soleil et Lune.", 791], g8: ["Génération 8", "Épée et Bouclier.", 887], g9: ["Génération 9", "Écarlate et Violet.", 1007]
   };
   const vieux = c => /^g\d$/.test(c), pools = {}, BAN = "struggle sketch celebrate holdhands happyhour revivalblessing batonpass shedtail teleport allyswitch".split(" ");
@@ -32,7 +48,7 @@ window.MODES = Y => {
   regle("espece", {
     onBegin() { this.getAllPokemon().forEach(p => { if (!p.set.mo) return; p.maxhp = 0; p.setSpecies(p.baseSpecies); p.baseTypes = p.types.slice(); }); },
     onModifySpeciesPriority: 2,
-    onModifySpecies(s, t) { const o = t && t.set && t.set.mo; if (!o) return; const n = this.dex.deepClone(s); if (o.s) n.baseStats = { ...o.s }; if (o.t) n.types = o.t.slice(); return n; }
+    onModifySpecies(s, t) { const o = t && t.set && t.set.mo; if (!o || t.mkmeta && t.mkmeta === s.id) return; const n = this.dex.deepClone(s); if (o.s) n.baseStats = { ...o.s }; if (o.t) n.types = o.t.slice(); return n; }
   });
   regle("inv", { onNegateImmunity: false, onEffectivenessPriority: 1, onEffectiveness(m, c, t, M) { if (M && !this.dex.getImmunity(M, t)) return 1; if (m) return -m; } });
   regle("pv1", { onBegin() { this.getAllPokemon().forEach(p => { p.baseMaxhp = p.maxhp = p.hp = 1; }); } });
@@ -48,7 +64,7 @@ window.MODES = Y => {
     vifs(this).forEach(p => {
       if (["twoturnmove", "lockedmove", "mustrecharge", "bide", "uproar", "rollout", "iceball"].some(v => p.volatiles[v])) return;
       ["choicelock", "encore", "disable", "torment", "taunt"].forEach(v => p.removeVolatile(v));
-      p.moveSlots = quatre(this.dex, l => this.sample(l)).map(m => { const M = this.dex.moves.get(m), n = M.noPPBoosts ? M.pp : Math.floor(M.pp * 8 / 5); return { move: M.name, id: M.id, pp: n, maxpp: n, target: M.target, disabled: false, disabledSource: "", used: false }; });
+      p.moveSlots = quatre(this.dex, l => this.sample(l)).map(m => slot(this.dex, m));
       p.baseMoveSlots = p.moveSlots.slice();
     });
   } });
@@ -68,6 +84,83 @@ window.MODES = Y => {
     ["Une journée normale", "Il ne se passe rien. Pour l'instant.", () => {}]
   ];
   regle("roul", { onFieldResidualOrder: 28, onFieldResidual() { const [t, d, f] = this.sample(ROUE.filter(([x]) => !(this.gen < 2 && x === "Crise d'identité" || this.gen < 4 && x === "Sens dessus dessous" || genre(this) === "raid" && ["Partage", "Vases communicants"].includes(x)))); dire(this, t, d); f(this); } });
+
+  const nomP = p => pkDe(p.species.id).n, camp3 = b => genre(b) === "raid" ? 3 : 9;
+  const slot = (d, m) => { const M = d.moves.get(m), n = M.noPPBoosts ? M.pp : Math.floor(M.pp * 8 / 5); return { move: M.name, id: M.id, pp: n, maxpp: n, target: M.target, disabled: false, disabledSource: "", used: false }; };
+  const occupe = p => ["twoturnmove", "lockedmove", "mustrecharge", "bide", "uproar", "rollout", "iceball"].some(v => p.volatiles[v]);
+  regle("pile", { onFractionalPriority() { return this.random(1, 90) / 100; } });
+  regle("des", { onModifyDamage() { const k = this.sample([[1, 4], [1, 2], [1, 2], [1, 1], [3, 2], [3, 2], [2, 1], [3, 1]]); if (k[0] !== k[1]) this.add("-message", "mimik=" + { 25: "×¼", 50: "×½", 150: "×1,5", 200: "×2", 300: "×3" }[k[0] / k[1] * 100]); return this.chainModify(k[0] / k[1]); } });
+  regle("rafale", { onModifyMovePriority: -5, onModifyMove(m) { if (m.category === "Status" || m.multihit || m.selfdestruct || m.damage || m.damageCallback || m.ohko || m.basePower < 20 || m.flags.futuremove) return; m.multihit = [2, 5]; m.basePower = Math.round(m.basePower * .42); } });
+  regle("vamp", { onModifyMove(m) { if (m.category !== "Status" && !m.drain) m.drain = [1, 2]; } });
+  regle("neige", { onFaint(t, s) { if (s && s !== t && s.hp > 0 && s.side !== t.side) this.boost({ atk: 1, def: 1, spa: 1, spd: 1, spe: 1 }, s, s, null); } });
+  regle("remonte", { onModifyDamage(d, s, t) { if (!s || !t || s.side.n >= camp3(this)) return; const k = t.side.pokemonLeft - s.side.pokemonLeft; if (k > 0) return this.chainModify(1 + k * .3); } });
+  regle("butin", { onFaint(t, s) {
+    if (!s || s === t || !(s.hp > 0) || s.side === t.side || s.transformed || s.moveSlots.length > 5) return;
+    const l = t.baseMoveSlots.map(z => z.id).filter(m => !s.moveSlots.some(z => z.id === m) && !["struggle", "metronome"].includes(m));
+    if (!l.length) return;
+    const z = slot(this.dex, this.sample(l));
+    s.moveSlots = s.moveSlots.concat(z); s.baseMoveSlots = s.baseMoveSlots.concat(z);
+    dire(this, "Butin", nomP(s) + " vole " + nC(z.id) + " à " + nomP(t) + ".");
+  } });
+  regle("talent", { onFieldResidualOrder: 30, onFieldResidual() {
+    const l = TI.filter(t => { const a = this.dex.abilities.get(t); return a.exists && a.gen <= this.gen && !["noability", "wonderguard", "truant", "slowstart", "defeatist", "zenmode", "imposter", "illusion", "commander", "battlebond"].includes(t); });
+    if (l.length) vifs(this).forEach(p => { if (p.side.n < camp3(this)) p.setAbility(this.sample(l), p); });
+  } });
+  regle("colis", { onFieldResidualOrder: 30, onFieldResidual() {
+    const l = SACO.filter(o => { const x = this.dex.items.get(o); return x.exists && x.gen <= this.gen; });
+    if (l.length) vifs(this).forEach(p => { if (p.side.n >= camp3(this)) return; p.removeVolatile("choicelock"); const o = this.dex.items.get(this.sample(l)); p.item = ""; if (p.setItem(o.id)) this.add("-item", p, o.name, "[from] move: Trick"); });
+  } });
+  regle("chaise", { onFieldResidualOrder: 31, onFieldResidual() { this.sides.forEach(s => { if (s.n < camp3(this)) s.active.forEach((p, i) => { if (p && p.hp > 0 && !occupe(p)) this.actions.dragIn(s, i); }); }); } });
+  regle("zone", { onFieldResidualOrder: 27, onFieldResidual() {
+    if (this.turn < 4) return;
+    if (this.turn === 4) dire(this, "La zone", "Elle se referme. Il va falloir finir vite.");
+    vifs(this).forEach(p => this.damage(Math.max(1, Math.floor(p.baseMaxhp * Math.min(8, this.turn - 3) / 16)), p, p, this.dex.conditions.get("mimikzone")));
+  } });
+  regle("russe", { onFieldResidualOrder: 26, onFieldResidual() {
+    const l = vifs(this).filter(p => p.side.n < camp3(this)), k = this.mkbal = (this.mkbal || 0) + 1;
+    if (!l.length) return;
+    const p = this.sample(l);
+    if (this.random(7 - Math.min(6, k))) return dire(this, "Clic", nomP(p) + " a eu chaud. Il reste " + (6 - k) + " chambre" + (k < 5 ? "s." : "."));
+    this.mkbal = 0;
+    dire(this, "Bang", "C'est tombé sur " + nomP(p) + ".");
+    this.damage(p.maxhp, p, p, this.dex.conditions.get("mimikrusse"));
+  } });
+  const passe = (b, p) => { b.mkpat.p = p; b.add("-start", p, "mimikpatate"); };
+  regle("patate", {
+    onFieldResidualOrder: 26,
+    onFieldResidual() {
+      const l = vifs(this).filter(p => p.side.n < camp3(this)), o = this.mkpat;
+      if (!l.length) return;
+      if (!o || !o.p) { this.mkpat = { t: this.random(2, 5) }; const p = this.sample(l); dire(this, "Patate chaude", nomP(p) + " tient la bombe. Il doit toucher quelqu'un pour s'en débarrasser."); return passe(this, p); }
+      if (!(o.p.hp > 0 && o.p.isActive)) { const q = o.p.side.active.find(z => z && z.hp > 0) || this.sample(l); passe(this, q); }
+      if (--o.t > 0) return;
+      const p = o.p;
+      o.p = null;
+      this.add("-end", p, "mimikpatate", "[silent]");
+      dire(this, "Boum", "La bombe explose sur " + nomP(p) + ".");
+      this.damage(Math.ceil(p.baseMaxhp * .6), p, p, this.dex.conditions.get("mimikpatate"));
+    },
+    onDamagingHit(d, t, s) { const o = this.mkpat; if (!o || !o.p || o.p !== s || t === s || !(t.hp > 0) || t.side === s.side || t.side.n >= camp3(this)) return; this.add("-end", s, "mimikpatate", "[silent]"); passe(this, t); },
+    onSwitchIn(p) { const o = this.mkpat; if (o && o.p && !(o.p.hp > 0 && o.p.isActive) && o.p.side === p.side) passe(this, p); }
+  });
+  let formes;
+  regle("meta", { onFieldResidualOrder: 30, onFieldResidual() {
+    formes = formes || {};
+    const l = formes[this.gen] = formes[this.gen] || PK.filter(p => { const s = this.dex.species.get(P.get(p.id).vrai); return !mega(p) && total(p) > 420 && s.exists && s.gen <= this.gen && NPS.get(s.id) && !/Zygarde|Terapagos|Palafin|Aegislash|Wishiwashi/.test(s.name); });
+    vifs(this).forEach(p => {
+      if (occupe(p) || p.side.n >= camp3(this)) return;
+      const q = this.sample(l), s = this.dex.species.get(P.get(q.id).vrai), a = apprend(q.id).filter(m => { const M = this.dex.moves.get(m); return M.exists && M.gen <= this.gen && !BAN.includes(m); }), f = a.filter(m => vraie(this.dex.moves.get(m))), r = [];
+      if (!f.length) return;
+      ["choicelock", "encore", "disable", "torment", "taunt", "substitute"].forEach(v => p.removeVolatile(v));
+      p.mkmeta = s.id;
+      p.formeChange(s, this.effect, false);
+      if (this.gen < 3) this.add("-formechange", p, s.name);
+      if (this.gen > 2) p.ability = this.dex.toID(s.abilities[0]);
+      const st = f.filter(m => s.types.includes(this.dex.moves.get(m).type));
+      for (let i = 0; i < 40 && r.length < Math.min(4, a.length); i++) { const m = this.sample(!r.length && st.length ? st : r.length < 3 ? f : a); if (!r.includes(m)) r.push(m); }
+      p.moveSlots = r.map(m => slot(this.dex, m));
+    });
+  } });
 
   const genre = b => { const m = /mode(chasse|raid)/.exec(b.format.id); return m ? m[1] : ""; };
   const proie = s => { for (let k = 1; k < 4; k++) { const q = s.battle.sides[(s.n + k) % 4]; if (q.pokemonLeft) return q; } return s; };
@@ -125,7 +218,8 @@ window.MODES = Y => {
   };
 
   const choisit = (f, nb, tous) => { const r = []; for (const p of shuffle(PK.filter(f))) { if (r.length === nb) break; if (!r.some(q => q.d === p.d) && (tous || !mega(p) || !r.some(mega))) r.push(p); } return r.map(p => p.id); };
-  const FIL = { tout: p => total(p) > 400, leg: p => /[lf]/.test(p.c) && total(p) > 540 && !mega(p), bebe: p => !esp(p).prevo && esp(p).evos.length > 0, nuls: p => total(p) < 331, mega };
+  const FIL = { tout: p => total(p) > 400, leg: p => /[lf]/.test(p.c) && total(p) > 540 && !mega(p), bebe: p => !esp(p).prevo && esp(p).evos.length > 0, nuls: p => total(p) < 331, mega, vrac: p => !mega(p), miroir: p => total(p) > 400, start: p => /s/.test(p.c) && !mega(p) && !esp(p).evos.length, lourd: p => p.w >= 2000 && !mega(p), mini: p => p.h <= 5 && total(p) > 250 && !mega(p) };
+  const complete = l => l.concat(choisit(p => total(p) > 480 && !mega(p) && !l.includes(p.id), 6 - l.length));
   const voy = c => /[aeiouyàâéèêëîïôöûü]/i.test(c || "");
   const fusNom = (a, b) => {
     const c = Math.ceil(a.length * .55), d = Math.floor(b.length * .5);
@@ -134,13 +228,16 @@ window.MODES = Y => {
   };
   const equipes = () => {
     const g = G(), c = g.cou, R = k => g.reg.includes(k);
-    g.gen = vieux(c) ? +c[1] : 9; g.tera = g.gen === 9; g.niv = !["bebe", "nuls", "magi"].includes(c);
+    g.gen = vieux(c) ? +c[1] : 9; g.tera = g.gen === 9; g.niv = !["bebe", "nuls", "magi", "vrac"].includes(c);
+    const arme = (n, x, y) => ({ k: pkDe(toID(x.species)).id, z: { species: x.species, moves: x.moves.map(toID), ability: x.ability, item: x.item, level: x.level, shiny: !!x.shiny, gender: x.gender || "", evs: x.evs, ivs: x.ivs, nature: x.nature || "Serious", teraType: x.teraType || TYE[y] } });
+    const grands = shuffle(BOSS.filter(b => b[5].length > 4));
     const d = g.gen === 9 ? Dex : Dex.mod("gen" + g.gen), clone = choisit(p => total(p) > 300 && !mega(p), 1)[0], tyx = TYE.slice(0, 18).filter(t => d.types.get(t).exists && !d.types.get(t).isNonstandard);
     g.eq = g.eq.map((_, j) => {
       const y = rand(18);
       let l;
-      if (vieux(c)) l = PSIM.auHasard(g.gen, g.fmt === "double", [0, 0, 0, 0].map(() => 1 + rand(65534))).map(z => ({ k: pkDe(toID(z.species)).id, z: { species: z.species, moves: z.moves.map(toID), ability: z.ability, item: z.item, level: z.level, shiny: !!z.shiny, gender: z.gender || "", evs: z.evs, ivs: z.ivs, nature: z.nature || "Serious", teraType: z.teraType || TYE[y] } }));
-      else l = (c === "clone" ? Array(6).fill(clone) : c === "magi" ? Array(6).fill(129) : c === "mono" ? choisit(p => p.t.includes(y) && total(p) > 380, 6) : choisit(FIL[c === "tout" && g.fmt === "raid" && j === g.ordre[3] ? "leg" : c], 6, c === "mega")).map(k => {
+      if (vieux(c)) l = PSIM.auHasard(g.gen, g.fmt === "double", [0, 0, 0, 0].map(() => 1 + rand(65534))).map(x => arme(g.gen, x, y));
+      else if (c === "epoq") l = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 6).map(n => { for (let e = 0; e < 40; e++) { const r = PSIM.auHasard(n, false, [0, 0, 0, 0].map(() => 1 + rand(65534))).map(x => arme(n, x, y)).find(x => total(PKI.get(x.k)) > 380 && Dex.species.get(x.z.species).exists); if (r) { if (n < 3) { r.z.evs = { hp: 85, atk: 85, def: 85, spa: 85, spd: 85, spe: 85 }; r.z.ivs = {}; r.z.nature = "Serious"; r.z.ability = Dex.species.get(r.z.species).abilities[0]; } r.ep = n; return r; } } return { k: 151, z: moteurMon({ k: 151, v: 0 }, 0) }; });
+      else l = (c === "clone" ? Array(6).fill(clone) : c === "magi" ? Array(6).fill(129) : c === "mono" ? choisit(p => p.t.includes(y) && total(p) > 380, 6) : c === "champ" ? complete(grands[j % grands.length][5]) : choisit(FIL[c === "tout" && g.fmt === "raid" && j === g.ordre[3] ? "leg" : c], 6, c === "mega")).map(k => {
         const e = c === "clone" || rand(3) === 0 ? { ...tire(k) } : { k, v: rand(9), c: !rand(20) }, z = moteurMon(e, 0);
         if (c === "mega") { const s = Dex.species.get(P.get(k).vrai); z.species = s.id; z.ability = s.abilities[0]; z.item = de1(SACO); }
         if (c === "magi") z.moves = quatre(d, de1);
@@ -167,6 +264,7 @@ window.MODES = Y => {
         return r;
       });
     });
+    if (c === "miroir") g.eq = g.eq.map(() => JSON.parse(JSON.stringify(g.eq[0])));
   };
 
   let vu = 0, tourne = 0;
@@ -176,9 +274,10 @@ window.MODES = Y => {
     const g = G(), ho = hote(me()), H = g.ordre.filter(humain), att = H.filter(z => !g.ok[z]), moi = online() ? g.ok[me()] : false, rl = rouleaux(g), nbo = g.ordre.some(z => !humain(z)), pl = g.reg.length > 3 ? g.reg.slice(3).map(k => REGLES[k][0]).join(", ") : "";
     const tuile = k => `<button class="cou" data-c="cou" data-d="${k}" aria-pressed="${g.cou === k}"${ho ? "" : " disabled"}><img src="${sprite(COUPES[k][2])}" alt=""><b>${COUPES[k][0]}</b><small>${COUPES[k][1]}</small></button>`;
     const camp = l => l.map(z => `<span>${pion(z)}<b>${esc(name(z))}</b></span>`).join(""), o = g.ordre, aff = Y.affiche(camp);
-    const page = `<div class="at fou"><div class="round"><h2>Combats délirants</h2></div><div class="aff">${aff}</div>
+    const page = `<div class="at fou"><div class="round"><h2>${g.ser ? "La série" : "Combats délirants"}</h2>${g.ser ? `<p class="mnc">${esc(manche(g))}</p>` : ""}</div><div class="aff">${aff}</div>
       <div class="mch"><div class="rlx">${rl.map(([t, i], z) => `<div class="rl${z ? "" : " un"}"><small>${z ? "Règle" : "Coupe"}</small>${i ? `<img src="${sprite(i)}" alt="">` : ""}<b>${t}</b></div>`).join("")}</div>${pl ? `<p>Et aussi : ${pl}.</p>` : ""}${ho ? `<button class="lev" data-c="roue">Tirer au sort</button>` : ""}</div>
       ${Y.formats()}
+      <h3>La série <small>trois Pokémon chacun, et tout est retiré au sort à chaque manche</small></h3>${ho ? seg("ser", [[0, "Un seul combat"], [3, "2 manches gagnantes"], [5, "3 manches gagnantes"]], g.ser || 0) : `<p class="hint">${g.ser ? (g.ser + 1) / 2 + " manches gagnantes" : "Un seul combat"}</p>`}
       <h3>La coupe</h3><div class="cous">${Object.keys(COUPES).filter(k => !vieux(k)).map(tuile).join("")}</div>
       <h3>Par génération <small>sprites, règles et musiques d'époque</small></h3><div class="cous ge">${Object.keys(COUPES).filter(vieux).map(tuile).join("")}</div>
       <h3>Les règles folles <small>autant que tu veux</small></h3><div class="regs">${Object.entries(REGLES).map(([k, r]) => `<button data-c="reg" data-d="${k}" aria-pressed="${g.reg.includes(k)}"${ho ? "" : " disabled"}><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>
@@ -210,9 +309,11 @@ window.MODES = Y => {
     };
     pas();
   };
+  const manche = g => { const t = g.ordre.filter(j => (g.pts || {})[j]).sort((a, b) => g.pts[b] - g.pts[a]).map(j => name(j) + " " + g.pts[j]); return "Manche " + ((g.man || 0) + 1) + (t.length ? ". " + t.join(", ") + "." : "."); };
   const agitFou = (k, d, who) => {
     const g = G();
     if (!hote(who)) return;
+    if (k === "ser" && [0, 3, 5].includes(+d)) { Object.assign(g, { ser: +d, pts: {}, man: 0, ok: {} }); return commit("arene"); }
     if (k === "cou" && COUPES[d]) { g.cou = d; g.ok = {}; return commit("arene"); }
     if (k === "reg" && REGLES[d]) { const x = REGLES[d][3]; g.reg = g.reg.includes(d) ? g.reg.filter(z => z !== d) : g.reg.filter(z => !x || REGLES[z][3] !== x).concat(d); g.ok = {}; return commit("arene"); }
     if (k === "roue") {
@@ -241,8 +342,8 @@ window.MODES = Y => {
   const evolue = (k, L) => { let s = esp({ id: k }), r = k; for (;;) { const l = s.evos.map(x => Dex.species.get(x)).filter(x => (x.evoLevel || (x.evoType === "useItem" ? 30 : x.evoType === "levelFriendship" ? 24 : 34)) <= L && NPS.has(x.id)); if (!l.length) return r; s = de1(l); r = NPS.get(s.id).id; } };
   const lignee = k => { let s = esp({ id: k }); while (s.prevo) s = Dex.species.get(s.prevo); return s.id; };
   const SOUT = "swordsdance calmmind nastyplot dragondance bulkup recover roost synthesis moonlight morningsun softboiled slackoff thunderwave willowisp toxic leechseed sleeppowder hypnosis stealthrock agility growth howl screech confuseray sandattack smokescreen".split(" ");
-  const coups = (k, L, av) => {
-    const cap = 45 + L * 1.1, s = PKI.get(k).s, ty = esp({ id: k }).types, l = apprend(k).map(m => Dex.moves.get(m)).filter(M => M.category !== "Status" && M.basePower && M.basePower * (M.multihit ? 3 : 1) <= cap && !M.flags.charge && !M.flags.recharge && !M.selfdestruct && !M.flags.futuremove && !["lastresort", "dreameater", "belch", "focuspunch", "steelroller", "synchronoise", "fakeout", "firstimpression", "terablast"].includes(M.id));
+  const coups = (k, L, av, s = PKI.get(k).s, ty = esp({ id: k }).types) => {
+    const cap = 45 + L * 1.1, l = apprend(k).map(m => Dex.moves.get(m)).filter(M => M.category !== "Status" && M.basePower && M.basePower * (M.multihit ? 3 : 1) <= cap && !M.flags.charge && !M.flags.recharge && !M.selfdestruct && !M.flags.futuremove && !["lastresort", "dreameater", "belch", "focuspunch", "steelroller", "synchronoise", "fakeout", "firstimpression", "terablast"].includes(M.id));
     const v = new Map(l.map(M => [M.id, M.basePower * (M.multihit ? 3 : 1) * (M.accuracy === true ? 1 : M.accuracy / 100) * (ty.includes(M.type) ? 1.6 : 1) * s[M.category === "Physical" ? 1 : 3] * ((av || []).includes(M.id) ? 1.18 : .85 + Math.random() * .3)])), r = [], pris = new Set();
     l.sort((a, b) => v.get(b.id) - v.get(a.id)).forEach(M => { if (r.length < 3 && !pris.has(M.type)) { r.push(M.id); pris.add(M.type); } });
     const st = apprend(k).filter(m => SOUT.includes(m) && !r.includes(m)), q = l.filter(M => !r.includes(M.id)).map(M => M.id);
@@ -359,5 +460,9 @@ window.MODES = Y => {
   };
   const bilanNuz = () => { const z = G().nuz, l = (t, m) => m.length ? `<div class="team"><div class="th"><div><b>${t}</b></div></div><ul>${m.map(e => `<li><img class="spr" src="${sprite(e.k)}" alt=""><span>${esc(nomM(e))}<small>${e.m ? e.m.map(nC).join(", ") : "Tombé contre " + esc(BOSS[e.e][0])}</small></span></li>`).join("")}</ul></div>` : ""; return l("Les survivants", z.t) + l("Le cimetière", z.m); };
 
-  return { REGLES, COUPES, BOSS, formate, equipes, ecranFou, agitFou, neuf, ecranNuz, agitNuz, apresNuz, clicNuz, bilanNuz, vieux, evolue, coups, mon, camp, monte, quatre };
+  const labo = e => {
+    const [c, t, s, a, m] = e.lab, bs = Array.isArray(s) ? s : PKI.get(s).s, ty = esp({ id: t }).types.slice(), ph = bs[1] >= bs[3];
+    return { k: c, lab: e.lab, nom: c === s || Array.isArray(s) ? PKI.get(c).n : fusNom(PKI.get(PKI.get(c).d).n, PKI.get(PKI.get(s).d).n), z: { species: esp({ id: c }).id, moves: coups(m, 100, null, bs, ty), ability: de1(P.get(a).tal), item: de1(["leftovers", "sitrusberry", "lifeorb", "focussash", "expertbelt", "rockyhelmet", "weaknesspolicy", "lumberry"].filter(x => SACO.includes(x))) || "", level: 100, evs: Object.fromEntries(EV.map(k => [k, 85])), ivs: Object.fromEntries(EV.map(k => [k, 31])), nature: ph ? "Adamant" : "Modest", shiny: !rand(20), gender: "", teraType: ty[0], mo: { s: Object.fromEntries(EV.map((k, i) => [k, bs[i]])), t: ty } } };
+  };
+  return { labo, REGLES, COUPES, BOSS, formate, equipes, ecranFou, agitFou, neuf, ecranNuz, agitNuz, apresNuz, clicNuz, bilanNuz, vieux, evolue, coups, mon, camp, monte, quatre };
 };

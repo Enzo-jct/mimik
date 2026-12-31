@@ -455,6 +455,28 @@ html.poke.dark .jauge,html.poke.dark .gs{border-color:var(--line)}
 .gros{margin:4px 0}
 .gros b{display:block;font:700 clamp(30px,8.5vw,42px)/1.05 var(--disp);overflow-wrap:anywhere}
 .ecr.flou img{filter:blur(13px)}.ecr.zoom{overflow:hidden}.ecr.zoom img{scale:4.6;transform-origin:var(--x) var(--y)}.gros b .ty{display:inline-flex;color:#fff;font-size:17px;margin:2px 0;vertical-align:middle}.gros b small{font-size:15px;margin-left:3px}
+.bls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.bl{display:grid;justify-items:center;align-content:start;gap:7px;padding:14px 4px 12px;border:2px solid var(--deep);background:var(--paper);color:var(--text);font:700 14px/1.1 var(--txt);cursor:pointer}
+.bl i{width:66px;height:62px;border:4px solid #0b0a0c;background:radial-gradient(circle,#ffeccb 0 3px,#0b0a0c 4px 6px,#ffeccb 7px 13px,#0b0a0c 14px 16px,transparent 17px),linear-gradient(90deg,#0b0a0c 6px,transparent 6px),#7d8494;box-shadow:inset 0 0 0 3px #aab0bd}
+.bl:disabled{opacity:.55;cursor:default}.bl .tys{justify-content:center}
+.pms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:8px}
+.pm{position:relative;display:grid;justify-items:center;min-width:0;padding:0 2px 5px;border:0;border-top:3px solid var(--t,var(--line));background:var(--veil);color:inherit;font:600 11px/1.15 var(--txt);text-align:center}
+.pm img{width:56px;height:56px;max-width:100%;object-fit:contain;image-rendering:pixelated}.pm b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm small{color:var(--mute);font-size:11px}
+.pm.vide{min-height:84px;border-top-style:dashed;opacity:.5}
+button.pm{cursor:pointer;outline:2px solid var(--rouge);outline-offset:-2px}
+.pm.sur::after{content:"";position:absolute;right:3px;top:4px;width:9px;height:9px;background:var(--rouge);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media (hover:hover){button.pm:hover{background:var(--rouge);color:#fff}button.pm:hover small{color:#fff}.bl:not(:disabled):hover{background:var(--soft)}}
+.cts.qua{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+@media (max-width:699px){.cts.qua{grid-template-columns:repeat(3,1fr)}.pm small{display:none}.pm{font-size:10px}.pm img{width:46px;height:46px}.pm.vide{min-height:64px}}
+.ech{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:8px 0}
+.ech span{padding:7px 2px;background:var(--field);color:var(--mute);font:600 12px/1.1 var(--txt);text-align:center}.ech .fait{background:var(--soft);color:var(--text)}.ech .ici{background:var(--acc);color:#0b0a0c;font-weight:800}
+.go small{display:block;font:600 14px/1.2 var(--txt);text-transform:none;letter-spacing:0}
+.labo{display:grid;grid-template-columns:74px repeat(3,minmax(0,1fr));gap:4px;align-items:stretch;margin-top:8px;font-size:13px}
+.labo>b{align-self:center}.labo .mo{display:grid;place-items:center;min-height:60px;font-size:12px;color:var(--mute);text-align:center}.labo .mo img{width:68px;height:68px;margin:-8px 0;image-rendering:pixelated}
+.labo button,.pl2{display:flex;align-items:center;justify-content:center;gap:3px;min-height:46px;min-width:0;border:2px dashed var(--acc);background:none;color:inherit;font:700 20px/1 var(--txt);cursor:pointer}
+.pl2{border:0;border-left:4px solid var(--t);background:var(--veil);cursor:default;justify-content:flex-start;font-size:12px}.pl2.vide{border:0;opacity:.4}
+.pl2 img{width:38px;height:38px;flex:none;margin:-4px;image-rendering:pixelated}.pl2 small{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:600 12px/1.15 var(--txt);overflow-wrap:anywhere}
+@media (hover:hover){.labo button:hover{background:var(--acc);color:#0b0a0c}}
 .gros span{display:block;color:var(--mute);font-size:16px;margin-top:4px}
 .nume b{font-size:clamp(48px,15vw,68px);font-variant-numeric:tabular-nums}
 .duoty{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px;border-bottom:2px solid var(--deep)}
@@ -1672,6 +1694,26 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Chaque combat gagné vaut un point, et le meilleur total gagne 3 points.</li>
         <li>Tout ce que tu ouvres va dans ton classeur, gardé sur ton appareil. Seul, tu affrontes un Rival.</li>
       </ol>
+      <ol class="rules" id="rulesPcas">
+        <li>Chacun son tour : ouvre un des trois coffres, ou vole un Pokémon à quelqu'un. On ne voit que la rareté et les types de ce qu'il y a dans les coffres.</li>
+        <li>Celui qui se fait voler rejoue tout de suite, mais il ne peut pas reprendre le même. Un Pokémon volé deux fois ne bouge plus.</li>
+        <li>Quand tout le monde en a six, les équipes se battent pour de vrai. Seul, tu joues contre un Rival.</li>
+      </ol>
+      <ol class="rules" id="rulesPtou">
+        <li>Tout le monde reçoit huit Pokémon, en prend un et passe le reste à son voisin. Et on recommence.</li>
+        <li>Après six tours, ton équipe est faite : tu sais un peu ce que les autres ont, puisque tu l'as vu passer.</li>
+        <li>Puis les équipes se battent. Seul, tu joues contre un Rival.</li>
+      </ol>
+      <ol class="rules" id="rulesPqod">
+        <li>À ton tour, un Pokémon moyen apparaît. Garde-le, ou double pour en avoir un plus fort.</li>
+        <li>Plus tu montes, moins tu as de chances. Si ça rate, tu perds tout et tu repars avec un des plus nuls du Pokédex.</li>
+        <li>Six Pokémon chacun, puis combat. Seul, tu joues contre un Rival.</li>
+      </ol>
+      <ol class="rules" id="rulesPlab">
+        <li>Quinze Pokémon passent un par un, les mêmes pour tout le monde. Sur chacun, tu prends une seule chose : son corps, ses types, ses stats, son talent ou ses attaques.</li>
+        <li>Tu remplis comme ça trois monstres. Une fois posé, ça ne bouge plus.</li>
+        <li>Ensuite ils se battent pour de vrai, à trois contre trois. Seul, tu joues contre un Rival.</li>
+      </ol>
       <ol class="rules" id="rulesPenc">
         <li>De deux à quatre joueurs, 30 € chacun, une équipe de six Pokémon à monter.</li>
         <li>On ne voit pas le Pokémon : seulement son talent, son nom japonais, ou l'indice que vous avez choisi.</li>
@@ -2073,6 +2115,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
   <div class="bar">
     <p class="hint" id="endHint"></p>
     <button class="go" id="again">Nouvelle manche</button>
+    <button class="go alt" id="bagarre" hidden>Les faire se battre</button>
     <button class="link" id="settings">Changer les joueurs ou les thèmes</button>
   </div>
   </div>
@@ -2202,7 +2245,7 @@ const TEAM = m => m === "bid" || ASKS(m) || m === "bl";
 const DUO = m => ["bid", "ind", "myt", "grp", "dev", "frk", "bl"].includes(m);
 const PAY = m => m === "bid" || m === "bl";
 const CBT = m => ["pcom", "pfou", "pnuz"].includes(m);
-const MAXP = m => m === "penc" || CBT(m) ? 4 : m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
+const MAXP = m => ["penc", "pcas", "ptou", "pqod", "plab"].includes(m) || CBT(m) ? 4 : m === "uc" || m === "spy" || m in FUN ? CAP() : m === "frk" || m === "bl" ? (S.six ? 3 : 2) : 3;
 const MINP = m => m === "uc" || m === "spy" || m === "plaf" ? 3 : SOLOP(m) && quiJoue() !== "tel" ? 1 : 2;
 const CAP = () => S.six ? 6 : 5;
 const THING = m => ({ uc: "perso", spy: "mot", grp: "groupe", ord: "nombre", note: "note", pmot: "Pokémon" })[m] || "perso";
@@ -2285,6 +2328,10 @@ const PINFO = {
   pnum: ["Au plus près", 137, "1 à 5"],
   pmel: ["Mots mêlés", 201, "1 à 5"],
   penc: ["La draft", 52, "2 à 4", "Monter une équipe"],
+  pcas: ["Le casse", 215, "1 à 4"],
+  ptou: ["La draft tournante", 237, "1 à 4"],
+  pqod: ["Quitte ou double", 100, "1 à 4"],
+  plab: ["Le labo", 150, "1 à 4"],
   pboo: ["Les boosters", 25, "1 à 5"],
   pcom: ["Le combat", 6, "1 à 4", "Se battre"],
   pfou: ["Combats délirants", 54, "1 à 4"],
@@ -2323,7 +2370,7 @@ const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am" };
-const VER = 9;
+const VER = 10;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -3071,6 +3118,10 @@ const SUBS = {
   pqec: "Une grille de Pokémon, des questions par oui ou non, et un seul reste debout.",
   pgri: "Neuf cases à remplir avec des Pokémon à deux types. À deux, ça devient un morpion.",
   pmel: "Des noms de Pokémon cachés dans une grille de lettres.",
+  pcas: "Ouvre un coffre au hasard, ou vole le Pokémon d'un autre. Six chacun, puis vous vous battez.",
+  ptou: "Tu prends un Pokémon dans le paquet et tu passes le reste à ton voisin. Six tours, puis combat.",
+  pqod: "Garde ton Pokémon ou tente d'en avoir un plus fort. Si ça rate, tu repars avec un nul. Puis combat.",
+  plab: "Le corps de l'un, les stats de l'autre, les attaques d'un troisième. Fabrique trois monstres et fais-les se battre.",
   pboo: "Ouvre six cartes, puis envoie-les au combat une par une. Tout va dans ton classeur.",
   pfou: "Équipes au hasard, règles stupides : fusions, Métronome, un seul PV, et les vieilles générations avec leurs sprites.",
   pnuz: "Treize dresseurs, de Pierre à Red. Tu attrapes, tu donnes un surnom, et un K.O. c'est une mort.",
@@ -3293,10 +3344,12 @@ function drawFiltres() {
   if (m === "pst") r = "<h3>Objectif</h3>" + sens + seg("pdif", [[0, "Facile"], [1, "Corsé"], [2, "Infernal"]], S.pcible ? "" : S.pdif) + (l.length ? `<div class="but"><button class="mini" data-r="moins" aria-label="10 de moins">−10</button><b>${butTxt(S.pup, but())}<small>au total sur six stats</small></b><button class="mini" data-r="plus" aria-label="10 de plus">+10</button></div>` : "") + voir;
   if (m === "pdu") r = "<h3>Qui gagne ?</h3>" + sens + coche("pchr", "Chrono de 10 secondes", "Trop lent, et la stat est prise au hasard.") + voir;
   if (m === "pqui") r = `<h3>Indices <small>coche ceux que tu veux</small></h3><div class="chips sm">${QUI_IND.map(k => `<button class="chip" data-r="pqi" data-v="${k}" aria-pressed="${S.pqi.includes(k)}">${INDICES[k]}</button>`).join("")}</div>`;
+  const avant = `<h3>Avant le combat</h3>` + seg("prep", [["exp", "Express"], ["tir", "Réglages fins"], ["main", "Tout à la main"]], S.prep) + `<p class="hint">${{ exp: "Objets et attaques sont déjà choisis, tu peux changer cinq fois. Une minute et c'est parti.", tir: "Trois relances sur chaque Pokémon, en gardant ce que tu veux. Compte vingt minutes.", main: "Tout se choisit comme sur Showdown. C'est le plus long." }[S.prep]}</p>`;
+  if (["pcas", "ptou", "pqod", "pboo"].includes(m)) r = avant;
   if (m === "penc") r = `<h3>Ce qu'on voit du Pokémon <small>plusieurs cochés : ça change à chaque carte</small></h3><div class="chips sm">${ENC_IND.map(k => `<button class="chip" data-r="pencl" data-v="${k}" aria-pressed="${encI().includes(k)}">${INDICES[k]}</button>`).join("")}</div><h3>Avant le combat</h3>` + seg("prep", [["exp", "Express"], ["tir", "Réglages fins"], ["main", "Tout à la main"]], S.prep) + `<p class="hint">${{ exp: "Objets et attaques sont déjà choisis, tu peux changer cinq fois. Une minute et c'est parti.", tir: "Trois relances sur chaque Pokémon, en gardant ce que tu veux. Compte vingt minutes.", main: "Tout se choisit comme sur Showdown. C'est le plus long." }[S.prep]}</p>`;
   if (m === "pmys") r = "<h3>On compare</h3>" + seg("pcmp", [["profil", "Son profil"], ["stats", "Ses six stats"]], S.pcmp);
   if (m === "pmel") r = "<h3>La grille</h3>" + coche("pdiag", "Noms en diagonale et à l'envers", "Sinon, seulement de gauche à droite et de haut en bas.") + coche("pnoms", "Cacher les noms", "Tu vois juste les images : à toi de savoir comment ils s'appellent.");
-  if (m === "pboo") r = `<h3>Ton classeur <small>${S.pcol.length.toLocaleString("fr")} sur ${PK.length.toLocaleString("fr")}</small></h3>` + (S.pcol.length ? `<details class="info"><summary>Voir mes Pokémon</summary><div class="lot cl">${PK.filter(p => S.pcol.includes(p.id)).map(p => `<span><img class="spr" loading="lazy" src="${sprite(p.id)}" alt="">${esc(p.n)}</span>`).join("")}</div></details>` : "");
+  if (m === "pboo") r += `<h3>Ton classeur <small>${S.pcol.length.toLocaleString("fr")} sur ${PK.length.toLocaleString("fr")}</small></h3>` + (S.pcol.length ? `<details class="info"><summary>Voir mes Pokémon</summary><div class="lot cl">${PK.filter(p => S.pcol.includes(p.id)).map(p => `<span><img class="spr" loading="lazy" src="${sprite(p.id)}" alt="">${esc(p.n)}</span>`).join("")}</div></details>` : "");
   $("regl").innerHTML = r;
   const court = GENS.includes(m);
   $("themeH").textContent = "Quels Pokémon ?";
@@ -4831,6 +4884,190 @@ const camps = (g, f) => {
   for (let i = g.h; i < k; i++) { const b = f === "raid" && i === 3; R.names.push((b ? "Le boss" : noms[i]) + " (ordi)"); R.looks.push(randomLook()); if (online()) R.ids.push("ordi" + i); g.eq.push(b ? boss() : six()); }
   return Object.assign(g, { fmt: f, bot: g.h === 1 ? 1 : -1, ok: {}, ordre: [0, 1, 2, 3].slice(0, k) });
 };
+const rival = () => { if (n() > 1) return -1; R.names.push("Rival"); R.looks.push(randomLook()); if (online()) R.ids.push("rival"); return 1; };
+const bagarre = (eq, plus) => {
+  const h = G.bot > 0 ? 1 : n(), nom = R.names[1], look = R.looks[1];
+  G = camps({ id: rand(1e9), order: G.order, mute: G.mute, mode: "pcom", phase: "equipe", de: 1, tir: S.prep !== "main", exp: S.prep === "exp", h, eq: eq.slice(0, h), niv: false, tera: true, lvl: 1, note: "", ...plus }, FMT0());
+  if (h === 1) { G.eq[1] = eq[1]; R.names[1] = nom; R.looks[1] = look; }
+  commit("arene");
+};
+const SUITE = {
+  pdu: () => bagarre(G.put.map(l => { const c = l[1].p; return [{ k: c, lab: [c, c, l.map(x => x.v), c, c] }]; }), { tir: false, exp: false, lab: 1 }),
+  pboo: () => bagarre(G.m.map(l => l.map(k => ({ k }))))
+};
+const poing = (c, plus) => { const p = PKI.get(c.p); return `<${plus ? "button" : "span"} class="pm${c.v > 1 ? " sur" : ""}" style="--t:${TY[p.t[0]][1]}"${plus || ""}><img src="${sprite(p.id)}" alt=""><b>${esc(p.n)}</b><small>${total(p)}</small></${plus ? "button" : "span"}>`; };
+const rangees = (f, vif) => R.names.map((_, i) => `<div class="team${i === vif ? " now" : ""}"><div class="th">${pion(i)}<div><b>${esc(name(i))}</b><span>${G.m[i].reduce((a, c) => a + total(PKI.get(c.p)), 0)} de stats</span></div></div><div class="pms">${Array.from({ length: 6 }, (_, z) => G.m[i][z] ? poing(G.m[i][z], f && f(i, z)) : '<span class="pm vide"></span>').join("")}</div></div>`).join("");
+const pret6 = titre => ({ title: titre, step: "6 / 6", pill: "", who: -1, small: 1, name: "Les équipes sont prêtes", text: "Il ne reste plus qu'à les faire se battre.", body: rangees(), btns: btn("Au combat !", "go") });
+const auCombat = () => bagarre(G.m.map(l => l.map(c => ({ k: c.p }))));
+const NIV = p => { const t = total(p); return mega(p) || t > 599 ? 4 : t > 524 ? 3 : t > 449 ? 2 : t > 349 ? 1 : 0; }, NIVN = ["Les nuls", "Moyen", "Solide", "Très fort", "Monstrueux"], CHANCE = [0, 70, 60, 45];
+const tireNiv = r => { const l = reserve(); for (let e = 0; e < 5; e++) for (const z of [r - e, r + e]) { const q = l.filter(p => NIV(p) === z); if (q.length) return q[rand(q.length)].id; } return l[0].id; };
+const PART = ["Corps", "Types", "Stats", "Talent", "Attaques"];
+Object.assign(FUN, {
+  pcas: {
+    deal(start) {
+      const l = reserve();
+      if (!l.length) return VIDE;
+      const bot = rival(), sac = tire(l, n() * 6 + 3), w = bot > 0 ? 0 : start;
+      return { bot, m: R.names.map(() => []), bal: sac.splice(0, 3), sac, t: w, w, der: 0, dit: [], phase: "run" };
+    },
+    paint(on, m) {
+      if (G.phase === "fini") return pret6("Le casse");
+      const t = G.t, mine = !on || m === t, vol = mine && G.m[t].length < 6;
+      return {
+        title: "Le casse", step: "Pokémon " + Math.min(6, G.m[G.w].length + (t === G.w ? 1 : 0)) + " / 6", pill: "", who: n() - (G.bot > 0) > 1 ? t : -1, small: 1, name: mine ? (on || G.bot > 0 ? "À toi" : "À " + name(t)) + ". Tu ouvres, ou tu voles ?" : "C'est à " + name(t),
+        text: G.dit.length ? G.dit.join(" ") : "Ouvre un coffre sans savoir qui est dedans, ou prends le Pokémon de quelqu'un.",
+        body: `<div class="bls">${G.bal.map((id, i) => { const p = PKI.get(id); return `<button class="bl" data-a="o" data-d="${i}"${mine ? "" : " disabled"}><i></i><b>${RANGS[rang(p)]}</b><span class="tys">${p.t.map(badge).join("")}</span></button>`; }).join("")}</div>` + rangees((i, z) => vol && i !== t && G.m[i][z].v < 2 && G.m[i][z].p !== G.der ? ` data-a="v" data-d="${i * 10 + z}" aria-label="Voler ${esc(PKI.get(G.m[i][z].p).n)}"` : "", t),
+        hint: "Un Pokémon volé deux fois ne bouge plus. Celui qui se fait voler rejoue tout de suite."
+      };
+    },
+    joue(w, k, d) {
+      const nom = c => PKI.get(c).n;
+      if (k === "o") {
+        const p = G.bal[d];
+        if (!p) return false;
+        G.m[w].push({ p, v: 0 });
+        G.bal[d] = G.sac.shift();
+        G.dit = G.dit.concat(name(w) + " ouvre " + nom(p) + ".").slice(-3);
+        G.der = 0;
+        for (let e = 0; e < n(); e++) { G.w = (G.w + 1) % n(); if (G.m[G.w].length < 6) break; }
+        if (G.m.every(l => l.length > 5)) G.phase = "fini";
+        G.t = G.w;
+        return true;
+      }
+      const j = Math.floor(d / 10), c = G.m[j] && G.m[j][d % 10];
+      if (k !== "v" || !c || j === w || c.v > 1 || c.p === G.der || G.m[w].length > 5) return false;
+      G.m[j].splice(d % 10, 1);
+      G.m[w].push({ p: c.p, v: c.v + 1 });
+      G.dit = G.dit.concat(name(w) + " vole " + nom(c.p) + " à " + name(j) + " !").slice(-3);
+      G.der = c.p; G.t = j;
+      return true;
+    },
+    act(k, d, who) {
+      if (G.phase === "fini") return k === "go" ? auCombat() : undefined;
+      if (online() && who !== G.t || !Number.isInteger(d)) return;
+      if (G.t !== G.bot) G.dit = [];
+      if (!this.joue(G.t, k, d)) return;
+      while (G.phase === "run" && G.t === G.bot) {
+        const l = G.m[0].map((c, z) => [total(PKI.get(c.p)), z, c]).filter(x => x[2].v < 2 && x[2].p !== G.der).sort((a, b) => b[0] - a[0]);
+        if (l.length && l[0][0] > 500 && rand(100) < 55) this.joue(G.bot, "v", l[0][1]); else this.joue(G.bot, "o", rand(3));
+      }
+      commit("fun");
+    },
+    recap: () => rangees()
+  },
+  ptou: {
+    deal() {
+      const l = reserve();
+      if (!l.length) return VIDE;
+      const bot = rival(), d = tire(l, 8 * n());
+      return { bot, sac: R.names.map((_, i) => d.slice(i * 8, i * 8 + 8)), m: R.names.map(() => []), sel: {}, k: 0, phase: "run" };
+    },
+    todo: () => R.names.map((_, i) => i).filter(i => i !== G.bot && !(i in G.sel)),
+    paint(on, m) {
+      if (G.phase === "fini") return pret6("La draft tournante");
+      const todo = this.todo(), w = on ? m : todo[0], can = todo.includes(w), hum = n() - (G.bot > 0), vers = name((Math.max(0, w) + 1) % n());
+      return {
+        title: "La draft tournante", step: "Choix " + (G.k + 1) + " / 6", pill: "", who: !on && hum > 1 ? w : -1, small: 1, name: can ? (on || hum < 2 ? "Prends-en un" : name(w) + ", prends-en un") : "Les autres choisissent",
+        text: can ? "Le reste du paquet part chez " + vers + "." : "En attente de : " + todo.map(name).join(", ") + ".",
+        body: (w < 0 ? "" : `<div class="cts qua">${G.sac[w].map((id, i) => carte(id, i, { act: can ? "p" : "", pris: G.sel[w] === i })).join("")}</div>`) + rangees(0, -1)
+      };
+    },
+    act(k, d, who) {
+      if (G.phase === "fini") return k === "go" ? auCombat() : undefined;
+      const todo = this.todo(), w = online() ? who : todo[0];
+      if (k !== "p" || !todo.includes(w) || !G.sac[w][d]) return;
+      G.sel[w] = d;
+      if (this.todo().length) return commit("fun");
+      if (G.bot > 0) { const v = G.sac[G.bot].map(id => total(PKI.get(id)) + rand(120)); G.sel[G.bot] = v.indexOf(Math.max(...v)); }
+      R.names.forEach((_, i) => G.m[i].push({ p: G.sac[i].splice(G.sel[i], 1)[0], v: 0 }));
+      G.sac.unshift(G.sac.pop());
+      G.sel = {}; G.k++;
+      if (G.k > 5) G.phase = "fini";
+      commit("fun");
+    },
+    recap: () => rangees()
+  },
+  pqod: {
+    deal(start) {
+      if (!reserve().length) return VIDE;
+      const bot = rival();
+      return { bot, m: R.names.map(() => []), t: bot > 0 ? 0 : start, c: { p: tireNiv(1), r: 1 }, dit: [], phase: "run" };
+    },
+    paint(on, m) {
+      if (G.phase === "fini") return pret6("Quitte ou double");
+      const p = PKI.get(G.c.p), t = G.t, mine = !on || m === t, x = CHANCE[G.c.r];
+      suivant(p.id);
+      return {
+        title: "Quitte ou double", step: "Pokémon " + (G.m[t].length + 1) + " / 6", pill: "", who: n() - (G.bot > 0) > 1 ? t : -1, small: 1, name: p.n,
+        text: (G.dit.length ? G.dit.join(" ") + " " : "") + (mine ? x ? "Tu le gardes, ou tu tentes mieux ?" : "Impossible de faire mieux." : name(t) + " réfléchit."),
+        box: ecran(p) + `<div class="ech">${NIVN.map((q, i) => `<span class="${i === G.c.r ? "ici" : i < G.c.r ? "fait" : ""}">${q}</span>`).join("")}</div>`,
+        btns: !mine ? "" : btn("Je le garde", "g") + (x ? btn("Doubler <small>" + x + " % de chances</small>", "d", undefined, "go alt") : ""),
+        hint: mine && x ? "Si ça rate, tu repars avec un nul." : "", body: rangees(0, t)
+      };
+    },
+    tour(k) {
+      const w = G.t, nom = PKI.get(G.c.p).n;
+      if (k === "d") {
+        if (!CHANCE[G.c.r]) return false;
+        if (rand(100) < CHANCE[G.c.r]) { G.c = { p: tireNiv(G.c.r + 1), r: G.c.r + 1 }; G.dit = G.dit.concat(name(w) + " double " + nom + " et tombe sur " + PKI.get(G.c.p).n + " !").slice(-3); return true; }
+        G.c.p = tireNiv(0);
+        G.dit = G.dit.concat("Raté : " + name(w) + " perd " + nom + " et repart avec " + PKI.get(G.c.p).n + ".").slice(-3);
+      } else if (k === "g") G.dit = G.dit.concat(name(w) + " garde " + nom + ".").slice(-3);
+      else return false;
+      G.m[w].push({ p: G.c.p, v: 0 });
+      G.t = (G.t + 1) % n();
+      G.c = { p: tireNiv(1), r: 1 };
+      if (G.m.every(l => l.length > 5)) G.phase = "fini";
+      return true;
+    },
+    act(k, d, who) {
+      if (G.phase === "fini") return k === "go" ? auCombat() : undefined;
+      if (online() && who !== G.t) return;
+      if (G.t !== G.bot) G.dit = [];
+      if (!this.tour(k)) return;
+      while (G.phase === "run" && G.t === G.bot) this.tour(G.c.r < 2 || G.c.r < 3 && rand(2) ? "d" : "g");
+      commit("fun");
+    },
+    recap: () => rangees()
+  },
+  plab: {
+    deal() {
+      const l = reserve();
+      if (!l.length) return VIDE;
+      const bot = rival();
+      return { bot, deck: tire(l, 15), k: 0, put: R.names.map(() => Array(15).fill(0)), fait: {}, phase: "run" };
+    },
+    todo: () => R.names.map((_, i) => i).filter(i => i !== G.bot && !G.fait[i]),
+    table(w, can) {
+      const l = G.put[w];
+      return `<div class="team"><div class="th">${pion(w)}<div><b>${esc(name(w))}</b></div></div><div class="labo"><span></span>${[0, 1, 2].map(c => `<b class="mo">${l[c * 5] ? `<img src="${sprite(l[c * 5])}" alt="">` : "Monstre " + (c + 1)}</b>`).join("")}${PART.map((t, i) => `<b>${t}</b>${[0, 1, 2].map(c => { const d = c * 5 + i, p = l[d] && PKI.get(l[d]); return p ? `<span class="pl2" style="--t:${TY[p.t[0]][1]}"><img src="${sprite(p.id)}" alt=""><small>${i === 1 ? p.t.map(x => TY[x][0]).join(" ") : i === 2 ? total(p) : i === 3 ? esc(p.a[0] || p.n) : esc(p.n)}</small></span>` : can ? `<button data-a="m" data-d="${d}" aria-label="${t} du monstre ${c + 1}">+</button>` : '<span class="pl2 vide"></span>'; }).join("")}`).join("")}</div></div>`;
+    },
+    paint(on, m) {
+      const todo = this.todo(), hum = n() - (G.bot > 0);
+      if (G.phase === "fini") return { title: "Le labo", step: "", pill: "", who: -1, small: 1, name: "Ils sont vivants", text: "Trois monstres chacun. Regarde ceux d'en face, puis au combat.", body: R.names.map((_, i) => this.table(i)).join(""), btns: btn("Au combat !", "go") };
+      const p = PKI.get(G.deck[G.k]), w = on ? m : todo[0], can = todo.includes(w);
+      suivant(G.deck[G.k + 1]);
+      return {
+        title: "Le labo", step: (G.k + 1) + " / 15", pill: "", who: !on && hum > 1 ? w : -1, small: 1, name: p.n,
+        text: can ? "Que prends-tu sur lui ? Une fois posé, ça ne bouge plus." : "En attente de : " + todo.map(name).join(", ") + ".",
+        box: ecran(p) + carteId(p) + `<p class="hint">Total ${total(p)}. Talent : ${esc(p.a[0] || "aucun")}.</p>`,
+        body: w >= 0 ? this.table(w, can) : ""
+      };
+    },
+    act(k, d, who) {
+      if (G.phase === "fini") return k === "go" ? bagarre(G.put.map(l => [0, 1, 2].map(c => ({ k: l[c * 5], lab: l.slice(c * 5, c * 5 + 5) }))), { tir: false, exp: false, lab: 3 }) : undefined;
+      const todo = this.todo(), w = online() ? who : todo[0];
+      if (k !== "m" || !todo.includes(w) || !Number.isInteger(d) || d < 0 || d > 14 || G.put[w][d]) return;
+      G.put[w][d] = G.deck[G.k]; G.fait[w] = 1;
+      if (this.todo().length) return commit("fun");
+      if (G.bot > 0) { const l = G.put[G.bot], v = l.map((x, i) => [i, i % 5]).filter(x => !l[x[0]]), f = total(PKI.get(G.deck[G.k])) > 510, q = v.filter(x => f ? x[1] === 2 || x[1] === 4 : x[1] !== 2 && x[1] !== 4), z = q.length ? q : v; l[z[rand(z.length)][0]] = G.deck[G.k]; }
+      G.k++; G.fait = {};
+      if (G.k > 14) G.phase = "fini";
+      commit("fun");
+    },
+    recap() { return R.names.map((_, i) => this.table(i)).join(""); }
+  }
+});
 FUN.pcom = {
   deal() {
     if (!reserve().length) return VIDE;
@@ -5173,7 +5410,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=6"), script("combat.js?v=14"), style("combat.css?v=12")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=7"), script("combat.js?v=15"), style("combat.css?v=13")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -5364,6 +5601,7 @@ function paintEnd() {
   countEnd();
   const can = allowed("again", me());
   $("again").hidden = $("settings").hidden = !can;
+  $("bagarre").hidden = !(SUITE[G.mode] && n() < 5 && (!online() || me() >= 0));
   $("endHint").textContent = can ? "" : "En attente de " + name(chef()) + " pour la suite.";
 }
 
@@ -5538,7 +5776,7 @@ function allowed(type, who) {
     case "ask": return master || who === G.asker;
     case "reveal": return who === G.spy;
     case "steal": case "miss": return who >= 0 && who !== G.spy;
-    case "vote": case "ready": case "unknown": case "judge": case "combat": return who >= 0;
+    case "vote": case "ready": case "unknown": case "judge": case "combat": case "bagarre": return who >= 0;
     case "draw": case "peeked": return who === G.drawer;
     case "raise": case "leave": return who === G.turn;
     case "team": case "tname": return true;
@@ -5608,6 +5846,7 @@ function apply(type, d, who) {
     case "steal": if (view === "last") finish(G.revealed ? "guess" : "steal"); return;
     case "miss": if (view === "last") finish("civils"); return;
     case "again": if (view === "end") deal(); return;
+    case "bagarre": if (view === "end" && SUITE[G.mode] && n() < 5) SUITE[G.mode](); return;
     case "unknown": {
       if (view !== "pass" || TEAM(G.mode) || ["grp", "ord", "note"].includes(G.mode)) return;
       if (G.mode === "pmot") { G.r++; G.p = G.deck[G.r % G.deck.length]; Object.assign(G, FUN.pmot.tour(G)); return commit("pass"); }
@@ -5763,6 +6002,7 @@ $("sansAtt").onclick = () => act("voirVotes");
 $("steal").onclick = () => act("steal");
 $("miss").onclick = () => act("miss");
 $("again").onclick = () => act("again");
+$("bagarre").onclick = () => act("bagarre");
 $("settings").onclick = () => act("settings");
 $("judge").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) b.dataset.j === "c" ? act("combat") : act("judge", +b.dataset.j); });
 
@@ -6441,7 +6681,7 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=12").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=13").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));
