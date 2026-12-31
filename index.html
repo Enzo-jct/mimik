@@ -3143,6 +3143,8 @@ function drawSetup() {
   $("themeH").parentElement.hidden = $("themes").hidden = ["pfou", "pnuz"].includes(S.mode);
   const pk = isU(S.mode), qui = quiJoue();
   $("setup").dataset.e = pas;
+  if (pas) presse = true;
+  drawUnis();
   $("title").textContent = TITLES[S.mode];
   $("sect").textContent = SECT[uni(S.mode)];
   $("modes").hidden = pk;
