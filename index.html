@@ -1350,6 +1350,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
   <button class="presse" id="presse"><i></i><b>Press any button</b></button>
   <div class="pied">
     <form id="joinForm"><input class="field" id="joinCode" maxlength="4" placeholder="J'ai un code" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button>Rejoindre</button></form>
+    <button class="petit" id="etage">Dernier étage</button>
     <button class="petit" id="revoir" hidden>Revoir l'intro</button>
     <p class="netMsg" id="codeMsg"></p>
   </div>
@@ -6304,7 +6305,7 @@ function menuOpen(on) {
   if (!on) return;
   const it = [["home", "Accueil"], ["compte", ACC.user ? "Mon compte · " + ACC.pseudo : "Se connecter"], ["rank", "Classement"]];
   if (enCours() && (home || view === "lobby")) it.push(["resume", reprise()]);
-  it.push(["regles", "Règles"], ["reglages", "Réglages"]);
+  it.push(["etage", "Dernier étage, le jeu solo"], ["regles", "Règles"], ["reglages", "Réglages"]);
   it.push(["theme", document.documentElement.classList.contains("dark") ? "Mode clair" : "Mode sombre"]);
   if (V3) it.push(["muet", S.muet ? "Remettre la musique" : "Couper la musique"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
@@ -6417,6 +6418,7 @@ const menuVa = e => {
   const k = b.dataset.go;
   menuOpen(false);
   if (k === "home") va(0);
+  else if (k === "etage") location.href = "etage/";
   else if (k === "muet") muet();
   else if (k === "resume") resume();
   else if (k === "chat") openChat();
@@ -6674,6 +6676,7 @@ const film = async () => {
   });
 };
 $("revoir").onclick = film;
+$("etage").onclick = () => { location.href = "etage/"; };
 const LIEN = (new URLSearchParams(location.search).get("salon") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 if (LIEN) history.replaceState(history.state, "", location.pathname);
 const porte = LIEN.length !== 4 && !S.sansIntro && !CALME && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
