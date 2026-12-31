@@ -2332,7 +2332,7 @@ const lisMusiques = () => {
   SPECIA.push(...OEU.filter(o => o.m.length >= 8));
 };
 let musP = null;
-const musiques = () => musP || (musP = script("musiques.js?v=3").then(lisMusiques));
+const musiques = () => musP || (musP = script("musiques.js?v=4").then(lisMusiques));
 let aniP = null, ANI = null;
 const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=2"), style("animes.css?v=3")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
 const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
