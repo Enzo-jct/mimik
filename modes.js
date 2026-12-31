@@ -48,7 +48,7 @@ window.MODES = Y => {
   regle("espece", {
     onBegin() { this.getAllPokemon().forEach(p => { if (!p.set.mo) return; p.maxhp = 0; p.setSpecies(p.baseSpecies); p.baseTypes = p.types.slice(); }); },
     onModifySpeciesPriority: 2,
-    onModifySpecies(s, t) { const o = t && t.set && t.set.mo; if (!o || t.mkmeta && t.mkmeta === s.id) return; const n = this.dex.deepClone(s); if (o.s) n.baseStats = { ...o.s }; if (o.t) n.types = o.t.slice(); return n; }
+    onModifySpecies(s, t) { const o = t && t.set && t.set.mo; if (!o || t.mkmeta && t.mkmeta === s.id) return; const n = this.dex.deepClone(s); if (o.s) n.baseStats = { ...o.s }; if (o.v) n.baseStats = Object.fromEntries(EV.map((k, i) => [k, n.baseStats[k] === 1 ? 1 : Math.round(n.baseStats[k] * o.v[i])])); if (o.t) n.types = o.t.slice(); return n; }
   });
   regle("inv", { onNegateImmunity: false, onEffectivenessPriority: 1, onEffectiveness(m, c, t, M) { if (M && !this.dex.getImmunity(M, t)) return 1; if (m) return -m; } });
   regle("pv1", { onBegin() { this.getAllPokemon().forEach(p => { p.baseMaxhp = p.maxhp = p.hp = 1; }); } });
@@ -212,8 +212,8 @@ window.MODES = Y => {
 
   const JEU = { solo: "singles", double: "doubles", multi: "multi" };
   const formate = g => {
-    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), nom = `[Gen ${n}] Mimik mode ${[g.fmt, st && "st", mo && "mo", ...r].filter(Boolean).join(" ")}`, id = toID(nom);
-    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ruleset: REG.concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
+    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), nom = `[Gen ${n}] Mimik mode ${[g.fmt, st && "st", mo && "mo", g.rg && "av" + g.rg, ...r].filter(Boolean).join(" ")}`, id = toID(nom);
+    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ruleset: (g.rg === 1 ? REG.filter(x => x !== "Team Preview") : REG).concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], g.rg ? "mimikaventure" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
     return id;
   };
 
@@ -464,5 +464,5 @@ window.MODES = Y => {
     const [c, t, s, a, m] = e.lab, bs = Array.isArray(s) ? s : PKI.get(s).s, ty = esp({ id: t }).types.slice(), ph = bs[1] >= bs[3];
     return { k: c, lab: e.lab, nom: c === s || Array.isArray(s) ? PKI.get(c).n : fusNom(PKI.get(PKI.get(c).d).n, PKI.get(PKI.get(s).d).n), z: { species: esp({ id: c }).id, moves: coups(m, 100, null, bs, ty), ability: de1(P.get(a).tal), item: de1(["leftovers", "sitrusberry", "lifeorb", "focussash", "expertbelt", "rockyhelmet", "weaknesspolicy", "lumberry"].filter(x => SACO.includes(x))) || "", level: 100, evs: Object.fromEntries(EV.map(k => [k, 85])), ivs: Object.fromEntries(EV.map(k => [k, 31])), nature: ph ? "Adamant" : "Modest", shiny: !rand(20), gender: "", teraType: ty[0], mo: { s: Object.fromEntries(EV.map((k, i) => [k, bs[i]])), t: ty } } };
   };
-  return { labo, REGLES, COUPES, BOSS, formate, equipes, ecranFou, agitFou, neuf, ecranNuz, agitNuz, apresNuz, clicNuz, bilanNuz, vieux, evolue, coups, mon, camp, monte, quatre };
+  return { labo, regle, dire, fusNom, esp, mega, EV, REGLES, COUPES, BOSS, formate, equipes, ecranFou, agitFou, neuf, ecranNuz, agitNuz, apresNuz, clicNuz, bilanNuz, vieux, evolue, coups, mon, camp, monte, quatre };
 };

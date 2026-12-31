@@ -1,0 +1,629 @@
+window.AVENTURE = Y => {
+  const { X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO, ti, TYX, TYE, rond, gros, art, icone, hote, demarre, avance, ordi, attend, cb, gagnants, bruit, tyr, MO, SC, ZIK } = Y;
+  const { $, esc, rand, shuffle, S, PK, PKI, sprite, name, pion, commit, act, win, online, me, total, STN } = X;
+  const { regle, dire, fusNom, esp, mega, EV, BOSS, evolue, coups, quatre } = MO;
+  const G = () => X.G, SD = "https://play.pokemonshowdown.com/", API = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
+  const CLE = "mimik-aventure", PMAX = 30, borne = (x, a, b) => Math.min(b, Math.max(a, x)), nP = k => PKI.get(k).n;
+
+  const vide = () => ({ dx: {}, pan: [], ote: [], fini: [], run: {}, rec: {}, nb: 0, uid: "" });
+  let RG;
+  try { RG = { ...vide(), ...JSON.parse(localStorage.getItem(CLE) || "{}") }; } catch (e) { RG = vide(); }
+  const NU = { t: 0, vu: "", der: 0 };
+  const pousse = () => {
+    clearTimeout(NU.t); NU.t = 0;
+    const u = X.nuage && X.nuage.uid(), txt = JSON.stringify(RG);
+    if (!u || RG.uid !== u || txt === NU.vu) return;
+    NU.der = Date.now();
+    X.nuage.ecris(txt).then(() => { NU.vu = txt; }, () => {});
+  };
+  const garde = vite => {
+    try { localStorage.setItem(CLE, JSON.stringify(RG)); } catch (e) {}
+    if (vite) return pousse();
+    if (!NU.t && X.nuage && X.nuage.uid()) NU.t = setTimeout(pousse, Math.max(1500, 20000 - Date.now() + NU.der));
+  };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && NU.t) pousse(); });
+
+  const TALB = "hugepower purepower intimidate speedboost adaptability technician toughclaws moxie beastboost regenerator multiscale filter thickfat waterabsorb voltabsorb flashfire sapsipper lightningrod stormdrain motordrive drought drizzle sandstream snowwarning electricsurge psychicsurge grassysurge mistysurge guts protean tintedlens sniper serenegrace ironfist strongjaw megalauncher sharpness reckless punkrock transistor dragonsmaw waterbubble fluffy icescales furcoat stamina justified defiant competitive download magicguard magicbounce roughskin flamebody static cursedbody prankster galewings triage simple compoundeyes victorystar hustle parentalbond skilllink aerilate pixilate refrigerate galvanize shadowshield prismarmor wonderguard supremeoverlord swordofruin beadsofruin goodasgold purifyingsalt analytic toxicchain steamengine berserk angerpoint gluttony solarpower sandrush swiftswim chlorophyll slushrush poisonheal shedskin naturalcure noguard".split(" ").filter(a => T.has(a) && Dex.abilities.get(a).exists);
+  const NATS = "Adamant Modest Jolly Timid Bold Impish Calm Careful Brave Quiet Lonely Mild Naive Hasty Serious".split(" ");
+  const APP = new Map(window.APPRENDS.split("\n").map(r => r.split("|"))), A64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_", CI = [...C.keys()], chif = x => A64.indexOf(x[0]) * 64 + A64.indexOf(x[1]);
+  const lecons = k => { const l = APP.get(String(k)) || ""; return l[0] === "=" ? lecons(l.slice(1)) : (l.match(/..../g) || []).map(x => [chif(x), CI[chif(x.slice(2))]]); };
+  const degats = m => { const M = Dex.moves.get(m); return M.category !== "Status" && (M.basePower > 0 || !!M.basePowerCallback || !!M.damage); };
+  const appris = (k, L) => {
+    const l = [...new Set(lecons(k).filter(x => x[0] <= L).map(x => x[1]).reverse())], r = l.slice(0, 4);
+    if (!r.some(degats)) { const d = l.find(degats) || de1(apprend(k).filter(m => degats(m) && Dex.moves.get(m).basePower <= 60).concat("tackle")); if (r.length > 3) r.pop(); r.push(d); }
+    return r.reverse();
+  };
+  const parent = k => { let s = esp({ id: k }); if (s.isMega || s.isPrimal) s = Dex.species.get(s.baseSpecies); while (s.prevo) s = Dex.species.get(s.prevo); return (NPS.get(s.id) || PKI.get(k)).id; };
+  const suites = k => esp({ id: k }).evos.map(x => NPS.get(toID(x))).filter(Boolean).map(p => p.id);
+  const seuil = s => s.evoLevel || (s.evoType === "useItem" ? 30 : s.evoType === "levelFriendship" ? 24 : 34);
+  const RACINES = PK.filter(p => !mega(p) && parent(p.id) === p.id && P.has(p.id)), FORCE = new Map();
+  const force0 = k => { if (!FORCE.has(k)) FORCE.set(k, Math.max(total(PKI.get(k)), ...suites(k).map(force0))); return FORCE.get(k); };
+  const rare = k => /[lfu]/.test(PKI.get(k).c);
+  const DEP = [1, 4, 7, 152, 155, 158, 252, 255, 258, 387, 390, 393, 495, 498, 501, 650, 653, 656, 722, 725, 728, 810, 813, 816, 906, 909, 912];
+  const passif = k => TALB[(k * 7919 + 13) % TALB.length];
+  const cout0 = k => borne(Math.round((force0(k) - 330) / 66) + (rare(k) ? 3 : 0), 1, 10);
+  const fiche0 = k => RG.dx[k] || (DEP.includes(k) ? [1, 0, 0] : null);
+  const cout = k => { const d = fiche0(k); return Math.max(1, cout0(k) - (d ? (d[0] & 8 ? 1 : 0) + (d[0] & 16 ? 1 : 0) : 0)); };
+  const prix = (k, q) => ({ p: 8 + cout0(k) * 2, c1: 6 + cout0(k) * 2, c2: 14 + cout0(k) * 4 })[q];
+  const debloque = (m, n = 1) => {
+    const b = parent(m.k), d = RG.dx[b] || (DEP.includes(b) ? [1, 0, 0] : [0, 0, 0]), neuf = !(d[0] & 1), i = P.get(b).tal.indexOf(m.a);
+    RG.dx[b] = [d[0] | 1 | (m.c ? 2 : 0), d[1] + n, d[2] | (i > 0 ? 1 << i : 0)];
+    return neuf ? b : 0;
+  };
+
+  const BIO = { prairie: ["Prairie", [0, 11, 6, 2]], cerisiers: ["Cerisiers", [11, 17, 0, 6]], plage: ["Plage", [10, 2, 0, 4]], canyon: ["Canyon", [5, 4, 1, 8]], desert: ["Désert", [4, 9, 5, 3]], cimes: ["Cimes", [14, 5, 2, 15]], aurore: ["Banquise", [14, 10, 7, 13]], volcan: ["Volcan", [9, 5, 15, 4]], abysses: ["Abysses", [10, 16, 3, 15]], celeste: ["Arène céleste", [2, 17, 15, 13]], neon: ["Ville la nuit", [12, 8, 3, 16]], distorsion: ["Distorsion", [7, 13, 16, 8]] };
+  const nivV = v => 1 + v / 2 + (v / 25) ** 2, capV = v => Math.min(9999, Math.ceil(nivV(Math.ceil(v / 10) * 10) * 1.15) + 2), nivo = x => borne(Math.round(x), 1, 9999);
+  const HAS = { a: ["Attaques", "N'importe quelles attaques sur n'importe qui."], t: ["Talents", "Un talent tiré au sort, parfois deux."], y: ["Types", "Un ou deux types au hasard."], s: ["Stats", "Les six stats changent de place."], r: ["Rencontres", "Tout le monde peut sortir partout, légendaires compris."], e: ["Évolutions", "Il évolue en n'importe quoi."], d: ["Équipe de départ", "Trois Pokémon tirés au sort, même pas débloqués."], i: ["Sans fin", "Pas de vague 200, ça continue."] };
+
+  const cree = (k, L, o = {}) => {
+    const h = o.ha || {}, p = P.get(k), m = { k, u: Date.now().toString(36).slice(-5) + rand(46656).toString(36), lv: nivo(L), x: 0, a: de1(p.tal), m: h.a ? quatre(Dex, de1) : o.fort ? coups(k, Math.min(L, 100)) : appris(k, L), iv: EV.map(() => rand(32)), n: de1(NATS), c: !rand(o.chr || 40), h: 1 };
+    if (h.t) { m.a = de1([...T.keys()].filter(t => t !== "noability" && Dex.abilities.get(t).exists)); if (!rand(3)) m.pa = [de1(TALB)]; }
+    if (h.y) m.rt = shuffle(TYE.slice(0, 18)).slice(0, 1 + rand(2));
+    if (h.s) m.rs = shuffle(PKI.get(k).s.slice());
+    if (!rand(o.spe || 22)) { m.sp = 1; m.pa = [...new Set((m.pa || []).concat(de1(TALB)))]; }
+    return m;
+  };
+  const bases = m => { const a = m.rs || PKI.get(m.k).s; if (!m.fu) return a; const b = PKI.get(m.fu).s; return a.map((x, i) => Math.round((x + b[i]) / 2)); };
+  const typesM = m => { if (m.rt) return m.rt; const a = esp({ id: m.k }).types; if (!m.fu) return a; const b = esp({ id: m.fu }).types; return [...new Set([a[0], b[1] || b[0]])]; };
+  const vit = (m, i) => 1 + .1 * (m.v ? m.v[i] : 0);
+  const statsM = m => bases(m).map((b, i) => { const x = Math.floor((2 * b * vit(m, i) + m.iv[i]) * m.lv / 100); return i ? x + 5 : b === 1 ? 1 : x + m.lv + 10; });
+  const nomC = m => m.nom || (m.fu ? fusNom(PKI.get(PKI.get(m.k).d).n, PKI.get(PKI.get(m.fu).d).n) : nP(m.k));
+  const pvM = m => { const x = statsM(m)[0]; return [m.h ? Math.max(1, Math.round(m.h * x)) : 0, x]; };
+  const objs = m => Object.values(m.i || {}).reduce((a, b) => a + b, 0);
+  const puiss = m => {
+    const s = statsM(m), ty = typesM(m), f = Math.max(40, ...m.m.map(x => Dex.moves.get(x)).filter(M => M.category !== "Status").map(M => (M.basePower || 60) * (ty.includes(M.type) ? 1.5 : 1) * (1 + .2 * ((m.i || {})["t" + ti(M.type)] || 0)) * s[M.category === "Physical" ? 1 : 3] / Math.max(s[1], s[3])));
+    return Math.round(Math.sqrt(s[0] * (s[2] + s[4]) / 2) * Math.sqrt(Math.max(s[1], s[3]) * f / 80 * (1 + .25 * ((m.i || {}).multi || 0))) / 100 * (["hugepower", "purepower"].some(t => m.a === t || (m.pa || []).includes(t)) ? 1.4 : 1) * (1 + .12 * (m.pa || []).length));
+  };
+  const nb = x => x < 1e6 ? String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\u202f") : ["M", "Md", "Bn", "Bd"].map((u, i) => [x / 1000 ** (i + 2), u]).filter(z => z[0] >= 1).pop().map((z, i) => i ? z : (z < 100 ? z.toFixed(1) : Math.round(z).toString()).replace(".", ",")).join(" ");
+  const jeu = m => {
+    const s = esp({ id: m.k }), mo = { p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0 };
+    if (m.rs || m.fu) mo.s = Object.fromEntries(EV.map((k, i) => [k, bases(m)[i]]));
+    if (m.v) mo.v = m.v.map((_, i) => vit(m, i));
+    if (m.rt || m.fu) mo.t = typesM(m);
+    return { k: m.k, fu: m.fu, nom: m.nom || m.fu ? nomC(m) : undefined, z: { species: s.id, moves: m.m, ability: m.a, item: m.o || "", level: m.lv, evs: Object.fromEntries(EV.map(k => [k, 0])), ivs: Object.fromEntries(EV.map((k, i) => [k, m.iv[i]])), nature: m.n, shiny: !!m.c, gender: "", teraType: typesM(m)[0], mo } };
+  };
+
+  const pile = (p, k) => (p && p.set.mo && p.set.mo.i && p.set.mo.i[k]) || 0;
+  regle("aventure", {
+    onBegin() {
+      this.getAllPokemon().forEach(p => {
+        const o = p.set.mo;
+        if (!o) return;
+        p.mkbaie = pile(p, "baie");
+        if (o.bar > 1) p.mkbar = { t: o.bar, n: o.bar, k: 0 };
+        if (o.h < 1) p.hp = Math.max(1, Math.round(p.maxhp * o.h));
+        if (o.st) { p.status = o.st; p.statusState = this.initEffectState({ id: o.st, target: p }); if (o.st === "slp") p.statusState.startTime = p.statusState.time = 2; if (o.st === "tox") p.statusState.stage = 0; }
+        (o.pp || []).forEach((n, i) => { const s = p.baseMoveSlots[i]; if (s && n >= 0) s.pp = Math.min(s.maxpp, n); });
+        if (p.side.n && !o.dr) p.canTerastallize = null;
+      });
+    },
+    onSwitchInPriority: 3,
+    onSwitchIn(p) {
+      p.mkvu = 1;
+      ((p.set.mo || {}).p || []).forEach(a => { if (a === toID(p.ability)) return; delete p.volatiles["ability:" + a]; p.addVolatile("ability:" + a, p, this.dex.abilities.get(a)); });
+    },
+    onBeforeMovePriority: 200,
+    onBeforeMove(p) { if (p.mkpasse) { p.mkpasse = 0; return null; } },
+    onModifyMove(m, p) {
+      if (m.category === "Status") return;
+      const r = pile(p, "roche"), n = pile(p, "multi");
+      if (r && !(m.secondaries || []).some(s => s.volatileStatus === "flinch")) m.secondaries = (m.secondaries || []).concat({ chance: Math.min(60, 10 * r), volatileStatus: "flinch" });
+      if (n && !m.multihit && !m.selfdestruct && !m.ohko && !m.flags.charge && !m.flags.futuremove && !m.damage) { m.multihit = 1 + n; m.mkmu = n; }
+    },
+    onBasePower(b, p, t, m) {
+      const n = pile(p, "t" + ti(m.type)), k = m.mkmu;
+      if (n) this.chainModify(1 + .2 * n);
+      if (k) this.chainModify((1 + .25 * k) / (1 + k));
+    },
+    onModifyCritRatio(r, p) { const n = pile(p, "lent"); if (n) return r + n; },
+    onFractionalPriority(q, p, t, m) { const n = pile(p, "griffe"); if (n && m && m.category !== "Status" && this.randomChance(Math.min(6, n), 10)) return .1; },
+    onAfterMoveSecondarySelf(p, t, m) { const n = pile(p, "coque"); if (n && m.totalDamage) this.heal(m.totalDamage * n / 8, p); },
+    onDamagePriority: -40,
+    onDamage(d, t, s, e) {
+      const B = t.mkbar, mv = e && e.effectType === "Move";
+      if (B && B.n > 1) {
+        const g = t.maxhp / B.t, bas = (B.n - 1) * g;
+        if (t.hp - d <= bas) {
+          let c = 1, r = d - (t.hp - bas), f = 2;
+          while (B.n - c > 0 && r >= g * f) { r -= g * f; c++; f *= 2; }
+          B.k += c; B.n -= c;
+          if (B.n > 0) return Math.max(1, t.hp - Math.round(B.n * g));
+        }
+      }
+      const n = pile(t, "bandeau");
+      if (n && mv && d >= t.hp && this.randomChance(Math.min(6, n), 10)) { this.add("-message", "mimik:Bandeau:Il tient avec 1 PV."); return t.hp - 1; }
+    },
+    onFieldResidualOrder: 28,
+    onFieldResidual() {
+      this.getAllActive().filter(p => p.hp > 0).forEach(p => {
+        const r = pile(p, "restes"), B = p.mkbar;
+        if (r && p.hp < p.maxhp) this.heal(p.maxhp * r / 16, p, p, this.dex.items.get("leftovers"));
+        if (p.mkbaie > 0 && p.hp <= p.maxhp / 2) { p.mkbaie--; this.heal(p.maxhp / 4, p, p, this.dex.items.get("sitrusberry")); }
+        if (B && B.k) { const n = B.k; B.k = 0; dire(this, n > 1 ? n + " barres brisées" : "Barre brisée", B.n > 1 ? "Encore " + B.n + ", et il s'énerve." : "Plus qu'une. Tu peux l'attraper."); const b = {}; for (let i = 0; i < n; i++) { const k = this.sample(EV.slice(1)); b[k] = (b[k] || 0) + 1; } this.boost(b, p, p, null); }
+      });
+    }
+  });
+
+  const RIV = [8, 25, 55, 95, 145, 195], CHA = [20, 30, 50, 60, 80, 90, 110, 120, 140, 150, 170, 180, 182, 184, 186, 188, 190];
+  const RIVX = [["Blue", "blue"], ["Silver", "silver"], ["Barry", "barry"], ["Nabil", "hop"], ["Tili", "hau"], ["Travis", "bede"], ["Gladio", "gladion"], ["Rosemary", "marnie"]];
+  const CLA = [["Gamin", "youngster", [0, 6, 2]], ["Fillette", "lass", [0, 17, 11]], ["Scout", "bugcatcher", [6]], ["Montagnard", "hiker", [5, 4]], ["Nageur", "swimmer", [10]], ["Nageuse", "swimmerf", [10]], ["Scientifique", "scientist", [12, 8, 3]], ["Karatéka", "blackbelt", [1]], ["Combattante", "battlegirl", [1]], ["Canon", "beauty", [17, 11]], ["Pêcheur", "fisherman", [10]], ["Campeur", "camper", [11, 4]], ["Pique-niqueuse", "picnicker", [11, 0]], ["Ornithologue", "birdkeeper", [2]], ["Kinésiste", "psychicf", [13]], ["Ruinemaniac", "ruinmaniac", [4, 5, 7]], ["Marin", "sailor", [10, 1]], ["Jongleur", "juggler", [13, 0]], ["Médium", "medium", [7]], ["Skieur", "skier", [14]], ["Skieuse", "skierf", [14]], ["Dracologue", "dragontamer", [15]], ["Motard", "biker", [3, 16]], ["Guitariste", "guitarist", [12, 3]], ["Cracheur de feu", "firebreather", [9]], ["Pyromane", "burglar", [9, 16]], ["Ouvrier", "worker", [8, 5]], ["Loubard", "roughneck", [16, 3]], ["Clown", "clown", [12, 17]], ["Pokémon Ranger", "pokemonranger", [11, 6, 9]], ["Topdresseur", "acetrainer", 0], ["Topdresseuse", "acetrainerf", 0], ["Vétéran", "veteran", 0], ["Gentleman", "gentleman", 0], ["Éleveuse", "pokemonbreederf", 0], ["Sbire Rocket", "rocketgrunt", [3, 16, 4]], ["Sbire Galaxie", "galacticgrunt", [13, 3, 16]], ["Sbire Plasma", "plasmagrunt", [16, 7, 8]], ["Sbire Skull", "skullgrunt", [3, 16]]];
+  const tirage = (z, L, o = {}) => {
+    const v = z.v, bio = o.ty || BIO[z.lieu][1];
+    for (let i = 0; i < 6000; i++) {
+      const p = de1(RACINES), f = force0(p.id), leg = rare(p.id);
+      if (leg && !z.ha.r && i < 5000 && (o.boss ? v < 60 || rand(5) : o.dr ? v < 120 || rand(12) : v < 50 || rand(120))) continue;
+      if (!z.ha.r && i < 4000 && !p.t.some(t => bio.includes(t))) continue;
+      if (!leg && !z.ha.r && i < 3000 && (f > 445 + v * 3 + (o.boss ? 70 : 0) || f < 300 + Math.min(v, 120) * 1.4 + (o.boss ? 60 : 0))) continue;
+      return evolue(p.id, L + (o.boss ? 4 : o.dr ? 2 : 0));
+    }
+    return 129;
+  };
+  const dur = (z, m, x = 0) => { const n = Math.max(0, Math.floor((z.v - 200) / 20)) + x; if (n) m.v = EV.map(() => n); if (z.v > 250) m.i = { ...m.i, restes: Math.min(4, Math.floor(z.v / 250)) }; return m; };
+  const equipe = (z, l, L, o = {}) => l.map((k, i) => { const m = cree(k, nivo(L - (l.length - 1 - i) * L * .03), { ha: z.ha, fort: z.v > 12, chr: 200, spe: o.spe || 60 }); m.dr = 1; if (z.v > 50 && (o.obj || !rand(3))) m.o = de1(SACO); return dur(z, m); });
+  const prepare = z => {
+    const v = z.v, L = nivV(v), F = L * Math.min(1, .82 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
+    let a;
+    if (!z.inf && v === 200 || z.inf && v % 250 === 0) {
+      const k = NPS.get("eternatus") ? NPS.get("eternatus").id : 890, m = cree(k, nivo(L * 1.2), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 1 });
+      m.bar = 6; m.c = false; a = { y: "s", bos: 1, n: nP(k), l: [dur(z, m, 2)], zik: "bUG_NS0xqSY", dit: "Il attend au bout du chemin depuis le début." };
+    } else if (r >= 0) {
+      const l = z.riv.l.slice(0, r + 2).map(k => evolue(k, L + 4)); l.push(l.shift());
+      a = { y: "d", riv: 1, n: z.riv.n, spr: z.riv.s, l: equipe(z, l, F * 1.05, { obj: r > 1 }), zik: "-4vpdkEkup8", dit: ["Déjà là ? Montre ce que tu as attrapé.", "J'ai changé d'équipe, tu vas voir.", "On s'est encore croisés. Cette fois je gagne.", "Mon équipe est presque parfaite.", "Plus rien ne m'arrête.", "Le dernier. Donne tout."][r] };
+    } else if (ch >= 0) {
+      const b = BOSS[z.inf && v > 200 ? ch : Math.min(BOSS.length - 1, v === 190 ? 12 : v > 181 ? 8 + (v - 182) / 2 : ch < 8 ? ch : 7)], l = b[5].map(k => { const q = mega(PKI.get(k)) ? k : parent(k); return mega(PKI.get(k)) ? v > 100 ? k : NPS.get(toID(esp({ id: k }).baseSpecies)).id : evolue(q, L + 4); });
+      a = { y: "d", cha: 1, n: b[0], spr: b[1], l: equipe(z, l.slice(-borne(2 + Math.floor(v / 30), 2, 6)), F * 1.1, { obj: v > 30 }), zik: b[3], dit: b[6] };
+    } else if (v % 10 === 0) {
+      const m = cree(tirage(z, L * 1.15, { boss: 1 }), nivo(F * 1.2 + 1), { ha: z.ha, fort: v > 25, spe: v > 60 ? 2 : 8 });
+      m.bar = v < 30 ? 2 : v < 80 ? 3 : v < 150 ? 4 : 5; if (v >= 70) m.v = EV.map(() => Math.floor(v / 60));
+      a = { y: "s", bos: 1, n: "Boss", l: [dur(z, m)] };
+    } else if (v > 3 && (v % 5 === 0 || !rand(6))) {
+      const bio = BIO[z.lieu][1], c = de1(CLA.filter(x => !x[2] ? v > 25 : x[2].some(t => bio.includes(t)))), n = borne(1 + Math.floor((v + rand(20)) / 28), 1, 5);
+      a = { y: "d", n: c[0], spr: c[1], l: equipe(z, Array.from({ length: n }, () => tirage(z, L, { dr: 1, ty: c[2] || 0 })), L * (n > 1 ? .96 : 1.02)) };
+    } else a = { y: "s", n: "Sauvage", l: [dur(z, cree(tirage(z, L), nivo(L * (.97 + Math.random() * .1)), { ha: z.ha, spe: z.o.talent ? 10 : 22, chr: z.o.chroma ? 14 : 40 }))] };
+    z.adv = a;
+  };
+
+  const blesse = z => z.t.some(m => m.h > 0 && m.h < 1), mort = z => z.t.some(m => !m.h), malade = z => z.t.some(m => m.h && m.s), vides = z => z.t.some(m => (m.pp || []).some((n, i) => m.m[i] && n < ppMax(m.m[i]) * .5));
+  const ppMax = x => { const M = Dex.moves.get(x); return M.noPPBoosts ? M.pp : Math.floor(M.pp * 8 / 5); };
+  const soigne = (m, q) => { m.h = Math.min(1, m.h + q); };
+  const pile1 = (m, k, n = 1) => { m.i = { ...m.i, [k]: ((m.i || {})[k] || 0) + n }; };
+  const TYO = ["silk-scarf", "black-belt", "sharp-beak", "poison-barb", "soft-sand", "hard-stone", "silver-powder", "spell-tag", "metal-coat", "charcoal", "mystic-water", "miracle-seed", "magnet", "twisted-spoon", "never-melt-ice", "dragon-fang", "black-glasses", "fairy-feather"];
+  const TYON = ["Mouchoir Soie", "Ceinture Noire", "Bec Pointu", "Pic Venin", "Sable Doux", "Pierre Dure", "Poudre Argentée", "Rune Sort", "Peau Métal", "Charbon", "Eau Mystique", "Graine Miracle", "Aimant", "Cuillère Tordue", "Glace Éternelle", "Croc Dragon", "Lunettes Noires", "Plume Enchantée"];
+  const VITN = [["PV Plus", "hp-up"], ["Protéine", "protein"], ["Fer", "iron"], ["Calcium", "calcium"], ["Zinc", "zinc"], ["Carbone", "carbos"]];
+  const DAPI = "twisted-spoon ability-capsule black-glasses silver-powder never-melt-ice fairy-feather oval-charm ability-patch shiny-charm key-stone tera-orb mega-ring dna-splicers".split(" ");
+  const BAL = { p: ["Poké Ball", 1, "poke-ball"], s: ["Super Ball", 1.5, "great-ball"], h: ["Hyper Ball", 2, "ultra-ball"], m: ["Master Ball", 255, "master-ball"] };
+  const RANG = [["Commun", "#ffeccb"], ["Super", "#5fb0ff"], ["Hyper", "#ffcb05"], ["Rare", "#ff5a4f"]];
+  const ico = n => `<img class="oi" src="${DAPI.includes(n) ? API : SD + "sprites/itemicons/"}${n}.png" alt="">`;
+  const megas = k => PK.filter(p => mega(p) && p.d === PKI.get(k).d && P.has(p.id)).map(p => p.id);
+  const OBJ = {
+    pot: { n: a => ["Potion", "Super Potion", "Hyper Potion", "Potion Max"][a], d: a => "Rend " + [25, 45, 70, 100][a] + " % des PV.", i: a => ["potion", "super-potion", "hyper-potion", "max-potion"][a], c: m => m.h > 0 && m.h < 1, f: (z, m, a) => soigne(m, [.25, .45, .7, 1][a]) },
+    gue: { n: () => "Guérison", d: () => "Tous les PV, et plus aucun statut.", i: () => "full-restore", c: m => m.h > 0 && (m.h < 1 || m.s), f: (z, m) => { m.h = 1; m.s = ""; } },
+    rap: { n: a => a ? "Rappel Max" : "Rappel", d: a => a ? "Ranime un Pokémon avec tous ses PV." : "Ranime un Pokémon avec la moitié de ses PV.", i: a => a ? "max-revive" : "revive", c: m => !m.h, f: (z, m, a) => { m.h = a ? 1 : .5; m.s = ""; } },
+    cen: { n: () => "Cendre Sacrée", d: () => "Ranime et soigne toute l'équipe.", i: () => "sacred-ash", f: z => z.t.forEach(m => { m.h = 1; m.s = ""; m.pp = []; }) },
+    tso: { n: () => "Total Soin", d: () => "Guérit le poison, la brûlure, le sommeil et le reste.", i: () => "full-heal", c: m => m.h > 0 && m.s, f: (z, m) => { m.s = ""; } },
+    eth: { n: a => a ? "Max Élixir" : "Élixir", d: a => a ? "Rend tous les PP d'un Pokémon." : "Rend 10 PP à chaque attaque d'un Pokémon.", i: a => a ? "max-elixir" : "elixir", c: m => (m.pp || []).some((n, i) => m.m[i] && n < ppMax(m.m[i])), f: (z, m, a) => { m.pp = a ? [] : m.pp.map((n, i) => m.m[i] ? Math.min(ppMax(m.m[i]), n + 10) : n); } },
+    bal: { n: (a, q) => q + " " + BAL[a][0] + (q > 1 ? "s" : ""), d: a => ({ p: "Pour attraper les Pokémon sauvages.", s: "Attrape une fois et demie mieux.", h: "Attrape deux fois mieux.", m: "Ne rate jamais." })[a], i: a => BAL[a][2], f: (z, m, a, q) => { z.b[a] = Math.min(99, z.b[a] + q); } },
+    bon: { n: a => a ? "Bonbons pour tous" : "Super Bonbon", d: a => "Un niveau de plus" + (a ? " pour toute l'équipe." : "."), i: () => "rare-candy", c: a => true, tous: 1, f: (z, m, a) => (a ? z.t : [m]).forEach(x => monte(z, x, 1, 1)) },
+    vit: { n: a => VITN[a][0], d: a => "+10 % en " + STN[a] + ", pour toujours. Ça se cumule.", i: a => VITN[a][1], c: () => true, f: (z, m, a) => { m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[a]++; } },
+    typ: { n: a => TYON[a], d: a => "Attaques " + TYX[a][0] + " +20 %. Ça se cumule.", i: a => TYO[a], c: () => true, f: (z, m, a) => pile1(m, "t" + a) },
+    ten: { n: a => nO(a), d: a => dO(a), i: a => a, c: () => true, f: (z, m, a) => { m.o = a; } },
+    ct: { n: a => "CT " + nC(a), d: a => { const M = Dex.moves.get(a); return TYX[ti(M.type)][0] + (M.basePower ? ", puissance " + M.basePower : ", statut") + ". Choisis qui l'apprend."; }, i: a => "tm-" + Dex.moves.get(a).type.toLowerCase(), c: (m, a, z) => !m.m.includes(a) && (z.ha.a || sait(m, a)), f: (z, m, a) => { if (m.m.length < 4) m.m.push(a); else z.file.push({ y: "cp", u: m.u, m: a }); } },
+    pep: { n: a => a ? "Maxi Pépite" : "Pépite", d: a => "Se revend tout de suite.", i: a => a ? "big-nugget" : "nugget", f: (z, m, a) => { z.ar += baseA(z.v) * (a ? 8 : 3); } },
+    pil: { n: a => ({ restes: "Restes", coque: "Grelot Coque", bandeau: "Bandeau", griffe: "Vive Griffe", lent: "Lentilscope", roche: "Roche Royale", baie: "3 Baies Sitrus", multi: "Multi-Lentille" })[a], d: a => ({ restes: "Rend 1/16 des PV à chaque tour.", coque: "Rend 1/8 des dégâts infligés.", bandeau: "10 % de chances de tenir à 1 PV.", griffe: "10 % de chances de jouer en premier.", lent: "Plus de coups critiques.", roche: "10 % de chances d'apeurer.", baie: "Se mange toute seule sous la moitié des PV.", multi: "Chaque attaque frappe une fois de plus, 25 % de dégâts en plus." })[a] + (a === "baie" ? "" : " Ça se cumule."), i: a => ({ restes: "leftovers", coque: "shell-bell", bandeau: "focus-band", griffe: "quick-claw", lent: "scope-lens", roche: "kings-rock", baie: "sitrus-berry", multi: "wide-lens" })[a], c: () => true, f: (z, m, a) => pile1(m, a, a === "baie" ? 3 : 1) },
+    eq: { n: a => ({ exp: "Multi Exp", oeuf: "Œuf Chance", piece: "Pièce Rune", chroma: "Charme Chroma", talent: "Charme Talent", tera: "Orbe Téra" })[a], d: a => ({ exp: "Ceux qui ne se battent pas gagnent plus d'expérience.", oeuf: "Toute l'équipe gagne 25 % d'expérience en plus.", piece: "30 % d'argent en plus.", chroma: "Beaucoup plus de chromatiques.", talent: "Deux fois plus de Pokémon spéciaux.", tera: "Une Téracristallisation par combat." })[a], i: a => ({ exp: "exp-share", oeuf: "lucky-egg", piece: "amulet-coin", chroma: "shiny-charm", talent: "oval-charm", tera: "tera-orb" })[a], f: (z, m, a) => { z.o[a] = (z.o[a] || 0) + 1; } },
+    cap: { n: () => "Capsule Talent", d: () => "Change le talent du Pokémon pour un autre des siens.", i: () => "ability-capsule", c: m => P.get(m.k).tal.length > 1, f: (z, m) => { m.a = de1(P.get(m.k).tal.filter(t => t !== m.a)); note(z, nomC(m) + " a maintenant le talent " + nT(m.a) + "."); } },
+    pas: { n: a => "Pilule " + nT(a), d: a => "Un deuxième talent, en plus du sien : " + dT(a), i: () => "ability-patch", c: (m, a) => m.a !== a && !(m.pa || []).includes(a), f: (z, m, a) => { m.pa = (m.pa || []).concat(a); } },
+    fus: { n: () => "Pointeau ADN", d: () => "Fusionne deux Pokémon de ton équipe en un seul.", i: () => "dna-splicers", c: m => !m.fu, f: () => {} },
+    meg: { n: () => "Méga-Gemme", d: () => "Méga-Évolution définitive.", i: () => "key-stone", c: m => !m.fu && megas(m.k).length && !mega(PKI.get(m.k)), f: (z, m) => { const k = de1(megas(m.k)); note(z, nomC(m) + " devient " + nP(k) + " !"); m.k = k; if (!z.ha.t) m.a = P.get(k).tal[0]; } },
+    oeu: { n: a => ["Œuf", "Œuf rare", "Œuf légendaire"][a], d: a => "Éclot dans dix vagues et débloque un Pokémon pour tes prochains départs.", i: () => "mystery-egg", f: (z, m, a) => { z.oeufs.push({ v: z.v + 10, r: a }); } }
+  };
+  const dT = a => (T.get(a) || {}).d || "", sait = (m, a) => apprend(m.k).includes(a) || m.fu && apprend(m.fu).includes(a);
+  const baseA = v => Math.round(12 * (1 + v / 9) ** 1.45) * 10;
+  const cible = (z, c) => { const o = OBJ[c[0]]; return !!o.c && !(o.tous && c[1]); };
+  const possibles = (z, c) => cible(z, c) ? z.t.map((m, i) => i).filter(i => OBJ[c[0]].c(z.t[i], c[1], z)) : [];
+  const CTX = CI.filter(x => { const M = Dex.moves.get(x); return M.exists && !M.isZ && !M.isMax && !["struggle", "sketch", "celebrate", "holdhands", "splash", "happyhour", "revivalblessing", "teleport", "batonpass", "shedtail"].includes(x); });
+  const ctAu = (z, r) => { for (let i = 0; i < 60; i++) { const m = de1(z.t), a = de1(z.ha.a ? CTX : apprend(m.k).filter(x => CTX.includes(x))), M = Dex.moves.get(a); if (m.m.includes(a)) continue; const p = (M.basePower || (M.category === "Status" ? 65 : 70)) * (M.multihit ? 2.5 : 1); if (p >= [0, 60, 85][r] && p <= [65, 90, 400][r]) return ["ct", a]; } return ["pep", 0]; };
+  const lot = (z, r) => {
+    const H = [
+      () => [[["bal", "p", 5], 6], [["pot", 0], blesse(z) ? 9 : 0], [["pot", 1], blesse(z) && z.v > 15 ? 6 : 0], [["eth", 0], vides(z) ? 5 : 0], [["bon", 0], 4], [["tso", 0], malade(z) ? 5 : 0], [["rap", 0], mort(z) ? 7 : 0], [ctAu(z, 0), 5]],
+      () => [[["bal", "s", 5], 5], [["pot", 2], blesse(z) ? 6 : 0], [["rap", 0], mort(z) ? 10 : 0], [["vit", rand(6)], 9], [["typ", ti(de1(typesM(de1(z.t))))], 7], [["ten", de1(SACO)], 5], [["pep", 0], 3], [ctAu(z, 1), 6], [["bon", 1], 3], [["eq", "exp"], (z.o.exp || 0) < 3 ? 3 : 0], [["pil", "baie"], 4]],
+      () => [[["bal", "h", 5], 4], [["pot", 3], blesse(z) ? 5 : 0], [["rap", 1], mort(z) ? 9 : 0], [["pil", de1(["restes", "coque", "bandeau", "griffe", "lent", "roche"])], 14], [["eq", de1(["exp", "oeuf", "piece"])], 5], [["cap", 0], 3], [["pep", 1], 3], [ctAu(z, 2), 6], [["oeu", 0], 4], [["bon", 1], 4]],
+      () => [[["bal", "m", 1], 4], [["pas", de1(TALB)], 8], [["pil", "multi"], 4], [["fus", 0], z.t.length > 1 ? 5 : 0], [["meg", 0], z.t.some(m => OBJ.meg.c(m)) ? 7 : 0], [["eq", de1(["chroma", "talent", "tera"].filter(k => !z.o[k]).concat("oeuf"))], 4], [["cen", 0], mort(z) ? 4 : 0], [["oeu", 1 + !rand(6)], 4]]
+    ][r]().filter(x => x[1] && (!cible(z, x[0]) || possibles(z, x[0]).length));
+    let t = Math.random() * H.reduce((a, x) => a + x[1], 0);
+    for (const x of H) if ((t -= x[1]) <= 0) return x[0].concat(x[0][0] === "bal" ? [] : []);
+    return ["pep", 0];
+  };
+  const chanceux = z => z.t.filter(m => m.c).length;
+  const butin = z => {
+    const n = z.adv.y === "d" || z.adv.bos ? 4 : 3, l = [];
+    for (let i = 0; l.length < n && i < 60; i++) {
+      const x = rand(1000) - chanceux(z) * 22 - (z.adv.cha || z.adv.riv || z.adv.bos ? 60 : 0), r = Math.max(l.length ? 0 : z.adv.cha || z.adv.bos ? 2 : z.adv.y === "d" ? 1 : 0, x < 22 ? 3 : x < 120 ? 2 : x < 370 ? 1 : 0), c = lot(z, r);
+      if (!l.some(q => q.c[0] === c[0] && q.c[1] === c[1])) l.push({ r, c });
+    }
+    return l.sort((a, b) => a.r - b.r);
+  };
+  const boutique = z => {
+    const v = z.v, l = [[["pot", 0], .3, 1], [["eth", 0], .5, 1], [["rap", 0], 1.8, 1], [["bal", "p", 5], .6, 1], [["pot", 1], .55, 11], [["tso", 0], .7, 11], [["bal", "s", 5], 1.1, 15], [["pot", 2], .9, 31], [["eth", 1], 1.2, 31], [["bal", "h", 5], 1.7, 45], [["rap", 1], 3, 51], [["pot", 3], 1.5, 61], [["gue", 0], 1.9, 71], [["cen", 0], 9, 91]];
+    return l.filter(x => v >= x[2] && !(x[0][0] === "pot" && l.some(y => y[0][0] === "pot" && y[0][1] === x[0][1] + 2 && v >= y[2]))).map(x => ({ c: x[0], p: Math.round(baseA(v) * x[1] / 10) * 10 }));
+  };
+  const prixR = z => Math.round(baseA(z.v) * .5 * 2 ** z.re / 10) * 10;
+
+  const note = (z, t) => { z.msg.push(t); if (z.msg.length > 14) z.msg.shift(); };
+  const monte = (z, m, dn, fort) => {
+    const cap = fort ? 9999 : capV(z.v), av = m.lv;
+    m.x += dn;
+    while (m.x >= 1 && m.lv < cap) {
+      m.x--; m.lv++;
+      if (z.ha.a) { if (!rand(3)) z.file.push({ y: "cp", u: m.u, m: de1(CTX) }); }
+      else lecons(m.k).filter(x => x[0] === m.lv).forEach(x => { if (m.m.includes(x[1])) return; if (m.m.length < 4) { m.m.push(x[1]); note(z, nomC(m) + " apprend " + nC(x[1]) + "."); } else z.file.push({ y: "cp", u: m.u, m: x[1] }); });
+      evolution(z, m);
+    }
+    if (m.lv >= cap) m.x = Math.min(m.x, .99);
+    if (m.lv > av) note(z, nomC(m) + " passe au niveau " + m.lv + ".");
+  };
+  const evolution = (z, m) => {
+    if (z.file.some(e => e.y === "evo" && e.u === m.u) || m.non === m.lv) return;
+    let l = [];
+    if (z.ha.e) { if (m.lv % 16 === 0) for (let i = 0; i < 900 && !l.length; i++) { const p = de1(PK); if (!mega(p) && P.has(p.id) && p.id !== m.k && total(p) > Math.min(560, total(PKI.get(m.k)) + 20) && (!rare(p.id) || !rand(8))) l = [p.id]; } }
+    else l = suites(m.k).filter(k => seuil(esp({ id: k })) <= m.lv);
+    if (l.length) z.file.push({ y: "evo", u: m.u, l });
+  };
+  const mue = (z, m, k) => {
+    const av = nomC(m), i = P.get(m.k).tal.indexOf(m.a); m.k = k;
+    if (!z.ha.t) m.a = P.get(k).tal[i] || P.get(k).tal[0];
+    if (z.ha.s) m.rs = shuffle(PKI.get(k).s.slice());
+    note(z, av + " évolue en " + nP(k) + " !");
+    lecons(k).filter(x => x[0] <= 1).slice(0, 2).forEach(x => { if (z.ha.a || m.m.includes(x[1]) || !degats(x[1])) return; if (m.m.length < 4) m.m.push(x[1]); else z.file.push({ y: "cp", u: m.u, m: x[1] }); });
+  };
+  const eclosions = z => { z.oeufs.filter(o => o.v <= z.v).forEach(o => { const l = RACINES.filter(p => o.r === 2 ? rare(p.id) : !rare(p.id) && (o.r ? cout0(p.id) > 3 : true)), n = l.filter(p => !fiche0(p.id)), p = de1(n.length && rand(4) ? n : l), m = { k: p.id, a: de1(P.get(p.id).tal), c: !rand(8) }; debloque(m, 5); z.file.push({ y: "oeuf", k: p.id, c: m.c }); }); z.oeufs = z.oeufs.filter(o => o.v > z.v); };
+
+  const rog = () => G().rog, enreg = () => { const z = rog(); if (z.u) { z.maj = Date.now(); RG.run[z.mo] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde(); } commit("arene"); };
+  const neuf = m => ({ mo: m, ph: "depart" });
+  const lance0 = (d, m) => {
+    const ha = m === "rha" ? Object.fromEntries(Object.keys(HAS).map(k => [k, !!(d.ha || {})[k]])) : {}, z = { mo: m, u: Date.now().toString(36) + rand(1e6).toString(36), v: 1, inf: m === "rin" || !!ha.i, ha, t: [], ar: 160, b: { p: 6, s: 0, h: 0, m: 0 }, o: {}, oeufs: [], lieu: "prairie", zik: "", ph: "", file: [], msg: [], re: 0, pris: [], stat: { ko: 0, cap: 0, ch: 0 } };
+    let pts = 10;
+    const l = ha.d ? Array.from({ length: 3 }, () => ({ k: de1(RACINES.filter(p => !rare(p.id) || !rand(9))).id })) : (d.l || []).filter(e => e && fiche0(e.k) && (pts -= cout(e.k)) >= 0).slice(0, 6);
+    l.forEach(e => { const f = fiche0(e.k) || [1, 0, 0], tl = P.get(e.k).tal, m2 = cree(e.k, 5, { ha, spe: 1e9 }); if (!ha.t) m2.a = tl[e.a] && (e.a === 0 || f[2] >> e.a & 1) ? tl[e.a] : tl[0]; if (!ha.d) m2.c = !!(e.c && f[0] & 2); if (f[0] & 4) m2.pa = [...new Set((m2.pa || []).concat(passif(e.k)))]; m2.iv = m2.iv.map(x => Math.max(x, 12)); z.t.push(m2); });
+    if (!z.t.length) return;
+    const v = de1(RIVX), q = shuffle(DEP.filter(k => !z.t.some(m2 => m2.k === k)))[0], pool = shuffle(RACINES.filter(p => !rare(p.id) && force0(p.id) > 460).map(p => p.id));
+    z.riv = { n: v[0], s: v[1], l: [q, ...pool.slice(0, 5), pool[6]] };
+    air(z);
+    G().rog = z; RG.nb++;
+    prepare(z); va();
+  };
+  const air = z => { const l = ZIK.filter(x => x.d === z.lieu), q = l.length && rand(3) ? l : ZIK; z.zik = de1(q).id; };
+  const va = () => {
+    const g = G(), z = rog(), R = X.R, a = z.adv;
+    if (!z.t.some(m => m.h)) return fin(z, 0);
+    [R.names, R.looks, R.ids].forEach(l => l.splice(1));
+    R.names.push(a.n + " (ordi)"); R.looks.push(X.randomLook()); if (online()) R.ids.push("ordi1");
+    z.ph = "va"; z.ix = z.t.map((_, i) => i).filter(i => z.t[i].h > 0); z.msg = []; z.re = 0; z.pris = [];
+    Object.assign(g, { rg: 1, h: 1, eq: [z.ix.map(i => jeu(z.t[i])), a.l.map(jeu)], ordre: [0, 1], fmt: "solo", niv: false, tera: !!z.o.tera, gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? z.v < 40 ? 0 : 1 : z.v < 16 ? 0 : z.v < 70 ? 1 : 2, zik: a.zik || z.zik, lieu: z.lieu });
+    z.maj = Date.now(); RG.run[z.mo] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde();
+    demarre();
+  };
+
+  const tauxC = k => { const p = PKI.get(k); return /l/.test(p.c) ? 12 : /[fu]/.test(p.c) ? 24 : borne(255 - (total(p) - 200) * .7, 40, 255); };
+  const proba = b => { const f = cb().b.sides[1].active[0], z = rog(); if (BAL[b][1] > 100) return 1; const x = (3 * f.maxhp - 2 * f.hp) / (3 * f.maxhp) * tauxC(z.adv.l[0].k) * BAL[b][1] * (["slp", "frz"].includes(f.status) ? 2.5 : f.status ? 1.5 : 1); return Math.min(1, (x / 255) ** .75); };
+  const barre = () => { const f = cb().b.sides[1].active[0]; return f && f.mkbar && f.mkbar.n > 1; };
+  const lance = (k, d) => {
+    const g = G(), z = rog(), B = cb().b, r = B.sides[0].activeRequest;
+    if (!attend(0) || !r || r.forceSwitch || z.adv.y !== "s") return;
+    if (k === "bal") {
+      if (!(z.b[d] > 0) || barre()) return;
+      z.b[d]--;
+      const p = proba(d), q = p ** .25; let n = 0; while (n < 4 && Math.random() < q) n++;
+      g.coups.push({ bal: d, n: Math.min(3, n), ok: n > 3 || p === 1, a: n > 3 || p === 1 ? null : ordi(1) });
+    } else {
+      if (z.adv.bos) return;
+      const a = B.sides[0].active[0], f = B.sides[1].active[0], ok = Math.random() < borne(.5 + .4 * (a.getStat("spe") - f.getStat("spe")) / f.getStat("spe"), .35, .97);
+      g.coups.push({ fui: 1, ok, a: ok ? null : ordi(1) });
+    }
+    g.att = {};
+    avance();
+  };
+
+  const fin = (z, g) => {
+    const l = z.t.slice().sort((a, b) => puiss(b) - puiss(a));
+    z.ph = "fin"; z.g = g; z.nv = [];
+    RG.fini = RG.fini.concat(z.u).slice(-40); delete RG.run[z.mo];
+    if (z.v >= 10 && l[0]) honore(z, l[0]);
+    z.oeufs = []; garde(1); z.u = "";
+    commit("arene");
+  };
+  const honore = (z, m) => {
+    const id = m.u + "." + (z.u || z.v), e = { id, v: z.v, d: Date.now(), x: propre(m) };
+    if (!e.x || RG.pan.some(q => q.id === id)) return;
+    RG.pan.push(e); z.nv.push(m.u);
+    RG.pan.sort((a, b) => puiss(b.x) - puiss(a.x));
+    RG.pan.splice(PMAX).forEach(q => RG.ote.push(q.id));
+    RG.ote = RG.ote.filter(q => q !== id || !RG.pan.some(w => w.id === q)).slice(-80);
+  };
+  const ent = (x, a, b, d) => Number.isFinite(x) ? borne(Math.round(x), a, b) : d;
+  const propre = m => {
+    if (!m || !PKI.has(m.k) || !P.has(m.k)) return null;
+    const cp = [...new Set((Array.isArray(m.m) ? m.m : []).map(toID))].filter(x => C.has(x)).slice(0, 4), six = (l, a, b, d) => EV.map((_, i) => ent((l || [])[i], a, b, d)), r = { k: m.k, u: String(m.u || "x").slice(0, 12), lv: ent(m.lv, 1, 9999, 5), x: 0, a: T.has(m.a) ? m.a : P.get(m.k).tal[0], m: cp.length ? cp : ["tackle"], iv: six(m.iv, 0, 31, 15), n: NATS.includes(m.n) ? m.n : "Serious", c: !!m.c, h: 1 };
+    if (m.fu && PKI.has(m.fu) && P.has(m.fu)) r.fu = m.fu;
+    if (m.o && O.has(m.o)) r.o = m.o;
+    if (m.sp) r.sp = 1;
+    const pa = (Array.isArray(m.pa) ? m.pa : []).filter(t => T.has(t)).slice(0, 12); if (pa.length) r.pa = pa;
+    if (m.v) r.v = six(m.v, 0, 5000, 0);
+    if (Array.isArray(m.rt)) { const t = m.rt.filter(x => TYE.includes(x)).slice(0, 2); if (t.length) r.rt = t; }
+    if (Array.isArray(m.rs)) r.rs = six(m.rs, 1, 255, 60);
+    if (m.i && typeof m.i === "object") { const i = {}; Object.keys(m.i).forEach(k => { if (/^(restes|coque|bandeau|griffe|lent|roche|baie|multi|t\d{1,2})$/.test(k)) i[k] = ent(m.i[k], 0, k === "multi" ? 9 : 5000, 0); }); r.i = i; }
+    return r;
+  };
+
+  const apres = () => {
+    const g = G(), z = rog(), B = cb().b, a = z.adv, pr = g.coups.some(c => c && c.bal && c.ok), fui = g.coups.some(c => c && c.fui && c.ok), ok = pr || fui || gagnants().includes(0), R = X.R;
+    let tete = -1;
+    B.sides[0].pokemon.forEach(p => { const i = z.ix[+p.name], m = z.t[i]; m.h = p.fainted || !p.hp ? 0 : p.hp / p.maxhp; m.s = m.h ? p.status : ""; if (!p.transformed) m.pp = p.baseMoveSlots.map(s => s.pp); if ((m.i || {}).baie) m.i.baie = p.mkbaie || 0; if (p.isActive && m.h) tete = i; m.vu = p.mkvu ? 1 : 0; });
+    const foe = B.sides[1].pokemon, tomb = foe.filter(p => p.fainted || !p.hp).length;
+    [R.names, R.looks, R.ids].forEach(l => l.splice(1));
+    Object.assign(g, { phase: "rog", coups: [], att: {}, ordre: [0], eq: [[]] });
+    z.stat.ko += tomb;
+    if (!ok) return fin(z, 0);
+    if (tete > 0) z.t.unshift(z.t.splice(tete, 1)[0]);
+    if (!fui) {
+      const nv = nivV(z.v), gr = nivV(z.v + 1) - nv, kx = a.cha || a.riv || a.bos ? 2 : a.y === "d" ? 1.5 : 1, mx = 1 + .25 * (z.o.oeuf || 0);
+      z.t.filter(m => m.h).forEach(m => { const q = (gr + Math.max(-gr * .8, (nv + 1 + 2.5 / Math.sqrt(z.v) + nv * .02 * (mx - 1) * 4 - m.lv) * .25)) * (1 + (kx - 1) * .35) * mx; monte(z, m, Math.max(.04, q) * (m.vu ? 1 : Math.min(1, .3 + .3 * (z.o.exp || 0)))); });
+      const or = Math.round(baseA(z.v) * (a.cha || a.riv ? 3 : a.y === "d" ? 1.6 : a.bos ? 2 : .45) * (1 + .3 * (z.o.piece || 0)) / 10) * 10;
+      z.ar += or; note(z, "+ " + nb(or) + " ₽");
+    }
+    if (pr) {
+      const m = { ...a.l[0], u: a.l[0].u, h: Math.max(.05, foe[0].hp / foe[0].maxhp), s: foe[0].status || "", x: 0 };
+      ["bar", "dr", "v", "i"].forEach(k => delete m[k]);
+      const nv = debloque(m); z.stat.cap++; if (m.c) z.stat.ch++;
+      note(z, nomC(m) + (m.c ? " chromatique" : "") + " est attrapé !" + (nv ? " " + nP(nv) + " est débloqué pour tes prochains départs." : ""));
+      if (z.t.length < 6) z.t.push(m); else z.file.unshift({ y: "plein", x: m });
+    }
+    if (a.cha) z.oeufs.push({ v: z.v + 10, r: rand(5) ? 0 : 1 });
+    if (!z.inf && z.v === 200) return fin(z, 1);
+    eclosions(z);
+    if (fui) return z.file.length ? (z.sau = 1, suivant(z)) : prochaine(z);
+    z.bu = butin(z); z.sh = boutique(z);
+    suivant(z);
+  };
+  const suivant = z => {
+    while (z.file.length && z.file[0].u && !z.t.some(m => m.u === z.file[0].u)) z.file.shift();
+    const e = z.file[0];
+    if (e && e.y === "cp") { const m = z.t.find(q => q.u === e.u); if (m.m.includes(e.m)) { z.file.shift(); return suivant(z); } }
+    if (e) z.ph = "ev";
+    else if (z.sau) { z.sau = 0; return prochaine(z); }
+    else if (z.pas) { z.pas = 0; return prochaine(z); }
+    else z.ph = "butin";
+    enreg();
+  };
+  const prochaine = z => {
+    z.v++;
+    if (z.v % 10 === 1) {
+      z.t.forEach(m => { m.h = 1; m.s = ""; m.pp = []; });
+      z.ph = "carte"; z.ca = shuffle(Object.keys(BIO).filter(k => k !== z.lieu)).slice(0, 3); z.adv = null;
+      return enreg();
+    }
+    prepare(z); va();
+  };
+
+  const agit = (d, who) => {
+    const g = G(), z = g.rog;
+    if (g.phase !== "rog" || !Array.isArray(d)) return;
+    const [a, i, c, e] = d;
+    if (g.rg === 2 || z.ph === "duel") return agitDuel(d, who);
+    if (a === "pars" && z.ph === "depart" && i && typeof i === "object") return lance0(i, g.mode);
+    if (a === "repr" && z.ph === "depart" && RG.run[g.mode]) { g.rog = JSON.parse(JSON.stringify(RG.run[g.mode])); if (g.rog.ph === "va") return va(); return commit("arene"); }
+    if (a === "bonb" && z.ph === "depart") { const f = fiche0(i), p = f && prix(i, c), bit = { p: 4, c1: 8, c2: 16 }[c]; if (!f || f[0] & bit || f[1] < p || c === "c2" && !(f[0] & 8)) return; RG.dx[i] = [f[0] | bit, f[1] - p, f[2]]; garde(); return commit("arene"); }
+    if (a === "oubli") { RG.pan = RG.pan.filter(q => q.id !== i); RG.ote = RG.ote.concat(i).slice(-80); garde(); return commit("arene"); }
+    if (a === "pano" && z.ph === "fin" && z.t[i]) { honore(z, z.t[i]); garde(1); return commit("arene"); }
+    if (a === "fini" && z.ph === "fin") return win({ 0: z.g ? 5 : Math.min(4, Math.floor(z.v / 30)) }, z.g ? "Aventure terminée !" : "Vague " + z.v, (z.g ? "Les 200 vagues sont tombées. " : "Tout le monde est au tapis. ") + z.stat.ko + " K.O., " + z.stat.cap + (z.stat.cap > 1 ? " captures." : " capture."), -1);
+    if (a === "arret" && ["butin", "carte", "ev"].includes(z.ph)) return fin(z, 0);
+    if (["butin", "carte"].includes(z.ph)) {
+      if (a === "tete" && z.t[i]) { z.t.unshift(z.t.splice(i, 1)[0]); return enreg(); }
+      if (a === "lache" && z.t[i] && z.t.length > 1) { note(z, nomC(z.t[i]) + " repart dans la nature."); z.t.splice(i, 1); return enreg(); }
+      if (a === "nom" && z.t[i]) { const t = String(c || "").trim().slice(0, 12); if (t) z.t[i].nom = t; else delete z.t[i].nom; return enreg(); }
+    }
+    if (z.ph === "butin") {
+      if (a === "passe") return prochaine(z);
+      if (a === "relance" && z.ar >= prixR(z)) { z.ar -= prixR(z); z.re++; z.bu = butin(z); return enreg(); }
+      const o = a === "obj" ? z.bu[i] : a === "ach" ? z.sh[i] : null;
+      if (!o || a === "ach" && z.ar < o.p) return;
+      const x = OBJ[o.c[0]], m = z.t[c];
+      if (cible(z, o.c) && (!m || !x.c(m, o.c[1], z))) return;
+      if (o.c[0] === "fus") { const n = z.t[e]; if (!n || n === m || n.fu) return; fusionne(z, m, n); }
+      else x.f(z, m, o.c[1], o.c[2]);
+      if (a === "ach") { z.ar -= o.p; if (z.file.length) return suivant(z); return enreg(); }
+      if (z.file.length) { z.pas = 1; return suivant(z); }
+      return prochaine(z);
+    }
+    if (z.ph === "ev") {
+      const q = z.file[0], m = q.u && z.t.find(w => w.u === q.u);
+      if (a !== "ev") return;
+      z.file.shift();
+      if (q.y === "evo") { if (q.l.includes(i)) mue(z, m, i); else m.non = m.lv; }
+      if (q.y === "cp" && m.m[i]) { note(z, nomC(m) + " oublie " + nC(m.m[i]) + " et apprend " + nC(q.m) + "."); m.m[i] = q.m; if (m.pp) m.pp[i] = ppMax(q.m); }
+      if (q.y === "plein" && z.t[i]) { note(z, nomC(z.t[i]) + " laisse sa place."); z.t[i] = q.x; }
+      return suivant(z);
+    }
+    if (z.ph === "carte" && a === "carte" && z.ca[i]) { z.lieu = z.ca[i]; air(z); prepare(z); return va(); }
+  };
+  const fusionne = (z, m, n) => {
+    const a = nomC(m), b = nomC(n);
+    m.fu = n.k; delete m.nom; m.pa = [...new Set((m.pa || []).concat(n.a, n.pa || []))].filter(t => t !== m.a); m.lv = Math.max(m.lv, n.lv); m.c = m.c || n.c; m.h = Math.max(m.h, n.h);
+    if (n.v) m.v = EV.map((_, i) => ((m.v || [])[i] || 0) + n.v[i]);
+    Object.entries(n.i || {}).forEach(([k, q]) => pile1(m, k, q));
+    m.m = [...new Set(m.m.slice(0, 2).concat(n.m.slice(0, 2), m.m.slice(2), n.m.slice(2)))].slice(0, 4); m.pp = [];
+    z.t.splice(z.t.indexOf(n), 1);
+    note(z, a + " et " + b + " ne font plus qu'un : " + nomC(m) + ".");
+  };
+
+  const agitDuel = (d, who) => {
+    const g = G(), [a, i, c] = d, j = online() ? who : a === "champ" || a === "pret" ? i : 0;
+    if (a === "nb" && hote(who) && [1, 3, 6].includes(i)) { g.du.nb = i; g.du.ok = {}; return commit("arene"); }
+    if (a === "egal" && hote(who)) { g.du.egal = !g.du.egal; g.du.ok = {}; return commit("arene"); }
+    if (a === "champ" && j >= 0 && j < g.h && Array.isArray(c)) { g.du.l[j] = c.map(propre).filter(Boolean).slice(0, 6); delete g.du.ok[j]; return commit("arene"); }
+    if (a === "pret" && g.du.l[j] && g.du.l[j].length) {
+      g.du.ok[j] = !g.du.ok[j];
+      if (!Array.from({ length: g.h }, (_, k) => k).every(k => g.du.ok[k])) return commit("arene");
+      const R = X.R, l = g.du.l.slice(0, g.h).map(x => x.slice(0, g.du.nb));
+      if (g.h === 1) { [R.names, R.looks, R.ids].forEach(q => q.splice(1)); R.names.push("Le fantôme (ordi)"); R.looks.push(X.randomLook()); if (online()) R.ids.push("ordi1"); const top = l[0].reduce((q, m) => Math.max(q, m.lv), 5), o = shuffle(RG.pan.map(e => e.x).filter(x => !l[0].some(m => m.u === x.u))); l.push(Array.from({ length: l[0].length }, (_, k) => o[k] || hasard(top))); }
+      const eq = l.map(x => x.map(m => jeu({ ...m, h: 1, lv: g.du.egal ? 100 : m.lv, dr: 1 })));
+      Object.assign(g, { rg: 2, eq, ordre: [0, 1], fmt: "solo", niv: false, tera: true, gen: 9, reg: [], lvl: 2, zik: "", lieu: "" });
+      return demarre();
+    }
+  };
+  const retour = () => { const g = G(); if (g.h === 1) [X.R.names, X.R.looks, X.R.ids].forEach(q => q.splice(1)); Object.assign(g, { phase: "rog", coups: [], att: {}, ordre: [0, 1].slice(0, g.h), eq: [[], []] }); g.du.ok = {}; commit("arene"); };
+  const hasard = L => { const p = de1(PK.filter(q => !mega(q) && P.has(q.id) && total(q) > 470)), m = cree(p.id, L, { ha: { a: 1, t: 1 }, spe: 2 }); return propre(m); };
+
+  const fusion = n => {
+    const u = X.nuage.uid();
+    if (!u) return;
+    if (RG.uid && RG.uid !== u) { try { localStorage.setItem(CLE + "-" + RG.uid, JSON.stringify(RG)); RG = { ...vide(), ...JSON.parse(localStorage.getItem(CLE + "-" + u) || "{}") }; } catch (e) { RG = vide(); } }
+    RG.uid = u;
+    if (n && typeof n === "object") {
+      n = { ...vide(), ...n };
+      Object.entries(n.dx).forEach(([k, d]) => { if (!P.has(+k) || !Array.isArray(d)) return; const a = RG.dx[k] || [0, 0, 0], paye = (a[0] ^ d[0]) & 28; RG.dx[k] = [a[0] | d[0], paye ? Math.min(a[1], d[1]) : Math.max(a[1], d[1]), a[2] | d[2]]; });
+      RG.ote = [...new Set(RG.ote.concat(n.ote))].slice(-80); RG.fini = [...new Set(RG.fini.concat(n.fini))].slice(-40);
+      RG.pan = RG.pan.concat(n.pan.filter(e => !RG.pan.some(q => q.id === e.id))).filter(e => !RG.ote.includes(e.id)).map(e => ({ ...e, x: propre(e.x) })).filter(e => e.x).sort((a, b) => puiss(b.x) - puiss(a.x)).slice(0, PMAX);
+      ["rcl", "rin", "rha"].forEach(k => { const l = [RG.run[k], n.run[k]].filter(z => z && z.u && !RG.fini.includes(z.u)).sort((a, b) => b.maj - a.maj); if (l[0]) RG.run[k] = l[0]; else delete RG.run[k]; RG.rec[k] = Math.max(RG.rec[k] || 0, n.rec[k] || 0); });
+      RG.nb = Math.max(RG.nb, n.nb);
+    }
+    garde();
+    if (G() && G().phase === "rog" && G().rog.ph === "depart") commit("arene");
+  };
+  const compte = async () => { const u = X.nuage.uid(); if (!u) return; try { const t = await X.nuage.lis(); let n = null; try { n = t ? JSON.parse(t) : null; } catch (e) {} fusion(n); } catch (e) {} };
+
+  let D = { sel: 1, l: [], g: 0, q: "", ok: false, ha: { a: true, t: true, y: false, s: false, r: true, e: false, d: false, i: false }, on: "partie" }, V = { cib: null, det: -1, pan: "" }, DU = [];
+  const pts = () => 10 - D.l.reduce((a, e) => a + cout(e.k), 0);
+  const im = (m, c = "") => `<span class="mi${m.fu ? " fu" : ""} ${c}"><img src="${sprite(m.k, m.c)}" alt="">${m.fu ? `<img src="${sprite(m.fu)}" alt="">` : ""}</span>`;
+  const coul = h => h > .5 ? "#3fc655" : h > .2 ? "#ffcb05" : "#e3101c";
+  const STX = { brn: "BRÛ", par: "PAR", psn: "PSN", tox: "TOX", slp: "SOM", frz: "GEL" };
+  const signes = m => (m.c ? `<i class="chr" title="Chromatique">✦</i>` : "") + (m.sp ? `<i class="spe" title="Spécial : deux talents">Spécial</i>` : "");
+  const carteM = (m, i, o = {}) => { const [a, b] = pvM(m), q = o.non; return `<button class="mb${m.h ? "" : " ko"}${o.vif ? " vif" : ""}" data-c="rg" data-d="${o.a || "mb"}" data-i="${i}"${q ? " disabled" : ""}>${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${m.lv}${m.s ? ` <em class="s-${m.s}">${STX[m.s]}</em>` : ""}${o.t ? " " + o.t : ""}</small><span class="bp"><i style="width:${(m.h * 100).toFixed(1)}%;background:${coul(m.h)}"></i></span><span class="bx"><i style="width:${(Math.min(1, m.x) * 100).toFixed(0)}%"></i></span></span><span class="mp">${m.h ? `<b>${nb(a)}</b>/${nb(b)}` : "K.O."}</span></button>`; };
+  const cpM = (x, pp) => { const M = Dex.moves.get(x), y = ti(M.type); return `<span class="cpm" style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(x))}</b><small>${M.category === "Status" ? "Statut" : M.basePower ? "Puiss. " + M.basePower : "Variable"}${pp === undefined ? "" : " · " + pp + "/" + ppMax(x) + " PP"}</small></span>`; };
+  const ICP = { restes: "leftovers", coque: "shell-bell", bandeau: "focus-band", griffe: "quick-claw", lent: "scope-lens", roche: "kings-rock", baie: "sitrus-berry", multi: "wide-lens" };
+  const sacM = m => (m.o ? `<li>${icone(m.o)}<span>${esc(nO(m.o))}</span></li>` : "") + Object.entries(m.i || {}).filter(x => x[1]).map(([k, n]) => `<li>${ico(ICP[k] || TYO[+k.slice(1)])}<span>${ICP[k] ? OBJ.pil.n(k).replace("3 ", "") : TYON[+k.slice(1)]}</span><b>×${n}</b></li>`).join("") + (m.v || []).map((n, i) => n ? `<li>${ico(VITN[i][1])}<span>${VITN[i][0]}</span><b>×${n}</b></li>` : "").join("");
+  const detail = (m, plus = "") => { const s = statsM(m), mx = Math.max(...s), b = bases(m); return `<div class="dt"><div class="dh">${im(m, "gd")}<div><h3>${gros(nomC(m))}</h3><p>N.${m.lv}${m.fu ? " · " + esc(nP(m.k)) + " + " + esc(nP(m.fu)) : m.nom ? " · " + esc(nP(m.k)) : ""} ${signes(m)}</p>${tyr(typesM(m))}<p class="pw">Puissance <b>${nb(puiss(m))}</b></p></div></div>
+    <ul class="sts">${s.map((x, i) => `<li><small>${STN[i]}</small><i style="--w:${Math.max(3, x / mx * 100).toFixed(0)}%"></i><b>${nb(x)}</b><em>${b[i]}</em></li>`).join("")}</ul>
+    <h4>Attaques</h4><div class="cps4">${m.m.map((x, i) => cpM(x, m.pp ? m.pp[i] : undefined)).join("")}</div>
+    <h4>${(m.pa || []).length ? "Talents" : "Talent"}</h4><ul class="tls">${[m.a, ...(m.pa || [])].map((t, i) => `<li${i ? ' class="p"' : ""}><b>${esc(nT(t))}</b><span>${esc(dT(t))}</span></li>`).join("")}</ul>
+    ${sacM(m) ? `<h4>Objets</h4><ul class="sac">${sacM(m)}</ul>` : ""}${plus}</div>`; };
+  const bt = (a, t, i, c = "", off) => `<button class="rb ${c}" data-c="rg" data-d="${a}"${i === undefined ? "" : ` data-i="${i}"`}${off ? " disabled" : ""}>${t}</button>`;
+
+  const grille = () => {
+    const q = X.mou(D.q), l = RACINES.filter(p => (!D.g || p.g === D.g) && (!D.ok || fiche0(p.id)) && (!q || fiche0(p.id) && X.mou(p.n).includes(q)));
+    return l.map(p => { const f = fiche0(p.id), pr = D.l.some(e => e.k === p.id); return `<button class="sr${f ? "" : " no"}${pr ? " pris" : ""}${D.sel === p.id ? " sel" : ""}" data-c="rg" data-d="sel" data-i="${p.id}" aria-label="${f ? esc(p.n) + ", " + cout(p.id) + " points" : "Pas encore débloqué"}"><img loading="lazy" src="${sprite(p.id, f && f[0] & 2)}" alt=""><small>${f ? cout(p.id) : "?"}</small>${f && f[0] & 2 ? '<i class="chr">✦</i>' : ""}</button>`; }).join("") || `<p class="rien">Personne ici.</p>`;
+  };
+  const volet = () => {
+    const k = D.sel, f = fiche0(k), p = PKI.get(k);
+    if (!f) return `<div class="dt vd"><div class="dh"><span class="mi gd no"><img src="${sprite(k)}" alt=""></span><div><h3>${gros("???")}</h3><p>Attrape-le pendant une partie, ou fais-le éclore, et il sera à toi pour tous tes départs.</p>${tyr(esp({ id: k }).types)}</div></div></div>`;
+    const e = D.l.find(x => x.k === k) || D.vue && D.vue.k === k && D.vue || (D.vue = { k, a: 0, c: !!(f[0] & 2) }), tl = P.get(k).tal, dans = D.l.includes(e), c = cout(k), b = f[1], ach = (q, t, bit, ok) => f[0] & bit ? "" : `<button class="rb pt" data-c="rg" data-d="bonb" data-i="${k}" data-q="${q}"${ok && b >= prix(k, q) ? "" : " disabled"}>${t}<small>${prix(k, q)} bonbons</small></button>`;
+    return `<div class="dt vd"><div class="dh"><span class="mi gd"><img src="${art(k)}" alt=""></span><div><h3>${gros(p.n)}</h3>${tyr(esp({ id: k }).types)}<p class="pw"><b>${c}</b> point${c > 1 ? "s" : ""} · ${b} bonbon${b > 1 ? "s" : ""}</p>${dans ? bt("ote", "Retirer", k) : bt("met", "Prendre", k, "or", c > pts() || D.l.length > 5)}</div></div>
+      <ul class="sts">${p.s.map((x, i) => `<li><small>${STN[i]}</small><i style="--w:${Math.min(100, x / 1.6).toFixed(0)}%"></i><b>${x}</b></li>`).join("")}</ul>
+      <div class="tlx">${tl.map((t, i) => { const o = i === 0 || f[2] >> i & 1; return `<button data-c="rg" data-d="tal" data-i="${i}" aria-pressed="${e.a === i}"${o ? "" : " disabled"}><b>${o ? esc(nT(t)) : "???"}</b><small>${o ? esc(dT(t)) : "Attrape-le avec ce talent."}</small></button>`; }).join("")}</div>
+      ${f[0] & 4 ? `<p class="pss"><b>Deuxième talent : ${esc(nT(passif(k)))}</b> ${esc(dT(passif(k)))}</p>` : ""}
+      ${f[0] & 2 ? `<label class="chk"><input type="checkbox" data-rgc${e.c ? " checked" : ""}> Chromatique</label>` : ""}
+      <div class="ach">${ach("p", "Deuxième talent : " + esc(nT(passif(k))), 4, 1)}${f[0] & 8 ? ach("c2", "Encore un point de moins", 16, 1) : ach("c1", "Coûte un point de moins", 8, c > 1)}</div></div>`;
+  };
+  const pied = () => `<div class="eqd">${Array.from({ length: 6 }, (_, i) => D.l[i] ? `<button data-c="rg" data-d="sel" data-i="${D.l[i].k}">${im({ k: D.l[i].k, c: D.l[i].c })}</button>` : "<i></i>").join("")}</div><p><b>${pts()}</b> point${Math.abs(pts()) > 1 ? "s" : ""}</p>${bt("pars", "C'est parti", undefined, "or", !D.l.length && !(G().mode === "rha" && D.ha.d))}`;
+  const lignePan = (e, i) => `<li><button class="mb" data-c="rg" data-d="pv" data-i="${i}">${im(e.x)}<span class="mt"><b>${esc(nomC(e.x))}${signes(e.x)}</b><small>N.${nb(e.x.lv)} · vague ${e.v} · ${[e.x.a, ...(e.x.pa || [])].map(t => esc(nT(t))).join(", ")}</small></span><span class="mp"><b>${nb(puiss(e.x))}</b></span></button></li>`;
+  const ecranPan = () => { const e = RG.pan[V.pan]; return `<section class="pn">${V.pan !== "" && e ? detail(e.x, `<div class="act2">${bt("pv", "Retour", "")}${bt("oubli", "Retirer du panthéon", V.pan, "sec")}</div>`) : RG.pan.length ? `<p class="exp">Le plus fort de chaque partie entre tout seul à partir de la vague 10. Trente places, classées par puissance.</p><ol class="pal">${RG.pan.map(lignePan).join("")}</ol>` : `<p class="exp">Personne pour l'instant. Atteins la vague 10, et le plus fort de ton équipe entre ici à la fin de la partie. Ensuite, tu peux l'envoyer en duel contre tes potes.</p>`}</section>`; };
+  const TITM = { rcl: "Classique", rin: "Sans fin", rha: "Hasard total" };
+  const ecranDepart = () => {
+    const m = G().mode, r = RG.run[m], nd = RACINES.filter(p => fiche0(p.id)).length, ha = m === "rha";
+    return `<div class="rg dep" style="--bg:url(decors/prairie.webp)"><header><h2 data-brut>${gros(TITM[m])}</h2><nav>${[["partie", "Mon départ"], ["pan", "Panthéon"], ["reg", "Règles"]].map(([k, t]) => `<button data-c="rg" data-d="on" data-q="${k}" aria-pressed="${D.on === k}">${t}${k === "pan" && RG.pan.length ? ` <small>${RG.pan.length}</small>` : ""}</button>`).join("")}</nav></header>
+      ${D.on === "reg" ? `<section class="pn dt"><ol class="lrg">${$("rules" + m[0].toUpperCase() + m.slice(1)).innerHTML}</ol></section>` : D.on === "pan" ? ecranPan() : `${r ? `<button class="cont" data-c="rg" data-d="repr"><span><b>Continuer</b><small>Vague ${r.v}, ${BIO[r.lieu][0]}</small></span><span class="cq">${r.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span></button>` : ""}
+      ${ha ? `<section class="has"><h4>Qu'est-ce qui part au hasard ?</h4><div>${Object.entries(HAS).map(([k, x]) => `<label title="${esc(x[1])}"><input type="checkbox" data-rgh="${k}"${D.ha[k] ? " checked" : ""}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}</div></section>` : ""}
+      ${ha && D.ha.d ? `<footer class="pie">${pied()}</footer>` : `<div class="dpg"><div class="gau"><div class="flt"><input type="search" class="field" placeholder="Chercher" aria-label="Chercher un Pokémon" data-rgq value="${esc(D.q)}"><select class="field" data-rgg aria-label="Génération"><option value="0">Toutes les générations</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<option value="${g}"${D.g === g ? " selected" : ""}>Génération ${g}</option>`).join("")}</select><label class="chk"><input type="checkbox" data-rgo${D.ok ? " checked" : ""}> Débloqués</label><small>${nd} sur ${RACINES.length}</small></div><div class="gr0">${grille()}</div></div><aside>${volet()}</aside></div>
+      <footer class="pie">${pied()}</footer>`}`}</div>`;
+  };
+  const tarif = (z, q, i, a) => { const x = OBJ[q.c[0]], n = x.n(q.c[1], q.c[2]), non = a === "ach" && z.ar < q.p || cible(z, q.c) && !possibles(z, q.c).length || q.c[0] === "fus" && z.t.filter(m => !m.fu).length < 2, vif = V.cib && V.cib.a === a && V.cib.i === i, ic = q.c[0] === "ten" ? icone(q.c[1]) : ico(x.i(q.c[1])); return a === "obj" ? `<button class="ob3${vif ? " vif" : ""}" style="--r:${RANG[q.r][1]}" data-c="rg" data-d="obj" data-i="${i}"${non ? " disabled" : ""}><em>${RANG[q.r][0]}</em>${ic}<b>${esc(n)}</b><small>${esc(x.d(q.c[1]))}</small></button>` : `<button class="obp${vif ? " vif" : ""}" data-c="rg" data-d="ach" data-i="${i}" title="${esc(x.d(q.c[1]))}"${non ? " disabled" : ""}>${ic}<b>${esc(n)}</b><small>${nb(q.p)} ₽</small></button>`; };
+  const haut = z => `<header><h2 data-brut><small>${BIO[z.lieu][0]}</small>Vague <b>${nb(z.v)}</b></h2><p class="or">${nb(z.ar)} ₽</p><p class="bls">${Object.keys(BAL).filter(k => z.b[k]).map(k => `<span title="${BAL[k][0]}">${ico(BAL[k][2])}${z.b[k]}</span>`).join("")}</p>${Object.keys(z.o).length ? `<p class="bls eqo">${Object.entries(z.o).map(([k, n]) => `<span title="${esc(OBJ.eq.n(k) + " : " + OBJ.eq.d(k))}">${ico(OBJ.eq.i(k))}${n > 1 ? n : ""}</span>`).join("")}</p>` : ""}${z.oeufs.length ? `<p class="bls"><span title="Œufs en route">${ico("mystery-egg")}${z.oeufs.length}</span></p>` : ""}</header>`;
+  const listeE = (z, o) => `<div class="eql">${z.t.map((m, i) => carteM(m, i, o ? o(m, i) : {})).join("")}</div>`;
+  const proch = z => { const v = z.v + 1; return !z.inf && v === 200 ? "Prochaine vague : la dernière." : RIV.includes(v) ? `Prochaine vague : ${esc(z.riv.n)}, ton rival.` : v % 10 === 0 ? "Prochaine vague : un boss." : ""; };
+  const ecranEv = z => {
+    const e = z.file[0], m = e.u && z.t.find(q => q.u === e.u);
+    if (e.y === "evo") return `<section class="ev"><div class="evo"><img class="a1" src="${art(m.k)}" alt=""><img class="a2" src="${art(e.l[0])}" alt=""></div><h3>${gros("Quoi ?")}</h3><p>${esc(nomC(m))} évolue${e.l.length > 1 ? ". À toi de choisir en quoi." : " en " + esc(nP(e.l[0])) + " !"}</p><div class="nz3">${e.l.length > 1 ? e.l.map(k => `<button data-c="rg" data-d="ev" data-i="${k}"><img src="${sprite(k)}" alt=""><b>${esc(nP(k))}</b>${tyr(esp({ id: k }).types)}</button>`).join("") : ""}</div><div class="act2">${e.l.length > 1 ? "" : bt("ev", "Laisser évoluer", e.l[0], "or")}${bt("ev", "L'arrêter", -1, "sec")}</div></section>`;
+    if (e.y === "cp") return `<section class="ev"><div class="evc">${im(m, "gd")}<div><h3>${gros(nC(e.m))}</h3><p>${esc(nomC(m))} veut apprendre cette attaque, mais il en connaît déjà quatre. Laquelle il oublie ?</p></div></div><div class="nvc">${cpM(e.m)}<p>${esc((C.get(e.m) || {}).d || "")}</p></div><div class="cho">${m.m.map((x, i) => `<button data-c="rg" data-d="ev" data-i="${i}">${cpM(x)}<em>${esc((C.get(x) || {}).d || "")}</em></button>`).join("")}</div><div class="act2">${bt("ev", "Ne pas l'apprendre", -1, "sec")}</div></section>`;
+    if (e.y === "plein") return `<section class="ev"><div class="evc">${im(e.x, "gd")}<div><h3>${gros(nomC(e.x))}</h3><p>Il est débloqué pour tes prochains départs. Pour l'avoir maintenant, il faut lui faire une place.</p>${tyr(typesM(e.x))}<p>N.${e.x.lv} · ${[e.x.a, ...(e.x.pa || [])].map(t => esc(nT(t))).join(", ")} · ${e.x.m.map(x => esc(nC(x))).join(", ")}</p></div></div>${listeE(z, () => ({ a: "ev" }))}<div class="act2">${bt("ev", "Garder mon équipe", -1, "sec")}</div></section>`;
+    return `<section class="ev"><div class="evo oe"><img class="a1" src="${SD}sprites/itemicons/mystery-egg.png" alt=""><img class="a2" src="${art(e.k)}" alt=""></div><h3>${gros(nP(e.k))}</h3><p>L'œuf éclot : ${esc(nP(e.k))}${e.c ? " chromatique" : ""} est débloqué pour tes prochains départs.</p><div class="act2">${bt("ev", "Trop bien", 0, "or")}</div></section>`;
+  };
+  const ecranRun = () => {
+    const z = rog();
+    let h = "";
+    if (z.ph === "ev") h = ecranEv(z);
+    if (z.ph === "carte") h = `<section class="ev"><h3>${gros("Où on va ?")}</h3><p>Toute l'équipe est soignée. Chaque endroit a ses Pokémon.</p><div class="cart">${z.ca.map((k, i) => `<button data-c="rg" data-d="carte" data-i="${i}" style="--bg:url(decors/${k}.webp)"><b>${BIO[k][0]}</b>${tyr(BIO[k][1].map(t => TYE[t]))}</button>`).join("")}</div></section>`;
+    if (z.ph === "butin") {
+      const c = V.cib, q = c && (c.a === "obj" ? z.bu : z.sh)[c.i], ok = q ? possibles(z, q.c) : [], pr = proch(z);
+      h = `${z.msg.length ? `<ul class="jr">${z.msg.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<section class="rbu"><h3>${c ? q.c[0] === "fus" ? c.un === undefined ? "Qui garde la tête ?" : "Avec qui ?" : "Pour qui ?" : "Prends une récompense"}</h3><div class="ob3s n${z.bu.length}">${z.bu.map((x, i) => tarif(z, x, i, "obj")).join("")}</div><div class="act2">${c ? bt("non", "Choisir autre chose", undefined, "sec") : bt("relance", `Relancer <small>${nb(prixR(z))} ₽</small>`, undefined, "", z.ar < prixR(z)) + bt("passe", "Ne rien prendre", undefined, "sec")}</div></section>
+        <section class="mag"><h4>Boutique</h4><div>${z.sh.map((x, i) => tarif(z, x, i, "ach")).join("")}</div></section><h4>Mon équipe${pr ? ` <small>${pr}</small>` : ""}</h4>${listeE(z, (m, i) => q ? { a: "cib", non: !ok.includes(i) || c.un === i, vif: ok.includes(i) && c.un !== i } : {})}`;
+    }
+    if (z.ph === "carte") h += `<h4>Mon équipe</h4>${listeE(z)}`;
+    if (z.ph === "fin") h = `<section class="ev"><h3>${gros(z.g ? "Terminé" : "Vague " + z.v)}</h3><p>${z.g ? "200 vagues. Tu l'as fait." : "Tout le monde est au tapis."} ${z.stat.ko} K.O., ${z.stat.cap} capture${z.stat.cap > 1 ? "s" : ""}. ${z.v >= 10 ? "Le plus fort entre au panthéon. Touche les autres pour les y envoyer aussi." : "Le panthéon s'ouvre à partir de la vague 10."}</p>${listeE(z, m => ({ a: "pano", non: z.v < 10 || (z.nv || []).includes(m.u), t: (z.nv || []).includes(m.u) ? "· au panthéon" : "" }))}<div class="act2">${bt("fini", "Terminer", undefined, "or")}</div></section>`;
+    const d = z.t[V.det];
+    if (d && z.ph !== "fin") h = `<section class="pn">${detail(d, `<form data-rgn="${V.det}"><input class="field" maxlength="12" placeholder="Surnom" aria-label="Surnom" value="${esc(d.nom || "")}"><button class="rb">Renommer</button></form><div class="act2">${bt("det", "Retour", -1, "or")}${V.det && d.h ? bt("tete", "Passer en premier", V.det) : ""}${z.t.length > 1 ? bt("lache", "Relâcher", V.det, "sec") : ""}</div>`)}</section>`;
+    return `<div class="rg run" style="--bg:url(decors/${z.lieu}.webp)">${haut(z)}${h}${["butin", "carte"].includes(z.ph) && !d ? `<button class="stop" data-c="rg" data-d="arret">Arrêter cette partie</button>` : ""}</div>`;
+  };
+  const ecranDuel = () => {
+    const g = G(), d = g.du, moi = online() ? me() : g.qui || 0, l = DU[moi] = DU[moi] || [], ho = hote(me()), tir = V.tir = V.tir || [], dispo = RG.pan.map(e => e.x).concat(tir), av = d.l[moi] || [];
+    return `<div class="rg due" style="--bg:url(decors/celeste.webp)"><header><h2 data-brut>${gros("Duel du panthéon")}</h2></header><section class="has dop"><div class="sgv">${[1, 3, 6].map(n => `<button data-c="rg" data-d="nb" data-i="${n}" aria-pressed="${d.nb === n}"${ho ? "" : " disabled"}>${n} contre ${n}</button>`).join("")}</div><div class="sgv">${[[0, "Vraie puissance"], [1, "Tous niveau 100"]].map(([k, t]) => `<button data-c="rg" data-d="egal" data-i="${k}" aria-pressed="${+!!d.egal === k}"${ho ? "" : " disabled"}>${t}</button>`).join("")}</div></section>
+      <div class="vs">${Array.from({ length: Math.max(2, g.h) }, (_, j) => `<div class="${d.ok[j] ? "ok" : ""}"><b>${j < g.h ? esc(name(j)) : "Le fantôme"}</b><p>${j < g.h ? (d.l[j] || []).slice(0, d.nb).map(m => im(m)).join("") || "<small>choisit</small>" : "<small>joue avec les autres champions du panthéon</small>"}</p>${d.ok[j] ? "<em>Prêt</em>" : ""}</div>`).join("")}</div>
+      ${!online() && g.h > 1 ? `<div class="sgv">${[0, 1].map(j => `<button data-c="rg" data-d="qui" data-i="${j}" aria-pressed="${moi === j}">${esc(name(j))} choisit</button>`).join("")}</div>` : ""}
+      <h4>${d.nb > 1 ? "Tes " + d.nb + " champions" : "Ton champion"} <small>${l.length} sur ${d.nb}</small></h4>${dispo.length ? `<div class="eql">${dispo.map((m, i) => `<button class="mb${l.includes(m.u) ? " vif" : ""}" data-c="rg" data-d="ch" data-i="${i}">${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${nb(m.lv)} · ${[m.a, ...(m.pa || [])].map(t => esc(nT(t))).join(", ")}</small></span><span class="mp"><b>${nb(puiss(m))}</b></span></button>`).join("")}</div>` : `<p class="exp">Ton panthéon est vide. Tire six Pokémon au hasard pour jouer quand même.</p>`}
+      <div class="act2">${bt("tir", tir.length ? "Retirer au hasard" : "Tirer six Pokémon au hasard", undefined, "sec")}${bt("pret", d.ok[moi] ? "Attends, je change" : "Je suis prêt", moi, "or", !av.length)}</div></div>`;
+  };
+  let der = "";
+  const ecran = () => {
+    const g = G(), z = g.rog, a = $("arene"), h = z.ph === "duel" ? ecranDuel() : z.ph === "depart" ? ecranDepart() : z.ph === "va" ? '<p class="attente"><i></i>Ça repart…</p>' : ecranRun(), y = a.querySelector(".gr0"), t = y ? y.scrollTop : 0, k = g.id + z.ph + z.v + (z.file && z.file.length) + V.det + D.on;
+    a.innerHTML = h;
+    const n = a.querySelector(".gr0"); if (n) n.scrollTop = t;
+    if (der !== k) { der = k; scrollTo(0, 0); }
+    if (z.ph === "ev" && z.file[0].y !== "cp" && z.file[0].y !== "plein" && V.son !== k) { V.son = k; bruit("brille"); }
+  };
+  const pars = d => act("f", ["rg", d]);
+  const clic = b => {
+    const g = G(), z = g.rog, d = b.dataset.d, i = b.dataset.i === undefined ? undefined : +b.dataset.i, q = b.dataset.q;
+    if (z.ph === "duel") {
+      const moi = online() ? me() : g.qui || 0;
+      if (d === "qui") { g.qui = i; return ecran(); }
+      if (d === "nb" || d === "egal") { DU = []; return pars([d, i]); }
+      if (d === "tir") { const L = Math.max(100, ...RG.pan.map(e => e.x.lv)); V.tir = Array.from({ length: 6 }, () => hasard(L)); return ecran(); }
+      if (d === "ch") { const l = RG.pan.map(e => e.x).concat(V.tir || []), u = l[i].u, s = DU[moi]; if (s.includes(u)) s.splice(s.indexOf(u), 1); else { if (s.length >= g.du.nb) s.shift(); s.push(u); } return pars(["champ", moi, s.map(x => l.find(m => m.u === x)).filter(Boolean)]); }
+      return pars([d, i]);
+    }
+    if (d === "on") { D.on = q; V.pan = ""; return ecran(); }
+    if (d === "pv") { V.pan = b.dataset.i === "" ? "" : i; return ecran(); }
+    if (d === "oubli") { const e = RG.pan[i]; if (!e || !confirm("Retirer " + nomC(e.x) + " du panthéon ?")) return; V.pan = ""; return pars(["oubli", e.id]); }
+    if (z.ph === "depart") {
+      const a = $("arene"), peins = () => { a.querySelector("aside").innerHTML = volet(); a.querySelector(".pie").innerHTML = pied(); a.querySelectorAll(".sr").forEach(x => { const k = +x.dataset.i; x.classList.toggle("sel", k === D.sel); x.classList.toggle("pris", D.l.some(e => e.k === k)); }); };
+      if (d === "sel") { D.sel = i; D.vue = null; peins(); const f = a.querySelector("aside"); if (innerWidth < 760 && f && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+      if (d === "met") { if (cout(i) <= pts() && D.l.length < 6) D.l.push(D.vue && D.vue.k === i ? D.vue : { k: i, a: 0, c: false }); return peins(); }
+      if (d === "ote") { D.l = D.l.filter(e => e.k !== i); return peins(); }
+      if (d === "tal") { (D.l.find(e => e.k === D.sel) || D.vue).a = i; return peins(); }
+      if (d === "bonb") return pars(["bonb", i, q]);
+      if (d === "pars") { if (RG.run[g.mode] && !confirm("Une nouvelle partie remplace celle de la vague " + RG.run[g.mode].v + ". On y va ?")) return; return pars(["pars", { l: D.l, ha: D.ha }]); }
+      return pars([d, i]);
+    }
+    if (d === "mb") { V.det = i; return ecran(); }
+    if (d === "det") { V.det = -1; return ecran(); }
+    if (d === "non") { V.cib = null; return ecran(); }
+    if (d === "obj" || d === "ach") { const x = (d === "obj" ? z.bu : z.sh)[i]; if (!cible(z, x.c)) return pars([d, i]); const l = possibles(z, x.c); if (l.length === 1 && x.c[0] !== "fus" && z.t.length === 1) return pars([d, i, l[0]]); V.cib = { a: d, i }; ecran(); const e = $("arene").querySelector(".eql"); if (e && e.getBoundingClientRect().bottom > innerHeight) e.scrollIntoView({ block: "end", behavior: "smooth" }); return; }
+    if (d === "cib") { const c = V.cib, x = (c.a === "obj" ? z.bu : z.sh)[c.i]; if (x.c[0] === "fus" && c.un === undefined) { c.un = i; return ecran(); } V.cib = null; bruit("soin"); return x.c[0] === "fus" ? pars([c.a, c.i, c.un, i]) : pars([c.a, c.i, i]); }
+    if (d === "lache" && !confirm("Relâcher " + nomC(z.t[i]) + " ?")) return;
+    if (d === "arret" && !confirm("Arrêter cette partie ? Ton équipe s'arrête à la vague " + z.v + ".")) return;
+    if (["lache", "tete"].includes(d)) V.det = -1;
+    pars([d, i]);
+  };
+  const saisie = e => {
+    const v = e.target.dataset, a = $("arene");
+    if (v.rgh !== undefined) { D.ha[v.rgh] = e.target.checked; if (v.rgh === "d") ecran(); return true; }
+    if (v.rgq !== undefined || v.rgg !== undefined || v.rgo !== undefined) { if (v.rgq !== undefined) D.q = e.target.value; else if (v.rgg !== undefined) D.g = +e.target.value; else D.ok = e.target.checked; a.querySelector(".gr0").innerHTML = grille(); return true; }
+    if (v.rgc !== undefined) { (D.l.find(x => x.k === D.sel) || D.vue).c = e.target.checked; a.querySelector(".pie").innerHTML = pied(); return true; }
+  };
+  const nomme = f => { const i = +f.dataset.rgn; V.det = -1; pars(["nom", i, f.querySelector("input").value]); };
+  const balles = () => { const z = rog(), b = barre(); return `<p class="q">${b ? "Casse ses barres de vie d'abord." : z.adv.l[0].c ? "Un chromatique ! Quelle Ball ?" : "Quelle Ball ?"}</p><div class="bals">${Object.keys(BAL).map(k => `<button class="bt" data-c="bal" data-d="${k}"${z.b[k] && !b ? "" : " disabled"}>${ico(BAL[k][2])}<b>${BAL[k][0]}</b><small>× ${z.b[k]}${b ? "" : " · " + Math.max(1, Math.round(proba(k) * 100)) + " %"}</small></button>`).join("")}</div>`; };
+  const boutons = () => { const z = rog(), s = z.adv.y === "s"; return s ? `<button class="bt" data-c="balls"${Object.values(z.b).some(Boolean) ? "" : " disabled"}><b>Ball</b><small>${Object.values(z.b).reduce((a, b) => a + b, 0)}</small></button>${z.adv.bos ? "" : `<button class="bt" data-c="fui"><b>Fuir</b></button>`}` : ""; };
+  const bilan = () => { const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
+  const accroche = () => { const z = rog(), a = z.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
+  compte();
+  return { neuf, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { cree, jeu, tirage, prepare, puiss, propre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, get RG() { return RG; }, set RG(x) { RG = x; } } };
+};
