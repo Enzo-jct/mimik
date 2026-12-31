@@ -2334,7 +2334,7 @@ const lisMusiques = () => {
 let musP = null;
 const musiques = () => musP || (musP = script("musiques.js?v=3").then(lisMusiques));
 let aniP = null, ANI = null;
-const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=2"), style("animes.css?v=2")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
+const animes = () => aniP || (aniP = Promise.all([script("animes.js?v=2"), style("animes.css?v=3")]).then(() => { ANI = lisAnimes(); pushLobby(); }));
 const ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
 const plat = s => mou(String(s).toLowerCase().replace(/^the /, "").replace(/\b[ivx]+\b/g, r => ROM[r] || r));
 const NOMSO = new Map();
@@ -2839,7 +2839,7 @@ const show = id => {
   shown = id;
   etage = e;
   if (avant && avant !== id && id !== "arene" && avant !== "arene") tranche();
-  if (id === "setup" && pas === 1 && isA(S.mode)) tranche();
+  if (id === "setup" && pas === 1 && isA(S.mode) && !RACINE.classList.contains("trois")) tranche();
   const l = id === "setup" && pas === 1 ? isU(S.mode) && !isA(S.mode) ? RACINE.classList.contains("trois") ? null : $("dex") : $("modes") : id === "setup" && !pas && avant ? $("unis") : null;
   if (!l || CALME) return;
   [...l.children].forEach((x, i) => x.style.setProperty("--n", i));
@@ -2857,7 +2857,7 @@ const gens = id => {
   const i = id === "pass" ? passIdx() : id === "last" ? G.spy : G.order[G.k];
   return i >= 0 ? [{ look: R.looks[i] || {}, e: id === "play" ? "parle" : "" }] : [];
 };
-const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => [presse && (choix || uni(S.mode)) !== "an" ? choix || uni(S.mode) : "titre", isA(S.mode) ? "" : uni(S.mode) + "2", "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
+const SCENE = { coin: () => "coin", rank: () => "rangs", regles: () => "livre", reglages: () => "regl", setup: () => [presse ? choix || uni(S.mode) : "titre", uni(S.mode) + "2", "loge"][pas], salle: () => "loge", atelier: () => "loge", pass: () => "loge", play: () => "loge", last: () => "loge", end: () => "loge" };
 const ambiance = (k, id) => {
   const s = V3.son, v = !FOND.on && !SON.src && !document.querySelector(".zikV") && k && (id === "setup" || id === "salle" || id === "atelier" || page || (id === "end" && !enPoke())) ? id === "setup" && !pas || id === "end" ? [.5, 20000] : [.26, 1100] : null;
   s.muet = !!S.muet;
@@ -2950,7 +2950,7 @@ const decor = id => {
   V3.F.sert(id === "setup" || !G ? isGuest() ? LOBBY.mode : S.mode : G.mode);
   V3.F.tour = id === "atelier" ? t => Math.sin(t * .7) * .7 : null;
   if (k === "loge" || k === "rangs") V3.F.loger(l, id === "atelier" || k === "rangs" ? "c" : LIEU[RACINE.classList.contains("zik") ? "bt" : RACINE.classList.contains("ani") ? "an" : enPoke() ? "poke" : "soir"], l.length === 1 ? COLORS[l[0].look.c] : "");
-  const b = k === "poke2" || k === "bt2" ? $("dex") : k === "soir2" ? $("modes") : k === "coin" ? $("poteau") : null;
+  const b = k === "poke2" || k === "bt2" || k === "an2" ? $("dex") : k === "soir2" ? $("modes") : k === "coin" ? $("poteau") : null;
   if (b) V3.suit([...b.querySelectorAll("button")], b);
   CALME ? V3.fixe(k) : V3.scene(k);
 };
@@ -3166,7 +3166,7 @@ $("unis").addEventListener("click", e => {
   drawUnis();
   va(1);
 });
-const pointe = u => { if (choix === u) return; choix = u; drawUnis(); mord(); const q = $("unis").querySelector(".vif").getBoundingClientRect(); regard(q.left + q.width / 2, q.top); clearTimeout(vuT); vuT = setTimeout(() => !pas && shown === "setup" && decor("setup"), 60); };
+const pointe = u => { if (choix === u) return; choix = u; if (u === "an" && !ANI) animes().catch(() => { aniP = null; }); drawUnis(); mord(); const q = $("unis").querySelector(".vif").getBoundingClientRect(); regard(q.left + q.width / 2, q.top); clearTimeout(vuT); vuT = setTimeout(() => !pas && shown === "setup" && decor("setup"), 60); };
 const demarre = () => { if (presse || pas || shown !== "setup" || page) return; presse = true; drawUnis(); $("unis").classList.add("vient"); setTimeout(() => $("unis").classList.remove("vient"), 700); if (V3 && V3.son.c) V3.son.fx("choix"); decor("setup"); };
 const regard = (x, y) => { const r = $("mega").getBoundingClientRect(); if (!r.width) return; const a = x - r.left - r.width * .42, b = y - r.top - r.height * .2, d = Math.hypot(a, b) || 1, k = Math.min(1, d / 160); $("mega").style.setProperty("--rx", (a / d * 21 * k).toFixed(1) + "px"); $("mega").style.setProperty("--ry", (b / d * 15 * k).toFixed(1) + "px"); };
 const mord = () => { const m = $("mega"); m.classList.remove("mord"); m.getBoundingClientRect(); m.classList.add("mord"); };
@@ -3227,7 +3227,7 @@ const dit = i => { const b = i >= 0 && $(isU(S.mode) ? "dex" : "modes").querySel
 const survole = i => { if (V3) V3.F.sur = i; $("dex").querySelectorAll("button").forEach((b, k) => b.classList.toggle("vif", k === i)); if (CALME) dit(i); };
 let doigt = null, glisse = 0;
 const angle = e => { const z = $("setup").querySelector(".vue").getBoundingClientRect(); return Math.atan2(e.clientY - z.top - z.height / 2, e.clientX - z.left - z.width / 2); };
-$("dex").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && !(glisse > 9)) choisit(b.dataset.m); });
+$("dex").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b || glisse > 9 || achat) return; if (!V3 || CALME || !isA(S.mode)) return choisit(b.dataset.m); V3.F.ferme = 0; V3.son.fx("croc"); achat = setTimeout(() => { achat = 0; if (pas === 1 && shown === "setup") choisit(b.dataset.m); }, 260); });
 $("dex").addEventListener("pointerover", e => { if (e.pointerType === "mouse") survole([...$("dex").querySelectorAll("button")].indexOf(e.target.closest("button"))); });
 $("dex").addEventListener("pointerleave", () => survole(-1));
 $("dex").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) survole([...$("dex").querySelectorAll("button")].indexOf(e.target)); });
@@ -6369,7 +6369,7 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=10").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=11").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));

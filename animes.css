@@ -1,7 +1,7 @@
-.ani #dit{display:none}
+html.ani:not(.scene) #dit{display:none}
 .ani #setup[data-e="1"] .dex{display:grid;grid-template-columns:repeat(12,1fr);gap:7px 0;padding:0;margin:0;background:none;border:0;overflow:visible}
 html.ani:not(.scene) #setup[data-e="1"]{max-width:none}
-html.ani #setup[data-e="1"] .vue{display:none}
+html.ani:not(.scene) #setup[data-e="1"] .vue{display:none}
 .ani #setup[data-e="1"] .bas{padding:0;isolation:auto;max-width:none}
 .ani #setup[data-e="1"] .bas::before,.ani #setup[data-e="1"] .bas::after{content:none}
 .ani.poke:not(.zik) .dex button{--k:-6deg;position:relative;display:block;grid-column:span 3;height:var(--h);min-height:0;margin:0 4px;padding:0;border:0;background:#0b0a0c;color:#ffeccb;overflow:hidden;transform:skewX(var(--k));transition:none;cursor:pointer;outline:0}
@@ -35,6 +35,24 @@ html.ani:not(.scene) main:has(#setup[data-e="1"]:not([hidden])){padding:6px 0 0;
 .ani.poke:not(.zik) .dex button:nth-child(3n)>span{font-size:clamp(27px,8.4vw,40px)}
 .ani.poke:not(.zik) .dex button small{display:none}
 }
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button{--k:0deg;display:block;width:200px;height:120px;transform-origin:0 0;overflow:hidden;background:#0b0a0c;color:#ffeccb;transition:none;animation:a-tube .26s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--n)*30ms)}
+html.trois.scene.ani #setup[data-e="1"] .dex button::after{content:none}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button::before{content:"";clip-path:none;background:radial-gradient(#0b0a0c 34%,transparent 38%) 0 0/4px 4px}
+html.trois.scene.ani #setup[data-e="1"] .dex button i{inset:0}
+html.trois.scene.ani #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active) i{filter:none;transform:scale(1.07)}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active)::before{opacity:0}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button>span{padding:.2em .7em .3em calc(var(--bl,0px) + .5em);clip-path:polygon(0 0,100% 0,calc(100% - .32em) 100%,0 100%);font-size:clamp(17px,calc(var(--pw,200px)*.118),38px);transform:none;transition:background .1s,color .1s}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button:nth-child(3n+2)>span{background:#ffeccb;color:#0b0a0c}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button:is(.vif,:focus-visible,:active)>span{background:#e3101c;color:#ffeccb;transform:none}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button small{display:block;right:0;padding-right:calc(var(--tr,0px) + 12px)}
+html.trois.scene.poke.ani:not(.zik) #setup[data-e="1"] .dex button.vif small{opacity:1;transform:none}
+html.trois.scene.ani #setup[data-e="1"] .vue{inset:calc(max(10px,env(safe-area-inset-top)) + 116px) 4px 6px}
+@keyframes a-tube{from{filter:brightness(6) contrast(.4);opacity:0}}
+@media (min-width:1000px),(orientation:landscape) and (max-height:560px) and (min-width:560px){
+html.trois.scene.ani #setup[data-e="1"] .vue{inset:auto;left:23vw;right:8px;top:52px;height:calc(100vh - 62px)}
+html.trois.scene.ani:not(.zik) #setup[data-e="1"] .dit:not(:empty){top:172px;width:min(270px,18vw);font-size:15px;padding:13px 18px 15px}
+}
+@media (max-width:999px) and (orientation:portrait){html.trois.scene.ani #setup[data-e="1"] .dit:not(:empty){display:none}}
 .ani #fun{font-variant-ligatures:none}
 .ani.poke:not(.zik) .dex button:is(:nth-child(1),:nth-child(5))>span{padding-left:1.1em}
 .ani.poke:not(.zik) .dex button:nth-child(8)>span{padding-left:1.4em}
