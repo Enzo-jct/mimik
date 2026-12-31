@@ -6681,7 +6681,7 @@ $("revoir").onclick = film;
 $("etage").onclick = () => { location.href = "etage/"; };
 const LIEN = (new URLSearchParams(location.search).get("salon") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 if (LIEN) history.replaceState(history.state, "", location.pathname);
-const porte = LIEN.length !== 4 && !S.sansIntro && !CALME && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
+const porte = LIEN.length !== 4 && !S.sansIntro && !CALME && location.hash !== "#compte" && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
 if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte"><i></i>${avatar(S.me.look)}<b>Ça charge…</b><span>Monte le son</span></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
@@ -6719,6 +6719,7 @@ addEventListener("click", e => { if (V3 && V3.son.c && (!enPoke() || RACINE.clas
 paint();
 if (LIEN.length === 4) { presse = true; drawUnis(); invite(LIEN); }
 else if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
+if (location.hash === "#compte") { history.replaceState(history.state, "", location.pathname); openPage("compte"); }
 }
 </script>
 </body>
