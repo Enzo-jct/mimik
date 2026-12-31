@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="Mimik">
 <meta property="og:title" content="Mimik, les jeux de glucides entre potes">
 <meta property="og:description" content="Undercover, combats Pokémon, blind test, animés : 52 jeux, chacun sur son téléphone. Touche pour rejoindre.">
-<meta property="og:url" content="https://enzo-jct.github.io/mimik/">
-<meta property="og:image" content="https://enzo-jct.github.io/mimik/partage.jpg">
+<meta property="og:url" content="https://enzo-jct.github.io/mimik/nuit-blanche-7k4/">
+<meta property="og:image" content="https://enzo-jct.github.io/mimik/nuit-blanche-7k4/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -3143,6 +3143,8 @@ function drawSetup() {
   $("themeH").parentElement.hidden = $("themes").hidden = ["pfou", "pnuz"].includes(S.mode);
   const pk = isU(S.mode), qui = quiJoue();
   $("setup").dataset.e = pas;
+  if (pas) presse = true;
+  drawUnis();
   $("title").textContent = TITLES[S.mode];
   $("sect").textContent = SECT[uni(S.mode)];
   $("modes").hidden = pk;
