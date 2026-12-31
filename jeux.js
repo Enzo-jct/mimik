@@ -61,6 +61,20 @@ const ORDRE = {
     ["Les endroits pour un premier rendez-vous", "la pire idée du monde", "mariage direct"],
     ["Les matières à l'école", "un supplice", "on en redemande"],
     ["Les vacances", "chez le dentiste", "le paradis"]
+  ],
+  "Manhwa": [
+    ["Puissance dans Solo Leveling", "un chasseur de rang E", "Ashborn"],
+    ["Puissance dans Tower of God", "un Régulier du 2e étage", "Phantaminum"],
+    ["Puissance dans Omniscient Reader", "un passager du métro", "Secretive Plotter"],
+    ["Puissance dans Noblesse", "Shinwoo", "Raizel"],
+    ["Puissance dans The World After the Fall", "un débutant de la Tour", "Jaehwan"],
+    ["Force dans Lookism", "un élève du département mode", "Gapryong Kim"],
+    ["Célébrité d'un manhwa", "personne n'en a entendu parler", "Solo Leveling"],
+    ["Méchanceté d'un perso de manhwa", "un ange", "une pourriture"],
+    ["Style d'un perso de manhwa", "un figurant", "Sung Jinwoo"],
+    ["Paresse d'un héros de manhwa", "il s'entraîne même la nuit", "Cale Henituse"],
+    ["Malhonnêteté d'un héros de manhwa", "un saint", "Lloyd Frontera"],
+    ["Tristesse d'un manhwa", "une comédie", "The Horizon"]
   ]
 };
 
@@ -93,6 +107,9 @@ const TELEPATHIE = {
     "Un truc jaune", "Un chiffre entre 1 et 10", "Un truc qui pue", "Une excuse pour un retard", "Un jeu de société",
     "Un dessin animé d'enfance", "Une destination de vacances", "Un truc dans une trousse", "Un dessert", "Un animal qui vole",
     "Un instrument de musique", "Une matière à l'école", "Un jeu vidéo", "Un truc qu'on fait le dimanche", "Une couleur"
+  ],
+  "Manhwa": [
+    "Le manhwa le plus connu", "Le plus fort des héros de manhwa", "Une ombre de Jinwoo", "Un perso de Tower of God", "Un perso d'Omniscient Reader", "Un perso de Lookism", "Le manhwa le plus surcoté", "Un héros de manhwa qui a régressé", "Une arme de héros de manhwa", "Un manhwa de baston au lycée", "Un manhwa d'arts martiaux", "Un manhwa à adapter en animé", "Un perso de manhwa trop stylé", "Le pire traître des manhwas", "Un manhwa qui fait pleurer", "Un perso de manhwa aux cheveux blancs"
   ]
 };
 
@@ -119,6 +136,9 @@ const CITE = {
     "Un os ou un muscle", "Une planète ou un astre", "Un rappeur français", "Un animal marin", "Un oiseau",
     "Un instrument de musique", "Une langue", "Un scientifique", "Un peintre", "Un métier en -eur",
     "Un prénom de plus de 8 lettres", "Un mot anglais utilisé en français", "Un truc qu'on trouve dans une salle de bain", "Une marque de fast-food ou de soda", "Un objet qui commence par C"
+  ],
+  "Manhwa": [
+    "Une ombre de Jinwoo", "Un chasseur de rang S de Solo Leveling", "Un Monarque de Solo Leveling", "Un perso de Tower of God", "Une constellation d'Omniscient Reader", "Un perso de Noblesse", "Un perso de Lookism", "Un manhwa avec une tour", "Un manhwa où le héros revient dans le passé", "Un manhwa qui se passe dans un jeu", "Un manhwa d'arts martiaux", "Un manhwa de baston au lycée", "Un manhwa avec une princesse ou une impératrice", "Un manhwa d'horreur", "Un manhwa adapté en animé", "Un manhwa adapté en série", "Un héros de manhwa", "Un épéiste de manhwa", "Un méchant de manhwa", "Un dragon de manhwa"
   ]
 };
 
@@ -132,7 +152,10 @@ const TOPS = {
   "Jeux vidéo cultes": ["Minecraft", "GTA V", "Fortnite", "League of Legends", "Zelda: Breath of the Wild", "Super Mario Odyssey", "Elden Ring", "The Last of Us", "Red Dead Redemption 2", "Mario Kart", "Super Smash Bros.", "Call of Duty", "EA Sports FC", "Rocket League", "Valorant", "Overwatch", "Among Us", "God of War", "The Witcher 3", "Animal Crossing", "Pokémon", "Clash Royale", "Skyrim", "Portal 2", "Hollow Knight", "Dark Souls", "Les Sims", "Tetris"],
   "Films et séries": ["Interstellar", "Titanic", "Le Seigneur des anneaux", "Harry Potter", "Star Wars", "Avengers: Endgame", "Matrix", "Inception", "Shrek", "Le Roi Lion", "Fight Club", "Retour vers le futur", "Jurassic Park", "Intouchables", "Astérix et Obélix : Mission Cléopâtre", "Breaking Bad", "Game of Thrones", "Stranger Things", "Squid Game", "Arcane", "The Walking Dead", "La Casa de papel", "Kaamelott", "Les Simpson", "Malcolm", "Avatar", "Joker", "Spider-Man: New Generation"],
   "À manger": ["Pizza", "Burger", "Tacos français", "Kebab", "Sushis", "Ramen", "Raclette", "Pâtes carbonara", "Lasagnes", "Couscous", "Steak-frites", "Poulet frit", "Fondue savoyarde", "Tartiflette", "Paella", "Curry", "Croque-monsieur", "Quiche lorraine", "Salade César", "Blanquette", "Huîtres", "Escargots", "Brocolis", "Épinards", "Crêpes", "Tiramisu", "Glace", "Fondant au chocolat"],
-  "Super-pouvoirs": ["Voler", "Se téléporter", "Lire dans les pensées", "Arrêter le temps", "Devenir invisible", "Se soigner instantanément", "Voir le futur", "Une force infinie", "Parler aux animaux", "Respirer sous l'eau", "Ne jamais dormir", "Remonter le temps", "Se dédoubler", "Contrôler le feu", "Contrôler la glace", "Traverser les murs", "Parler toutes les langues", "Changer d'apparence", "Avoir toujours de la chance", "Ne jamais vieillir", "Manger sans grossir", "Faire apparaître n'importe quel objet"]
+  "Super-pouvoirs": ["Voler", "Se téléporter", "Lire dans les pensées", "Arrêter le temps", "Devenir invisible", "Se soigner instantanément", "Voir le futur", "Une force infinie", "Parler aux animaux", "Respirer sous l'eau", "Ne jamais dormir", "Remonter le temps", "Se dédoubler", "Contrôler le feu", "Contrôler la glace", "Traverser les murs", "Parler toutes les langues", "Changer d'apparence", "Avoir toujours de la chance", "Ne jamais vieillir", "Manger sans grossir", "Faire apparaître n'importe quel objet"],
+  "Manhwas": [
+    "Solo Leveling", "Tower of God", "Omniscient Reader", "The Beginning After the End", "The God of High School", "Noblesse", "Lookism", "Eleceed", "Weak Hero", "Viral Hit", "The Boxer", "Sweet Home", "Bastard", "Wind Breaker", "Hardcore Leveling Warrior", "The World After the Fall", "Return of the Mount Hua Sect", "Nano Machine", "The Legend of the Northern Blade", "SSS-Class Revival Hunter", "The Greatest Estate Developer", "Pick Me Up", "Damn Reincarnation", "Trash of the Count's Family", "Mercenary Enrollment", "Overgeared", "Kubera", "Who Made Me a Princess", "The Horizon", "True Beauty"
+  ]
 };
 
 const QUIZ = {
@@ -236,5 +259,29 @@ const QUIZ = {
     ["Qui a réalisé Titanic et Avatar ?", "James Cameron"], ["Quel acteur joue Iron Man ?", "Robert Downey Jr."], ["Racine carrée de 144 ?", "12"], ["Combien de cases a un échiquier ?", "64"], ["Combien de cartes dans un jeu classique, sans jokers ?", "52"], ["Quel pays a offert la statue de la Liberté ?", "La France"],
     ["Avec quoi fait-on le houmous ?", "Des pois chiches"], ["Quel fromage met-on dans une tartiflette ?", "Du reblochon"], ["Quel organe produit l'insuline ?", "Le pancréas"], ["Combien de temps met la lumière du Soleil pour nous atteindre ?", "Environ 8 minutes"], ["Qui est le dieu grec de la mer ?", "Poséidon"], ["Qui est le messager des dieux grecs ?", "Hermès"],
     ["Comment s'appelle le chien à trois têtes des Enfers ?", "Cerbère"], ["Comment s'appelle le petit du sanglier ?", "Le marcassin"], ["Combien de dents a un adulte, sagesse comprise ?", "32"], ["Quelle est la dernière lettre de l'alphabet grec ?", "Oméga"], ["Quelle monnaie utilise-t-on au Japon ?", "Le yen"], ["Quel sang peut-on donner à tout le monde ?", "O négatif"]
+  ],
+  "Manhwa": [
+    ["Quel mot dit Jinwoo pour relever les morts ?", "Arise"],
+    ["Sur quelle île a lieu le raid contre les fourmis dans Solo Leveling ?", "Jeju"],
+    ["Comment s'appelle le chevalier rouge devenu une ombre de Jinwoo ?", "Igris"],
+    ["Qui est le père de Sung Suho ?", "Sung Jinwoo"],
+    ["Qui est la seule personne à avoir lu le roman jusqu'au bout dans Omniscient Reader ?", "Kim Dokja"],
+    ["Dans quel moyen de transport commence Omniscient Reader ?", "Le métro"],
+    ["Qui Bam veut-il rejoindre en entrant dans la Tour ?", "Rachel"],
+    ["Quel objet Khun transporte-t-il partout ?", "Sa mallette"],
+    ["Qui appelle les autres « tortue » dans Tower of God ?", "Rak"],
+    ["Qui est le roi de la Tour dans Tower of God ?", "Jahad"],
+    ["Qui est vraiment Jin Mori dans The God of High School ?", "Le Roi Singe"],
+    ["Quel serviteur de Raizel porte le nom d'un monstre célèbre ?", "Frankenstein"],
+    ["Quel plat Raizel adore-t-il dans Noblesse ?", "Les ramens"],
+    ["En quel animal Kayden se transforme-t-il dans Eleceed ?", "En chat"],
+    ["De quelle fleur vient l'épée du Mont Hua ?", "La fleur de prunier"],
+    ["Qu'a de spécial Daniel Park dans Lookism ?", "Il a deux corps"],
+    ["Comment s'appelait Eugene Lionheart dans sa vie d'avant ?", "Hamel"],
+    ["Comment s'appelle le jeu dans Hardcore Leveling Warrior ?", "Lucid Adventure"],
+    ["Comment s'appelle la dragonne d'Arthur Leywin ?", "Sylvie"],
+    ["Quel objet d'école sert souvent d'arme à Gray Yeon dans Weak Hero ?", "Un stylo"],
+    ["Dans quel endroit se cachent les survivants de Sweet Home ?", "Un immeuble"],
+    ["Quelles études faisait Lloyd Frontera avant de changer de monde ?", "Le génie civil"]
   ]
 };

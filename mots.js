@@ -988,7 +988,18 @@ const FRANK = {
   "Hunter x Hunter": ["Physique", "Aura", "Capacité Nen", "Battle IQ"],
   "My Hero Academia": ["Physique", "Alter", "Maîtrise de l'alter", "Battle IQ"],
   "Black Clover": ["Physique", "Attribut magique", "Mana", "Battle IQ"],
-  "Fairy Tail": ["Physique", "Magie", "Réserves de magie", "Battle IQ"]
+  "Fairy Tail": ["Physique", "Magie", "Réserves de magie", "Battle IQ"],
+  "Solo Leveling": ["Physique", "Mana", "Pouvoir", "Équipement", "Battle IQ"],
+  "Tower of God": ["Physique", "Shinsu", "Position", "Arme", "Battle IQ"],
+  "Omniscient Reader": ["Physique", "Compétences", "Constellation", "Récits", "Battle IQ"],
+  "The Beginning After the End": ["Physique", "Mana", "Magie élémentaire", "Escrime", "Battle IQ"],
+  "The God of High School": ["Physique", "Arts martiaux", "Charyeok", "Battle IQ"],
+  "Noblesse": ["Physique", "Pouvoir", "Arme", "Régénération", "Battle IQ"],
+  "Lookism": ["Force", "Vitesse", "Endurance", "Technique", "Battle IQ"],
+  "Damn Reincarnation": ["Physique", "Mana", "Arme", "Magie", "Battle IQ"],
+  "Hardcore Leveling Warrior": ["Physique", "Classe", "Techniques", "Équipement", "Battle IQ"],
+  "The World After the Fall": ["Physique", "Pouvoir", "Techniques", "Volonté", "Battle IQ"],
+  "Kubera": ["Physique", "Magie", "Pouvoirs divins", "Battle IQ"]
 };
 PAIRS["Manhwa"] = [
   ["Sung Jinwoo|Solo Leveling", "Yoo Joonghyuk|Omniscient Reader"],
@@ -1015,11 +1026,44 @@ PAIRS["Manhwa"] = [
   ["Lee Geon|Return of the Disaster-Class Hero", "Kang Jinhyuk|Solo Max-Level Newbie"],
   ["Jaehwan|The World After the Fall", "Kim Yuwon|Leveling with the Gods"],
   ["Chung Myung|Return of the Mount Hua Sect", "Jin Muwon|The Legend of the Northern Blade"],
-  ["Shin Yoosung|Omniscient Reader", "Lee Gilyoung|Omniscient Reader"]
+  ["Shin Yoosung|Omniscient Reader", "Lee Gilyoung|Omniscient Reader"],
+    ["Kali|Kubera", "Brahma|Kubera"],
+    ["Hadès|Omniscient Reader", "Perséphone|Omniscient Reader"],
+    ["Traumerei|Tower of God", "Gustang|Tower of God"],
+    ["Kallavan|Tower of God", "Yasratcha|Tower of God"],
+    ["Baylord Yama|Tower of God", "Baylord Doom|Tower of God"],
+    ["Jahad|Tower of God", "L'Empereur de Jade|The God of High School"],
+    ["Rajak Kertia|Noblesse", "Rael Kertia|Noblesse"],
+    ["Tao|Noblesse", "Takeo|Noblesse"],
+    ["Regis K. Landegre|Noblesse", "Seira J. Loyard|Noblesse"],
+    ["Anise Slywood|Damn Reincarnation", "Kristina Rogeris|Damn Reincarnation"],
+    ["Ciel Lionheart|Damn Reincarnation", "Cyan Lionheart|Damn Reincarnation"],
+    ["On|Trash of the Count's Family", "Hong|Trash of the Count's Family"],
+    ["Raon Miru|Trash of the Count's Family", "Sylvie|The Beginning After the End"],
+    ["Lee Kiyoung|Regressor Instruction Manual", "Lloyd Frontera|The Greatest Estate Developer"],
+    ["Kim Hajin|The Novel's Extra", "Han Sooyoung|Omniscient Reader"],
+    ["Gun Park|Lookism", "Goo Kim|Lookism"],
+    ["Gapryong Kim|Lookism", "James Lee|Lookism"],
+    ["Vasco|Lookism", "Zack Lee|Lookism"],
+    ["Gray Yeon|Weak Hero", "Hobin Yoo|Viral Hit"],
+    ["Yu|The Boxer", "J|The Boxer"],
+    ["Ijin Yu|Mercenary Enrollment", "Manager Kim|Manager Kim"],
+    ["Jay Jo|Wind Breaker (manhwa)", "Vinny Hong|Wind Breaker (manhwa)"],
+    ["Athanasia|Who Made Me a Princess", "Penelope Eckart|Villains Are Destined to Die"],
+    ["Callisto Regulus|Villains Are Destined to Die", "Claude|Who Made Me a Princess"],
+    ["Bjorn Yandel|Surviving the Game as a Barbarian", "Urich|Barbarian Quest"],
+    ["Cheon Yeowoon|Nano Machine", "So Unhwi|Absolute Sword Sense"],
+    ["Le Démon Céleste|Return of the Mount Hua Sect", "Cheon Yujong|Nano Machine"],
+    ["Airen Farreira|Reformation of the Deadbeat Noble", "Enkrid|The Knight Only Lives Today"],
+    ["La Reine du givre|The Frozen Player Returns", "Le Monarque du givre|Solo Leveling"],
+    ["Peace|My S-Class Hunters", "Kayden|Eleceed"],
+    ["Gong Won-ho|Hardcore Leveling Warrior", "Grid|Overgeared"],
+    ["Cha Jeongwoo|Ranker Who Lives a Second Time", "Yeon-woo|Ranker Who Lives a Second Time"]
 ];
 SPY["Manhwa"] = {
   "Lieu": ["Donjon double|Solo Leveling", "Île de Jeju|Solo Leveling", "Château du démon|Solo Leveling", "Association des chasseurs|Solo Leveling", "Métro ligne 3|Omniscient Reader", "La Tour|Tower of God", "Mont Hua|Return of the Mount Hua Sect", "Dicathen|The Beginning After the End", "Epheotus|The Beginning After the End", "Lukedonia|Noblesse", "Lycée Ye Ran|Noblesse", "Tour des cauchemars|The World After the Fall"],
   "Objet": ["Fenêtre du Système|Solo Leveling", "Dague de Kasaka|Solo Leveling", "Pierre de mana|Solo Leveling", "Trois façons de survivre dans un monde en ruine|Omniscient Reader", "Noyau de mana|The Beginning After the End", "Nanomachines|Nano Machine"],
   "Pouvoir": ["Arise|Solo Leveling", "Shinsu|Tower of God", "Charyeok|The God of High School", "Scénarios|Omniscient Reader", "Constellations|Omniscient Reader", "Éveil|Solo Leveling", "Épée des fleurs de prunier|Return of the Mount Hua Sect"],
-  "Personnage": ["Sung Jinwoo|Solo Leveling", "Kim Dokja|Omniscient Reader", "Yoo Joonghyuk|Omniscient Reader", "Bam|Tower of God", "Khun|Tower of God", "Arthur Leywin|The Beginning After the End", "Jin Mori|The God of High School", "Raizel|Noblesse", "Chung Myung|Return of the Mount Hua Sect", "Igris|Solo Leveling", "Beru|Solo Leveling", "Cha Hae-in|Solo Leveling", "Kayden|Eleceed", "Jaehwan|The World After the Fall"]
+  "Personnage": ["Sung Jinwoo|Solo Leveling", "Kim Dokja|Omniscient Reader", "Yoo Joonghyuk|Omniscient Reader", "Bam|Tower of God", "Khun|Tower of God", "Arthur Leywin|The Beginning After the End", "Jin Mori|The God of High School", "Raizel|Noblesse", "Chung Myung|Return of the Mount Hua Sect", "Igris|Solo Leveling", "Beru|Solo Leveling", "Cha Hae-in|Solo Leveling", "Kayden|Eleceed", "Jaehwan|The World After the Fall",
+      "Grid|Overgeared", "Eugene Lionheart|Damn Reincarnation", "Cale Henituse|Trash of the Count's Family", "Daniel Park|Lookism", "Gray Yeon|Weak Hero", "Rak|Tower of God", "Rachel|Tower of God", "Urek Mazino|Tower of God", "Frankenstein|Noblesse", "Gong Won-ho|Hardcore Leveling Warrior", "Enkrid|The Knight Only Lives Today", "Lloyd Frontera|The Greatest Estate Developer", "Jin Runcandel|Swordmaster's Youngest Son", "Kubera Leez|Kubera", "Raon Miru|Trash of the Count's Family", "Sung Suho|Solo Leveling", "Lee Geon|Return of the Disaster-Class Hero", "Ijin Yu|Mercenary Enrollment"]
 };

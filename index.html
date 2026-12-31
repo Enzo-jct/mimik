@@ -730,6 +730,7 @@ html.scene .bas::after{top:-13px;z-index:-2;background:var(--ink);clip-path:poly
 #setup[data-e="0"]>:is(.bas,.bar){display:none}
 .mega{display:none}
 .mega svg{display:block;width:100%;height:auto;overflow:visible}
+@media (max-width:999px) and (orientation:portrait){html.trois #setup[data-e="0"]>.mega{transform-origin:100% 0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}html.trois #setup[data-e="0"].lance>.mega{transform:translate(calc(12vw - 14px),calc(10px - 7vh)) scale(.5) rotate(-3deg);margin-bottom:-110px}}
 .mega .ja{animation:croque 7s 2.4s infinite}
 .mega .oe{animation:cligne 5.3s 1.6s infinite}
 .mega .pu{transform:translate(var(--rx,0),var(--ry,0));transition:transform .12s}
@@ -2082,11 +2083,11 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
     <form class="chatForm" id="chatForm"><input class="field" id="chatTxt" maxlength="200" autocomplete="off" placeholder="Écris un message" aria-label="Message"><button class="mini">Envoyer</button></form>
   </div>
 </div>
-<script src="mots.js?v=7"></script>
-<script src="images.js?v=7"></script>
-<script src="infos.js?v=7" async></script>
-<script src="indices.js?v=7" async></script>
-<script src="jeux.js"></script>
+<script src="mots.js?v=8"></script>
+<script src="images.js?v=8"></script>
+<script src="infos.js?v=8" async></script>
+<script src="indices.js?v=8" async></script>
+<script src="jeux.js?v=8"></script>
 <script src="pokemon.js?v=2"></script>
 <script>
 {
@@ -2185,9 +2186,12 @@ if (!S.knownBid) S.bidThemes = Object.keys(ENCH).filter(t => t !== SOLO);
 S.bidThemes = S.bidThemes.concat(Object.keys(ENCH).filter(t => t !== SOLO && !(S.knownBid || []).includes(t) && !S.bidThemes.includes(t)));
 S.knownBid = Object.keys(ENCH);
 if (!S.quizThemes.length) S.quizThemes = ["En trois mots", "Zoom", "D'où il sort ?", "Point commun", ...Object.keys(QUIZ)];
-const WORKS = Object.keys(ENCH).filter(t => t !== SOLO && new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1);
+const MH = {};
+ENCH.Manhwa.forEach(s => { const o = s.split("|")[1]; (MH[o] = MH[o] || []).push(s); });
+const parOe = t => ENCH[t] || MH[t];
+const WORKS = Object.keys(ENCH).filter(t => t !== SOLO && new Set(ENCH[t].map(s => s.split("|")[1] || t)).size === 1).concat(Object.keys(MH).filter(t => MH[t].length > 9));
 if (!S.indThemes.length) S.indThemes = [WORKS[0]];
-const FWORKS = Object.keys(FRANK).filter(t => t in ENCH);
+const FWORKS = Object.keys(FRANK).filter(parOe);
 if (!S.frkThemes.length) S.frkThemes = [FWORKS[0]];
 const ASKS = m => m === "ind" || m === "myt";
 const GRP = m => m === "grp" || m === "dev";
@@ -2316,7 +2320,7 @@ const isA = m => AMODES.includes(m);
 const isU = m => isP(m) || isZ(m) || isA(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am" };
-const VER = 7;
+const VER = 8;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -2610,7 +2614,7 @@ document.addEventListener("click", e => {
   if (SON.etat === "bloque") return lance(SON.spec);
   if (document.documentElement.classList.contains("zik") && ctxSon().state !== "running") ctxSon().resume();
 });
-document.addEventListener("input", e => { if (e.target.dataset.vol === undefined) return; S.zvol = +e.target.value; document.querySelectorAll("[data-vol]").forEach(i => { i.value = S.zvol; jaugeM(i); }); ctxSon(); volume(); save(); });
+document.addEventListener("input", e => { if (e.target.dataset.vol !== "") return; S.zvol = +e.target.value; document.querySelectorAll('[data-vol=""]').forEach(i => { i.value = S.zvol; jaugeM(i); }); ctxSon(); volume(); save(); });
 document.addEventListener("keydown", e => {
   if (view !== "fun" || !G || !isZ(G.mode) && !isA(G.mode) || /INPUT|SELECT|BUTTON/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   const b = e.key === " " && isA(G.mode) ? $("fun").querySelector("[data-l]") : e.key === " " ? $("fun").querySelector(`[data-son="${SON.spec}"]`) || $("fun").querySelector(".joue") : /^[1-4]$/.test(e.key) ? $("fun").querySelectorAll(".choix button,.a-img button")[e.key - 1] : null;
@@ -2960,7 +2964,7 @@ const themeKey = () => ({ bid: "bidThemes", bl: "bidThemes", bat: "bidThemes", d
 const PERSOS = Object.keys(ENCH).filter(t => t !== SOLO);
 const themeList = () => ({ uc: Object.keys(PAIRS), spy: Object.keys(SPY), bid: Object.keys(ENCH), bl: Object.keys(ENCH), bat: PERSOS, dev: PERSOS, plaf: PERSOS, ind: WORKS, myt: WORKS, frk: FWORKS, ord: Object.keys(ORDRE), quiz: FUN.quiz.cats(), mind: Object.keys(TELEPATHIE), bomb: Object.keys(CITE), rang: Object.keys(TOPS).concat(PERSOS) })[S.mode] || [];
 const ONE = m => ASKS(m) || m === "frk";
-const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (({ ord: ORDRE, quiz: QUIZ, mind: TELEPATHIE, bomb: CITE, rang: TOPS })[S.mode] || ENCH)[t]?.length || ENCH[t]?.length || "";
+const countOf = t => S.mode === "uc" ? (PAIRS[t] || []).length : S.mode === "spy" ? spyWords(t).length : (({ ord: ORDRE, quiz: QUIZ, mind: TELEPATHIE, bomb: CITE, rang: TOPS })[S.mode] || ENCH)[t]?.length || parOe(t)?.length || "";
 
 function drawSeats() {
   const max = MAXP(S.mode), min = MINP(S.mode);
@@ -3444,7 +3448,7 @@ function deal(flash) {
     const w = S.frkThemes.filter(t => FWORKS.includes(t))[0];
     if (!w) return fail("Choisis une œuvre.");
     const slots = FRANK[w];
-    const deck = shuffle(ENCH[w].map(s => parseBid(w, s))).slice(0, slots.length * n());
+    const deck = shuffle(parOe(w).map(s => parseBid(w, s))).slice(0, slots.length * n());
     if (deck.length < slots.length * n()) return fail("Pas assez de persos dans cette œuvre pour " + n() + " joueurs.");
     G = { ...base, mode: "frk", work: w, slots, deck, build: R.names.map(() => slots.map(() => null)), turn: start, card: null, phase: "draw", judge: {} };
     return commit("frk");
@@ -3471,7 +3475,7 @@ function deal(flash) {
     const ind = ASKS(S.mode), dbl = !ind && !!S.dbl, size = (dbl ? 6 : 5) * n();
     const ths = ind ? S.indThemes.filter(t => WORKS.includes(t)).slice(0, 1) : S.bidThemes.filter(t => t in ENCH);
     if (!ths.length) return fail(ind ? "Choisis une œuvre." : "Coche au moins un thème.");
-    const all = shuffle(ths.flatMap(t => ENCH[t].map(s => parseBid(t, s))));
+    const all = shuffle(ths.flatMap(t => parOe(t).map(s => parseBid(t, s))));
     const uniq = all.filter((c, k) => all.findIndex(x => x.w === c.w && x.o === c.o) === k);
     let deck = uniq.slice(0, size);
     if (deck.length < size) return fail("Pas assez de persos pour " + n() + " joueurs : coche plus de thèmes.");
@@ -5138,7 +5142,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=5"), script("combat.js?v=13"), style("combat.css?v=10")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=2"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=5"), script("effets.js?v=5"), script("modes.js?v=5"), script("combat.js?v=13"), style("combat.css?v=11")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
