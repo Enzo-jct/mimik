@@ -256,10 +256,10 @@
 .eta .ok{background:var(--j)}.eta .ici{background:#fff}
 .eta :is(.gb,.gc,.gr){width:34px;height:30px;color:#fff;background:#3b0a10}.eta .gb{background:#d3202c}
 .eta :is(.gc,.gr){background:#2c2e38;box-shadow:inset 0 -4px 0 var(--j)}
-.eta .ok:is(.gb,.gc,.gr){background:var(--j);color:#0d0d11}.eta .ici:is(.gb,.gc,.gr){background:#fff}
+.eta .ga{width:34px;height:30px;color:#ff2b38;background:#0d0d11;box-shadow:inset 0 0 0 2px #d3202c}.eta .ok:is(.ga,.gb,.gc,.gr){background:var(--j);color:#0d0d11}.eta .ici:is(.ga,.gb,.gc,.gr){background:#fff}
 .eta svg{width:22px;height:22px;fill:currentColor}
 .eta p{font:italic 700 16px/1 var(--fo)!important}.eta .pro{background:#d3202c;padding:6px 12px 7px}
-@media (min-width:760px){.eta li{width:30px;height:16px}.eta :is(.gb,.gc,.gr){width:48px;height:40px}.eta svg{width:30px;height:30px}.eta p{font-size:20px!important}}
+@media (min-width:760px){.eta li{width:30px;height:16px}.eta :is(.ga,.gb,.gc,.gr){width:48px;height:40px}.eta svg{width:30px;height:30px}.eta p{font-size:20px!important}}
 @media (max-width:759px){.eta{margin-left:0;flex:1 1 200px}.rg header .nt{order:9}}
 .jou{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .jou span{display:flex;align-items:center;gap:9px;background:#0d0d11e6;padding:6px 14px 6px 8px;opacity:.7}
