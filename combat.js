@@ -909,6 +909,16 @@ window.COMBAT = X => {
   const tour = () => G().ordre.map((_, i) => i).find(i => aMoi(i) && attend(i) && !G().att[i]);
   const GIM = { terastallize: "Téracristal", mega: "Méga-Évolution", megax: "Méga-Évolution X", megay: "Méga-Évolution Y", ultra: "Ultra-Explosion", zmove: "Attaque Z" };
   const typesDe = (p, s) => p.illusion && s !== cote() ? tyM(CB.c[s].eq[+p.illusion.name]) : p.getTypes();
+  let rang = null;
+  const racine = id => { let s = Dex.species.get(id); while (s.prevo) s = Dex.species.get(s.prevo); return toID(s.baseSpecies); };
+  const rangs = (id, l) => { const o = (S.pco || {})[racine(id)] || [], n = x => { const k = o.indexOf(x); return k < 0 ? 99 : k; }; return l.map((_, i) => i).sort((a, b) => n(l[a]) - n(l[b]) || a - b); };
+  const echange = (id, l, a, b) => { const r = racine(id), o = rangs(id, l).map(i => l[i]), x = o.indexOf(a), y = o.indexOf(b); if (x < 0 || y < 0) return; [o[x], o[y]] = [o[y], o[x]]; S.pco = { ...S.pco, [r]: o.concat(((S.pco || {})[r] || []).filter(m => !o.includes(m))).slice(0, 16) }; save(); };
+  const remplace = (id, a, b) => { const r = racine(id), o = (S.pco || {})[r]; if (o && o.includes(a)) { S.pco[r] = o.filter(m => m !== b).map(m => m === a ? b : m); save(); } };
+  const gaffe = (b, p, M, i) => {
+    if (M.target !== "allAdjacent" || !["multi", "double"].includes(G().fmt)) return "";
+    const l = b.getAllActive().filter(q => q !== p && !q.fainted && !ennemis(i).includes(q.side.n) && p.isAdjacent(q) && effet(M.id, p, q, q.side.n) !== "nul");
+    return !l.length ? "" : `<u class="gaffe">Blesse ${l.length > 1 ? "tes alliés" : G().fmt === "double" ? "ton allié" : esc(maitre(l[0].side.n))}</u>`;
+  };
   const effet = (id, p, q, s) => {
     const M = D().moves.get(id);
     if (M.category === "Status" || M.damage || M.damageCallback || M.ohko) return "";
@@ -943,6 +953,7 @@ window.COMBAT = X => {
   const eqDe = (s, z) => +CB.b.sides[s].activeRequest.side.pokemon[z].ident.split(": ")[1];
   const boutonMon = (s, r, z, off, k) => { const m = CB.c[s].eq[+r.side.pokemon[z].ident.split(": ")[1]], ko = m.ko; offs[z] = off ? "" : k; return `<div class="swb"><button class="sw${ko ? " mort" : ""}" data-c="${k}" data-d="${z}"${off ? " disabled" : ""} style="--k:#2a7de1;--n:${nP(m).length}">${mug(m)}<span class="nm"><b>${esc(nP(m))}</b></span><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><span class="ch">${ko ? "<b>K.O.</b>" : `<b>${m.pv.split("/")[0]}</b><small>/${m.pv.split("/")[1]}</small>`}</span><span class="bs">${tyr(m.tera ? [m.tera] : tyM(m))}${m.st ? `<i class="stm" style="--s:${STA[m.st][1]}">${bitI(STX[m.st][1])}${STX[m.st][0]}</i>` : ""}</span></button><button class="fbt" data-c="fi" data-pl="${s}-r${z}" aria-label="Fiche de ${esc(nP(m))}">Fiche</button></div>`; };
   const voit = (p, id) => !(G().mode === "pfou" && G().reg.includes("cache")) || (p.moveSlots.find(z => z.id === id) || { used: true }).used;
+  const bienveille = m => !!D().moves.get(m.id).flags.heal || /Ally/.test(m.target);
   const actions = i => {
     const b = CB.b, s = b.sides[i], r = s.activeRequest, multi = G().ordre.filter(humain).length > 1 && !online(), qd = multi ? maitre(i) + " : " : "";
     if (multi && !aPlusieurs() && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
@@ -959,16 +970,19 @@ window.COMBAT = X => {
     if (sac) return `<p class="q">${a.trapped ? `<b>${esc(nP(CB.c[i].eq[+p.name]))}</b> est piégé, impossible de le changer` : "Qui prend sa place ?"}</p>${ech}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
     const nm = esc(nP(CB.c[i].eq[+p.name])), en = ennemis(i).flatMap(z => b.sides[z].active.map(q => [q, z])).filter(x => x[0] && !x[0].fainted);
     if (choix.m !== null) {
-      const m = a.moves[choix.m];
-      return `${verrou(voit(p, m.id) ? nC(m.id) : "???", "sur qui ?", voit(p, m.id) ? ti(D().moves.get(m.id).type) : 0)}<div class="cib">${cibles(b, p, m.target).map(z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); return `<button class="sw${ennemis(i).includes(si) ? "" : " ami"}" data-c="cib" data-d="${z}" data-m="${si}-${G().fmt === "double" ? q.position : 0}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${esc(nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i></span></button>`; }).join("")}</div><div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
+      const m = a.moves[choix.m], soin = bienveille(m), allie = z => !ennemis(i).includes(p.getAtLoc(z).side.n), l = cibles(b, p, m.target), duo = G().fmt === "multi";
+      const carte = z => { const q = p.getAtLoc(z), si = q.side.n, e = effet(m.id, p, q, si), v = actif(si, G().fmt === "double" ? q.position : 0); const al = allie(z), sur = al && choix.gaf === z; return `<button class="sw${al ? " ami" : ""}${sur ? " sur" : ""}" data-c="cib" data-d="${z}" aria-label="${esc(nP(v) + (al ? ", avec toi" : ""))}" data-m="${si}-${G().fmt === "double" ? q.position : 0}" style="--k:${teinte(si)};--n:${nP(v).length}">${mug(v)}<span class="nm"><b>${sur ? "Frapper " + esc(duo ? maitre(si) : nP(v)) + "\u00a0?" : esc(al && duo ? maitre(si) : nP(v))}</b></span><span class="hp"><i class="pv" style="width:${v.hp}%;background:${coulPv(v.hp)}"></i></span><span class="bs">${sur ? "<i class=cf>Touche encore</i>" : `${e ? `<i class="${e}">${EFT[e]}</i>` : ""}<i class="vo">${esc(maitre(si))}</i>`}</span></button>`; };
+      const adv = l.filter(z => !allie(z)), ams = l.filter(allie), A = adv.length ? `<div class="cib">${adv.map(carte).join("")}</div>` : "", B = ams.length ? `<section class="amis"><small>${duo ? ams.length > 1 ? "Tes potes" : "Ton pote" : "Ton équipe"}</small><div class="cib">${ams.map(carte).join("")}</div></section>` : "";
+      return `${verrou(voit(p, m.id) ? nC(m.id) : "???", "sur qui ?", voit(p, m.id) ? ti(D().moves.get(m.id).type) : 0)}${soin ? B + A : A + B}<div class="act"><button class="bt" data-c="recu"><b>Retour</b></button></div>`;
     }
     const f = formules(a), Z = choix.g === "zmove" ? a.canZMove : null;
-    return `<p class="q">${qd}Que doit faire <b>${nm}</b> ?${G().fmt === "chasse" && G().ordre.length > 2 ? ` Ta proie : <b>${esc(maitre(ennemis(i)[0]))}</b>.` : ""}</p>${non}<div class="cps">${a.moves.map((m, z) => {
-      if (m.id === "recharge") return `<button class="atk" style="--t:#4a4d58;--n:10" data-c="cp" data-d="${z}"><kbd>${z + 1}</kbd>${gros("Se reposer")}<span class="nf">Sa dernière attaque l'a épuisé, il passe ce tour.</span></button>`;
+    return `<p class="q">${rang ? rang.a ? "Avec laquelle on l'échange ?" : "Touche deux attaques pour les échanger." : `${qd ? qd + "que fait" : "Que doit faire"} <b>${nm}</b> ?`}${G().fmt === "chasse" && G().ordre.length > 2 ? ` Ta proie : <b>${esc(maitre(ennemis(i)[0]))}</b>.` : ""}${a.moves.length > 1 ? `<button class="ordb" data-c="ord" aria-pressed="${!!rang}">${rang ? "C'est bon" : "Ordre"}</button>` : ""}</p>${non}<div class="cps${rang ? " rng" : ""}">${rangs(p.set.species, a.moves.map(m => m.id)).map((z, n) => {
+      const m = a.moves[z], K = rang ? "ordc" : "cp", pri = rang && rang.a === m.id ? " pri" : "";
+      if (m.id === "recharge") return `<button class="atk" style="--t:#4a4d58;--n:10" data-c="cp" data-d="${z}"><kbd>${n + 1}</kbd>${gros("Se reposer")}<span class="nf">Sa dernière attaque l'a épuisé, il passe ce tour.</span></button>`;
       const M = D().moves.get(m.id), y = m.id === "terablast" && (p.terastallized || choix.g === "terastallize") ? TYE[ti(p.teraType)] : M.type, c = ti(y), e = en.length === 1 ? effet(m.id, p, en[0][0], en[0][1]) : "", off = m.disabled || m.pp === 0 || Z && !Z[z];
-      if (!voit(p, m.id)) return `<button class="atk" style="--t:#4a4d58;--n:3" data-c="cp" data-d="${z}"${off ? " disabled" : ""}><span class="rd" style="--t:#4a4d58">?</span><kbd>${z + 1}</kbd>${gros("???")}<span class="nf">À toi de découvrir</span></button>`;
+      if (!voit(p, m.id)) return `<button class="atk${pri}" style="--t:#4a4d58;--n:3" data-c="${K}" data-d="${z}"${off && !rang ? " disabled" : ""}><span class="rd" style="--t:#4a4d58">?</span><kbd>${n + 1}</kbd>${gros("???")}<span class="nf">À toi de découvrir</span></button>`;
       const nom = Z && Z[z] ? nC(Z[z].move) : nC(m.id), d = esc((C.get(m.id) || {}).d || "");
-      return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""}>${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? catI(M) + d : pct(M)}</span>${m.maxpp ? `<em>${!calme.matches && ampleur(CB.c[i].eq[+p.name], M) ? GP : ""}<b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}${depli(M, p, en)}</button>`;
+      return `<button class="atk${pri}" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="${K}" data-d="${z}"${off && !rang ? " disabled" : ""}>${rond(c)}<kbd>${n + 1}</kbd>${gros(nom)}<span class="nf${S.pdet ? " lg" : ""}">${S.pdet ? catI(M) + d : pct(M)}</span>${m.maxpp ? `<em>${!calme.matches && ampleur(CB.c[i].eq[+p.name], M) ? GP : ""}<b>${m.pp}</b>/${m.maxpp}</em>` : ""}${gaffe(b, p, M, i) || (e ? `<u class="${e}">${EFT[e]}</u>` : "")}${depli(M, p, en)}</button>`;
     }).join("")}</div><div class="act"><button class="bt eqb" data-c="sac"><i></i><b>Équipe</b><small>${l.length}</small></button>${RG(1) ? AV.boutons(i) : ""}${f.map(g => { const y = ti(p.teraType), t = g === "terastallize"; return `<button class="bt gim" data-c="gim" data-d="${g}" aria-pressed="${choix.g === g}" style="--t:${t ? TYX[y][1] : "#ffcb05"}">${t ? rond(y) : ""}<b>${GIM[g]}</b></button>`; }).join("")}${rev}</div>`;
   };
   const degat = (M, p, q, si) => {
@@ -1054,7 +1068,7 @@ window.COMBAT = X => {
     const at = x.classList.contains("atk"), g = at ? [6, 5] : [9, 7], st = getComputedStyle(x), o = st.transformOrigin.split(" ").map(parseFloat);
     if (at && innerWidth >= 700) X -= 16;
     c.style.cssText = `width:${x.offsetWidth + g[0] * 2}px;height:${x.offsetHeight + g[1] * 2}px;transform-origin:${o[0] + g[0]}px ${o[1] + g[1]}px;transform:translate(${X - g[0]}px,${Y - g[1]}px) rotate(${st.rotate.replace("none", "0deg")})`;
-    if (x.dataset.m) { const m = $("arene").querySelector(`[data-mon="${x.dataset.m}"]`); const b = m && m.querySelector(".sp"); if (m) m.classList.add("cible"); if (b) m.style.setProperty("--c", Math.max(64, Math.min(240, Math.max(b.getBoundingClientRect().width, b.getBoundingClientRect().height))) + "px"); }
+    if (x.dataset.m) { const m = $("arene").querySelector(`[data-mon="${x.dataset.m}"]`); const b = m && m.querySelector(".sp"); if (m) { m.classList.add("cible"); m.classList.toggle("alli", x.classList.contains("ami")); } if (b) m.style.setProperty("--c", Math.max(64, Math.min(240, Math.max(b.getBoundingClientRect().width, b.getBoundingClientRect().height))) + "px"); }
   };
   let pli = 0, tenu = null;
   const replie = () => { clearTimeout(pli); $("arene").querySelectorAll(".atk.ouv").forEach(x => x.classList.remove("ouv")); };
@@ -1284,6 +1298,7 @@ window.COMBAT = X => {
     if (CB.joue || i === undefined) return;
     if (k === "main") { CB.main = +d; choix = null; return panneau(); }
     if (!choix) return panneau();
+    if (k !== "ord" && k !== "ordc") rang = null;
     if (k === "prem" || k === "sw") dessus = "";
     if (k === "prem") { choix.t.push(+d); const s = CB.b.sides[i]; if (choix.t.length < Math.min(s.active.length, s.pokemon.length)) return panneau(); return envoie(i, "team " + choix.t.concat(s.pokemon.map((_, z) => z).filter(z => !choix.t.includes(z))).map(z => z + 1).join("")); }
     if (k === "sac") { sac = !sac; return panneau(); }
@@ -1293,8 +1308,10 @@ window.COMBAT = X => {
     if (k === "recu") { if (choix.m !== null) choix.m = null; else { while (choix.l.length && choix.l[choix.l.length - 1] === "pass") choix.l.pop(); choix.l.pop(); } return panneau(); }
     if (k === "sw") { sac = false; choix.l.push("switch " + (+d + 1)); return avanceChoix(i); }
     const p = CB.b.sides[i].active[choix.l.length], a = CB.b.sides[i].activeRequest.active[choix.l.length], fini = (m, c) => { choix.l.push("move " + (m + 1) + (c ? " " + (c > 0 ? "+" + c : c) : "") + (choix.g ? " " + choix.g : "")); avanceChoix(i); };
-    if (k === "cp") { const c = cibles(CB.b, p, a.moves[+d].target); if (c.length > 1) { choix.m = +d; return panneau(); } return fini(+d, c[0]); }
-    if (k === "cib") return fini(choix.m, +d);
+    if (k === "cp") { const c = cibles(CB.b, p, a.moves[+d].target); if (c.length > 1) { choix.m = +d; choix.gaf = null; return panneau(); } return fini(+d, c[0]); }
+    if (k === "ord") { rang = rang ? null : { a: "" }; return panneau(); }
+    if (k === "ordc" && rang) { const l = a.moves.map(m => m.id), x = l[+d]; if (!rang.a) rang.a = x; else { if (rang.a !== x) echange(p.set.species, l, rang.a, x); rang.a = ""; } return panneau(); }
+    if (k === "cib") { if (!ennemis(i).includes(p.getAtLoc(+d).side.n) && !bienveille(a.moves[choix.m]) && choix.gaf !== +d) { choix.gaf = +d; return panneau(); } return fini(choix.m, +d); }
   });
   $("arene").addEventListener("change", e => {
     const c = e.target.closest("[data-ch]"), o = e.target.closest("[data-op]"), v = e.target.dataset;
@@ -1338,12 +1355,12 @@ window.COMBAT = X => {
     }
     if (X.vue() === "arene" && CB && e.key === "Escape") { const cb = $("arene").querySelector(".cb.ouv"); if (cb) return volet(cb); if (sac) { sac = false; return panneau(); } }
     if (X.vue() !== "arene" || !CB || CB.joue || !/^[1-4]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-    const b = $("arene").querySelectorAll('.pan [data-c="cp"]')[e.key - 1];
+    const b = $("arene").querySelectorAll('.pan .atk')[e.key - 1];
     if (b && !b.disabled) b.click();
   });
 
   const MO = MODES({ catI, X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr, formats: () => formats(), maps: () => maps(), affiche: c => affiche(c) });
-  const AV = AVENTURE({ pct, catI, X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, noteB, hote, demarre: () => demarre(), avance: () => avance(), ordi, attend, cb: () => CB, gagnants, bruit, tyr, MO, SC, ZIK });
+  const AV = AVENTURE({ rangs, echange, remplace, pct, catI, X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, noteB, hote, demarre: () => demarre(), avance: () => avance(), ordi, attend, cb: () => CB, gagnants, bruit, tyr, MO, SC, ZIK });
   const cbtPeint = () => api.peint();
   const rideau = () => {
     const a = $("arene"), v = document.createElement("div"), p = document.createElement("div"), q = document.createElement("div"), z = a.getBoundingClientRect();
