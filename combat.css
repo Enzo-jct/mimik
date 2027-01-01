@@ -1125,7 +1125,7 @@ html:has(.cb,.fin.v3d),html:has(.cb,.fin.v3d) body{overflow:hidden}
 .bos .hud.loin .pl{outline:3px solid #d3202c;outline-offset:0;zoom:1.14}
 .alp .cbT h2{background:#0d0d11;color:#ff2b38}
 .alp .ar::after{content:none}.alp .scn{isolation:isolate}.alp .dec{z-index:-1}.alp .scn::before{content:"";position:absolute;inset:-5%;background:linear-gradient(#0a0002f2,#300209d9 45%,#4a030ca6)}
-.alp .mon.face{--tb:1.5!important;margin:7vh 0 0 -7vw}.co.alp .mon.face{margin-left:0}
+.alp .mon.face{--tb:2!important;margin:9vh 0 0}.alp .hud.loin .pl.geant{zoom:1.25}.pl.geant .hp{height:14px}.alp.ph2 .scn::before{background:linear-gradient(#0a0002e6,#4a0210cc 45%,#7d041499)}.alp.ph3 .scn::before{background:linear-gradient(#1a0004e0,#7d0416cc 45%,#c40a1f8c)}
 .mon.alph .sp{filter:drop-shadow(1px 0 0 #ff2b38) drop-shadow(-1px 0 0 #ff2b38) drop-shadow(0 -1px 0 #ff2b38)}
 .bsi.alf{background:#000}
 .bsi.alf>:is(i,img,div){animation-duration:calc(var(--d)*.64);animation-delay:calc(var(--d)*.36)}
@@ -1147,7 +1147,7 @@ html:has(.cb,.fin.v3d),html:has(.cb,.fin.v3d) body{overflow:hidden}
 @keyframes bsib2{0%,6%{transform:translateX(110%)}22%,88%{transform:none}100%{transform:translateX(-110%)}}
 @keyframes bsim{0%,12%{transform:translateX(70%);filter:brightness(0)}30%{transform:none;filter:brightness(0)}38%{filter:brightness(0);scale:1}42%,88%{filter:none;scale:1.06}100%{transform:translateX(-12%);filter:none;scale:1.06}}
 @keyframes bsit{0%,8%{transform:translateX(-60%);opacity:0}24%{opacity:1}26%,88%{transform:none;opacity:1}100%{transform:translateX(30%);opacity:0}}
-@media (max-width:699px){.bsi>div{top:35.500%}.bsi img{bottom:31%;right:-5%;width:60vw;height:60vw}.bsi.dr2 img{bottom:38%;right:2%;width:46vw;height:46vw}.bos .hud.loin .pl{zoom:1}.bos .mon.face{--tb:1.12!important}.alp .mon.face{--tb:1.3!important;margin:5vh 0 0}.bsi.alf img{bottom:20%}.bos .dre>b{font-size:18px}}
+@media (max-width:699px){.bsi>div{top:35.500%}.bsi img{bottom:31%;right:-5%;width:60vw;height:60vw}.bsi.dr2 img{bottom:38%;right:2%;width:46vw;height:46vw}.bos .hud.loin .pl{zoom:1}.bos .mon.face{--tb:1.12!important}.alp .mon.face{--tb:1.6!important;margin:6vh 0 0}.alp .hud.loin .pl.geant{zoom:1}.bsi.alf img{bottom:20%}.bos .dre>b{font-size:18px}}
 @media (min-width:700px) and (min-height:621px){.mn{width:clamp(44px,5.4vh,72px);height:clamp(36px,4.4vh,60px)}.mn svg{width:clamp(23px,2.800vh,38px);height:clamp(23px,2.800vh,38px)}#arene .cbT h2{font-size:clamp(14px,1.9vh,25px);padding:.5em 1.5em .5em .9em}.cbT h2 b{font-size:1.55em}.mn.vt{font-size:clamp(16px,2.1vh,28px)}.mn.nt{font-size:clamp(14px,1.700vh,22px)}.rg .mn.nt{height:44px;font-size:17px}.rg .mn.nt svg{width:25px;height:25px}.hud.loin{padding-right:clamp(116px,13vh,170px)}}
 @media (min-width:1850px) and (min-height:860px){.mzk{zoom:1.3}}@media (min-width:2300px) and (min-height:1100px){.mzk{zoom:1.6}}
 .co.svg .dr.loin :is(.dre>b,.eqi){display:none}
