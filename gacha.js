@@ -37,7 +37,7 @@ window.GACHA = K => {
     const m = auj();
     Object.keys(o).forEach(k => { const d = o[k] - ((s || {})[k] || 0); if (!(d > 0)) return; ch = true; r.st[k] = (r.st[k] || 0) + d; m.p[k] = (m.p[k] || 0) + d; if (k === "pal") r.gt += d; });
     if (z.dj === m.j && v > m.v) { m.v = v; ch = true; }
-    if (ch) { r.sn[u] = { ...o }; const c = Object.keys(r.sn); if (c.length > 8) delete r.sn[c.find(x => x !== u)]; }
+    if (ch) { r.sn[u] = { ...o }; const c = Object.keys(r.sn); if (c.length > 60) delete r.sn[c.find(x => x !== u)]; }
     return ch;
   };
   const prend = (y, id) => {
