@@ -357,15 +357,17 @@ window.AVENTURE = Y => {
     "ZuXI7qcNsHQ=arceus 5V0kzLYkYTM=groudonprimal,kyogreprimal _jXNiy68kIM=rayquazamega NFTemk99fLU=necrozmaultra r-legendary_kanto=mewtwomegax,mewtwomegay r-legendary_origin_forme=dialgaorigin,palkiaorigin"
   ].map(t => t.split(" ").flatMap(x => { const [q, l] = x.split("="); return l.split(",").filter(n => NPS.has(n) && P.has(NPS.get(n).id)).map(n => [NPS.get(n).id, q]); }));
   let NBA = null;
-  const ultime = k => {
+  const ravage = k => {
     if (!NBA) { NBA = new Map(); PK.forEach(p => P.has(p.id) && new Set(apprend(p.id)).forEach(m => NBA.set(m, (NBA.get(m) || 0) + 1))); }
     const ty = esp({ id: k }).types, w = M => M.basePower * (ty.includes(M.type) ? 1.5 : 1) * (NBA.get(M.id) < 6 ? 2 : 1);
-    return apprend(k).map(m => Dex.moves.get(m)).filter(M => M.category !== "Status" && M.basePower >= 70 && !M.selfdestruct && !M.mindBlownRecoil && !M.flags.futuremove && !M.damage && !M.ohko).sort((a, b) => w(b) - w(a)).map(M => M.id)[0] || "hyperbeam";
+    return apprend(k).map(m => Dex.moves.get(m)).filter(M => M.category !== "Status" && M.basePower >= 70 && !M.selfdestruct && !M.mindBlownRecoil && !M.flags.futuremove && !M.damage && !M.ohko).sort((a, b) => w(b) - w(a));
   };
+  const ultime = k => (ravage(k)[0] || { id: "hyperbeam" }).id;
+  const cogne = (k, m) => { const l = ravage(k).filter(M => !M.flags.recharge && !M.flags.charge && M.priority >= 0 && M.id !== "focuspunch" && !M.self?.volatileStatus), r = l.filter((M, i) => l.findIndex(x => x.type === M.type) === i).slice(0, 4).map(M => M.id); return r.length ? r : m; };
   const sublime = k => { const p = PKI.get(k), l = PK.filter(q => q.d === p.d && q.id !== k && P.has(q.id) && total(q) >= total(p)).sort((a, b) => total(b) - total(a)); return l.length ? P.get(de1(l.filter(q => total(q) === total(l[0]))).id).vrai : ""; };
   const sommet = z => { const l = (z.js ? la(z) : [z]).map(q => Math.max(0, ...q.t.map(m => m.lv))); return l.reduce((a, x) => a + x, 0) / l.length; };
   const nivA = z => Math.max(nivV(z.v), .94 * sommet(z));
-  const geant = (z, m) => { m.al = 1; m.bar = 6; m.c = false; m.lv = nivo(Math.max(m.lv, sommet(z) * 1.1)); m.ult = ultime(m.k); m.fo = sublime(m.k); return m; };
+  const geant = (z, m) => { m.al = 1; m.bar = 6; m.c = false; m.lv = nivo(Math.max(m.lv, sommet(z) * 1.1)); m.m = cogne(m.k, m.m); m.ult = ultime(m.k); m.fo = sublime(m.k); return m; };
   const alpha = (z, L) => {
     const i = z.v / 25 - 1, [k, zik] = de1(i < 7 ? ALP[i] : ALP[5].concat(ALP[6])), m = dur(z, cree(k, nivo(L * (1.03 + .008 * Math.min(i, 8)) + 1), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 12 })), n = m.v ? m.v[0] : 0;
     geant(z, m); m.v = EV.map((_, j) => n + (j ? i > 2 ? 1 : 0 : 4 + Math.min(5, i)));

@@ -338,7 +338,7 @@ window.COMBAT = X => {
     let v = 0;
     b.sides.forEach((s, k) => {
       if (k >= G().ordre.length) return;
-      const am = ami(i, k), poids = G().fmt === "raid" && k === 3 || G().al && k === 1 ? 7 : 1;
+      const am = ami(i, k), poids = G().fmt === "raid" && k === 3 || G().al && k === 1 && i !== 1 ? 7 : 1;
       let x = 0, viv = 0;
       s.pokemon.forEach(p => { if (p.fainted) return; viv++; x += .35 + .65 * p.hp / p.maxhp - ({ slp: .22, frz: .3, par: .12, brn: .1, tox: .14, psn: .07 }[p.status] || 0); });
       s.active.forEach(p => {
