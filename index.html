@@ -1755,6 +1755,8 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Après chaque vague, une récompense gratuite, et une boutique avec l'argent gagné.</li>
         <li>Ton rival revient six fois. Des champions t'attendent sur le chemin.</li>
         <li>Ta partie est gardée toute seule. Avec un compte, tu la retrouves sur tous tes appareils.</li>
+        <li>Toutes les dix vagues, tu gagnes un ticket et tu choisis une relique qui dure jusqu'à la fin de la partie.</li>
+        <li>Avec les tickets, tu invoques des Pokémon dans l'onglet Invoquer. La bannière change à midi et à minuit. Les missions et le défi du jour en rapportent aussi.</li>
       </ol>
       <ol class="rules" id="rulesRin">
         <li>Choisis ton équipe de départ avec dix points. Les 27 starters sont déjà là. Les autres se débloquent quand tu les attrapes ou que tu fais éclore un œuf.</li>
@@ -1763,6 +1765,8 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Après chaque vague, une récompense gratuite, et une boutique avec l'argent gagné.</li>
         <li>Il n'y a pas de dernière vague : les niveaux montent, les boss ont plus de barres, et ça s'arrête quand toute l'équipe est au tapis.</li>
         <li>Ta partie est gardée toute seule. Avec un compte, tu la retrouves sur tous tes appareils.</li>
+        <li>Toutes les dix vagues, tu gagnes un ticket et tu choisis une relique qui dure jusqu'à la fin de la partie.</li>
+        <li>Avec les tickets, tu invoques des Pokémon dans l'onglet Invoquer. La bannière change à midi et à minuit. Les missions et le défi du jour en rapportent aussi.</li>
       </ol>
       <ol class="rules" id="rulesRha">
         <li>Coche ce qui part au hasard : les attaques, les talents, les types, les stats, les rencontres, les évolutions, l'équipe de départ.</li>
@@ -1771,6 +1775,8 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Après chaque vague, une récompense gratuite, et une boutique avec l'argent gagné.</li>
         <li>Ton rival revient six fois. Des champions t'attendent sur le chemin.</li>
         <li>Ta partie est gardée toute seule. Avec un compte, tu la retrouves sur tous tes appareils.</li>
+        <li>Toutes les dix vagues, tu gagnes un ticket et tu choisis une relique qui dure jusqu'à la fin de la partie.</li>
+        <li>Avec les tickets, tu invoques des Pokémon dans l'onglet Invoquer. La bannière change à midi et à minuit. Les missions et le défi du jour en rapportent aussi.</li>
       </ol>
       <ol class="rules" id="rulesRnz">
         <li>Un Pokémon K.O. est mort. Il quitte l'équipe à la fin du combat, et aucun Rappel ne le ramène.</li>
@@ -1779,6 +1785,8 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Tu peux cocher du hasard en plus : attaques, talents, types, stats, rencontres, équipe de départ.</li>
         <li>Le reste marche comme le mode classique : 200 vagues, une récompense gratuite après chaque combat, et tout le monde est soigné toutes les dix vagues.</li>
         <li>Ta partie est gardée toute seule. Avec un compte, tu la retrouves sur tous tes appareils.</li>
+        <li>Toutes les dix vagues, tu gagnes un ticket et tu choisis une relique qui dure jusqu'à la fin de la partie.</li>
+        <li>Avec les tickets, tu invoques des Pokémon dans l'onglet Invoquer. La bannière change à midi et à minuit. Les missions et le défi du jour en rapportent aussi.</li>
       </ol>
       <ol class="rules" id="rulesRco">
         <li>À deux, trois ou quatre, sur le même écran ou à distance. Chacun a son équipe, ses Balls, son argent et ses récompenses.</li>
@@ -1787,6 +1795,8 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
         <li>Si toute ton équipe est K.O., les autres continuent sans toi. Tu reviens quand tout le monde est soigné, toutes les dix vagues.</li>
         <li>Entre deux combats, tu peux donner un Pokémon à un pote. Pour la prochaine destination, chacun vote.</li>
         <li>La partie est gardée chez chacun de vous. Arrêtez-vous vague 50, et reprenez un autre jour vague 50 avec les mêmes équipes.</li>
+        <li>Toutes les dix vagues, tu gagnes un ticket et tu choisis une relique qui dure jusqu'à la fin de la partie.</li>
+        <li>Avec les tickets, tu invoques des Pokémon dans l'onglet Invoquer. La bannière change à midi et à minuit. Les missions et le défi du jour en rapportent aussi.</li>
       </ol>
       <ol class="rules" id="rulesRdu">
         <li>À la fin d'une partie, à partir de la vague 10, le plus fort de l'équipe entre au panthéon. Tu peux y envoyer les autres.</li>
@@ -2438,7 +2448,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 13;
+const VER = 14;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -5486,7 +5496,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=6"), script("effets.js?v=6"), script("modes.js?v=9"), script("apprends.js?v=1"), script("aventure.js?v=2"), script("combat.js?v=17"), style("combat.css?v=15"), style("aventure.css?v=2")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=6"), script("effets.js?v=6"), script("modes.js?v=9"), script("apprends.js?v=1"), script("gacha.js?v=1"), script("aventure.js?v=3"), script("combat.js?v=17"), style("combat.css?v=15"), style("aventure.css?v=3")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change, nuage: { uid: () => ACC.user && ACC.prof ? ACC.user.uid : "", lis: async () => { const r = await fb(), d = await r.F.getDoc(r.F.doc(r.db, "users", ACC.user.uid)); return d.exists() ? d.data().aventure : ""; }, ecris: t => fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { aventure: t })) } });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
