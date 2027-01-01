@@ -102,7 +102,7 @@
 .dt>.chk{margin-top:10px}
 .ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .rg .rb.pt{min-height:36px;font-size:14px;background:#2c2e38;color:#fff;padding:4px 14px}
-.cps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px}
+.cps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px}
 .cpm{display:grid;grid-template:"r b" auto "r s" auto/30px minmax(0,1fr);align-items:center;gap:0 9px;background:#24262f;border-left:4px solid var(--t);padding:6px 10px 7px 8px;text-align:left}
 .cpm .rd{grid-area:r;font-size:15px}
 .cpm b{font:italic 700 16px/1.15 var(--fo)}.cpm small{font-size:12.5px;color:#c3c6d2}
@@ -445,3 +445,7 @@ html.tirage{overflow:hidden}
 }
 @media (min-width:2000px){.btr b{font-size:24px}.btr small{font-size:18px}.btr .mi{width:170px;height:170px}.btr .ets i{width:22px;height:22px}#tir .btr .sld{font-size:22px}#tir .btr .sld b{font-size:34px}#tir .rb{font-size:26px;min-height:72px;padding:8px 40px}#tir .ps{font-size:24px;padding:18px 34px}}
 @media (prefers-reduced-motion:reduce){.ban .sta,#tir *{animation:none!important}}
+#arene .rg .cps4 button{display:block;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+#arene .rg .cps4 button .cpm{height:100%}#arene .rg .cps4 button:hover .cpm{background:#3a3d4a}
+#arene .rg .cps4 button[aria-pressed=true] .cpm{background:#4a4210;box-shadow:inset 0 0 0 2px var(--j)}
+.dt h4 small{font:500 13px/1.3 var(--txt);color:#c3c6d2;margin-left:8px;font-style:normal;text-transform:none}
