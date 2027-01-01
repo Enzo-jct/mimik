@@ -106,6 +106,48 @@ window.AVENTURE = Y => {
   };
   const aR = (z, k) => (z.rel || []).includes(k), stt = (z, k, n = 1) => { z.stat[k] = (z.stat[k] || 0) + n; };
   const offre = z => shuffle(Object.keys(RELS).filter(k => !aR(z, k) && !(z.nz && k === "phen") && !(co() && ["dang", "etoi"].includes(k)))).slice(0, 3);
+  const ayA = (z, x) => Math.round(baseA(z.v) * x / 10) * 10, moyN = z => Math.max(2, Math.round(z.t.reduce((a, m) => a + m.lv, 0) / z.t.length)), faible = z => z.t.filter(m => m.h).sort((a, b) => a.lv - b.lv)[0], fortM = z => z.t.slice().sort((a, b) => puiss(b) - puiss(a))[0];
+  const blesseT = (z, x) => z.t.forEach(m => { if (m.h) m.h = Math.max(.05, m.h - x); }), soigneT = (z, x) => z.t.forEach(m => { if (m.h) { m.h = Math.min(1, m.h + x); if (x === 1) { m.s = ""; m.pp = []; } } });
+  const recoit = (z, m) => { const W = co(); if (W) la(W).forEach(q => evt(W, q, { y: "deb", m: { k: m.k, a: m.a, c: m.c } })); else debloque(m); if (z.t.length < (W ? W.max : 6)) z.t.push(m); else z.file.splice(1, 0, { y: "plein", x: m }); return nomC(m) + (m.c ? " chromatique" : ""); };
+  const relH = z => { const k = offre(z)[0]; if (!k) { z.ar += ayA(z, 5); return "Tu as déjà tout. Il te laisse " + nb(ayA(z, 5)) + " ₽."; } z.rel = (z.rel || []).concat(k); stt(z, "rel"); return "Tu reçois la relique " + RELS[k][0] + " : " + RELS[k][1]; };
+  const MYS = {
+    ronf: { i: 143, pk: 1, t: "Il bloque la route", d: () => "Ronflex dort en plein milieu du chemin, et il ne compte pas bouger.", c: z => [
+      ["Jouer de la flûte", "Une chance sur deux qu'il te suive. Sinon, il se réveille fâché.", () => { if (rand(2)) return recoit(z, cree(143, moyN(z), { ha: z.ha })) + " te suit en bâillant."; blesseT(z, .3); return "Il roule sur toute ton équipe. Tout le monde perd 30 % de ses PV."; }],
+      ["Lui payer à manger", nb(ayA(z, 1.6)) + " ₽, et il te suit à coup sûr.", () => { z.ar -= ayA(z, 1.6); return recoit(z, cree(143, moyN(z), { ha: z.ha })) + " a le ventre plein. Il te suit."; }, z.ar >= ayA(z, 1.6)],
+      ["Faire le tour", "Il ne se passe rien.", () => "Tu le contournes sur la pointe des pieds."]] },
+    sac: { i: 52, pk: 1, t: "Une affaire en or", d: () => "Miaouss vend un Pokémon dans un sac. Il refuse de dire lequel.", c: z => [
+      ["Acheter le sac", nb(ayA(z, 1.2)) + " ₽. Une chance sur trois que ce soit un très bon.", () => { z.ar -= ayA(z, 1.2); const b = !rand(3), k = b ? de1(RACINES.filter(p => !rare(p.id) && force0(p.id) >= 560)).id : 129, n = recoit(z, cree(k, moyN(z), { ha: z.ha, chr: 12 })); return b ? "Dans le sac, il y avait " + n + " !" : "Dans le sac, il y avait " + n + ". Miaouss est déjà loin."; }, z.ar >= ayA(z, 1.2)],
+      ["Pile ou face", "Tu doubles ton argent, ou tu en perds la moitié.", () => { if (rand(2)) { const g = Math.min(z.ar, ayA(z, 12)); z.ar += g; return "Pile. Tu gagnes " + nb(g) + " ₽."; } const p = Math.floor(z.ar / 20) * 10; z.ar -= p; return "Face. Tu perds " + nb(p) + " ₽."; }, z.ar >= 100],
+      ["Partir", "Il ne se passe rien.", () => "Tu gardes ton argent dans ta poche."]] },
+    pacte: { i: 491, t: "Le pacte", d: () => "Darkrai sort de ton ombre. Il a quelque chose pour toi, mais rien n'est gratuit.", c: z => [
+      ["Accepter", "Une relique au hasard. Toute ton équipe perd la moitié de ses PV.", () => { blesseT(z, .5); return relH(z); }],
+      ["Tout donner", "Une relique au hasard contre tout ton argent, " + nb(ayA(z, 2)) + " ₽ minimum.", () => { z.ar = 0; return relH(z); }, z.ar >= ayA(z, 2)],
+      ["Refuser", "Il ne se passe rien.", () => "Il retourne dans ton ombre. Tu fais semblant de rien."]] },
+    quiz: { i: 137, t: "C'est qui, ce Pokémon ?", d: () => "Porygon te pose une question. Si tu trouves, tu gagnes cinq Hyper Balls.", p: () => { const l = shuffle(RACINES.filter(p => p.g < 6)).slice(0, 3).map(p => p.id); return { k: de1(l), l }; }, c: (z, e) => e.q.l.map(k => [nP(k), "", () => { if (k === e.q.k) { z.b.h += 5; return "Oui, c'est " + nP(k) + " ! Tu gagnes cinq Hyper Balls."; } return "Raté. C'était " + nP(e.q.k) + "."; }]) },
+    voeu: { i: 385, t: "Un vœu, un seul", d: () => "Jirachi se réveille mille ans trop tôt. Il t'accorde quand même un vœu.", c: z => [
+      ["Être en forme", "Toute l'équipe est soignée" + (z.nz ? "." : ", même les K.O."), () => { if (!z.nz) z.t.forEach(m => { m.h = 1; }); soigneT(z, 1); return "Toute ton équipe est comme neuve."; }],
+      ["Être plus fort", "+10 % dans une stat au hasard, pour toute l'équipe.", () => { const s = rand(6); z.t.forEach(m => { m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[s]++; }); return "Toute ton équipe gagne 10 % en " + STN[s] + ", pour toujours."; }],
+      ["Être riche", nb(ayA(z, 6)) + " ₽ tout de suite.", () => { z.ar += ayA(z, 6); return "Il pleut des pièces. Tu ramasses " + nb(ayA(z, 6)) + " ₽."; }]] },
+    meta: { i: 132, pk: 1, t: "Un air de famille", d: z => "Métamorph regarde " + nomC(fortM(z)) + " avec beaucoup d'attention.", c: z => [
+      ["Le laisser copier", "Tu reçois un double de " + nomC(fortM(z)) + ", un peu moins fort.", () => { const m = fortM(z), d = { ...JSON.parse(JSON.stringify(m)), u: Date.now().toString(36).slice(-5) + rand(46656).toString(36), lv: Math.max(2, Math.round(m.lv * .85)), h: 1, s: "", pp: [], x: 0 }; delete d.nom; ["i", "v", "o"].forEach(k => delete d[k]); if (z.t.length < (co() ? co().max : 6)) z.t.push(d); else z.file.splice(1, 0, { y: "plein", x: d }); return "Un deuxième " + nomC(d) + " rejoint l'équipe. Il sourit bizarrement."; }],
+      ["Le faire fuir", "Il laisse tomber trois Hyper Balls.", () => { z.b.h += 3; return "Il s'enfuit et perd trois Hyper Balls en route."; }]] },
+    evoli: { i: 133, pk: 1, t: "Tout seul", d: () => "Un Évoli perdu te suit depuis tout à l'heure.", c: z => [
+      ["L'adopter", "Il rejoint l'équipe. Une chance sur dix qu'il soit chromatique.", () => recoit(z, cree(133, moyN(z), { ha: z.ha, chr: 10 })) + " te saute dans les bras."],
+      ["Retrouver son dresseur", "Il te donne " + nb(ayA(z, 3)) + " ₽ pour te remercier.", () => { z.ar += ayA(z, 3); return "Son dresseur pleure de joie et te donne " + nb(ayA(z, 3)) + " ₽."; }]] },
+    baie: { i: 415, t: "L'arbre à baies", d: () => "L'arbre est plein de baies. Il est aussi plein d'Apitrini.", c: z => [
+      ["Secouer l'arbre", "Trois Baies Sitrus pour chacun, ou un essaim. Une chance sur deux.", () => { if (rand(2)) { z.t.forEach(m => pile1(m, "baie", 3)); return "Ça pleut. Chacun repart avec trois Baies Sitrus."; } blesseT(z, .25); return "L'essaim n'a pas apprécié. Tout le monde perd 25 % de ses PV."; }],
+      ["Cueillir doucement", "Toute l'équipe récupère 40 % de ses PV.", () => { soigneT(z, .4); return "Petite pause goûter. Toute l'équipe récupère 40 % de ses PV."; }]] },
+    labo: { i: 150, t: "Le laboratoire", d: z => "La machine qui a créé Mewtwo marche encore. Il y a la place pour " + nomC(z.t[0]) + ".", c: z => [
+      ["L'y mettre", "Un deuxième talent au hasard parmi les meilleurs, mais 10 % de PV max en moins.", () => { const m = z.t[0], a = de1(TALB.filter(t => t !== m.a && !(m.pa || []).includes(t))); m.pa = (m.pa || []).concat(a); m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[0]--; return nomC(m) + " ressort avec le talent " + nT(a) + " : " + dT(a); }],
+      ["Revendre les pièces", nb(ayA(z, 3)) + " ₽ tout de suite.", () => { z.ar += ayA(z, 3); return "Tu démontes tout et tu repars avec " + nb(ayA(z, 3)) + " ₽."; }]] },
+    rocket: { i: 53, t: "La Team Rocket", d: () => "Trois types en noir te barrent la route. Ils veulent ton argent.", c: z => [
+      ["Leur tenir tête", "Deux chances sur trois de leur prendre " + nb(ayA(z, 4)) + " ₽. Sinon, tu perds 40 % de tes PV.", () => { if (rand(3)) { z.ar += ayA(z, 4); return "Ils s'envolent vers d'autres cieux et laissent " + nb(ayA(z, 4)) + " ₽."; } blesseT(z, .4); return "Ils étaient plus forts que prévu. Toute ton équipe perd 40 % de ses PV."; }],
+      ["Payer", "Tu perds un tiers de ton argent.", () => { const p = Math.round(z.ar / 30) * 10; z.ar -= p; return "Ils comptent les billets et s'en vont. Tu perds " + nb(p) + " ₽."; }]] },
+    maitre: { i: 448, t: "Le vieux maître", d: z => "Un maître et son Lucario proposent une leçon à " + nomC(faible(z) || z.t[0]) + ".", c: z => [
+      ["S'entraîner dur", "+3 niveaux, mais il finit presque K.O.", () => { const m = faible(z) || z.t[0]; for (let i = 0; i < 3; i++) OBJ.bon.f(z, m, 0); m.h = .1; return nomC(m) + " gagne trois niveaux. Il ne tient plus debout."; }],
+      ["Méditer", "Toute l'équipe récupère 30 % de ses PV et gagne 10 % en vitesse une fois sur trois.", () => { soigneT(z, .3); if (!rand(3)) { z.t.forEach(m => { m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[5]++; }); return "Le calme total. Tout le monde va mieux, et gagne 10 % en vitesse."; } return "Le calme total. Tout le monde va mieux."; }]] }
+  };
+  const mystere = z => { if (z.v < 3 || [0, 1, 9].includes(z.v % 10) || z.v - (z.my || 0) < 4 || !z.t.some(m => m.h) || Math.random() > .24) return; const k = de1(Object.keys(MYS).filter(x => x !== z.mk && !(z.nz && MYS[x].pk))); z.my = z.v; z.mk = k; z.file.push({ y: "mys", k, q: MYS[k].p ? MYS[k].p() : 0 }); };
   const jeuR = (z, m) => { const j = jeu(m); if (z.rel && z.rel.length) j.z.mo.r = z.rel; return j; };
   const rl = (p, k) => !!(p && p.set.mo && p.set.mo.r && p.set.mo.r.includes(k));
 
@@ -447,7 +489,7 @@ window.AVENTURE = Y => {
     if (!z.inf && z.v === 200) return fin(z, 1);
     eclosions(z);
     if (fui) return z.file.length ? (z.sau = 1, suivant(z)) : prochaine(z);
-    if (z.v % 10 === 0) relique(z);
+    if (z.v % 10 === 0) relique(z); else mystere(z);
     z.bu = butin(z); z.sh = boutique(z);
     suivant(z);
   };
@@ -497,7 +539,7 @@ window.AVENTURE = Y => {
       if (foe && o[c.s] === j) { const m = attrape(z, a.cs[(c.v - 1) / 2][0], foe, W.max); la(W).forEach(q => { evt(W, q, { y: "deb", m: { k: m.k, a: m.a, c: m.c } }); if (q !== z) note(q, name(j) + " attrape " + nomC(m) + "."); }); }
       if (a.cha) z.oeufs.push({ v: z.v + 10, r: rand(5) ? 0 : 1 });
       if (abs) { z.file = z.file.filter(e => e.y !== "cp").slice(-12); return; }
-      if (W.v % 10 === 0 && z.t.length && !(c && c.fui)) relique(z);
+      if (z.t.length && !(c && c.fui)) { if (W.v % 10 === 0) relique(z); else mystere(z); }
       eclosions(z);
       if (!z.t.length) { z.ph = "att"; return; }
       if (c && c.fui) { z.sau = 1; return suivant(z); }
@@ -625,6 +667,7 @@ window.AVENTURE = Y => {
     if (z.ph === "ev") {
       const q = z.file[0], m = q.u && z.t.find(w => w.u === q.u);
       if (a !== "ev" || q.y === "rel" && !q.l[i]) return;
+      if (q.y === "mys" && !q.r) { const c = MYS[q.k].c(z, q)[i]; if (!c || c[3] === false) return; q.n = i; q.r = c[2](); stt(z, "mys"); return suivant(z); }
       z.file.shift();
       if (q.y === "rel") { z.rel = (z.rel || []).concat(q.l[i]); stt(z, "rel"); }
       if (q.y === "evo") { if (q.l.includes(i)) mue(z, m, i); else m.non = m.lv; }
@@ -741,6 +784,7 @@ window.AVENTURE = Y => {
   const ecranEv = z => {
     const e = z.file[0], m = e.u && z.t.find(q => q.u === e.u);
     if (e.y === "rel") return `<section class="ev"><h3>${gros("Choisis une relique")}</h3><p>Elle te suit jusqu'à la fin de la partie.</p><div class="rlc">${e.l.map((k, i) => `<button data-c="rg" data-d="ev" data-i="${i}">${ico(RELS[k][2])}<b>${RELS[k][0]}</b><small>${RELS[k][1]}</small></button>`).join("")}</div></section>`;
+    if (e.y === "mys") { const M = MYS[e.k], i = e.q && e.q.k || M.i; return `<section class="ev my" style="--t:${TYX[TYE.indexOf(esp({ id: M.i }).types[0])][1]}"><div class="myi"><img class="${e.q && !e.r ? "omb" : ""}" src="${art(i)}" alt=""></div><div class="myt"><small>Rencontre</small><h3>${gros(M.t)}</h3><p>${esc(e.r || M.d(z, e))}</p>${e.r ? `<div class="act2">${bt("ev", "Continuer", 0, "or")}</div>` : `<div class="myc">${M.c(z, e).map((c, j) => `<button data-c="rg" data-d="ev" data-i="${j}"${c[3] === false ? " disabled" : ""}><b>${esc(c[0])}</b>${c[1] ? `<small>${esc(c[1])}</small>` : ""}</button>`).join("")}</div>`}</div></section>`; }
     if (e.y === "nom") return `<section class="ev"><div class="evc"><span class="mi gd"><img src="${art(m.k)}" alt=""></span><div><h3>${gros("Son surnom ?")}</h3><p>${esc(nP(m.k))} rejoint l'équipe. S'il tombe K.O., il est mort.</p></div></div><form data-rgn="ev"><input class="field" maxlength="12" placeholder="${esc(nP(m.k))}" aria-label="Surnom" autocomplete="off"><button class="rb or">C'est son nom</button></form><div class="act2">${bt("ev", "Pas de surnom", -1, "sec")}</div></section>`;
     if (e.y === "evo") return `<section class="ev"><div class="evo"><img class="a1" src="${art(m.k)}" alt=""><img class="a2" src="${art(e.l[0])}" alt=""></div><h3>${gros("Quoi ?")}</h3><p>${esc(nomC(m))} évolue${e.l.length > 1 ? ". À toi de choisir en quoi." : " en " + esc(nP(e.l[0])) + " !"}</p><div class="nz3">${e.l.length > 1 ? e.l.map(k => `<button data-c="rg" data-d="ev" data-i="${k}"><img src="${sprite(k)}" alt=""><b>${esc(nP(k))}</b>${tyr(esp({ id: k }).types)}</button>`).join("") : ""}</div><div class="act2">${e.l.length > 1 ? "" : bt("ev", "Laisser évoluer", e.l[0], "or")}${bt("ev", "L'arrêter", -1, "sec")}</div></section>`;
     if (e.y === "cp") return `<section class="ev"><div class="evc">${im(m, "gd")}<div><h3>${gros(nC(e.m))}</h3><p>${esc(nomC(m))} veut apprendre cette attaque, mais il en connaît déjà quatre. Laquelle il oublie ?</p></div></div><div class="nvc">${cpM(e.m)}<p>${esc((C.get(e.m) || {}).d || "")}</p></div><div class="cho">${m.m.map((x, i) => `<button data-c="rg" data-d="ev" data-i="${i}">${cpM(x)}<em>${esc((C.get(x) || {}).d || "")}</em></button>`).join("")}</div><div class="act2">${bt("ev", "Ne pas l'apprendre", -1, "sec")}</div></section>`;
@@ -844,5 +888,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   compte();
-  return { recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { cree, jeu, tirage, prepare, puiss, propre, GA, RELS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };

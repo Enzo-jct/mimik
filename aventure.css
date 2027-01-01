@@ -346,6 +346,22 @@
 .rlc .oi{width:84px;height:84px}.rlc b{font:italic 800 23px/1 var(--fo)}.rlc small{font-size:15px;line-height:1.35;color:#d9dbe4;text-wrap:balance}
 .rlc button:is(:hover,:focus-visible){background:var(--j)}.rlc button:is(:hover,:focus-visible) :is(b,small){color:#0b0a0c}
 
+.my{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);padding:0!important;overflow:clip;min-height:min(58vh,520px)}
+.myi{display:grid;place-items:center;background:var(--t);clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+.myi img{width:min(90%,400px);aspect-ratio:1;object-fit:contain;translate:-5% 0;animation:arrive .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes arrive{from{transform:translateX(-50px);opacity:0}}
+.myi .omb{filter:brightness(0)}
+.myt{display:grid;align-content:center;justify-items:start;gap:10px;padding:26px 26px 28px 8px}
+#arene .rg .myt>small{background:#e3101c;color:#fff;font:italic 700 14px/1 var(--fo);padding:6px 11px}
+.myt h3{font-size:clamp(27px,3.3vw,46px)}
+#arene .rg .myt p{font-size:18px;line-height:1.4;max-width:60ch}
+.myc{display:grid;gap:5px;width:100%;margin-top:6px}
+.myc button{display:grid;gap:3px;border:0;border-left:7px solid var(--j);background:#24262f;padding:12px 18px;text-align:left;min-height:54px;align-content:center}
+.myc b{font:italic 800 20px/1.1 var(--fo)}.myc small{font-size:14.5px;color:#d0d2dc}
+.myc button:not(:disabled):is(:hover,:focus-visible){background:var(--j)}.myc button:not(:disabled):is(:hover,:focus-visible) :is(b,small){color:#0b0a0c}
+.myc button:disabled{opacity:.42}
+@media (max-width:699px){.my{grid-template-columns:minmax(0,1fr)}.myi{clip-path:polygon(0 0,100% 0,100% 82%,0 100%);height:46vw}.myi img{width:52vw;translate:0 -2%}.myt{padding:12px 12px 16px}#arene .rg .myt p{font-size:16px}.myc b{font-size:18px}}
+
 html.tirage{overflow:hidden}
 #tir{--n:9;--j:#ffcb05;--n0:#0d0d11;--fo:Kanit,"Chakra Petch",sans-serif;position:fixed;inset:0;z-index:90;background:#0b0a0c;color:#fff;overflow:clip;font:500 16px/1.3 var(--txt);cursor:pointer;user-select:none;-webkit-user-select:none}
 #tir :is(h3,p,ul){margin:0;padding:0}
@@ -389,7 +405,7 @@ html.tirage{overflow:hidden}
 @keyframes frappe{from{transform:scale(3);opacity:0}}
 #tir .tx p{background:#0b0a0c;padding:9px 15px;font-size:clamp(16px,1.3vw,24px)}.tx p b{color:var(--j);margin-right:4px}.tx .cx{margin:0 0 0 8px}
 .btr{position:absolute;inset:0;overflow:auto;display:grid;align-content:center;gap:18px;padding:70px max(5vw,16px) 30px;cursor:default;background:linear-gradient(112deg,#0b0a0c 62%,#1b1d25 62.1%)}
-#tir .btr h3{font-size:clamp(32px,4vw,72px)}
+#tir .btr h3{font-size:clamp(32px,min(4vw,8.5vh),72px)}
 .btr ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .n1 .btr ul{grid-template-columns:minmax(0,260px)}
 .btr li{display:grid;justify-items:center;gap:6px;background:#24262f;border-top:7px solid var(--r);padding:10px 6px 13px;animation:pose3 .26s calc(var(--i)*36ms) both;min-width:0}
