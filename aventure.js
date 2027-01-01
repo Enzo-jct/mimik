@@ -87,7 +87,7 @@ window.AVENTURE = Y => {
   };
   const nb = x => x < 1e6 ? String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\u202f") : ["M", "Md", "Bn", "Bd"].map((u, i) => [x / 1000 ** (i + 2), u]).filter(z => z[0] >= 1).pop().map((z, i) => i ? z : (z < 100 ? z.toFixed(1) : Math.round(z).toString()).replace(".", ",")).join(" ");
   const jeu = m => {
-    const s = esp({ id: m.k }), q = TENC.flatMap(k => Array(Math.min(9, (m.i || {})[k] || 0)).fill(k)), tenu = m.o || q.shift() || "", mo = { q, p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0, al: m.al || 0 };
+    const s = esp({ id: m.k }), q = TENC.flatMap(k => Array(Math.min(9, (m.i || {})[k] || 0)).fill(k)), tenu = m.o || q.shift() || "", mo = { q, p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0, al: m.al || 0, ult: m.ult || "", fo: m.fo || "", vide: m.vide || 0 };
     if (m.rs || m.fu) mo.s = Object.fromEntries(EV.map((k, i) => [k, bases(m)[i]]));
     if (m.v) mo.v = m.v.map((_, i) => vit(m, i));
     if (m.rt || m.fu) mo.t = typesM(m);
@@ -194,6 +194,80 @@ window.AVENTURE = Y => {
     if (k === p.item) return;
     l.splice(l.indexOf(k), 1); p.mkq = l; p.setItem(k);
   };
+  const chef = b => { const p = b.sides[1] && b.sides[1].pokemon[0]; return b.mkraid && p && p.set.mo && p.set.mo.al ? p : null; };
+  const camps = b => b.sides.filter(s => s.n % 2 === 0 && s.pokemonLeft), SOLIDE = "superfang ruination naturesmadness guardianofalola endeavor painsplit destinybond".split(" ");
+  const estime = (b, p, t) => Math.max(0, ...p.moveSlots.map(s => {
+    try {
+      const m = b.dex.getActiveMove(s.id);
+      if (m.category === "Status") return 0;
+      b.runEvent("ModifyMove", p, t, m, m);
+      let d = 0;
+      for (let i = 0; i < 3; i++) { const x = b.actions.getDamage(p, t, m, true); d += typeof x === "number" ? x / 3 : 0; }
+      return d * (Array.isArray(m.multihit) ? 3 : m.multihit || 1) * (m.accuracy === true ? 1 : Math.min(100, m.accuracy) / 100);
+    } catch (e) { return 0; }
+  }));
+  const CIEL = { 10: "raindance", 9: "sunnyday", 5: "sandstorm", 4: "sandstorm", 8: "sandstorm", 14: "snow" }, TERRE = { 12: "electricterrain", 13: "psychicterrain", 11: "grassyterrain", 17: "mistyterrain" };
+  const RAID = { t: 2.8, k: .2, j: 12, g: .25, u: .7 };
+  regle("alpha", {
+    onBegin() {
+      this.mkraid = { f: 0, x: 1, a: 1, p: 0, cd: 3, ch: 0, g: 0, b: 0, vul: 0, n: 1 };
+      this.sides.forEach(s => { const o = s.pokemon[0].set.mo; if (!o || !o.vide) return; s.pokemonLeft = 0; s.pokemon.forEach(p => { p.hp = 0; p.fainted = true; p.status = "fnt"; }); });
+    },
+    onBeforeTurn() {
+      const c = chef(this), o = this.mkraid;
+      if (!c || o.f) return;
+      const J = camps(this), viv = J.map(s => s.pokemon.filter(p => p.hp > 0)), n = o.n = J.length, moy = l => l.reduce((a, x) => a + x, 0) / Math.max(1, l.length);
+      const F = viv.reduce((a, l) => a + Math.max(0, ...l.map(p => estime(this, p, c))), 0) || c.maxhp * .3, x = F / (c.maxhp * .35 * n), T = borne(RAID.t * x ** (x > 1 ? RAID.k : -.5), 1.8, 5), H = Math.round(Math.max(c.maxhp * 1.5, F * T));
+      const D = moy(viv.flat().map(p => estime(this, c, p) / p.maxhp)) * (n > 1 ? .75 : 1);
+      o.f = F; o.x = H / c.maxhp; o.a = borne((borne(moy(viv.map(l => l.length)) / RAID.j, .27, .45) * borne((x / 5) ** .35, 1, 1.9) / Math.max(.02, D)) ** .9, .3, 8);
+      c.maxhp = c.baseMaxhp = c.hp = H;
+    },
+    onModifyPriority(q, p) { if (this.mkraid.ch && p === chef(this)) return -8; },
+    onModifyMove(m, p) { if (this.mkraid.n > 1 && p === chef(this) && ["normal", "any", "adjacentFoe", "randomNormal"].includes(m.target)) m.target = "allAdjacentFoes"; },
+    onModifyDamage(d, s, t, m) { const o = this.mkraid, c = chef(this); if (s === c && !m.mkult) return this.chainModify(o.a * [1, 1.12, 1.25][o.p]); if (t === c && o.vul) return this.chainModify(1.5); },
+    onDamage(d, t, s, e) {
+      const c = chef(this), o = this.mkraid;
+      if (t === c) { const r = e && e.effectType !== "Move" ? Math.max(1, Math.round(d / o.x * 2)) : d, bas = o.p < 2 ? Math.floor(c.maxhp * (4 - 2 * o.p) / 6) : 0; return c.hp - r < bas ? Math.max(0, c.hp - bas) : r; }
+      if (s === c && e && e.mkult) { const k = t.getMoveHitData(e).typeMod; return Math.max(1, Math.round(t.maxhp * (k > 0 ? 1.35 : k < -1 ? .35 : k < 0 ? .6 : 1) * RAID.u)); }
+    },
+    onTryHeal(d, t, s, e) { if (t === chef(this) && !(e && ["drain", "leechseed"].includes(e.id))) return Math.max(1, Math.round(d / this.mkraid.x * 2)); },
+    onTryHit(t, s, m) { if (s !== t && t === chef(this) && (m.ohko || SOLIDE.includes(m.id))) { this.add("-immune", t); return null; } },
+    onTryAddVolatile(v, t) { if (t === chef(this) && ["flinch", "perishsong", "destinybond", "mustrecharge"].includes(v.id)) return null; },
+    onSetStatus(s, t) { if (t === chef(this) && ["slp", "frz"].includes(s.id)) { this.add("-immune", t); return false; } },
+    onBeforeMovePriority: 300,
+    onBeforeMove(p) {
+      const o = this.mkraid;
+      if (!o.ch || p !== chef(this)) return;
+      o.ch = 0;
+      if (o.g - p.hp >= o.b) { o.vul = 2; dire(this, "Garde brisée", "Il est sonné : au prochain tour, il prend moitié plus."); return null; }
+      const J = camps(this), t = J[0] && J[0].active[0], m = this.dex.getActiveMove(p.set.mo.ult);
+      if (!t) return;
+      Object.assign(m, { mkult: 1, accuracy: true, self: null, selfBoost: undefined, multihit: undefined, recoil: undefined, hasCrashDamage: false, onTry: undefined, onTryMove: undefined, target: o.n > 1 ? "allAdjacentFoes" : "normal" });
+      dire(this, "Attaque ultime", nC(m.id) + " frappe tout le monde.");
+      this.actions.useMove(m, p, { target: t });
+      return null;
+    },
+    onFieldResidualOrder: 29,
+    onFieldResidual() {
+      const c = chef(this), o = this.mkraid;
+      if (!c || !c.hp || !c.mkbar) return;
+      if (o.vul) o.vul--;
+      const ph = c.mkbar.n <= 2 ? 2 : c.mkbar.n <= 4 ? 1 : 0;
+      if (ph > o.p) {
+        o.p = ph;
+        const ty = c.types.map(ti), h = c.hp, M = c.maxhp;
+        c.cureStatus(); ["confusion", "leechseed", "taunt", "encore", "disable", "attract", "yawn", "saltcure", "curse", "partiallytrapped", "torment", "healblock"].forEach(v => c.removeVolatile(v));
+        dire(this, "Phase " + (ph + 1), ph < 2 ? "Il secoue tout le terrain et frappe plus fort." : c.set.mo.fo ? "Il prend sa vraie forme." : "Il se téracristallise.");
+        if (ph < 2) { const k = ty.find(t => CIEL[t] || TERRE[t]); if (k !== undefined) CIEL[k] ? this.field.setWeather(CIEL[k], c) : this.field.setTerrain(TERRE[k], c); }
+        else if (c.set.mo.fo) { c.formeChange(c.set.mo.fo, this.effect, true); c.maxhp = c.baseMaxhp = M; c.hp = h; }
+        else { c.canTerastallize = c.teraType; this.actions.terastallize(c); }
+      }
+      if (!o.ch && --o.cd <= 0) {
+        o.ch = 1; o.cd = ph > 1 ? 2 : 3; o.g = c.hp; o.b = Math.round(Math.min(o.f * RAID.g * (o.x > 20 ? 1.4 : 1), c.hp * .9));
+        dire(this, "Il se concentre", "Enlevez-lui " + Math.max(1, Math.ceil(o.b / c.maxhp * 100)) + " % de ses PV au prochain tour, sinon c'est " + nC(c.set.mo.ult) + ".");
+      }
+    }
+  });
   regle("aventure", {
     onBegin() {
       const H = Object.getPrototypeOf(this.sides[0].pokemon[0]);
@@ -282,9 +356,19 @@ window.AVENTURE = Y => {
     "37riOeCnnpQ=solgaleo,lunala r-legendary_zac_zam=zacian,zamazenta 3Py1MtAECV0=koraidon,miraidon r-legendary_riders=calyrexice,calyrexshadow r-legendary_kyurem=kyuremblack,kyuremwhite",
     "ZuXI7qcNsHQ=arceus 5V0kzLYkYTM=groudonprimal,kyogreprimal _jXNiy68kIM=rayquazamega NFTemk99fLU=necrozmaultra r-legendary_kanto=mewtwomegax,mewtwomegay r-legendary_origin_forme=dialgaorigin,palkiaorigin"
   ].map(t => t.split(" ").flatMap(x => { const [q, l] = x.split("="); return l.split(",").filter(n => NPS.has(n) && P.has(NPS.get(n).id)).map(n => [NPS.get(n).id, q]); }));
+  let NBA = null;
+  const ultime = k => {
+    if (!NBA) { NBA = new Map(); PK.forEach(p => P.has(p.id) && new Set(apprend(p.id)).forEach(m => NBA.set(m, (NBA.get(m) || 0) + 1))); }
+    const ty = esp({ id: k }).types, w = M => M.basePower * (ty.includes(M.type) ? 1.5 : 1) * (NBA.get(M.id) < 6 ? 2 : 1);
+    return apprend(k).map(m => Dex.moves.get(m)).filter(M => M.category !== "Status" && M.basePower >= 70 && !M.selfdestruct && !M.mindBlownRecoil && !M.flags.futuremove && !M.damage && !M.ohko).sort((a, b) => w(b) - w(a)).map(M => M.id)[0] || "hyperbeam";
+  };
+  const sublime = k => { const p = PKI.get(k), l = PK.filter(q => q.d === p.d && q.id !== k && P.has(q.id) && total(q) >= total(p)).sort((a, b) => total(b) - total(a)); return l.length ? P.get(de1(l.filter(q => total(q) === total(l[0]))).id).vrai : ""; };
+  const sommet = z => { const l = (z.js ? la(z) : [z]).map(q => Math.max(0, ...q.t.map(m => m.lv))); return l.reduce((a, x) => a + x, 0) / l.length; };
+  const nivA = z => Math.max(nivV(z.v), .94 * sommet(z));
+  const geant = (z, m) => { m.al = 1; m.bar = 6; m.c = false; m.lv = nivo(Math.max(m.lv, sommet(z) * 1.1)); m.ult = ultime(m.k); m.fo = sublime(m.k); return m; };
   const alpha = (z, L) => {
     const i = z.v / 25 - 1, [k, zik] = de1(i < 7 ? ALP[i] : ALP[5].concat(ALP[6])), m = dur(z, cree(k, nivo(L * (1.03 + .008 * Math.min(i, 8)) + 1), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 12 })), n = m.v ? m.v[0] : 0;
-    m.al = 1; m.bar = Math.min(6, 3 + Math.floor(z.v / 75)); m.v = EV.map((_, j) => n + (j ? i > 2 ? 1 : 0 : 4 + Math.min(5, i)));
+    geant(z, m); m.v = EV.map((_, j) => n + (j ? i > 2 ? 1 : 0 : 4 + Math.min(5, i)));
     return { y: "s", bos: 1, alp: 1, n: "Alpha", l: [m], zik };
   };
   const RIV = [8, 35, 55, 95, 145, 195], CHA = [20, 30, 45, 60, 80, 90, 110, 120, 140, 155, 170, 180, 182, 184, 186, 188, 190];
@@ -305,11 +389,11 @@ window.AVENTURE = Y => {
   const equipe = (z, l, L, o = {}) => l.map((k, i) => { const m = cree(k, nivo(L - (l.length - 1 - i) * L * .03), { ha: z.ha, fort: z.v > 12, chr: 200, spe: o.spe || 60 }); m.dr = 1; if (z.v > 50 && (o.obj || !rand(3))) m.o = de1(SACO); return dur(z, m); });
   const RSP = [22, 10, 7, 5], RCH = [40, 14, 9, 6];
   const prepare = z => {
-    const v = z.v, L = nivV(v) * (aR(z, "dang") ? 1.1 : 1) * (aM(z, "fort") ? 1.12 : 1), F = L * Math.min(1, .9 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
+    const v = z.v, L = nivA(z) * (aR(z, "dang") ? 1.1 : 1) * (aM(z, "fort") ? 1.12 : 1), F = L * Math.min(1, .9 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
     let a;
     if (!z.inf && v === 200 || z.inf && v % 250 === 0) {
       const k = NPS.get("eternatus") ? NPS.get("eternatus").id : 890, m = cree(k, nivo(L * 1.2), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 1 });
-      m.bar = 6; m.al = 1; m.c = false; a = { y: "s", bos: 1, alp: 1, n: "Alpha", l: [dur(z, m, 2)], zik: "bUG_NS0xqSY", dit: "Il attend au bout du chemin depuis le début." };
+      geant(z, m); a = { y: "s", bos: 1, alp: 1, n: "Alpha", l: [dur(z, m, 2)], zik: "bUG_NS0xqSY", dit: "Il attend au bout du chemin depuis le début." };
     } else if (v % 25 === 0) a = alpha(z, L);
     else if (r >= 0) {
       const l = z.riv.l.slice(0, r + 2).map(k => evolue(k, L + 4)); l.push(l.shift());
@@ -460,7 +544,7 @@ window.AVENTURE = Y => {
     [R.names, R.looks, R.ids].forEach(l => l.splice(1));
     R.names.push(a.n + " (ordi)"); R.looks.push(X.randomLook()); if (online()) R.ids.push("ordi1");
     z.ph = "va"; z.ix = z.t.map((_, i) => i).filter(i => z.t[i].h > 0); z.msg = []; z.re = 0; z.pris = [];
-    Object.assign(g, { rg: 1, h: 1, eq: [z.ix.map(i => jeuR(z, z.t[i])), a.l.map(jeu)], ordre: [0, 1], fmt: "solo", niv: false, tera: !!z.o.tera, gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? z.v < 40 ? 0 : 1 : z.v < 16 ? 0 : z.v < 70 ? 1 : 2, zik: a.zik || z.zik, zif: a.zik && a.bos ? 1 : 0, lieu: z.lieu });
+    Object.assign(g, { rg: 1, h: 1, eq: [z.ix.map(i => jeuR(z, z.t[i])), a.l.map(jeu)], ordre: [0, 1], fmt: "solo", niv: false, tera: !!z.o.tera, gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? z.v < 40 ? 0 : 1 : z.v < 16 ? 0 : z.v < 70 ? 1 : 2, zik: a.zik || z.zik, zif: a.zik && a.bos ? 1 : 0, lieu: z.lieu, al: a.alp ? 1 : 0 });
     z.maj = Date.now(); RG.run[casier(z)] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde();
     demarre();
   };
@@ -551,6 +635,7 @@ window.AVENTURE = Y => {
   const apres = () => {
     if (co()) return apresC(co());
     const g = G(), z = rog(), B = cb().b, a = z.adv, pr = g.coups.some(c => c && c.bal && c.ok), fui = g.coups.some(c => c && c.fui && c.ok), ok = pr || fui || gagnants().includes(0), R = X.R;
+    if (!ok && a.alp && !z.nz && z.rv !== z.v) { z.rv = z.v; z.t.forEach(m => { m.h = 1; m.s = ""; m.pp = []; }); a.rev = 1; Object.assign(g, { phase: "rog", coups: [], att: {} }); return va(); }
     bilanT(z, B.sides[0]);
     const foe = B.sides[1].pokemon;
     [R.names, R.looks, R.ids].forEach(l => l.splice(1));
@@ -578,8 +663,9 @@ window.AVENTURE = Y => {
   const prepC = (W, n) => {
     W.o = Object.fromEntries(["talent", "chroma"].map(k => [k, Math.max(...W.js.map(z => Math.min(3, z.o[k] || 0)))]));
     prepare(W);
-    const a = W.adv, v = W.v, L = nivV(v);
-    if (a.alp) { const m = a.l[0]; m.v = m.v.map((x, j) => x + (j ? 1 : 8) * (n - 1)); m.bar += n - 1; }
+    const a = W.adv, v = W.v, L = nivA(W);
+    if (a.bos && !a.alp) { const m = a.l[0]; m.v = (m.v || [0, 0, 0, 0, 0, 0]).map((x, j) => x + (j ? 1 : 6) * (n - 1)); m.bar += n - 1; }
+    if (a.alp) { a.cs = [a.l]; while (a.cs.length < n) a.cs.push([{ k: 129, u: "vide" + a.cs.length, lv: 1, x: 0, a: "swiftswim", m: ["splash"], iv: [0, 0, 0, 0, 0, 0], n: "Serious", h: 1, vide: 1 }]); a.ns = a.cs.map(() => "Alpha"); } else
     if (a.y === "s") { a.cs = [a.l]; for (let e = 1; e < n; e++) a.cs.push([dur(W, cree(tirage(W, L), nivo(L * (a.bos ? .95 : .97 + Math.random() * .1)), { ha: W.ha, spe: RSP[W.o.talent], chr: RCH[W.o.chroma] }))]); a.ns = a.cs.map((_, e) => e ? "Sauvage" : a.alp ? "Alpha" : a.bos ? "Boss" : "Sauvage"); }
     else {
       const max = W.max, aide = Math.min(max, borne(1 + Math.floor((v + rand(20)) / 32), 1, 4)), bio = BIO[W.lieu][1], cl = shuffle(CLA.filter(x => !x[2] ? v > 25 : x[2].some(t => bio.includes(t)))), pl = cl.concat(shuffle(CLA)).filter((x, i, t) => x[0] !== a.n && t.indexOf(x) === i);
@@ -597,11 +683,16 @@ window.AVENTURE = Y => {
     a.cs.forEach((_, e) => { R.names.push(a.ns[e] + " (ordi)"); R.looks.push(X.randomLook()); if (online()) R.ids.push("ordi" + e); });
     la(W).forEach((z, j) => { z.ph = v.includes(j) ? "va" : "att"; z.ix = z.t.map((_, i) => i).filter(i => z.t[i].h > 0); z.msg = []; z.re = 0; z.pris = []; });
     W.ph = "va"; W.maj = Date.now();
-    Object.assign(g, { rg: 1, eq: la(W).map(z => z.ix.map(i => jeuR(z, z.t[i]))).concat(a.cs.map(l => l.map(jeu))), ordre: v.flatMap((j, e) => [j, g.h + e]), fmt: n > 1 ? "multi" : "solo", niv: false, tera: W.js.some(z => z.o.tera), gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? W.v < 40 ? 0 : 1 : W.v < 16 ? 0 : W.v < 70 ? 1 : 2, zik: a.zik || W.zik, zif: a.zik && a.bos ? 1 : 0, lieu: W.lieu });
+    Object.assign(g, { rg: 1, eq: la(W).map(z => z.ix.map(i => jeuR(z, z.t[i]))).concat(a.cs.map(l => l.map(jeu))), ordre: v.flatMap((j, e) => [j, g.h + e]), fmt: n > 1 ? "multi" : "solo", niv: false, tera: W.js.some(z => z.o.tera), gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? W.v < 40 ? 0 : 1 : W.v < 16 ? 0 : W.v < 70 ? 1 : 2, zik: a.zik || W.zik, zif: a.zik && a.bos ? 1 : 0, lieu: W.lieu, al: a.alp ? 1 : 0 });
     demarre();
   };
   const apresC = W => {
-    const g = G(), B = cb().b, a = W.adv, c = g.coups.find(x => x && x.ok && (x.bal || x.fui)), ok = !!c || gagnants().some(i => i % 2 === 0), R = X.R, o = g.ordre, tomb = B.sides.filter((_, i) => i % 2).flatMap(s => s.pokemon).filter(p => p.fainted || !p.hp).length, foe = c && c.bal && B.sides[c.v].pokemon[0];
+    const g = G(), B = cb().b, a = W.adv, c = g.coups.find(x => x && x.ok && (x.bal || x.fui)), ok = !!c || gagnants().some(i => i % 2 === 0), R = X.R, o = g.ordre, tomb = B.sides.filter((_, i) => i % 2).flatMap(s => s.pokemon).filter(p => (p.fainted || !p.hp) && !p.set.mo.vide).length, foe = c && c.bal && B.sides[c.v].pokemon[0];
+    if (!ok && a.alp && !W.nz && W.rv !== W.v) {
+      W.rv = W.v; W.js.forEach(z => z.t.forEach(m => { m.h = 1; m.s = ""; m.pp = []; }));
+      [R.names, R.looks, R.ids].forEach(l => l.splice(g.h)); Object.assign(g, { phase: "rog", coups: [], att: {} }); a.rev = 1;
+      return vaC(W);
+    }
     o.forEach((j, i) => { if (i % 2 === 0) bilanT(W.js[j], B.sides[i]); });
     [R.names, R.looks, R.ids].forEach(l => l.splice(g.h));
     Object.assign(g, { phase: "rog", coups: [], att: {}, ordre: la(W).map((_, j) => j), eq: la(W).map(() => []), qui: 0 });
@@ -1001,5 +1092,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { recupere, sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { mieux, range, DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { recupere, sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { RAID, chef, ultime, sublime, mieux, range, DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };

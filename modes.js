@@ -212,8 +212,8 @@ window.MODES = Y => {
 
   const JEU = { solo: "singles", double: "doubles", multi: "multi" };
   const formate = g => {
-    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), gros = g.fmt === "multi" && g.ordre.length > 4 ? g.ordre.length : 0, nom = `[Gen ${n}] Mimik mode ${[g.fmt, gros && "n" + gros, st && "st", mo && "mo", g.rg && "av" + g.rg, ...r].filter(Boolean).join(" ")}`, id = toID(nom);
-    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ...(gros ? { playerCount: gros } : {}), ruleset: (g.rg === 1 ? REG.filter(x => x !== "Team Preview") : REG).concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], g.rg ? "mimikaventure" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
+    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), gros = g.fmt === "multi" && g.ordre.length > 4 ? g.ordre.length : 0, nom = `[Gen ${n}] Mimik mode ${[g.fmt, gros && "n" + gros, st && "st", mo && "mo", g.rg && "av" + g.rg, g.al && "al", ...r].filter(Boolean).join(" ")}`, id = toID(nom);
+    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ...(gros ? { playerCount: gros } : {}), ruleset: (g.rg === 1 ? REG.filter(x => x !== "Team Preview") : REG).concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], g.rg ? "mimikaventure" : [], g.al ? "mimikalpha" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
     return id;
   };
 
