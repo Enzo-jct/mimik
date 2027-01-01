@@ -281,5 +281,91 @@ window.SCENE = ({ calme }) => {
     c.querySelector(".gr").animate([{ transform: "translateX(40%) skewX(-12deg)", opacity: 0 }, { transform: "translateX(40%) skewX(-12deg)", opacity: 0, offset: .2, easing: "cubic-bezier(.1,.9,.2,1)" }, { transform: "none", opacity: 1, offset: .32 }, { transform: "translateX(-2%)", opacity: 1, offset: .84 }, { transform: "translateX(-60%)", opacity: 0 }], t);
     setTimeout(() => c.remove(), o.ms);
   };
-  return { cle, charge, sprite, icone, sol, roche, decor, deux, PR, PR2, vise, portrait, affine, entaille, LIEUX };
+  const TEMPS = {
+    pluie: { g: [[190, 11, 400, "#8fb2e4", .6], [120, 17, 520, "#c3dafa", .75]], d: [[46, 28, 720, "#eef5ff", .8]], p: .2, flac: "#cfe2ff" },
+    deluge: { g: [[300, 14, 520, "#86a8dc", .6], [190, 21, 660, "#b9d3f6", .75]], d: [[90, 34, 880, "#eef5ff", .8]], p: .34, flac: "#cfe2ff" },
+    grele: { g: [[90, 3, 360], [64, 5, 430]], d: [[26, 7, 560]], p: .2 },
+    neige: { g: [[150, 1, 24], [120, 2, 34]], d: [[70, 3, 50], [26, 5, 68]] },
+    sable: { g: [[170, 9, 400, "#d9ab62", .8], [100, 18, 520, "#f3d59a", .8]], d: [[54, 34, 720, "#fff0c9", .75]] },
+    soleil: { mote: ["#fff3c4", 22], rai: "255,232,160" }, canicule: { mote: ["#ffb057", 44], rai: "255,176,92" }, vent: { fil: 20 }
+  };
+  const pinceau = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d")); return c; };
+  const GRELON = { 2: ["ww", "wb"], 3: ["wwb", "wbb", "bbe"], 5: [".kkk.", "kwwbk", "kwbbk", "kbbek", ".kkk."], 7: ["..kkk..", ".kwwwk.", "kwwwwbk", "kwwwbbk", "kwbbbek", ".kbeek.", "..kkk.."] }, FLOCON = { 1: ["w"], 2: ["ww", "ww"], 3: ["bwb", "www", "bwb"], 5: ["bwwb", "wwww", "wwww", "bwwb"] }, TG = { w: "#ffffff", b: "#bfdcf2", e: "#8fb7dc", k: "#4f7199" };
+  const grille = l => pinceau(l[0].length, l.length, x => l.forEach((r, j) => [...r].forEach((q, i) => { if (TG[q]) { x.fillStyle = TG[q]; x.fillRect(i, j, 1, 1); } })));
+  const grelon = (l, p) => { const n = l.length * 3, w = l.length; return pinceau(w + Math.ceil(n * p), n + w, x => { x.fillStyle = "#e6f3ff"; for (let i = 0; i < n; i++) { x.globalAlpha = .5 * (i / n) ** 1.5; x.fillRect(Math.round((n - i) * p + w * .2), i, Math.ceil(w * .6), 1); } x.globalAlpha = 1; x.drawImage(grille(l), 0, n); }); };
+  const temps = (scn, met, k, px) => {
+    if (met._k === k) return;
+    met._k = k; scn.querySelectorAll(".tps").forEach(c => c.remove()); met.replaceChildren();
+    const R = TEMPS[k];
+    if (!R) return;
+    const W = Math.ceil(met.clientWidth / px), H = Math.ceil(met.clientHeight / px), al = (a, b) => a + Math.random() * (b - a), dens = Math.max(.5, Math.min(2, W * H / 190000)) / (LENT ? 2 : 1), eau = k === "pluie" || k === "deluge";
+    if (!W || !H) { met._k = ""; return; }
+    const C = [0, 1].map(() => { const c = pinceau(W, H, () => {}); c.className = "tps"; return c; }), X = C.map(c => c.getContext("2d")), eclats = [];
+    scn.insertBefore(C[0], scn.querySelector(".mon")); met.append(C[1]);
+    const trait = (L, p, col) => pinceau(Math.ceil(L * p) + 1, L, x => { x.fillStyle = col; for (let i = 0; i < L; i++) { x.globalAlpha = (i + 1) / L; x.fillRect(Math.round((L - 1 - i) * p), i, 1, 1); } });
+    const file = (L, col) => pinceau(L, 1, x => { x.fillStyle = col; for (let i = 0; i < L; i++) { x.globalAlpha = 1 - i / L; x.fillRect(i, 0, 1, 1); } });
+    const remet = (g, tot) => {
+      const q = g.q, loin = al(0, 1);
+      if (eau || k === "grele") { q.sol = H * (g.z ? al(.8, 1.15) : .4 + .6 * loin); q.y = tot ? al(-.2, 1) * q.sol : al(-60, -10); q.x = al(0, W + H * R.p) ; q.b = 0; }
+      if (k === "neige") { q.y = tot ? al(0, H) : -4; q.x = al(-10, W + 20); q.f = al(0, 6.3); q.a = al(5, 16); }
+      if (k === "sable") { q.y = al(0, H); q.x = tot ? al(0, W) : W + al(4, 60); q.f = al(0, 6.3); }
+      if (R.mote) { q.y = tot ? al(0, H) : H + 3; q.x = al(0, W); q.f = al(0, 6.3); q.v = al(.6, 1.3); }
+      if (R.fil) { q.y = al(.06, .9) * H; q.x = tot ? al(-.3, 1) * W : al(-.5, -.05) * W; q.f = al(0, 6.3); q.v = al(.8, 1.3); q.h = al(4, 13); }
+    };
+    const G = [];
+    const ajoute = (n, o) => { for (let i = 0; i < Math.round(n * dens); i++) { const g = { ...o, q: {} }; remet(g, 1); G.push(g); } };
+    [R.g || [], R.d || []].forEach((l, z) => l.forEach(([n, t, v, col, a]) => ajoute(n, { z, v, a: a || 1, t, im: eau ? trait(t, R.p, col) : k === "sable" ? file(t, col) : k === "grele" ? grelon(GRELON[t], R.p) : grille(FLOCON[t]), nu: k === "grele" && grille(GRELON[t]) })));
+    if (R.mote) ajoute(R.mote[1], { z: 1, mote: 1 });
+    if (R.fil) ajoute(R.fil, { z: 1, fil: 1 });
+    const nues = k === "sable" ? Array.from({ length: 5 }, (_, i) => ({ x: al(0, W), y: H * (.1 + i * .2), v: al(70, 150), im: pinceau(Math.round(W * .5), Math.round(H * .3), x => { const w = W * .5, h = H * .3; x.fillStyle = "#dcb273"; for (let j = 0; j < 26; j++) { const r = al(.12, .34) * h, a = al(0, 6.3), d = al(0, 1); x.globalAlpha = .07; x.beginPath(); x.ellipse(w / 2 + Math.cos(a) * d * w * .34, h / 2 + Math.sin(a) * d * h * .24, r * 1.9, r * .7, 0, 0, 7); x.fill(); } }) })) : [];
+    let der = 0, t = 0;
+    const peins = T => {
+      if (!C[1].isConnected || met._k !== k) return;
+      requestAnimationFrame(peins);
+      const d = Math.min(.05, der ? (T - der) / 1000 : .016); der = T; t += d;
+      X.forEach(x => { x.globalAlpha = 1; x.clearRect(0, 0, W, H); });
+      nues.forEach(n => { n.x -= n.v * d; if (n.x < -W * .5) n.x = W; X[1].drawImage(n.im, Math.round(n.x), Math.round(n.y - H * .1)); });
+      if (R.rai) for (let i = 0; i < 5; i++) {
+        const x = X[1], a = .1 + .07 * Math.sin(t * (.35 + i * .09) + i * 1.9), h = W * (.98 - i * .17) + Math.sin(t * .16 + i) * 9, l = W * (.05 + (i * 37 % 5) * .012), g = x.createLinearGradient(h, 0, h - H * .7, H);
+        g.addColorStop(0, `rgba(${R.rai},${a * 1.9})`); g.addColorStop(.85, `rgba(${R.rai},0)`); x.fillStyle = g; x.beginPath(); x.moveTo(h, -2); x.lineTo(h + l, -2); x.lineTo(h + l * 1.9 - H * .7, H); x.lineTo(h - l * .6 - H * .7, H); x.fill();
+      }
+      G.forEach(g => {
+        const q = g.q, x = X[g.z];
+        x.globalAlpha = g.a || 1;
+        if (eau) {
+          q.y += g.v * d; q.x -= g.v * R.p * d;
+          if (q.y >= q.sol) { if (!g.z) eclats.push({ x: q.x, y: q.sol, t: 0, r: .6 + q.sol / H }); return remet(g); }
+          x.drawImage(g.im, Math.round(q.x), Math.round(q.y - g.t));
+        } else if (k === "grele") {
+          if (!q.b) { q.y += g.v * d; q.x -= g.v * R.p * d; if (q.y >= q.sol) { q.b = .001; q.u = al(-26, 14); q.s = al(5, 11) * g.t / 3; } }
+          else { q.b += d * 2.6; q.x += q.u * d; q.y = q.sol - q.s * Math.abs(Math.sin(q.b * 3.14)) * (q.b > 1 ? .4 : 1); if (q.b > 2) { for (let i = 0; i < 3; i++) eclats.push({ x: q.x + i, y: q.sol, t: 0, vx: al(-22, 22), g: 1 }); return remet(g); } }
+          x.drawImage(q.b ? g.nu : g.im, Math.round(q.x), Math.round(q.y - (q.b ? g.t : g.t * 4)));
+        } else if (k === "neige") {
+          q.y += g.v * d; q.f += d * 1.5; if (q.y > H + 4) return remet(g);
+          q.x -= g.v * .25 * d; x.drawImage(g.im, Math.round(q.x + Math.sin(q.f) * q.a), Math.round(q.y));
+        } else if (k === "sable") {
+          q.x -= g.v * d; if (q.x < -g.t) return remet(g);
+          x.drawImage(g.im, Math.round(q.x), Math.round(q.y + Math.sin(q.x * .02 + q.f) * 7));
+        } else if (g.mote) {
+          q.y -= 13 * q.v * d; q.f += d; if (q.y < -3) return remet(g);
+          x.globalAlpha = .35 + .35 * Math.sin(q.f * 1.7); x.fillStyle = R.mote[0]; const s = q.v > 1.1 ? 2 : 1; x.fillRect(Math.round(q.x + Math.sin(q.f) * 8), Math.round(q.y), s, s);
+        } else {
+          q.x += W * .62 * q.v * d; if (q.x > W * 1.35) return remet(g);
+          x.fillStyle = "#f2fffb"; const L = Math.round(W * .2 * q.v); for (let i = 0; i < L; i++) { const a = q.x - i; x.globalAlpha = .6 * (1 - i / L); x.fillRect(Math.round(a), Math.round(q.y + Math.sin(a * .018 + q.f) * q.h), 1, 1); }
+        }
+      });
+      const x = X[0];
+      for (let i = eclats.length - 1; i >= 0; i--) {
+        const e = eclats[i]; e.t += d * (e.g ? 3 : 5.5);
+        if (e.t >= 1) { eclats.splice(i, 1); continue; }
+        x.globalAlpha = .6 * (1 - e.t);
+        if (e.g) { x.fillStyle = "#e8f5ff"; x.fillRect(Math.round(e.x + e.vx * e.t), Math.round(e.y - Math.sin(e.t * 3.14) * 4), 1, 1); continue; }
+        x.fillStyle = R.flac; const w = Math.round((1 + e.t * 4) * e.r), X0 = Math.round(e.x), Y0 = Math.round(e.y);
+        x.fillRect(X0 - w, Y0, 1, 1); x.fillRect(X0 + w, Y0, 1, 1); const c = w > 2 ? 2 : 1; x.fillRect(X0 - w + c, Y0 + 1, (w - c) * 2 + 1, 1); x.fillRect(X0 - w + c, Y0 - 1, (w - c) * 2 + 1, 1);
+        if (e.t < .5) { const h = Math.round(3 * e.t * 2); x.fillRect(X0 - 1 - h, Y0 - 1 - h, 1, 1); x.fillRect(X0 + 1 + h, Y0 - 1 - h, 1, 1); }
+      }
+    };
+    if (!calme.matches) requestAnimationFrame(peins);
+  };
+  return { temps, cle, charge, sprite, icone, sol, roche, decor, deux, PR, PR2, vise, portrait, affine, entaille, LIEUX };
 };
