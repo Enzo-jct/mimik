@@ -371,10 +371,14 @@ window.AVENTURE = Y => {
   };
   const eclosions = z => { z.oeufs.filter(o => o.v <= z.v).forEach(o => { const l = RACINES.filter(p => o.r === 2 ? rare(p.id) : !rare(p.id) && (o.r ? cout0(p.id) > 3 : true)), n = l.filter(p => !fiche0(p.id)), p = de1(n.length && rand(4) ? n : l), m = { k: p.id, a: de1(P.get(p.id).tal), c: !rand(8) }; co() ? evt(co(), z, { y: "deb", m, q: 5 }) : debloque(m, 5); z.file.push({ y: "oeuf", k: p.id, c: m.c }); }); z.oeufs = z.oeufs.filter(o => o.v > z.v); };
 
+  const NS = 5, parties = m => Object.entries(RG.run).filter(([, z]) => z.mo === m).sort((a, b) => b[1].maj - a[1].maj);
+  const casier = z => { const k = Object.keys(RG.run).find(x => RG.run[x].u === z.u); if (k) return k; let i = 0; while (RG.run[i ? z.mo + "-" + i : z.mo]) i++; return i ? z.mo + "-" + i : z.mo; };
+  const jette = u => { RG.fini = RG.fini.filter(x => x !== u).concat(u).slice(-200); Object.keys(RG.run).forEach(k => { if (RG.run[k].u === u) delete RG.run[k]; }); };
+
   let QJ = 0, LOT = 0;
   const PTS = [10, 10, 7, 5, 4], moiJ = () => online() ? me() : G().qui || 0, co = () => { const w = G().rog; return w && w.mo === "rco" ? w : null; };
   const rog = () => { const w = G().rog; return w.js ? w.js[QJ] || w.js[0] : w; };
-  const enreg = () => { const W = co(), z = rog(); if (LOT) return; if (W) { W.maj = Date.now(); return commit("arene"); } if (z.u) { GA.suit(z, z.u, z.v); z.maj = Date.now(); RG.run[z.mo] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde(); } commit("arene"); };
+  const enreg = () => { const W = co(), z = rog(); if (LOT) return; if (W) { W.maj = Date.now(); return commit("arene"); } if (z.u) { GA.suit(z, z.u, z.v); z.maj = Date.now(); RG.run[casier(z)] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde(); } commit("arene"); };
   const coche = d => Object.fromEntries(Object.keys(HAS).map(k => [k, !!(d && d[k])]));
   const equipe0 = (l, ha, pts, max) => {
     const r = ha.d ? Array.from({ length: Math.min(3, max) }, () => ({ k: de1(RACINES.filter(p => !rare(p.id) || !rand(9))).id })) : (Array.isArray(l) ? l : []).map(e => e && ({ ...e, f: Array.isArray(e.f) ? e.f : fiche0(e.k) })).filter(e => e && e.f && RACINES.some(p => p.id === e.k) && (pts -= cout(e.k, e.f)) >= 0).slice(0, max);
@@ -388,6 +392,7 @@ window.AVENTURE = Y => {
     if (!dj && d.mal) z.mal = Object.keys(MAL).filter(k => d.mal[k]);
     if (dj) z.dj = GA.jour();
     if (!z.t.length) return;
+    if (dj && RG.run.rdj) jette(RG.run.rdj.u);
     z.riv = rival(z.t);
     air(z);
     G().rog = z; RG.nb++;
@@ -402,7 +407,7 @@ window.AVENTURE = Y => {
     R.names.push(a.n + " (ordi)"); R.looks.push(X.randomLook()); if (online()) R.ids.push("ordi1");
     z.ph = "va"; z.ix = z.t.map((_, i) => i).filter(i => z.t[i].h > 0); z.msg = []; z.re = 0; z.pris = [];
     Object.assign(g, { rg: 1, h: 1, eq: [z.ix.map(i => jeuR(z, z.t[i])), a.l.map(jeu)], ordre: [0, 1], fmt: "solo", niv: false, tera: !!z.o.tera, gen: 9, reg: [], lvl: a.y === "s" && !a.bos ? z.v < 40 ? 0 : 1 : z.v < 16 ? 0 : z.v < 70 ? 1 : 2, zik: a.zik || z.zik, zif: a.zik && a.bos ? 1 : 0, lieu: z.lieu });
-    z.maj = Date.now(); RG.run[z.mo] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde();
+    z.maj = Date.now(); RG.run[casier(z)] = z; RG.rec[z.mo] = Math.max(RG.rec[z.mo] || 0, z.v); garde();
     demarre();
   };
 
@@ -435,7 +440,7 @@ window.AVENTURE = Y => {
     const l = z.t.slice().sort((a, b) => puiss(b) - puiss(a));
     z.ph = "fin"; z.g = g; z.nv = [];
     GA.suit(z, z.u, z.v);
-    RG.fini = RG.fini.concat(z.u).slice(-40); delete RG.run[z.mo];
+    jette(z.u);
     if (z.v >= 10 && l[0]) honore(z, l[0]);
     z.oeufs = []; garde(1); z.u = "";
     commit("arene");
@@ -586,12 +591,12 @@ window.AVENTURE = Y => {
     enreg();
   };
   const recolte = W => {
-    const vu = RG.ev && RG.ev.u === W.u ? RG.ev.n : 0, mz = W.js[online() ? me() : 0]; let n = vu;
+    const k = casier(W), r = RG.run[k], vu = Math.max(r && r.vu || 0, RG.ev && RG.ev.u === W.u ? RG.ev.n : 0), mz = W.js[online() ? me() : 0]; let n = vu;
     if (mz && GA.suit(mz, W.u, W.v)) garde();
     la(W).forEach((z, j) => { if (!online() || j === me()) (z.ev || []).forEach(e => { if (e.n <= vu) return; n = Math.max(n, e.n); if (e.y === "deb") debloque(e.m, e.q); if (e.y === "pan" && e.x) honore({ v: W.v, u: W.u, nv: [] }, e.x); }); });
-    if (W.ph === "fin") { if (!RG.fini.includes(W.u)) { RG.fini = RG.fini.concat(W.u).slice(-40); delete RG.run.rco; } else if (n === vu) return; }
-    else if (n === vu && RG.run.rco && RG.run.rco.maj === W.maj) return;
-    else RG.run.rco = JSON.parse(JSON.stringify(W));
+    if (W.ph === "fin") { if (!RG.fini.includes(W.u)) jette(W.u); else if (n === vu) return; }
+    else if (n === vu && r && r.maj === W.maj) return;
+    else { RG.fini = RG.fini.filter(x => x !== W.u); RG.run[k] = { ...JSON.parse(JSON.stringify(W)), vu: n }; }
     RG.ev = { u: W.u, n }; RG.rec.rco = Math.max(RG.rec.rco || 0, W.v);
     garde(W.ph === "fin");
   };
@@ -733,10 +738,12 @@ window.AVENTURE = Y => {
     if (n && typeof n === "object") {
       n = { ...vide(), ...n };
       Object.entries(n.dx).forEach(([k, d]) => { if (!P.has(+k) || !Array.isArray(d)) return; const a = RG.dx[k] || [0, 0, 0], paye = (a[0] ^ d[0]) & 28; RG.dx[k] = [a[0] | d[0], paye ? Math.min(a[1], d[1]) : Math.max(a[1], d[1]), a[2] | d[2]]; });
-      RG.ote = [...new Set(RG.ote.concat(n.ote))].slice(-80); RG.fini = [...new Set(RG.fini.concat(n.fini))].slice(-40);
+      RG.ote = [...new Set(RG.ote.concat(n.ote))].slice(-80); RG.fini = [...new Set(RG.fini.concat(n.fini))].slice(-200);
       RG.pan = RG.pan.concat(n.pan.filter(e => !RG.pan.some(q => q.id === e.id))).filter(e => !RG.ote.includes(e.id)).map(e => ({ ...e, x: propre(e.x) })).filter(e => e.x).sort((a, b) => puiss(b.x) - puiss(a.x)).slice(0, PMAX);
       GA.mele(n);
-      ["rcl", "rin", "rha", "rnz", "rco", "rdj"].forEach(k => { const l = [RG.run[k], n.run[k]].filter(z => z && z.u && !RG.fini.includes(z.u)).sort((a, b) => b.maj - a.maj); if (l[0]) RG.run[k] = l[0]; else delete RG.run[k]; RG.rec[k] = Math.max(RG.rec[k] || 0, n.rec[k] || 0); });
+      Object.keys(RG.run).forEach(k => { if (RG.fini.includes(RG.run[k].u)) delete RG.run[k]; });
+      Object.values(n.run).forEach(z => { if (!z || !z.u || RG.fini.includes(z.u)) return; const k = z.mo === "rdj" ? "rdj" : casier(z); if (!RG.run[k] || z.maj > RG.run[k].maj) RG.run[k] = z; });
+      Object.keys(n.rec).forEach(k => { RG.rec[k] = Math.max(RG.rec[k] || 0, n.rec[k] || 0); });
       RG.nb = Math.max(RG.nb, n.nb);
     }
     rend(); GA.accueil(); garde();
@@ -783,11 +790,17 @@ window.AVENTURE = Y => {
   const ecranPan = () => { const e = RG.pan[V.pan]; return `<section class="pn">${V.pan !== "" && e ? detail(e.x, `<div class="act2">${bt("pv", "Retour", "")}${bt("oubli", "Retirer du panthéon", V.pan, "sec")}</div>`) : RG.pan.length ? `<p class="exp">Le plus fort de chaque partie entre tout seul à partir de la vague 10. Trente places, classées par puissance.</p><ol class="pal">${RG.pan.map(lignePan).join("")}</ol>` : `<p class="exp">Personne pour l'instant. Atteins la vague 10, et le plus fort de ton équipe entre ici à la fin de la partie. Ensuite, tu peux l'envoyer en duel contre tes potes.</p>`}</section>`; };
   const TITM = { rcl: "Classique", rin: "Sans fin", rha: "Hasard total", rnz: "Nuzlocke", rco: "À plusieurs" };
   const joueurs = () => { const W = G().rog, on = online(); return `<div class="jou">${Array.from({ length: G().h }, (_, j) => `<span class="${W.dep[j] ? "ok" : ""}${j === moiJ() ? " moi" : ""}">${pion(j)}<b>${esc(name(j))}</b><small>${W.dep[j] ? "prêt" : on || j === moiJ() ? "choisit" : "après"}</small></span>`).join("")}</div>`; };
-  const suiteC = r => { const h = G().h, n = r.js.length; return `<button class="cont" data-c="rg" data-d="repr"${h > n ? " disabled" : ""}><span><b>Reprendre</b><small>Vague ${r.v}, ${BIO[r.lieu][0]}</small></span><span class="cq">${r.js.map(z => `<span class="cj"><small>${esc(z.nom)}</small>${z.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span>`).join("")}</span></button>${h === n ? "" : `<p class="exp">${h > n ? "Cette partie se joue à " + n + ". Pour la reprendre, revenez à " + n + "." : "Partie commencée à " + n + ". Vous pouvez la reprendre à " + h + " : les absents gardent leur place pour plus tard."}</p>`}`; };
+  const quand = t => { const d = new Date(t), j = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return j < 1 ? d.getHours() + " h " + String(d.getMinutes()).padStart(2, "0") : j < 2 ? "hier" : d.toLocaleDateString("fr", { day: "numeric", month: "short" }); };
+  const places = (m, cc) => {
+    const h = G().h, l = parties(m).sort((a, b) => cc ? (a[1].js.length < h) - (b[1].js.length < h) : 0);
+    if (!l.length) return "";
+    return `<div class="sauv" style="--n:${Math.max(NS, l.length)}">${l.map(([k, r], i) => { const n = cc ? r.js.length : 1; return `<div class="pla${i ? "" : " der"}"><button class="rep" data-c="rg" data-d="repr" data-q="${k}"${cc && h > n ? " disabled" : ""}><b>${cc ? "Reprendre" : "Continuer"}</b><small>vague ${r.v}</small><span class="cq">${(cc ? r.js : [r]).map(z => `<span>${z.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span>`).join("")}</span><em>${cc ? h > n ? "Se reprend à " + n : esc(r.js.map(z => z.nom).join(", ")) : BIO[r.lieu][0]} · ${quand(r.maj)}</em></button><button class="eff" data-c="rg" data-d="eff" data-q="${k}" aria-label="Effacer la partie de la vague ${r.v}">✕</button></div>`; }).join("")}${'<div class="pla">Place libre</div>'.repeat(Math.max(0, NS - l.length))}</div>`;
+  };
   const ecranDepart = () => {
-    const m = G().mode, r = RG.run[m], cc = m === "rco", nd = RACINES.filter(p => fiche0(p.id)).length, ha = m !== "rcl" && m !== "rin", H = ha ? choixH() : {}, peut = !cc || hote(me());
+    const m = G().mode, cc = m === "rco", nd = RACINES.filter(p => fiche0(p.id)).length, ha = m !== "rcl" && m !== "rin", H = ha ? choixH() : {}, peut = !cc || hote(me());
+    while (D.l.length && pts() < 0) D.l.pop();
     return `<div class="rg dep" style="--bg:url(decors/prairie.webp)"><header><h2 data-brut>${gros(TITM[m])}</h2><nav>${[["partie", "Départ", 0], ["inv", "Invoquer", GA.solde()], ["mis", "Missions", GA.prets()], ["pan", "Panthéon", 0], ["reg", "Règles", 0]].map(([k, t, n]) => `<button data-c="rg" data-d="on" data-q="${k}" aria-pressed="${D.on === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</nav></header>
-      ${D.on === "reg" ? `<section class="pn dt"><ol class="lrg">${$("rules" + m[0].toUpperCase() + m.slice(1)).innerHTML}</ol></section>` : D.on === "pan" ? ecranPan() : D.on === "inv" ? GA.ecranInv() : D.on === "mis" ? GA.ecranMis(!cc, RG.run.rdj) : `${cc ? joueurs() : ""}${GA.affiche()}${r && cc ? suiteC(r) : r ? `<button class="cont" data-c="rg" data-d="repr"><span><b>Continuer</b><small>Vague ${r.v}, ${BIO[r.lieu][0]}</small></span><span class="cq">${r.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span></button>` : ""}
+      ${D.on === "reg" ? `<section class="pn dt"><ol class="lrg">${$("rules" + m[0].toUpperCase() + m.slice(1)).innerHTML}</ol></section>` : D.on === "pan" ? ecranPan() : D.on === "inv" ? GA.ecranInv() : D.on === "mis" ? GA.ecranMis(!cc, RG.run.rdj) : `${cc ? joueurs() : ""}${GA.affiche()}${places(m, cc)}
       ${ha ? `<section class="has">${m === "rha" ? "<h4>Qu'est-ce qui part au hasard ?</h4>" : `<button class="plb" data-c="rg" data-d="pli" aria-expanded="${!!D.pli}"><b>${m === "rnz" ? "Du hasard en plus" : peut ? "Des règles en plus" : "Les règles, choisies par l'hôte"}</b><small>${Object.keys(HAS).filter(k => H[k]).map(k => HAS[k][0]).join(", ") || "aucune pour l'instant".replace("aucune", m === "rnz" ? "rien" : "aucune")}</small></button>`}<div${m === "rha" || D.pli ? "" : " hidden"}>${Object.entries(HAS).filter(x => m !== "rnz" || x[0] !== "n").map(([k, x]) => `<label title="${esc(x[1])}"><input type="checkbox" data-rgh="${k}"${H[k] ? " checked" : ""}${peut ? "" : " disabled"}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}</div></section>` : ""}
       ${cc ? "" : `<section class="has mal"><button class="plb" data-c="rg" data-d="plm" aria-expanded="${!!D.plm}"><b>Malédictions</b><small>${Object.keys(MAL).filter(k => D.mal[k]).map(k => MAL[k][0]).join(", ") || "plus dur, mais plus de tickets"}</small></button><div${D.plm ? "" : " hidden"}>${Object.entries(MAL).map(([k, x]) => `<label><input type="checkbox" data-rgm="${k}"${D.mal[k] ? " checked" : ""}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}<p>Chaque malédiction rapporte un ticket de plus toutes les dix vagues.</p></div></section>`}
       ${ha && H.d ? `<footer class="pie">${pied()}</footer>` : `<div class="dpg"><div class="gau"><div class="flt"><input type="search" class="field" placeholder="Chercher" aria-label="Chercher un Pokémon" data-rgq value="${esc(D.q)}"><select class="field" data-rgg aria-label="Génération"><option value="0">Toutes les générations</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<option value="${g}"${D.g === g ? " selected" : ""}>Génération ${g}</option>`).join("")}</select><label class="chk"><input type="checkbox" data-rgo${D.ok ? " checked" : ""}> Débloqués</label><small>${nd} sur ${RACINES.length}</small></div><div class="gr0">${grille()}</div></div><aside>${volet()}</aside></div>
@@ -879,9 +892,12 @@ window.AVENTURE = Y => {
       if (d === "bonb") return pars(["bonb", i, q]);
       if (d === "repj") return pars(["repr", "rdj"]);
       if (d === "dj") { if (RG.run.rdj && !confirm("Recommencer le défi ? Ta partie de la vague " + RG.run.rdj.v + " s'arrête là.")) return; return pars(["pars", { dj: 1 }]); }
-      if (W && d === "repr") { const r = RG.run.rco; if (r) pars(["repr", r]); return; }
-      if (W && d === "pars") { const l = D.l.map(e => ({ ...e, f: fiche0(e.k) })); if (RG.run.rco && !W.dep.some(Boolean) && !confirm("Une nouvelle partie remplace celle de la vague " + RG.run.rco.v + ". On y va ?")) return; if (!online()) D.l = []; return pars(["pars", { l }]); }
-      if (d === "pars") { if (RG.run[g.mode] && !confirm("Une nouvelle partie remplace celle de la vague " + RG.run[g.mode].v + ". On y va ?")) return; return pars(["pars", { l: D.l, ha: choixH(), mal: D.mal }]); }
+      if (d === "repr" && W && RG.run[q] && RG.run[q].js.length > g.h && !confirm("Cette partie a commencé à " + RG.run[q].js.length + ". On continue à " + g.h + " ? Les absents gardent leur place pour plus tard.")) return;
+      if (d === "repr") return RG.run[q] && pars(["repr", W ? RG.run[q] : q]);
+      if (d === "eff") { const r = RG.run[q]; if (!r || !confirm("Effacer la partie de la vague " + r.v + " ?" + (W ? " Les autres gardent la leur." : " Elle sera perdue pour de bon."))) return; jette(r.u); garde(1); return ecran(); }
+      if (d === "pars" && parties(g.mode).length >= NS && !(W && W.dep[moiJ()])) return alert("Tes " + NS + " places sont prises. Efface une partie pour en commencer une autre.");
+      if (W && d === "pars") { const l = D.l.map(e => ({ ...e, f: fiche0(e.k) })); if (!online()) D.l = []; return pars(["pars", { l }]); }
+      if (d === "pars") return pars(["pars", { l: D.l, ha: choixH(), mal: D.mal }]);
       return pars([d, i]);
     }
     if (d === "qui") { g.qui = i; V.cib = null; V.det = -1; return ecran(); }
@@ -910,5 +926,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };
