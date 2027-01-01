@@ -134,7 +134,7 @@ window.SCENE = ({ calme }) => {
   };
   const MX = 26, MY = 34;
   const effets = (f, o, c, w, h) => {
-    const e = o.etat, cv = o.et, x = cv.getContext("2d"), t = f.t, cle = e.st + e.vol.join();
+    const e = o.etat, cv = o.et, x = cv.getContext("2d"), t = f.t, cle = e.st + e.vol.join() + (o.al ? "a" : "");
     if (!cle && !cv._plein) return;
     x.clearRect(0, 0, cv.width, cv.height); cv._plein = cle;
     if (!cle) return;
@@ -142,6 +142,7 @@ window.SCENE = ({ calme }) => {
     if (e.st !== "frz") f.gel = null;
     if (!q) return;
     const met = (n, k, X, Y) => { const b = bit(n, k); x.drawImage(b, Math.round(MX + X - b.width / 2), Math.round(MY + Y - b.height)); };
+    if (o.al) for (let i = 0; i < 24; i++) { const v = (t * 1.5 + i * 11) % 44, s = v < 18 ? 2 : 1; x.fillStyle = v < 20 ? "#ff2b38" : "#8c0d18"; x.fillRect(Math.round(MX + q.g - 4 + (q.w + 8) * ((i * .618) % 1) + Math.sin(t * .3 + i) * 2), Math.round(MY + q.b - 2 - v * q.h / 34), s, s); }
     if (e.st === "brn") {
       q.pts.forEach(([X, Y], i) => met("flamme", (t + i * 2) % 3, X, Y + 5 - (t + i) % 2));
       for (let i = 0; i < 7; i++) { const v = (t * 2 + i * 13) % 34; x.fillStyle = v < 12 ? "#ffd23f" : v < 22 ? "#f2701d" : "#5a4a48"; x.fillRect(Math.round(MX + q.g + q.w * ((i * .37) % 1) + Math.sin(t * .4 + i) * 3), Math.round(MY + q.ht + q.h * .4 - v), 2, 2); }

@@ -86,7 +86,7 @@ window.AVENTURE = Y => {
   };
   const nb = x => x < 1e6 ? String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\u202f") : ["M", "Md", "Bn", "Bd"].map((u, i) => [x / 1000 ** (i + 2), u]).filter(z => z[0] >= 1).pop().map((z, i) => i ? z : (z < 100 ? z.toFixed(1) : Math.round(z).toString()).replace(".", ",")).join(" ");
   const jeu = m => {
-    const s = esp({ id: m.k }), q = TENC.flatMap(k => Array(Math.min(9, (m.i || {})[k] || 0)).fill(k)), tenu = m.o || q.shift() || "", mo = { q, p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0 };
+    const s = esp({ id: m.k }), q = TENC.flatMap(k => Array(Math.min(9, (m.i || {})[k] || 0)).fill(k)), tenu = m.o || q.shift() || "", mo = { q, p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0, al: m.al || 0 };
     if (m.rs || m.fu) mo.s = Object.fromEntries(EV.map((k, i) => [k, bases(m)[i]]));
     if (m.v) mo.v = m.v.map((_, i) => vit(m, i));
     if (m.rt || m.fu) mo.t = typesM(m);
@@ -160,7 +160,7 @@ window.AVENTURE = Y => {
       ["S'entraîner dur", "+3 niveaux, mais il finit presque K.O.", () => { const m = faible(z) || z.t[0]; for (let i = 0; i < 3; i++) OBJ.bon.f(z, m, 0); m.h = .1; return nomC(m) + " gagne trois niveaux. Il ne tient plus debout."; }],
       ["Méditer", "Toute l'équipe récupère 30 % de ses PV et gagne 10 % en vitesse une fois sur trois.", () => { soigneT(z, .3); if (!rand(3)) { z.t.forEach(m => { m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[5]++; }); return "Le calme total. Tout le monde va mieux, et gagne 10 % en vitesse."; } return "Le calme total. Tout le monde va mieux."; }]] }
   };
-  const mystere = z => { if (z.v < 3 || [0, 1, 9].includes(z.v % 10) || z.v - (z.my || 0) < 4 || Math.random() > .24) return; z.my = z.v; return z.mk = de1(Object.keys(MYS).filter(x => x !== z.mk && !(z.nz && MYS[x].pk))); };
+  const mystere = z => { if (z.v < 3 || z.v % 25 === 0 || [0, 1, 9].includes(z.v % 10) || z.v - (z.my || 0) < 4 || Math.random() > .24) return; z.my = z.v; return z.mk = de1(Object.keys(MYS).filter(x => x !== z.mk && !(z.nz && MYS[x].pk))); };
   const croise = (z, k) => { if (k) z.file.push({ y: "mys", k, q: MYS[k].p ? MYS[k].p() : 0 }); };
   const ANC = { leftovers: "restes", scopelens: "lent", shellbell: "coque", sitrusberry: "baie" };
   const jeuR = (z, m) => { const a = m.o && (ANC[m.o] || tenue(m.o) && m.o); if (a) { pile1(m, a); delete m.o; } const j = jeu(z.ha.t ? m : vrai(m)); if (z.rel && z.rel.length) j.z.mo.r = z.rel; return j; };
@@ -252,12 +252,25 @@ window.AVENTURE = Y => {
         const r = pile(p, "restes"), B = p.mkbar;
         if (r && p.hp < p.maxhp) this.heal(p.maxhp * r / 16, p, p, this.dex.items.get("leftovers"));
         if (p.mkbaie > 0 && p.hp <= p.maxhp / 2) { p.mkbaie--; this.heal(p.maxhp / 4, p, p, this.dex.items.get("sitrusberry")); }
-        if (B && B.k) { const n = B.k; B.k = 0; dire(this, n > 1 ? n + " barres brisées" : "Barre brisée", B.n > 1 ? "Encore " + B.n + ", et il s'énerve." : "Plus qu'une. Tu peux l'attraper."); const b = {}; for (let i = 0; i < n; i++) { const k = this.sample(EV.slice(1)); b[k] = (b[k] || 0) + 1; } this.boost(b, p, p, null); }
+        if (B && B.k) { const n = B.k; B.k = 0; dire(this, n > 1 ? n + " barres brisées" : "Barre brisée", B.n > 1 ? "Encore " + B.n + ", et il s'énerve." : p.set.mo.al ? "Plus qu'une. Achève-le." : "Plus qu'une. Tu peux l'attraper."); if (p.set.mo.al) { p.cureStatus(); Object.keys(p.boosts).forEach(k => { if (p.boosts[k] < 0) { p.boosts[k] = 0; this.add("-setboost", p, k, 0, "[silent]"); } }); } const b = {}; for (let i = 0; i < n; i++) { const k = this.sample(EV.slice(1)); b[k] = (b[k] || 0) + 1; } this.boost(b, p, p, null); }
       });
     }
   });
 
-  const RIV = [8, 25, 55, 95, 145, 195], CHA = [20, 30, 50, 60, 80, 90, 110, 120, 140, 150, 170, 180, 182, 184, 186, 188, 190];
+  const ALP = ["r-legendary_kanto=articuno,zapdos,moltres r-legendary_raikou=raikou r-legendary_entei=entei r-legendary_suicune=suicune r-legendary_regis_g6=regirock,regice,registeel r-legendary_lake_trio=uxie,mesprit,azelf r-legendary_unova=cobalion,terrakion,virizion cKr616BOslU=tapukoko,tapulele,tapubulu,tapufini r-legendary_loyal_three=okidogi,munkidori,fezandipiti",
+    "r-legendary_birds_galar=articunogalar,zapdosgalar,moltresgalar r-legendary_sinnoh=heatran,cresselia r-legendary_unova=tornadus,thundurus,landorus E4qdUsfuhh0=nihilego,buzzwole,pheromosa,xurkitree,celesteela,guzzlord r-legendary_ruinous=chienpao,chiyu,tinglu,wochien r-legendary_glas_spec=glastrier,spectrier",
+    "r-legendary_sinnoh=darkrai azjEe8oVh3Y=deoxysattack r-legendary_mew=mew r-legendary_kyurem=kyurem r-legendary_dusk_dawn=necrozma r-legendary_ogerpon=ogerpon r-legendary_unova=landorustherian,genesect",
+    "r-legendary_kanto=mewtwo r-legendary_lugia=lugia nD9NHjiEsYE=hooh r2BWx32tXXo=groudon,kyogre _jXNiy68kIM=rayquaza",
+    "jKVrB60klMY=dialga,palkia iy4WUVI7Lrw=giratina osBuSrEho-U=reshiram,zekrom 22EJRAU4IGM=xerneas,yveltal",
+    "37riOeCnnpQ=solgaleo,lunala r-legendary_zac_zam=zacian,zamazenta 3Py1MtAECV0=koraidon,miraidon r-legendary_riders=calyrexice,calyrexshadow r-legendary_kyurem=kyuremblack,kyuremwhite",
+    "ZuXI7qcNsHQ=arceus 5V0kzLYkYTM=groudonprimal,kyogreprimal _jXNiy68kIM=rayquazamega NFTemk99fLU=necrozmaultra r-legendary_kanto=mewtwomegax,mewtwomegay r-legendary_origin_forme=dialgaorigin,palkiaorigin"
+  ].map(t => t.split(" ").flatMap(x => { const [q, l] = x.split("="); return l.split(",").filter(n => NPS.has(n) && P.has(NPS.get(n).id)).map(n => [NPS.get(n).id, q]); }));
+  const alpha = (z, L) => {
+    const i = z.v / 25 - 1, [k, zik] = de1(i < 7 ? ALP[i] : ALP[5].concat(ALP[6])), m = dur(z, cree(k, nivo(L * (1.03 + .008 * Math.min(i, 8)) + 1), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 12 })), n = m.v ? m.v[0] : 0;
+    m.al = 1; m.bar = Math.min(6, 3 + Math.floor(z.v / 75)); m.v = EV.map((_, j) => n + (j ? i > 2 ? 1 : 0 : 4 + Math.min(5, i)));
+    return { y: "s", bos: 1, alp: 1, n: "Alpha", l: [m], zik };
+  };
+  const RIV = [8, 35, 55, 95, 145, 195], CHA = [20, 30, 45, 60, 80, 90, 110, 120, 140, 155, 170, 180, 182, 184, 186, 188, 190];
   const RIVX = [["Blue", "blue"], ["Silver", "silver"], ["Barry", "barry"], ["Nabil", "hop"], ["Tili", "hau"], ["Travis", "bede"], ["Gladio", "gladion"], ["Rosemary", "marnie"]];
   const CLA = [["Gamin", "youngster", [0, 6, 2]], ["Fillette", "lass", [0, 17, 11]], ["Scout", "bugcatcher", [6]], ["Montagnard", "hiker", [5, 4]], ["Nageur", "swimmer", [10]], ["Nageuse", "swimmerf", [10]], ["Scientifique", "scientist", [12, 8, 3]], ["Karatéka", "blackbelt", [1]], ["Combattante", "battlegirl", [1]], ["Canon", "beauty", [17, 11]], ["Pêcheur", "fisherman", [10]], ["Campeur", "camper", [11, 4]], ["Pique-niqueuse", "picnicker", [11, 0]], ["Ornithologue", "birdkeeper", [2]], ["Kinésiste", "psychicf", [13]], ["Ruinemaniac", "ruinmaniac", [4, 5, 7]], ["Marin", "sailor", [10, 1]], ["Jongleur", "juggler", [13, 0]], ["Médium", "medium", [7]], ["Skieur", "skier", [14]], ["Skieuse", "skierf", [14]], ["Dracologue", "dragontamer", [15]], ["Motard", "biker", [3, 16]], ["Guitariste", "guitarist", [12, 3]], ["Cracheur de feu", "firebreather", [9]], ["Pyromane", "burglar", [9, 16]], ["Ouvrier", "worker", [8, 5]], ["Loubard", "roughneck", [16, 3]], ["Clown", "clown", [12, 17]], ["Pokémon Ranger", "pokemonranger", [11, 6, 9]], ["Topdresseur", "acetrainer", 0], ["Topdresseuse", "acetrainerf", 0], ["Vétéran", "veteran", 0], ["Gentleman", "gentleman", 0], ["Éleveuse", "pokemonbreederf", 0], ["Sbire Rocket", "rocketgrunt", [3, 16, 4]], ["Sbire Galaxie", "galacticgrunt", [13, 3, 16]], ["Sbire Plasma", "plasmagrunt", [16, 7, 8]], ["Sbire Skull", "skullgrunt", [3, 16]]];
   const tirage = (z, L, o = {}) => {
@@ -275,17 +288,18 @@ window.AVENTURE = Y => {
   const equipe = (z, l, L, o = {}) => l.map((k, i) => { const m = cree(k, nivo(L - (l.length - 1 - i) * L * .03), { ha: z.ha, fort: z.v > 12, chr: 200, spe: o.spe || 60 }); m.dr = 1; if (z.v > 50 && (o.obj || !rand(3))) m.o = de1(SACO); return dur(z, m); });
   const RSP = [22, 10, 7, 5], RCH = [40, 14, 9, 6];
   const prepare = z => {
-    const v = z.v, L = nivV(v) * (aR(z, "dang") ? 1.1 : 1) * (aM(z, "fort") ? 1.12 : 1), F = L * Math.min(1, .82 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
+    const v = z.v, L = nivV(v) * (aR(z, "dang") ? 1.1 : 1) * (aM(z, "fort") ? 1.12 : 1), F = L * Math.min(1, .9 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
     let a;
     if (!z.inf && v === 200 || z.inf && v % 250 === 0) {
       const k = NPS.get("eternatus") ? NPS.get("eternatus").id : 890, m = cree(k, nivo(L * 1.2), { ha: { ...z.ha, r: 0 }, fort: 1, spe: 1 });
-      m.bar = 6; m.c = false; a = { y: "s", bos: 1, n: nP(k), l: [dur(z, m, 2)], zik: "bUG_NS0xqSY", dit: "Il attend au bout du chemin depuis le début." };
-    } else if (r >= 0) {
+      m.bar = 6; m.al = 1; m.c = false; a = { y: "s", bos: 1, alp: 1, n: "Alpha", l: [dur(z, m, 2)], zik: "bUG_NS0xqSY", dit: "Il attend au bout du chemin depuis le début." };
+    } else if (v % 25 === 0) a = alpha(z, L);
+    else if (r >= 0) {
       const l = z.riv.l.slice(0, r + 2).map(k => evolue(k, L + 4)); l.push(l.shift());
       a = { y: "d", riv: 1, n: z.riv.n, spr: z.riv.s, l: equipe(z, l, F * 1.05, { obj: r > 1 }), zik: "-4vpdkEkup8", dit: ["Déjà là ? Montre ce que tu as attrapé.", "J'ai changé d'équipe, tu vas voir.", "On s'est encore croisés. Cette fois je gagne.", "Mon équipe est presque parfaite.", "Plus rien ne m'arrête.", "Le dernier. Donne tout."][r] };
     } else if (ch >= 0) {
       const b = BOSS[z.inf && v > 200 ? ch : Math.min(BOSS.length - 1, v === 190 ? 12 : v > 181 ? 8 + (v - 182) / 2 : ch < 8 ? ch : 7)], l = b[5].map(k => { const q = mega(PKI.get(k)) ? k : parent(k); return mega(PKI.get(k)) ? v > 100 ? k : NPS.get(toID(esp({ id: k }).baseSpecies)).id : evolue(q, L + 4); });
-      a = { y: "d", cha: 1, n: b[0], spr: b[1], l: equipe(z, l.slice(-borne(2 + Math.floor(v / 30), 2, 6)), F * 1.1, { obj: v > 30 }), zik: b[3], dit: b[6] };
+      a = { y: "d", cha: 1, n: b[0], spr: b[1], l: equipe(z, l.slice(-borne(3 + Math.floor(v / 30), 3, 6)), F * 1.1, { obj: v > 30 }), zik: b[3], dit: b[6] };
     } else if (v % 10 === 0) {
       const m = cree(tirage(z, L * 1.15, { boss: 1 }), nivo(F * 1.2 + 1), { ha: z.ha, fort: v > 25, spe: v > 60 ? 2 : 8 });
       m.bar = v < 30 ? 2 : v < 80 ? 3 : v < 150 ? 4 : 5; if (v >= 70) m.v = EV.map(() => Math.floor(v / 60));
@@ -352,7 +366,7 @@ window.AVENTURE = Y => {
   const butin = z => {
     const n = (z.adv.y === "d" || z.adv.bos ? 4 : 3) + (aR(z, "vitr") ? 1 : 0), l = [];
     for (let i = 0; l.length < n && i < 60; i++) {
-      const x = rand(1000) - chanceux(z) * 22 - (aR(z, "tref") ? 70 : 0) - (aR(z, "dang") ? 140 : 0) - (z.adv.cha || z.adv.riv || z.adv.bos ? 60 : 0), r = Math.max(l.length ? 0 : z.adv.cha || z.adv.bos ? 2 : z.adv.y === "d" ? 1 : 0, x < 22 ? 3 : x < 120 ? 2 : x < 370 ? 1 : 0), c = lot(z, r);
+      const x = rand(1000) - chanceux(z) * 22 - (aR(z, "tref") ? 70 : 0) - (aR(z, "dang") ? 140 : 0) - (z.adv.cha || z.adv.riv || z.adv.bos ? 60 : 0), r = Math.max(z.adv.alp ? l.length ? 1 : 3 : l.length ? 0 : z.adv.cha || z.adv.bos ? 2 : z.adv.y === "d" ? 1 : 0, x < 22 ? 3 : x < 120 ? 2 : x < 370 ? 1 : 0), c = lot(z, r);
       if (!l.some(q => q.c[0] === c[0] && q.c[1] === c[1])) l.push({ r, c });
     }
     return l.sort((a, b) => a.r - b.r);
@@ -443,7 +457,7 @@ window.AVENTURE = Y => {
     if (!attend(i) || !r || r.forceSwitch || z.adv.y !== "s") return;
     let c;
     if (k === "bal") {
-      if (!(z.b[d] > 0) || barre() || ciblB() < 0 || z.nz && z.cl) return;
+      if (!(z.b[d] > 0) || z.adv.alp || barre() || ciblB() < 0 || z.nz && z.cl) return;
       z.b[d]--;
       const p = proba(d), q = p ** .25; let n = 0; while (n < 4 && Math.random() < q) n++;
       c = { bal: d, n: Math.min(3, n), ok: n > 3 || p === 1 };
@@ -498,9 +512,9 @@ window.AVENTURE = Y => {
   const enterre = z => { if (!z.nz) return; const l = z.t.filter(m => !m.h); if (!l.length) return; l.forEach(m => { z.mrt.push({ n: nomC(m), k: m.k, lv: m.lv, v: z.v }); note(z, nomC(m) + " est mort."); }); z.mrt = z.mrt.slice(-60); z.t = z.t.filter(m => m.h); };
   const gagne = (z, a, part = 1) => {
     const nv = nivV(z.v), gr = nivV(z.v + 1) - nv, kx = a.cha || a.riv || a.bos ? 2 : a.y === "d" ? 1.5 : 1, mx = 1 + .25 * (z.o.oeuf || 0) + (aR(z, "ment") ? .4 : 0);
-    stt(z, "vag"); ["bos", "cha", "riv"].forEach(k => a[k] && stt(z, k));
+    stt(z, "vag"); ["bos", "cha", "riv", "alp"].forEach(k => a[k] && stt(z, k));
     z.t.filter(m => m.h).forEach(m => { const q = (gr + Math.max(-gr * .8, (nv + 1 + 2.5 / Math.sqrt(z.v) + nv * .02 * (mx - 1) * 4 - m.lv) * .25)) * (1 + (kx - 1) * .35) * mx; monte(z, m, Math.max(.04, q) * (m.vu ? 1 : Math.min(1, .3 + .3 * (z.o.exp || 0)))); });
-    const or = Math.round(baseA(z.v) * part * (a.cha || a.riv ? 3 : a.y === "d" ? 1.6 : a.bos ? 2 : .45) * (1 + .3 * (z.o.piece || 0)) * (aM(z, "fau") ? .5 : 1) / 10) * 10;
+    const or = Math.round(baseA(z.v) * part * (a.alp ? 5 : a.cha || a.riv ? 3 : a.y === "d" ? 1.6 : a.bos ? 2 : .45) * (1 + .3 * (z.o.piece || 0)) * (aM(z, "fau") ? .5 : 1) / 10) * 10;
     z.ar += or; note(z, "+ " + nb(or) + " ₽");
     if (aR(z, "tire")) z.ar += Math.round(Math.min(z.ar * .08, baseA(z.v) * 3) / 10) * 10;
     if (aR(z, "soin")) z.t.forEach(m => { if (m.h) m.h = Math.min(1, m.h + .15); });
@@ -531,7 +545,7 @@ window.AVENTURE = Y => {
     if (!z.inf && z.v === 200) return fin(z, 1);
     eclosions(z);
     if (fui) return z.file.length ? (z.sau = 1, suivant(z)) : prochaine(z);
-    if (z.v % 10 === 0) relique(z); else croise(z, mystere(z));
+    if (z.v % 10 === 0 || z.v % 25 === 0) relique(z); else croise(z, mystere(z));
     z.bu = butin(z); z.sh = boutique(z);
     suivant(z);
   };
@@ -540,13 +554,14 @@ window.AVENTURE = Y => {
   const noms = l => X.and(l.map(j => name(j)));
   const evt = (W, z, e) => { z.ev = (z.ev || []).concat({ ...e, n: ++W.ne }).slice(-40); };
   const la = (W, h = G().h) => W.js.slice(0, h);
-  const synC = W => W.js.forEach(z => { z.v = W.v; z.lieu = W.lieu; z.adv = W.adv && { y: W.adv.y, bos: W.adv.bos, cha: W.adv.cha, riv: W.adv.riv }; });
+  const synC = W => W.js.forEach(z => { z.v = W.v; z.lieu = W.lieu; z.adv = W.adv && { y: W.adv.y, bos: W.adv.bos, alp: W.adv.alp, cha: W.adv.cha, riv: W.adv.riv }; });
   const vifs = W => la(W).map((_, j) => j).filter(j => W.js[j].t.some(m => m.h));
   const prepC = (W, n) => {
     W.o = Object.fromEntries(["talent", "chroma"].map(k => [k, Math.max(...W.js.map(z => Math.min(3, z.o[k] || 0)))]));
     prepare(W);
     const a = W.adv, v = W.v, L = nivV(v);
-    if (a.y === "s") { a.cs = [a.l]; for (let e = 1; e < n; e++) a.cs.push([dur(W, cree(tirage(W, L), nivo(L * (a.bos ? .95 : .97 + Math.random() * .1)), { ha: W.ha, spe: RSP[W.o.talent], chr: RCH[W.o.chroma] }))]); a.ns = a.cs.map((_, e) => e ? "Sauvage" : a.bos ? "Boss" : "Sauvage"); }
+    if (a.alp) { const m = a.l[0]; m.v = m.v.map((x, j) => x + (j ? 1 : 8) * (n - 1)); m.bar += n - 1; }
+    if (a.y === "s") { a.cs = [a.l]; for (let e = 1; e < n; e++) a.cs.push([dur(W, cree(tirage(W, L), nivo(L * (a.bos ? .95 : .97 + Math.random() * .1)), { ha: W.ha, spe: RSP[W.o.talent], chr: RCH[W.o.chroma] }))]); a.ns = a.cs.map((_, e) => e ? "Sauvage" : a.alp ? "Alpha" : a.bos ? "Boss" : "Sauvage"); }
     else {
       const max = W.max, aide = Math.min(max, borne(1 + Math.floor((v + rand(20)) / 32), 1, 4)), bio = BIO[W.lieu][1], cl = shuffle(CLA.filter(x => !x[2] ? v > 25 : x[2].some(t => bio.includes(t)))), pl = cl.concat(shuffle(CLA)).filter((x, i, t) => x[0] !== a.n && t.indexOf(x) === i);
       a.cs = [a.l.slice(-(a.cha || a.riv ? max + 1 : max))]; a.ns = [a.n];
@@ -582,7 +597,7 @@ window.AVENTURE = Y => {
       if (foe && o[c.s] === j) { const m = attrape(z, a.cs[(c.v - 1) / 2][0], foe, W.max); la(W).forEach(q => { evt(W, q, { y: "deb", m: { k: m.k, a: m.a, c: m.c } }); if (q !== z) note(q, name(j) + " attrape " + nomC(m) + "."); }); }
       if (a.cha) z.oeufs.push({ v: z.v + 10, r: rand(5) ? 0 : 1 });
       if (abs) { z.file = z.file.filter(e => e.y !== "cp").slice(-12); return; }
-      if (z.t.length && !(c && c.fui)) { if (W.v % 10 === 0) relique(z); else croise(z, ren); }
+      if (z.t.length && !(c && c.fui)) { if (W.v % 10 === 0 || W.v % 25 === 0) relique(z); else croise(z, ren); }
       eclosions(z);
       if (!z.t.length) { z.ph = "att"; return; }
       if (c && c.fui) { z.sau = 1; return suivant(z); }
@@ -836,9 +851,9 @@ window.AVENTURE = Y => {
   };
   const tarif = (z, q, i, a) => { const x = OBJ[q.c[0]], n = x.n(q.c[1], q.c[2]), non = a === "ach" && z.ar < q.p || cible(z, q.c) && !possibles(z, q.c).length || q.c[0] === "fus" && z.t.filter(m => !m.fu).length < 2, vif = V.cib && V.cib.a === a && V.cib.i === i, ic = q.c[0] === "ten" ? icone(q.c[1]) : ico(x.i(q.c[1])); return a === "obj" ? `<button class="ob3${vif ? " vif" : ""}" style="--r:${RANG[q.r][1]}" data-c="rg" data-d="obj" data-i="${i}"${non ? " disabled" : ""}><em>${RANG[q.r][0]}</em>${ic}<b>${esc(n)}</b><small>${esc(x.d(q.c[1]))}</small></button>` : `<button class="obp${vif ? " vif" : ""}" data-c="rg" data-d="ach" data-i="${i}" title="${esc(x.d(q.c[1]))}"${non ? " disabled" : ""}>${ic}<b>${esc(n)}</b><small>${nb(q.p)} ₽</small></button>`; };
   const CRA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.500 2 3 5.700 3 10.500c0 2.900 1.300 4.900 3 6.200V20h3v2h2v-2h2v2h2v-2h3v-3.300c1.700-1.300 3-3.300 3-6.200C21 5.700 17.500 2 12 2zM8 9a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zm8 0a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zm-4 5 1.500 3h-3z"/></svg>';
-  const genreV = (z, v) => !z.inf && v === 200 || z.inf && v % 250 === 0 ? "b" : RIV.includes(v) ? "r" : (z.inf && v > 200 ? v % 30 === 0 : CHA.includes(v)) ? "c" : v % 10 === 0 ? "b" : "";
-  const GEN = { b: "Boss", c: "Champion", r: "Rival" };
-  const etape = z => { const d = Math.floor((z.v - 1) / 10) * 10, p = Array.from({ length: 30 }, (_, i) => z.v + 1 + i).find(v => genreV(z, v)), n = p - z.v; return `<div class="eta"><ol>${Array.from({ length: 10 }, (_, i) => { const v = d + i + 1, g = genreV(z, v); return `<li class="${v < z.v || v === z.v ? "ok" : ""}${v === z.v ? " ici" : ""}${g ? " g" + g : ""}">${g ? g === "b" ? CRA : GEN[g][0] : ""}</li>`; }).join("")}</ol><p class="${n === 1 ? "pro" : ""}">${GEN[genreV(z, p)]} ${n === 1 ? "à la prochaine vague" : "dans " + n + " vagues"}</p></div>`; };
+  const genreV = (z, v) => !z.inf && v === 200 || z.inf && v % 250 === 0 || v % 25 === 0 ? "a" : RIV.includes(v) ? "r" : (z.inf && v > 200 ? v % 30 === 0 : CHA.includes(v)) ? "c" : v % 10 === 0 ? "b" : "";
+  const YEU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6l10 5-2 4C5 15 2 12 1 6zM23 6l-10 5 2 4c4 0 7-3 8-9z"/></svg>', GEN = { a: "Alpha", b: "Boss", c: "Champion", r: "Rival" };
+  const etape = z => { const d = Math.floor((z.v - 1) / 10) * 10, p = Array.from({ length: 30 }, (_, i) => z.v + 1 + i).find(v => genreV(z, v)), n = p - z.v; return `<div class="eta"><ol>${Array.from({ length: 10 }, (_, i) => { const v = d + i + 1, g = genreV(z, v); return `<li class="${v < z.v || v === z.v ? "ok" : ""}${v === z.v ? " ici" : ""}${g ? " g" + g : ""}">${g ? g === "b" ? CRA : g === "a" ? YEU : GEN[g][0] : ""}</li>`; }).join("")}</ol><p class="${n === 1 ? "pro" : ""}">${GEN[genreV(z, p)]} ${n === 1 ? "à la prochaine vague" : "dans " + n + " vagues"}</p></div>`; };
   const haut = z => `<header>${co() ? `<div class="jou uni"><span class="moi">${pion(QJ)}<b>${esc(name(QJ))}</b></span></div>` : ""}<h2 data-brut><small>${BIO[z.lieu][0]}${z.nz ? ` <i title="${esc(z.mrt.map(m => m.n).join(", "))}">${z.mrt.length} mort${z.mrt.length > 1 ? "s" : ""}</i>` : ""}</small>Vague <b>${nb(z.v)}</b></h2><p class="or">${nb(z.ar)} ₽</p><p class="bls">${Object.keys(BAL).filter(k => z.b[k]).map(k => `<span title="${BAL[k][0]}">${ico(BAL[k][2])}${z.b[k]}</span>`).join("")}</p>${Object.keys(z.o).length ? `<p class="bls eqo">${Object.entries(z.o).map(([k, n]) => `<span title="${esc(OBJ.eq.n(k) + " : " + OBJ.eq.d(k))}">${ico(OBJ.eq.i(k))}${n > 1 ? n : ""}</span>`).join("")}</p>` : ""}${z.oeufs.length ? `<p class="bls"><span title="Œufs en route">${ico("mystery-egg")}${z.oeufs.length}</span></p>` : ""}${(z.rel || []).length || (z.mal || []).length ? `<button class="rlb" data-c="rg" data-d="rels" aria-expanded="${!!V.rel}" aria-label="Mes reliques et malédictions">${(z.rel || []).map(k => ico(RELS[k][2])).join("")}${(z.mal || []).length ? `<i>${z.mal.length} malédiction${z.mal.length > 1 ? "s" : ""}</i>` : ""}</button>` : ""}${noteB}${z.ph === "fin" ? "" : etape(z)}</header>${V.rel && (z.rel || z.mal || []).length ? `<ul class="rll">${(z.mal || []).map(k => `<li class="mdz"><b>${MAL[k][0]}</b><span>${MAL[k][1]}</span></li>`).join("")}${(z.rel || []).map(k => `<li>${ico(RELS[k][2])}<b>${RELS[k][0]}</b><span>${RELS[k][1]}</span></li>`).join("")}</ul>` : ""}`;
   const deja = (m, c) => { const s = statsM(m), n = c[0] === "vit" ? (m.v || [])[c[1]] : (m.i || {})[c[0] === "typ" ? "t" + c[1] : c[1]]; return c[0] === "ten" && TENC.includes(c[1]) && m.o && !tenue(m.o) ? `· remplace ${esc(nO(m.o))}` : c[0] === "ct" ? `· Attaque ${nb(s[1])}, Atq. Spé. ${nb(s[3])}` : ["vit", "typ", "pil", "ten"].includes(c[0]) && n ? `· en a déjà ${n}` : ""; };
   const listeE = (z, o) => `<div class="eql">${z.t.map((m, i) => carteM(m, i, o ? o(m, i) : {})).join("")}</div>`;
@@ -953,9 +968,9 @@ window.AVENTURE = Y => {
   };
   const nomme = f => { if (f.dataset.rgn === "ev") return pars(["ev", f.querySelector("input").value]); const i = +f.dataset.rgn; V.det = -1; pars(["nom", i, f.querySelector("input").value]); };
   const balles = i => { QJ = co() ? G().ordre[i] : 0; const z = rog(), b = barre() || ciblB() < 0 || z.nz && z.cl; return `<p class="q">${z.nz && z.cl ? "Tu as déjà attrapé quelqu'un ici. Attends le prochain endroit." : ciblB() < 0 ? "Il doit être le dernier debout. Mettez les autres K.O. d'abord." : b ? "Casse ses barres de vie d'abord." : advB().c ? "Un chromatique ! Quelle Ball ?" : "Quelle Ball ?"}</p><div class="bals">${Object.keys(BAL).map(k => `<button class="bt" data-c="bal" data-d="${k}"${z.b[k] && !b ? "" : " disabled"}>${ico(BAL[k][2])}<b>${BAL[k][0]}</b><small>× ${z.b[k]}${b ? "" : " · " + Math.max(1, Math.round(proba(k) * 100)) + " %"}</small></button>`).join("")}</div>`; };
-  const boutons = i => { QJ = co() ? G().ordre[i] : 0; const z = rog(), s = z.adv.y === "s"; return s ? `<button class="bt" data-c="balls"${Object.values(z.b).some(Boolean) ? "" : " disabled"}><b>Ball</b><small>${Object.values(z.b).reduce((a, b) => a + b, 0)}</small></button>${z.adv.bos ? "" : `<button class="bt" data-c="fui"><b>Fuir</b></button>`}` : ""; };
+  const boutons = i => { QJ = co() ? G().ordre[i] : 0; const z = rog(), s = z.adv.y === "s" && !z.adv.alp; return s ? `<button class="bt" data-c="balls"${Object.values(z.b).some(Boolean) ? "" : " disabled"}><b>Ball</b><small>${Object.values(z.b).reduce((a, b) => a + b, 0)}</small></button>${z.adv.bos ? "" : `<button class="bt" data-c="fui"><b>Fuir</b></button>`}` : ""; };
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };
