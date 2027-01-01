@@ -2465,7 +2465,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 25;
+const VER = 26;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -5513,7 +5513,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=8"), script("effets.js?v=6"), script("modes.js?v=10"), script("apprends.js?v=1"), script("gacha.js?v=5"), script("aventure.js?v=11"), script("combat.js?v=22"), style("combat.css?v=19"), style("aventure.css?v=9")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=8"), script("effets.js?v=6"), script("modes.js?v=10"), script("apprends.js?v=1"), script("gacha.js?v=5"), script("aventure.js?v=12"), script("combat.js?v=23"), style("combat.css?v=19"), style("aventure.css?v=9")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change, nuage: { uid: () => ACC.user && ACC.prof ? ACC.user.uid : "", lis: async () => { const r = await fb(), d = await r.F.getDoc(r.F.doc(r.db, "users", ACC.user.uid)); return d.exists() ? d.data().aventure : ""; }, ecris: t => fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { aventure: t })) } });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -6135,7 +6135,7 @@ function paint() {
 
 function commit(v) {
   view = v;
-  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI ? ANI.quoi() : ""] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep, ver: VER } }, true);
+  if (isHost()) send("s", { v, G, R, sc: S.scores, L: { mode: S.mode, themes: isP(S.mode) ? [quels()] : isZ(S.mode) ? [quelSon()] : isA(S.mode) ? [ANI ? ANI.quoi() : ""] : (S[themeKey()] || []).slice(), lobby: NET.lobby, mute: !!S.mute, cap: CAP(), duo: !!S.duo && DUO(S.mode), tn: NET.tn, h: NET.id, hcx: NET.cx, ep: NET.ep, ver: VER, t: NET.t = Math.max(Date.now(), (NET.t || 0) + 1) } }, true);
   paint();
 }
 const pushLobby = () => { if (isHost() && view === "lobby") commit("lobby"); };
@@ -6236,7 +6236,7 @@ const prend = m => {
   vivant();
   delete moi.off;
   l.forEach(p => { if (p.id === L.h && nouveau) p.off = 1; });
-  Object.assign(NET, { role: "host", ep: (L.ep || 0) + (nouveau ? 2 : 1), tn: L.tn || NET.tn, lobby: [moi, ...l.filter(p => p.id !== NET.id)] });
+  Object.assign(NET, { role: "host", t: L.t || 0, ep: (L.ep || 0) + (nouveau ? 2 : 1), tn: L.tn || NET.tn, lobby: [moi, ...l.filter(p => p.id !== NET.id)] });
   if (nouveau) { S.mode = L.mode in TITLES ? L.mode : S.mode; S.mute = !!L.mute; S.duo = !!L.duo; S.six = L.cap === 6; S.scores = { ...S.scores, ...m.sc }; save(); annonce("L'hôte n'est pas revenu : c'est toi qui prends la suite."); }
   G = m.G; R = m.R || R; pas = 2; presse = true;
   if (G && PAY(G.mode) && m.v === "bid") amt = minBid();
@@ -6289,10 +6289,10 @@ function onAction(m) {
 
 function onState(m, vieux) {
   if (!m && vieux) return;
-  if (m && LOBBY.ep > (m.L || {}).ep) return;
+  if (m && m.L && (LOBBY.ep > m.L.ep || LOBBY.ep === m.L.ep && LOBBY.h === m.L.h && LOBBY.t > (m.L.t || 0))) return;
   NET.heard = true;
   if (!m) return leave("Le salon a été fermé.");
-  if (m.L && m.L.h === NET.id) return prend(m);
+  if (m.L && m.L.h === NET.id) { const g = garde(); return prend(g && g.L.ep >= m.L.ep && (g.L.t || 0) >= (m.L.t || 0) ? g : m); }
   if (m.L && !m.rel && m.L.ver > VER && sessionStorage.getItem("uc-maj") !== String(m.L.ver)) {
     sessionStorage.setItem("uc-maj", m.L.ver);
     return location.reload();
@@ -6339,7 +6339,7 @@ function onChat(m) {
   drawChat();
 }
 const FIL = { t: "", no: 0 };
-const annonce = t => { FIL.t = t; clearTimeout(FIL.no); FIL.no = setTimeout(() => { FIL.t = ""; drawFil(); }, 6000); drawFil(); };
+const annonce = t => { FIL.t = t; clearTimeout(FIL.no); FIL.no = setTimeout(() => { FIL.t = ""; drawFil(); }, Math.max(6000, t.length * 120)); drawFil(); };
 const bouge = () => {
   const l = online() ? membres() : [], v = NET.vus || [];
   NET.vus = l.map(p => ({ id: p.id, name: p.name, off: !!p.off }));
@@ -6780,7 +6780,8 @@ const film = async () => {
 $("revoir").onclick = film;
 const LIEN = (new URLSearchParams(location.search).get("salon") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 if (LIEN) history.replaceState(history.state, "", location.pathname);
-const porte = LIEN.length !== 4 && !S.sansIntro && !CALME && location.hash !== "#compte" && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
+const PARTIE = (location.hash.match(/^#partie=([\w-]+)$/) || [])[1];
+const porte = !PARTIE && LIEN.length !== 4 && !S.sansIntro && !CALME && location.hash !== "#compte" && !sessionStorage.getItem("uc-salon") && !sessionStorage.getItem("uc-vu");
 if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte" aria-label="Entrer"></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
@@ -6817,6 +6818,10 @@ addEventListener("pointerdown", () => { if (V3 && !S.muet && !V3.son.c && !$("po
 regleSon(S.vol);
 addEventListener("click", e => { if (V3 && V3.son.c && (!enPoke() || RACINE.classList.contains("ani")) && e.target.closest("button,.chip,label") && !e.target.closest(".volu")) V3.son.fx(e.target.closest(".go,#unis,#modes") ? "clac" : e.target.closest("#retour") ? "retour" : "choix"); });
 paint();
+if (PARTIE) {
+  history.replaceState(history.state, "", location.pathname);
+  combat().then(() => cbt.recupere(PARTIE)).then(v => { S.mode = "rco"; save(); presse = true; pas = 2; paint(); annonce("Ta partie de la vague " + v + " est revenue. Ouvre un salon, lance, puis touche Reprendre."); }).catch(() => annonce("Cette partie n'a pas pu être relue."));
+}
 if (LIEN.length === 4) { presse = true; drawUnis(); invite(LIEN); }
 else if (sessionStorage.getItem("uc-salon")) connect(sessionStorage.getItem("uc-salon"), "guest");
 if (location.hash === "#compte") { history.replaceState(history.state, "", location.pathname); openPage("compte"); }
