@@ -93,6 +93,7 @@ window.COMBAT = X => {
   const roule = j => { const g = G(); if (g.exp) g.rel = { ...g.rel, [j]: 5 }; g.eq[j] = g.eq[j].map(e => { if (humain(j) && !g.exp) return { ...tire(e.k), n: 3 }; return { ...mieux(e.k), n: 0 }; }); };
 
   const humain = j => j >= 0 && j < G().h;
+  const aPlusieurs = () => RG(1) && !!G().rog.js, fiM = m => { const a = RG(1) && m.s % 2 && G().rog.adv; return a ? (a.cs ? a.cs[(m.s - 1) / 2] : a.l)[m.i] : {}; };
   const auto = i => !humain(G().ordre[i]) || (G().auto || []).includes(i);
   const cote = () => online() ? G().ordre.indexOf(me()) : G().ordre.filter(humain).length === 1 ? G().ordre.findIndex(humain) : -1;
   const bas = () => Math.max(0, cote());
@@ -219,8 +220,8 @@ window.COMBAT = X => {
     const i = Number.isInteger(x) ? x : -1;
     if (k === "auto" && hote(who) && g.ordre[i] !== undefined) { g.auto = (g.auto || []).concat(i); return avance(); }
     if (!CB.b.sides[i] || online() && g.ordre[i] !== who || auto(i)) return;
-    if (RG(1) && (k === "bal" || k === "fui")) return AV.lance(k, d);
-    if (k === "ff" && !CB.b.ended) { g.coups.push({ ff: i }); g.att = {}; return avance(); }
+    if (RG(1) && (k === "bal" || k === "fui")) return AV.lance(k, d, i);
+    if (k === "ff" && !CB.b.ended && (!aPlusieurs() || hote(who))) { g.coups.push({ ff: i }); g.att = {}; return avance(); }
     if (k === "annule" && g.att[i]) { delete g.att[i]; return commit("arene"); }
     if (k !== "choix" || typeof d !== "string" || g.att[i] || !attend(i) || !d.startsWith(CB.fait + ":")) return;
     const s = CB.b.sides[i], t = d.slice(d.indexOf(":") + 1);
@@ -256,8 +257,9 @@ window.COMBAT = X => {
       b.prng.setSeed(CB.des);
       if (c.ff !== undefined) { CB.q.push(["", "ff", String(c.ff)]); b.lose(b.sides[c.ff]); b.sides.forEach(s => { if (!b.ended && s.requestState && !s.pokemonLeft && !s.isChoiceDone()) s.autoChoose(); }); if (!b.ended && b.allChoicesDone()) b.commitChoices(); }
       else if (c.bal || c.fui) {
-        CB.q.push(["", c.bal ? "mkball" : "mkfuite", c.bal || "", String(c.n || 0), c.ok ? "1" : ""]);
+        CB.q.push(["", c.bal ? "mkball" : "mkfuite", c.bal || "", String(c.n || 0), c.ok ? "1" : "", String(c.s || 0), String(c.v || 1)]);
         if (c.ok) b.win(b.sides[0]);
+        else if (c.att) b.sides[c.s].active[0].mkpasse = 1;
         else {
           b.sides[0].active[0].mkpasse = 1; b.sides[0].autoChoose();
           if (b.sides[1].activeRequest && !b.sides[1].activeRequest.wait && (!c.a || !b.sides[1].choose(c.a))) { b.sides[1].clearChoice(); b.sides[1].autoChoose(); }
@@ -286,7 +288,7 @@ window.COMBAT = X => {
   const cibles = (b, p, t) => {
     if (b.gameType === "singles" || !b.actions.targetTypeChoices(t)) return [];
     const f = G().fmt, i = p.side.n, va = k => /Ally/.test(t) ? f !== "raid" || ami(i, k) : !["chasse", "raid"].includes(f) || ennemis(i).includes(k);
-    const l = [1, 2, 3, -1, -2].filter(l => { try { const q = b.validTargetLoc(l, p, t) && p.getAtLoc(l); return q && !q.fainted && va(q.side.n); } catch (e) { return false; } });
+    const l = [1, 2, 3, 4, -1, -2, -3, -4].filter(l => { try { const q = b.validTargetLoc(l, p, t) && p.getAtLoc(l); return q && !q.fainted && va(q.side.n); } catch (e) { return false; } });
     return f === "raid" && i === 3 ? l.slice(0, 1) : l;
   };
   const relance = r => !!r.side.pokemon.some(p => p.reviving);
@@ -357,13 +359,13 @@ window.COMBAT = X => {
       const l = b.sides[i].pokemon.map((p, z) => z), f = ennemis(i).flatMap(z => b.sides[z].pokemon), v = l.map(z => f.reduce((a, q) => a + menace(b.sides[i].pokemon[z], q) - menace(q, b.sides[i].pokemon[z]), 0) + Math.random() * 1.5);
       return "team " + l.sort((x, y) => v[y] - v[x]).map(z => z + 1).join("");
     }
-    const l = combos(b, i).slice(0, 48);
+    const l = combos(b, i).slice(0, i > 1 && G().ordre.length > 4 ? 12 : 48);
     if (l.length === 1) return l[0];
     const att = l.filter(x => !/switch/.test(x));
     if (lvl === 0 && att.length && Math.random() < .55) return att[0];
     const t0 = performance.now(), txt = JSON.stringify(State.serializeBattle(b)), autres = b.sides.map((_, k) => k).filter(k => k !== i && attend(k)).map(k => [k, combos(b, k)]), pts = l.map(x => /switch/.test(x) && !r.forceSwitch ? -.07 : 0), nb = lvl === 2 ? 7 : 2;
     let t = 0;
-    for (; t < nb && (!t || performance.now() - t0 < 420); t++) {
+    for (; t < nb && (!t || performance.now() - t0 < 420 * Math.max(.25, rap())); t++) {
       const rep = autres.map(([k, o]) => { const a = o.filter(x => !/switch/.test(x)), z = a.length && Math.random() < .85 ? a : o; return [k, z[rand(z.length)]]; }), gr = [0, 0, 0, 0].map(() => 1 + rand(65534));
       l.forEach((o, z) => {
         const c = State.deserializeBattle(txt);
@@ -405,33 +407,39 @@ window.COMBAT = X => {
   const nP = m => m.nom || pkDe(m.sp).n, tyM = m => m.mt || D().species.get(m.sp).types;
   const mug = m => `<span class="mug${m.fu ? " fus" : ""}">${[pkDe(m.sp).id].concat(m.fu || []).map(i => `<img src="${SC.portrait(i)}" data-pm="${i}" alt="">`).join("")}</span>`;
   const maitre = s => name(G().ordre[s]).replace(" (ordi)", "");
-  const nomM = m => { const n = nP(m), c = cote(), autre = G().ordre.length === 2; return m.s === c ? n : c >= 0 && autre ? n + (RG(1) && G().rog.adv.y === "s" ? " sauvage" : " adverse") : n + " " + de(maitre(m.s)).replace(/^de /, "de "); };
+  const nomM = m => { const n = nP(m), c = cote(), autre = G().ordre.length === 2; return m.s === c ? n : RG(1) && m.s % 2 ? n + (G().rog.adv.y === "s" ? " sauvage" : " adverse") : c >= 0 && autre ? n + " adverse" : n + " " + de(maitre(m.s)).replace(/^de /, "de "); };
 
   const ZIK = EFFETS.zik;
-  const theme = () => { const g = G(), z = CB && CB.zi || 0, l = g.zik && !z ? ZIK.filter(x => x.id === g.zik) : g.gen && !z ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[(g.graine[1] + z) % l.length]; };
+  const theme = () => { const g = G(), l = g.zik ? ZIK.filter(x => x.id === g.zik) : g.gen ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[g.graine[1] % l.length]; };
   const lieu = () => { const g = G(), l = Object.keys(SC.LIEUX); return g.lieu || theme().d || l[g.graine[0] % l.length]; };
   const decor = k => `<img class="dec" src="decors/${k}.webp" alt=""><div class="cha"></div><div class="vo"></div>`;
   const LOIN3 = [[24, 1], [66, 1]], LOIN4 = [[20, 1], [50, 0], [80, 1]];
   const POS = { raid: [[[57, 1]], [[17, 0], [50, 1], [83, 0]]], solo: [[[60, 1]], [[36, 1]]], double: [[[55, 0], [82, 1]], [[14, 0], [33, 1]]] };
   POS.multi = POS.double;
+  POS.m3 = [[[46, 0], [66, 1], [86, 0]], [[12, 0], [28, 1], [44, 0]]];
+  POS.m4 = [[[38, 0], [55, 1], [72, 0], [88, 1]], [[10, 0], [23, 1], [36, 0], [49, 1]]];
   const places = () => {
-    const p = pres(), loin = G().ordre.map((_, i) => i).filter(i => !p.includes(i)), f = G().fmt, k = f === "double" ? [0, 1] : [0], mk = (l, z) => l.flatMap(s => k.map(c => ({ s, c, dos: z === 1 }))).map((x, i) => ({ ...x, xy: (f === "raid" && p[0] === 3 ? [LOIN4, [[32, 1]]][z] : foule() ? [loin.length < 3 ? LOIN3 : LOIN4, [[30, 1]]][z] : POS[f][z])[i] }));
+    const p = pres(), loin = G().ordre.map((_, i) => i).filter(i => !p.includes(i)), f = G().fmt, k = f === "double" ? [0, 1] : [0], mk = (l, z) => l.flatMap(s => k.map(c => ({ s, c, dos: z === 1 }))).map((x, i) => ({ ...x, xy: (f === "raid" && p[0] === 3 ? [LOIN4, [[32, 1]]][z] : foule() ? [loin.length < 3 ? LOIN3 : LOIN4, [[30, 1]]][z] : POS[f === "multi" && G().ordre.length > 4 ? "m" + G().ordre.length / 2 : f][z])[i] }));
     return mk(loin, 0).concat(mk(p, 1));
   };
   const el = (t, s, c) => $("arene").querySelector(`[data-${t}="${s}-${c}"]`);
   const actif = (s, c) => { const z = CB.c[s].act[c || 0]; return z === undefined || z === null ? null : CB.c[s].eq[z]; };
   const placeDe = m => { const c = CB.c[m.s].act.indexOf(m.i); return c < 0 ? null : c; };
 
-  const TX = `<button data-c="vit" class="ic">Combat rapide</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
+  const VIT = [1, 2, 4, 8, 99], rap = () => 1 / S.pvx, nVit = () => S.pvx > 8 ? "Max" : "×" + S.pvx;
+  if (!VIT.includes(S.pvx)) S.pvx = S.pvit ? 2 : 1;
+  const TX = `<button data-c="vit" class="ic">Vitesse</button><button data-c="det" class="ic">Détail des attaques</button><button data-c="site" class="ic nu">Menu du site</button><button data-c="ff" class="ic nu">Abandonner</button>`;
   const teinte = s => { const p = pres(); return p.includes(s) ? "#2a7de1" : !foule() && p[0] !== 3 ? "#d3202c" : ["#d3202c", "#7b3fb5", "#23803f"][G().ordre.map((_, i) => i).filter(i => !p.includes(i)).indexOf(s)]; };
   [["vm", 45], ["vb", 70], ["vc", 60]].forEach(([k, v]) => { if (!(S[k] >= 0)) S[k] = v; });
-  const reglo = () => `<div class="jk"><label><span>Musique</span><select class="field" data-juk><option value="">Au hasard</option>${[...new Set(ZIK.map(z => z.j))].map(j => `<optgroup label="${esc(j)}">${ZIK.filter(z => z.j === j).map(z => `<option value="${z.id}"${S.pjuk === z.id ? " selected" : ""}>${esc(z.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>${[["vm", "Musique"], ["vb", "Bruitages"], ["vc", "Cris"]].map(([k, t]) => `<label class="vol"><span>${t}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S[k]}" style="--v:${S[k]}%"><b>${S[k]}</b></label>`).join("")}`;
+  const jukes = () => `<select class="field" data-juk aria-label="Choisir la musique"><option value="">Au hasard</option>${[...new Set(ZIK.map(z => z.j))].map(j => `<optgroup label="${esc(j)}">${ZIK.filter(z => z.j === j).map(z => `<option value="${z.id}"${S.pjuk === z.id ? " selected" : ""}>${esc(z.n)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  const noteB = `<button class="mn nt" data-mz="ouv" aria-label="Musique" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v10.300A3.800 3.800 0 1 0 11.500 18V8.500l7-1.700v5.500A3.800 3.800 0 1 0 21 16V2z"/></svg><b></b></button>`;
+  const reglo = () => `<div class="jk"><label><span>Musique</span>${jukes()}</label></div>${[["vm", "Musique"], ["vb", "Bruitages"], ["vc", "Cris"]].map(([k, t]) => `<label class="vol"><span>${t}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S[k]}" style="--v:${S[k]}%"><b>${S[k]}</b></label>`).join("")}`;
   const taille = () => { const cb = $("arene").querySelector(".cb"); if (cb) cb.style.setProperty("--zh", innerWidth >= 700 || innerWidth > innerHeight ? Math.min(innerHeight / 988, innerWidth / 1650) : Math.max(.8, Math.min(1.4, innerWidth / 390 * Math.min(1, innerHeight / 780)))); };
   addEventListener("resize", taille);
   const dresse = () => {
     const pl = places(), g = G(), hud = (k, l) => `<div class="hud ${k}"><div class="dr ${k}"></div><div class="pls ${k}">${l.map(p => `<button class="pl" data-pl="${p.s}-${p.c}" data-c="fi" style="--k:${teinte(p.s)}" hidden></button>`).join("")}</div></div>`;
     sac = false;
-    $("arene").innerHTML = `<div class="cb f-${foule() ? "tous" : g.fmt} g-${g.fmt} n${g.ordre.length}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${["sol", "mon", "mur"].map(z => pl.map(p => `<div class="mon ${z === "mon" ? "" : z + " "}${p.dos ? "dos" : "face"} r${p.xy[1]}" data-${z}="${p.s}-${p.c}" style="left:${p.xy[0]}%;--x:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><i class="cur" aria-hidden="true"></i><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="lien" aria-hidden="true"></div><div class="opt"><div class="jkn"><b></b><small></small><button data-c="suiv">Suivante</button></div>${reglo()}<div class="cbB">${TX}</div><p class="gpx">${GP}Le gros plan sort la première fois qu'un Pokémon lance une très grosse attaque : elle porte ce signe. Il sort aussi à chaque Méga-Évolution, Téracristal et attaque Z. « Passer » le saute.</p><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Icônes des types : <a href="https://github.com/partywhale/pokemon-type-icons" target="_blank" rel="noopener">partywhale</a> (MIT).</p><p>Pokémon, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
+    $("arene").innerHTML = `<div class="cb f-${foule() ? "tous" : g.fmt} g-${g.fmt} n${g.ordre.length}${grand() === "Boss" ? " bos" : ""}${aPlusieurs() ? " co" : ""}${RG(1) && g.rog.adv.y === "s" ? " svg" : ""}"><div class="ar"><div class="tre"><div class="scn">${decor(lieu())}${["sol", "mon", "mur"].map(z => pl.map(p => `<div class="mon ${z === "mon" ? "" : z + " "}${p.dos ? "dos" : "face"} r${p.xy[1]}" data-${z}="${p.s}-${p.c}" style="left:${p.xy[0]}%;--x:${p.xy[0]}%;--k:${teinte(p.s)}"></div>`).join("")).join("")}<canvas class="gr2"></canvas><div class="met"></div></div></div></div>${hud("loin", pl.filter(p => !p.dos))}${hud("pres", pl.filter(p => p.dos))}<div class="prv" hidden></div><div class="tp" aria-hidden="true"></div><div class="cbT"><h2></h2><button class="mn vt" data-c="vit" aria-label="Vitesse du combat">${nVit()}</button>${noteB}<span class="chx"></span><button class="mn mu" data-c="muet" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2.500 2 2.500 6 0 8M18.500 5c4.500 4 4.500 10 0 14"/><path class="off" d="m16.500 9 6 6m0-6-6 6"/></svg></button><button class="mn" data-c="opt" aria-label="Options" aria-expanded="false"><i></i></button></div><div class="ctl"><i class="cur" aria-hidden="true"></i><div class="ann" aria-hidden="true"></div><p class="msg" role="status"></p><div class="pan"></div></div><div class="lien" aria-hidden="true"></div><div class="opt">${reglo()}<div class="cbB">${TX}</div><p class="gpx">${GP}Le gros plan sort la première fois qu'un Pokémon lance une très grosse attaque : elle porte ce signe. Il sort aussi à chaque Méga-Évolution, Téracristal et attaque Z. « Passer » le saute.</p><details class="jr" open><summary>Journal du combat</summary><div class="jrl"></div></details><details class="cre"><summary>Crédits</summary><p>Pokémon appartient à Nintendo, Creatures et GAME FREAK. Mimik est un site de fans, gratuit.</p><p>Icônes des types : <a href="https://github.com/partywhale/pokemon-type-icons" target="_blank" rel="noopener">partywhale</a> (MIT).</p><p>Pokémon, bruitages et musiques : <a href="https://github.com/pagefaultgames/pokerogue-assets" target="_blank" rel="noopener">PokéRogue</a> (CC BY-NC-SA 4.0), avec des bruitages de Pokémon Reborn. Portraits : <a href="https://sprites.pmdcollab.org" target="_blank" rel="noopener">PMD SpriteCollab</a> (CC BY-NC 4.0). Illustrations : <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Moteur et cris : <a href="https://pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>.</p></details></div></div>`;
     taille();
     CB.journal.forEach(ecrit);
     informe(); bandeau(); outils(); sols();
@@ -441,7 +449,16 @@ window.COMBAT = X => {
     CB.c.forEach(c => c.eq.forEach(m => { SC.charge(vu(m)).catch(() => {}); [pkDe(m.sp).id].concat(m.fu || []).forEach(i => SC.affine(i).then(() => $("arene").querySelectorAll(`[data-pm="${i}"]`).forEach(x => { x.src = SC.portrait(i); }), () => {})); }));
     FX.prepare(["coup", "fort", "faible", "ko", "monte", "baisse", "ball", "jette", "soin", "fissure", "clic"]);
   };
-  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("vit")) return; $("arene").querySelector(".mu").setAttribute("aria-pressed", !!S.pmu); [["vit", "pvit"], ["det", "pdet"]].forEach(([k, z]) => q(k).setAttribute("aria-pressed", !!S[z])); q("ff").hidden = CB.b.ended || !G().ordre.some((_, i) => aMoi(i)); };
+  const outils = () => { const q = k => $("arene").querySelector(`.cbB [data-c="${k}"]`); if (!q("vit")) return; $("arene").querySelector(".mu").setAttribute("aria-pressed", !!S.pmu); q("det").setAttribute("aria-pressed", !!S.pdet); q("vit").setAttribute("aria-pressed", S.pvx > 1); q("vit").textContent = "Vitesse " + nVit(); $("arene").querySelector(".vt").textContent = nVit(); q("ff").hidden = CB.b.ended || aPlusieurs() && !hote(me()) || !G().ordre.some((_, i) => aMoi(i)); };
+  const grand = () => { const a = RG(1) && G().rog.adv; return !a ? "" : a.bos ? "Boss" : a.riv ? "Rival" : a.cha ? "Champion" : ""; };
+  const entree = async () => {
+    if (CB.vite || calme.matches || document.hidden) return;
+    const a = G().rog.adv, t = grand(), x = a.l[0], d = document.createElement("div"), c = CB;
+    d.className = "bsi" + (a.bos ? "" : " dr2"); d.style.setProperty("--d", 2300 * rap() + "ms");
+    d.innerHTML = `<i></i><i></i><img src="${a.bos ? art(x.k) : SD + "sprites/trainers/" + a.spr + ".png"}" alt=""><div>${gros(t)}<p>${esc(a.bos ? PKI.get(x.k).n : a.n)}</p><small>${a.bos ? `Niveau ${x.lv}${x.bar > 1 ? ` · ${x.bar} barres de vie` : ""}` : `${a.l.length} Pokémon`}</small></div>`;
+    $("arene").querySelector(".cb").append(d); bruit("fissure"); setTimeout(() => d.isConnected && bruit("fort"), 420 * rap());
+    await dodo(2300); if (!c.mort) d.remove();
+  };
   const titre = () => { const h = $("arene").querySelector(".cbT h2"); if (h) h.innerHTML = RG(1) ? `Vague <b>${G().rog.v}</b>` : CB.tour ? `Tour <b>${CB.tour}</b>` : ""; };
   const bandeau = () => {
     const p = pres(), g = G();
@@ -506,7 +523,7 @@ window.COMBAT = X => {
   };
   const coulPv = h => h > 50 ? "#3fc655" : h > 20 ? "#ffcb05" : "#ff3b3b";
   const mult = (k, v) => { const b = /acc|eva/.test(k) ? 3 : 2, x = v > 0 ? (b + v) / b : b / (b - v); return "×" + (Math.round(x * 100) / 100).toLocaleString("fr"); };
-  const compte = (d, v, f) => { const a = d._v === undefined || CB.vite || document.hidden ? v : d._v, t0 = performance.now(), id = d._t = (d._t || 0) + 1, pas = t => { if (d._t !== id) return; const u = Math.min(1, Math.max(0, (t - t0) / 420)); d.innerHTML = f(Math.round(a + (v - a) * u)); if (u < 1 && a !== v) requestAnimationFrame(pas); }; d._v = v; pas(t0); };
+  const compte = (d, v, f) => { const a = d._v === undefined || CB.vite || document.hidden ? v : d._v, t0 = performance.now(), id = d._t = (d._t || 0) + 1, pas = t => { if (d._t !== id) return; const u = Math.min(1, Math.max(0, (t - t0) / 420 / rap())); d.innerHTML = f(Math.round(a + (v - a) * u)); if (u < 1 && a !== v) requestAnimationFrame(pas); }; d._v = v; pas(t0); };
   const SEXE = { M: '<svg class="sx" viewBox="0 0 12 12"><path d="M7 1h4v4M10.5 1.5 7 5" /><circle cx="4.7" cy="7.3" r="3.2"/></svg>', F: '<svg class="sx f" viewBox="0 0 12 12"><path d="M6 7.5V12M3.8 10h4.4"/><circle cx="6" cy="4.2" r="3.2"/></svg>' };
   const tyr = l => `<span class="tyr">${l.map(t => rond(ti(t))).join("")}</span>`;
   const fleches = v => { const a = v > 0 ? "▲" : "▼", n = Math.abs(v); return n < 4 ? a.repeat(n) : a + n; };
@@ -540,7 +557,7 @@ window.COMBAT = X => {
     a.innerHTML = `<b>${esc(nP(m))}</b>${SEXE[m.g] || ""}${m.lv !== 100 ? `<small>N.${m.lv}</small>` : ""}`;
     d.classList.toggle("bas", m.hp <= 20);
     d.classList.toggle("boss", G().fmt === "raid" && s === 3);
-    const sg = RG(1) && s === 1 && G().rog.adv.l[m.i].bar || 0;
+    const sg = fiM(m).bar || 0;
     b.classList.toggle("sgs", sg > 1); if (sg > 1) b.style.setProperty("--sg", sg);
     b.children[0].style.width = b.children[1].style.width = m.hp + "%";
     b.children[1].style.background = coulPv(m.hp);
@@ -553,7 +570,7 @@ window.COMBAT = X => {
   };
   const maj = m => { const c = placeDe(m); if (c !== null) plaque(m.s, c); };
 
-  const dodo = ms => CB.vite ? null : new Promise(ok => { const c = CB; c.reveil = ok; setTimeout(ok, ms * (S.pvit ? .5 : 1)); });
+  const dodo = ms => CB.vite ? null : new Promise(ok => { const c = CB; c.reveil = ok; setTimeout(ok, ms * rap()); });
   const ecrit = x => { const l = $("arene").querySelector(".jrl"); if (!l) return; const [t, k] = x, bas = l.scrollTop + l.clientHeight > l.scrollHeight - 30; l.insertAdjacentHTML("beforeend", k === "t" ? `<h4>${esc(t)}</h4>` : `<p${k ? ` class="${k}"` : ""}>${esc(t)}</p>`); if (bas) l.scrollTop = l.scrollHeight; };
   const dit = (t, k) => { if (!t) return; t = (t[0].toUpperCase() + t.slice(1)).replace(/ ([!?:…])/g, "\u00a0$1"); CB.journal.push([t, k]); ecrit([t, k]); const m = $("arene").querySelector(".msg"); if (m && k !== "t" && !CB.vite) ligneMsg(m, t); };
   const ligneMsg = (m, t) => { if (!CB.joue) m.replaceChildren(); m.insertAdjacentHTML("beforeend", `<span>${esc(t)}</span>`); while (m.children.length > 5) m.firstChild.remove(); };
@@ -568,11 +585,11 @@ window.COMBAT = X => {
     an(p, [{ transform: "none" }, { transform: "scale(1.08)", offset: .3 }, { transform: "none" }], 260);
     an(x, [{ translate: `${t.x - o.x}px ${t.y - o.y}px`, scale: ".22", opacity: 0 }, { opacity: 1, offset: .2 }, { translate: "0 0", scale: "1", opacity: 1 }], 330);
   };
-  const tampon = (t, k, ms) => { const d = $("arene").querySelector(".tp"); if (!d || CB.vite || calme.matches) return; const b = document.createElement("div"); b.className = k; b.innerHTML = t; b.style.animationDuration = ms * (S.pvit ? .5 : 1) + "ms"; d.replaceChildren(b); setTimeout(() => b.remove(), ms * (S.pvit ? .5 : 1)); };
+  const tampon = (t, k, ms) => { const d = $("arene").querySelector(".tp"); if (!d || CB.vite || calme.matches) return; const b = document.createElement("div"); b.className = k; b.innerHTML = t; b.style.animationDuration = ms * rap() + "ms"; d.replaceChildren(b); setTimeout(() => b.remove(), ms * rap()); };
   const coupe = async (m, t, sp, k) => {
     const d = $("arene").querySelector(".tp"), id = pkDe(sp || m.sp).id;
     if (!d || CB.vite || calme.matches || document.hidden) return;
-    const im = new Image(), ms = 1500 * (S.pvit ? .6 : 1);
+    const im = new Image(), ms = 1500 * rap();
     im.alt = ""; im.src = art(id);
     const ok = await Promise.race([im.decode().then(() => 1, () => 0), dodo(900)]);
     if (CB.vite) return;
@@ -580,20 +597,54 @@ window.COMBAT = X => {
     SC.entaille(d, { im: ok ? im : null, vise: SC.vise(id), k: k || teinte(m.s), miroir: pres().includes(m.s), ms, texte: gros(t) });
     return dodo(1420);
   };
-  const bulle = (m, t, k, f) => { const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c); if (!d || CB.vite || !d.querySelector(".bu")) return; const b = document.createElement("b"); b.innerHTML = t; b.className = k || ""; if (f) b.style.cssText = f; d.querySelector(".bu").append(b); setTimeout(() => b.remove(), S.pvit ? 800 : 1300); };
-  const bouge = (d, kf, ms) => { if (!d || CB.vite || calme.matches) return null; const o = { duration: ms * (S.pvit ? .5 : 1), easing: "ease-out" }, e = d.nextSibling; if (e && e.className === "et") e.animate(kf, o); return d.animate(kf, o).finished.catch(() => {}); };
+  const bulle = (m, t, k, f) => { const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c); if (!d || CB.vite || !d.querySelector(".bu")) return; const b = document.createElement("b"); b.innerHTML = t; b.className = k || ""; if (f) b.style.cssText = f; d.querySelector(".bu").append(b); setTimeout(() => b.remove(), 1300 * rap()); };
+  const bouge = (d, kf, ms) => { if (!d || CB.vite || calme.matches) return null; const o = { duration: ms * rap(), easing: "ease-out" }, e = d.nextSibling; if (e && e.className === "et") e.animate(kf, o); return d.animate(kf, o).finished.catch(() => {}); };
 
   const FX = EFFETS({ S, SC, scene: () => $("arene").querySelector(".scn"), vite: () => !!CB && CB.vite, calme, dodo, bouge }), { fx, grain, gerbe, al, bruit, PAL } = FX;
   if (!S.pmu && S.vm) FX.branche();
   const crie = (m, bas) => { if (S.pmu || !S.vc || CB.vite) return; const a = new Audio(cri(pkDe(m.sp))); a.volume = Math.min(1, (S.vc / 100) ** 1.4 * .75 * FORT("vbr")); if (bas) { a.preservesPitch = false; a.playbackRate = .72; } a.play().catch(() => {}); };
   const PISTES = ["bw-rival", "bw-subway-trainer", "bw-trainer", "bw2-kanto-gym-leader", "bw2-rival", "dpp-rival", "dpp-trainer", "hgss-johto-trainer", "hgss-kanto-trainer", "oras-rival", "oras-trainer", "sm-rival", "sm-trainer", "xy-rival", "xy-trainer"];
-  const musique = () => {
-    if (S.pmu || !S.vm || X.vue() !== "arene" || !G() || !(RG(1) && G().rog.ph !== "fin") && (!CB || G().phase !== "combat" || CB.b.ended && !CB.joue)) return FX.stop(X.vue() !== "arene");
-    const z = ZIK.find(x => x.id === S.pjuk) || theme(), n = $("arene").querySelector(".jkn");
-    if (n) { n.firstChild.textContent = z.n; n.children[1].textContent = "Pokémon " + z.j; }
-    if (FX.etat().joue !== z.id) silence();
-    FX.piste(z, PISTES.map((_, i) => SD + "audio/" + PISTES[(G().graine[1] + i) % PISTES.length] + ".mp3"));
+  const MZ = { z: null, h: [], off: false, tire: false }, mz = document.createElement("div"), mns = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  mz.className = "mzk"; mz.hidden = true;
+  mz.innerHTML = `<p><b></b><small></small></p><div class="mzt"><span>0:00</span><input type="range" min="0" max="1" step="1" value="0" data-mz="pos" aria-label="Avancer ou reculer dans la musique"><span>0:00</span></div><div class="mzb">${[["av", "Musique d'avant", "M5 5h3v14H5zM20 5v14L9 12z"], ["pause", "Pause", "M6 5h4v14H6zM14 5h4v14h-4z"], ["ap", "Musique d'après", "M16 5h3v14h-3zM4 5v14l11-7z"]].map(([k, t, d]) => `<button data-mz="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div>${jukes()}`;
+  document.body.append(mz);
+  const barre = () => {
+    const ici = X.vue() === "arene" && !!G(), t = ici && FX.temps(), d = t && t.d || 0, [a, p, b] = mz.querySelectorAll(".mzt>*"), z = MZ.z;
+    if (!ici) mz.hidden = true;
+    document.querySelectorAll('[data-mz="ouv"]').forEach(x => { x.setAttribute("aria-expanded", !mz.hidden); const n = x.querySelector("b"); if (n) n.textContent = z && !MZ.off ? z.n : ""; });
+    if (mz.hidden) return;
+    mz.querySelector("p b").textContent = z ? z.n : "Pas de musique"; mz.querySelector("p small").textContent = z ? "Pokémon " + z.j : "";
+    mz.querySelector('[data-mz="pause"] path').setAttribute("d", MZ.off || !t ? "M7 4v16l13-8z" : "M6 5h4v14H6zM14 5h4v14h-4z");
+    mz.querySelector("[data-juk]").value = S.pjuk || "";
+    if (MZ.tire || MZ.off) return;
+    p.disabled = !d; p.max = Math.max(1, Math.floor(d)); p.value = t ? t.t : 0; p.style.setProperty("--v", (d ? t.t / d * 100 : 0) + "%"); a.textContent = mns(t ? t.t : 0); b.textContent = mns(d);
   };
+  setInterval(() => { if (!mz.hidden) barre(); }, 400);
+  const voisin = () => { const g = G(), l = g && g.gen && !g.rg ? ZIK.filter(x => x.g === g.gen) : ZIK, v = g && g.zik && !MZ.h.includes(g.zik) && ZIK.find(x => x.id === g.zik), n = l.filter(x => !MZ.h.includes(x.id)); return v || de1(n.length ? n : l); };
+  const enchaine = () => { MZ.z = voisin(); musique(); };
+  const musique = () => {
+    const g = G(), la = X.vue() === "arene" && !!g, fixe = ZIK.find(x => x.id === S.pjuk), voulu = la && g.zik && (g.mode === "pnuz" || g.zif) && ZIK.find(x => x.id === g.zik);
+    if (!la) MZ.z = null;
+    if (MZ.off || S.pmu || !S.vm || !la || !(RG(1) && g.rog.ph !== "fin") && (!CB || g.phase !== "combat" || CB.b.ended && !CB.joue)) { FX.stop(!la); return barre(); }
+    const z = MZ.z = fixe || voulu || MZ.z || theme();
+    if (MZ.h[MZ.h.length - 1] !== z.id) MZ.h = MZ.h.filter(x => x !== z.id).concat(z.id).slice(-60);
+    if (FX.etat().joue !== z.id) silence();
+    FX.piste(z, shuffle(PISTES.map(x => SD + "audio/" + x + ".mp3")), !!(fixe || voulu), enchaine);
+    barre();
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-mz]"), k = b && b.dataset.mz;
+    if (!b) { if (!mz.hidden && !mz.contains(e.target)) { mz.hidden = true; barre(); } return; }
+    if (k === "ouv") { mz.hidden = !mz.hidden; if (!mz.hidden) { const r = b.getBoundingClientRect(), q = +getComputedStyle(mz).zoom || 1; mz.style.left = Math.max(10, Math.min(r.left, innerWidth - mz.offsetWidth * q - 10)) / q + "px"; mz.style.top = (r.bottom + 6) / q + "px"; } return barre(); }
+    if (k === "pause") { MZ.off = !MZ.off; if (!MZ.off && S.pmu) { S.pmu = false; save(); if (CB) outils(); } return musique(); }
+    if (k !== "av" && k !== "ap") return;
+    const t = FX.temps(); MZ.off = false; S.pjuk = ""; save();
+    if (k === "av" && t && t.t > 4) { FX.va(0); return barre(); }
+    if (k === "ap") return enchaine();
+    MZ.h.pop(); const id = MZ.h.pop(); MZ.z = ZIK.find(x => x.id === id) || voisin(); musique();
+  });
+  mz.addEventListener("input", e => { if (e.target.dataset.mz !== "pos") return; MZ.tire = true; const p = e.target; p.style.setProperty("--v", p.value / p.max * 100 + "%"); p.previousElementSibling.textContent = mns(+p.value); });
+  mz.addEventListener("change", e => { if (e.target.dataset.mz === "pos") { MZ.tire = false; return FX.va(+e.target.value); } S.pjuk = e.target.value; MZ.off = false; save(); if (!S.pjuk) MZ.z = voisin(); $("arene").querySelectorAll("[data-juk]").forEach(x => { x.value = S.pjuk; }); musique(); });
   const centre = m => {
     const c = m && placeDe(m), d = c !== null && c !== undefined && el("mon", m.s, c), a = $("arene").querySelector(".ar");
     if (!d || !a) return null;
@@ -625,14 +676,14 @@ window.COMBAT = X => {
     m.sp = toID(sp); m.g = r.includes("M") ? "M" : r.includes("F") ? "F" : ""; m.vol = []; m.bo = {}; m.vu = true;
     lire(m, c);
     CB.c[q.s].act[q.p] = m.i;
-    const nu = RG(1) && mode === "switch" && CB.tour < 1, sv = nu && q.s === 1 && G().rog.adv.y === "s", dj = nu && !q.s && G().rog.v % 10 !== 1;
-    if (!dj) dit(sv ? `Un ${nP(m)}${G().rog.adv.l[m.i].c ? " chromatique" : ""} sauvage apparaît !` : mode === "drag" ? nomM(m) + " est traîné sur le terrain !" : mode === "replace" ? "L'illusion se dissipe : c'était " + nP(m) + " !" : maitre(q.s) + " envoie " + nP(m) + " !");
+    const nu = RG(1) && mode === "switch" && CB.tour < 1, sv = nu && q.s % 2 && G().rog.adv.y === "s", dj = nu && !(q.s % 2) && G().rog.v % 10 !== 1;
+    if (!dj) dit(sv ? `Un ${nP(m)}${fiM(m).c ? " chromatique" : ""} sauvage apparaît !` : mode === "drag" ? nomM(m) + " est traîné sur le terrain !" : mode === "replace" ? "L'illusion se dissipe : c'était " + nP(m) + " !" : maitre(q.s) + " envoie " + nP(m) + " !");
     pose(q.s, q.p);
     bandeau();
     const B = centre(m);
     if (dj) return dodo(120);
     if (!B || CB.vite || calme.matches) { crie(m); return dodo(620); }
-    if (sv) { crie(m); bouge(B.i, [{ transform: "translateX(180px)", filter: "brightness(0)", opacity: 0 }, { transform: "translateX(0)", filter: "brightness(0)", opacity: 1, offset: .6 }, { transform: "none", filter: "none" }], 620); if (G().rog.adv.l[m.i].c) { bruit("brille", { dl: 420 }); setTimeout(() => gerbe(B.x, B.y, 26, 300, ["#fff", "#ffe27a", "#7fe0ff"], "etoile", { l: 1.6 }), 460); } return dodo(720); }
+    if (sv) { crie(m); bouge(B.i, [{ transform: "translateX(180px)", filter: "brightness(0)", opacity: 0 }, { transform: "translateX(0)", filter: "brightness(0)", opacity: 1, offset: .6 }, { transform: "none", filter: "none" }], 620); if (fiM(m).c) { bruit("brille", { dl: 420 }); setTimeout(() => gerbe(B.x, B.y, 26, 300, ["#fff", "#ffe27a", "#7fe0ff"], "etoile", { l: 1.6 }), 460); } return dodo(720); }
     bruit("jette");
     const g = B.d.classList.contains("dos") ? -30 : B.W + 30, y0 = B.H * .5, y1 = B.b - 34;
     grain({ f: "ball", s: 13, d: 380, vr: 16, v: u => [g + (B.x - g) * u, y0 + (y1 - y0) * u - Math.sin(u * 3.14) * B.H * .24] });
@@ -642,11 +693,11 @@ window.COMBAT = X => {
     fx(14, B.x, B.y, 210, 210, 300, FX.VIF, { z: 12 }); fx(6, B.x, B.b - 10, 260, 110, 420, PAL[9]); gerbe(B.x, B.b - 30, 14, 300, ["#fff", "#d3202c", "#ffcb05"], "carre", { g: 500 });
     return dodo(520);
   };
-  const capte = async ([b, n, ok]) => {
-    const m = actif(1, 0), B = centre(m), T = { p: ["Poké Ball", "#d3202c"], s: ["Super Ball", "#2f6fd6"], h: ["Hyper Ball", "#2b2b33"], m: ["Master Ball", "#8b3fc4"] }[b], rate = ["Oh non, il s'est libéré !", "Il a failli rester dedans !", "Presque ! Il est sorti !", "Il ne manquait presque rien !"][n];
-    dit(X.name(G().ordre[0]) + " lance une " + T[0] + " !");
+  const capte = async ([b, n, ok, qs, qv]) => {
+    const m = actif(qv, 0), B = centre(m), T = { p: ["Poké Ball", "#d3202c"], s: ["Super Ball", "#2f6fd6"], h: ["Hyper Ball", "#2b2b33"], m: ["Master Ball", "#8b3fc4"] }[b], rate = ["Oh non, il s'est libéré !", "Il a failli rester dedans !", "Presque ! Il est sorti !", "Il ne manquait presque rien !"][n];
+    dit(X.name(G().ordre[qs]) + " lance une " + T[0] + " !");
     if (!B || CB.vite || calme.matches) { await dodo(400); return dit(ok ? nP(m) + " est attrapé !" : rate, ok ? "ko" : ""); }
-    const i = document.createElement("i"), an = (kf, d, o) => i.animate(kf, { duration: d * (S.pvit ? .5 : 1), fill: "forwards", ...o }), x = -B.W * .34, y = B.H * .2, c = CB;
+    const i = document.createElement("i"), an = (kf, d, o) => i.animate(kf, { duration: d * rap(), fill: "forwards", ...o }), x = -B.W * .34, y = B.H * .2, c = CB;
     i.className = "mkb"; i.style.cssText = `left:${B.x}px;top:${B.b}px;--h:${T[1]}`;
     B.d.parentNode.append(i);
     const cache = o => B.i && [B.i, B.i.nextSibling].forEach(e => { if (e && e.style) e.style.opacity = o; });
@@ -812,8 +863,9 @@ window.COMBAT = X => {
       case "-prepare": dit(nm + " prépare " + nC(a[1]) + "…"); return dodo(500);
       case "-singleturn": case "-singlemove": dit(/protect|guard|shield|detect|bunker|obstruct|silktrap|bulwark/.test(eff) ? nm + " se met à l'abri !" : eff === "endure" ? nm + " se prépare à tenir bon !" : eff === "focuspunch" ? nm + " se concentre !" : /followme|ragepowder|spotlight/.test(eff) ? nm + " attire toute l'attention !" : eff === "helpinghand" ? nm + " est encouragé !" : eff === "destinybond" ? nm + " veut entraîner son adversaire avec lui !" : /roost|snatch|glaiverush/.test(eff) ? "" : nm + " : " + nomEff(a[1]) + "."); return dodo(300);
       case "-message": { const q = /^mimik=(.+)$/.exec(a[0]); if (q) { dit("Le dé tombe sur " + q[1] + "."); bruit("crante"); tampon(gros(q[1]), "kos rou", 700); return dodo(420); } const z = /^mimik:(.+?):(.*)$/.exec(a.join("|")); if (z) { dit(z[1] + ". " + z[2]); bruit("arret"); tampon(`<small>${esc(z[2])}</small>${gros(z[1])}`, "kos rou", 1500); return dodo(1300); } } if (/Sleep Clause/.test(a[0])) { dit("Clause sommeil : un seul adversaire endormi à la fois."); return dodo(400); } return;
-      case "mkball": return capte([a[0], +a[1], !!a[2]]);
-      case "mkfuite": bruit("rappel"); dit(a[2] ? "Tu prends la fuite." : "Impossible de fuir !"); return dodo(500);
+      case "mkboss": return entree();
+      case "mkball": return capte([a[0], +a[1], !!a[2], +a[3], +a[4]]);
+      case "mkfuite": bruit("rappel"); dit(a[2] ? aPlusieurs() ? "Tout le monde prend la fuite." : "Tu prends la fuite." : "Impossible de fuir !"); return dodo(500);
       case "win": { if (RG(1)) return dodo(120); const w = a[0].split(" & ").map(Number).map(maitre); dit(X.and(w) + (w.length > 1 ? " gagnent" : " gagne") + " le combat !", "ko"); if (cote() < 0 || gagnants().includes(cote())) FX.fanfare(); else FX.stop(); return dodo(300); }
       case "tie": dit("Égalité : tout le monde est au tapis !", "ko");
     }
@@ -840,7 +892,7 @@ window.COMBAT = X => {
   const joue = async () => {
     const c = CB;
     if (c.joue) return;
-    c.joue = true; sac = false;
+    c.joue = true; sac = false; c.vite = S.pvx > 8;
     $("arene").querySelector(".msg").replaceChildren();
     if (c.q.some(l => /^(switch|move|mkball|mkfuite)$/.test(l[1]))) panneau();
     if (calque() && calque().childElementCount) await dodo(300);
@@ -892,7 +944,7 @@ window.COMBAT = X => {
   const voit = (p, id) => !(G().mode === "pfou" && G().reg.includes("cache")) || (p.moveSlots.find(z => z.id === id) || { used: true }).used;
   const actions = i => {
     const b = CB.b, s = b.sides[i], r = s.activeRequest, multi = G().ordre.filter(humain).length > 1 && !online(), qd = multi ? maitre(i) + " : " : "";
-    if (multi && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
+    if (multi && !aPlusieurs() && CB.main !== i) return `<p class="q">Au tour de <b>${esc(maitre(i))}</b>. Les autres regardent ailleurs.</p><button class="bt gd" data-c="main" data-d="${i}"><b>C'est moi, je choisis</b></button>`;
     if (r.teamPreview) {
       const nb = s.active.length;
       choix = choix && choix.i === i ? choix : { i, l: [], t: [] };
@@ -902,7 +954,7 @@ window.COMBAT = X => {
     const k = choix.l.length, p = s.active[k], a = r.active && r.active[k], pris = z => choix.l.includes("switch " + (z + 1)), l = banc(r, s), non = CB.non ? `<p class="ko">${CB.non}</p>` : "", rev = choix.l.some(x => x !== "pass") ? `<button class="bt" data-c="recu"><b>Retour</b></button>` : "";
     const ech = `<div class="sws">${r.side.pokemon.map((q, z) => z < s.active.length && !relance(r) ? "" : boutonMon(i, r, z, !l.includes(z) || pris(z) || a && a.trapped, "sw")).join("")}</div>`;
     if (r.forceSwitch) return `<p class="q">${qd}${relance(r) ? "Qui veux-tu ranimer ?" : "Qui envoies-tu à la place ?"}</p>${non}${ech}<div class="act">${rev}</div>`;
-    if (sac === "bal") return `${AV.balles()}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
+    if (sac === "bal") return `${AV.balles(i)}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
     if (sac) return `<p class="q">${a.trapped ? `<b>${esc(nP(CB.c[i].eq[+p.name]))}</b> est piégé, impossible de le changer` : "Qui prend sa place ?"}</p>${ech}<div class="act"><button class="bt" data-c="sac"><b>Retour</b></button></div>`;
     const nm = esc(nP(CB.c[i].eq[+p.name])), en = ennemis(i).flatMap(z => b.sides[z].active.map(q => [q, z])).filter(x => x[0] && !x[0].fainted);
     if (choix.m !== null) {
@@ -916,7 +968,7 @@ window.COMBAT = X => {
       if (!voit(p, m.id)) return `<button class="atk" style="--t:#4a4d58;--n:3" data-c="cp" data-d="${z}"${off ? " disabled" : ""}><span class="rd" style="--t:#4a4d58">?</span><kbd>${z + 1}</kbd>${gros("???")}<span class="nf">À toi de découvrir</span></button>`;
       const nom = Z && Z[z] ? nC(Z[z].move) : nC(m.id), d = esc((C.get(m.id) || {}).d || "");
       return `<button class="atk" style="--t:${TYX[c][1]};--n:${nom.length}" data-c="cp" data-d="${z}"${off ? " disabled" : ""}>${rond(c)}<kbd>${z + 1}</kbd>${gros(nom)}<span class="nf">${S.pdet ? d : TYX[c][0] + " · " + pct(M)}</span>${m.maxpp ? `<em>${!calme.matches && ampleur(CB.c[i].eq[+p.name], M) ? GP : ""}<b>${m.pp}</b>/${m.maxpp}</em>` : ""}${e ? `<u class="${e}">${EFT[e]}</u>` : ""}${depli(M, p, en)}</button>`;
-    }).join("")}</div><div class="act"><button class="bt eqb" data-c="sac"><i></i><b>Équipe</b><small>${l.length}</small></button>${RG(1) ? AV.boutons() : ""}${f.map(g => { const y = ti(p.teraType), t = g === "terastallize"; return `<button class="bt gim" data-c="gim" data-d="${g}" aria-pressed="${choix.g === g}" style="--t:${t ? TYX[y][1] : "#ffcb05"}">${t ? rond(y) : ""}<b>${GIM[g]}</b></button>`; }).join("")}${rev}</div>`;
+    }).join("")}</div><div class="act"><button class="bt eqb" data-c="sac"><i></i><b>Équipe</b><small>${l.length}</small></button>${RG(1) ? AV.boutons(i) : ""}${f.map(g => { const y = ti(p.teraType), t = g === "terastallize"; return `<button class="bt gim" data-c="gim" data-d="${g}" aria-pressed="${choix.g === g}" style="--t:${t ? TYX[y][1] : "#ffcb05"}">${t ? rond(y) : ""}<b>${GIM[g]}</b></button>`; }).join("")}${rev}</div>`;
   };
   const degat = (M, p, q, si) => {
     if (M.category === "Status" || !M.basePower || M.damage || M.ohko) return "";
@@ -970,7 +1022,7 @@ window.COMBAT = X => {
   };
   const VIVE = "cubic-bezier(.16,1.25,.3,1)", FUITE = "cubic-bezier(.55,0,.85,.4)";
   const fige = () => !CB || CB.vite || calme.matches || document.hidden || !$("arene").animate;
-  const an = (d, kf, ms, dl, ea, fi) => d.animate(kf, { duration: ms * (S.pvit ? .65 : 1), delay: (dl || 0) * (S.pvit ? .65 : 1), easing: ea || VIVE, fill: fi || "backwards" });
+  const an = (d, kf, ms, dl, ea, fi) => d.animate(kf, { duration: ms * rap(), delay: (dl || 0) * rap(), easing: ea || VIVE, fill: fi || "backwards" });
   const ou = d => { const a = $("arene").querySelector(".cb").getBoundingClientRect(), r = d.getBoundingClientRect(); return { x: r.left + r.width / 2 - a.left, y: r.top + r.height / 2 - a.top, w: d.offsetWidth, h: d.offsetHeight }; };
   const calque = () => $("arene").querySelector(".lien");
   const double = (d, o) => {
@@ -1052,7 +1104,7 @@ window.COMBAT = X => {
     if (!CB) return;
     let e = "joue";
     if (CB.joue) h = `<button class="bt" data-c="passe"><b>Passer</b></button>`;
-    else if (CB.b.ended && RG(1)) { e = "joue"; const c = CB; if (!c.suite) c.suite = setTimeout(() => { if (CB === c && !c.mort) act("f", ["fini", null]); }, S.pvit ? 150 : 420); }
+    else if (CB.b.ended && RG(1)) { e = "joue"; const c = CB; if (!c.suite) c.suite = setTimeout(() => { if (CB === c && !c.mort) act("f", ["fini", null]); }, 420 * rap()); }
     else if (CB.b.ended) { h = finHtml(); e = "fin"; }
     else {
       const v = CB.envoi, i = v && v.f === CB.fait && Date.now() - v.t < 4500 ? undefined : tour(), c = cote(), att = G().ordre.map((_, z) => z).filter(z => attend(z) && !G().att[z] && !auto(z) && (i !== undefined || z !== c));
@@ -1220,11 +1272,11 @@ window.COMBAT = X => {
     const i = choix ? choix.i : tour();
     if (k === "opt") return volet(b.closest(".cb"));
     if (k === "site") return X.accueil();
-    if (k === "suiv") { S.pjuk = ""; CB.zi = (CB.zi || 0) + 1 + rand(ZIK.length - 1); $("arene").querySelectorAll("[data-juk]").forEach(x => x.value = ""); save(); return musique(); }
-    if (["muet", "vit", "det"].includes(k)) { const z = { muet: "pmu", vit: "pvit", det: "pdet" }[k]; S[z] = !S[z]; save(); outils(); if (k === "det" && !CB.joue) panneau(); return musique(); }
+    if (k === "vit") { S.pvx = VIT[(VIT.indexOf(S.pvx) + 1) % VIT.length]; save(); outils(); if (CB.joue) { CB.vite = S.pvx > 8; if (CB.vite && CB.reveil) CB.reveil(); } return; }
+    if (["muet", "det"].includes(k)) { const z = { muet: "pmu", det: "pdet" }[k]; S[z] = !S[z]; save(); outils(); if (k === "det" && !CB.joue) panneau(); return musique(); }
     if (k === "passe") { CB.vite = true; if (CB.reveil) CB.reveil(); return; }
     if (k === "fi") { const z = b.dataset.pl || ""; dessus = dessus === z ? "" : z; return panneau(); }
-    if (k === "ff") { const z = online() ? cote() : tour(); if (z !== undefined && z >= 0 && confirm(RG(1) ? "Abandonner ? Ta partie s'arrête ici." : G().fmt === "multi" ? "Abandonner ? Ton duo perd le combat." : "Abandonner le combat ?")) act("f", ["ff", null, z]); return; }
+    if (k === "ff") { const z = online() ? cote() : tour(); if (z !== undefined && z >= 0 && confirm(aPlusieurs() ? "Abandonner ? La partie s'arrête pour tout le monde." : RG(1) ? "Abandonner ? Ta partie s'arrête ici." : G().fmt === "multi" ? "Abandonner ? Ton duo perd le combat." : "Abandonner le combat ?")) act("f", ["ff", null, z]); return; }
     if (k === "auto") return act("f", ["auto", null, +d]);
     if (k === "annule") { CB.envoi = null; return act("f", ["annule", null, cote()]); }
     if (["rev", "ret", "fini", "suite"].includes(k)) return act("f", [k, null]);
@@ -1290,7 +1342,7 @@ window.COMBAT = X => {
   });
 
   const MO = MODES({ X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb: () => CB, gagnants, reglo, bruit, tyr, formats: () => formats(), maps: () => maps(), affiche: c => affiche(c) });
-  const AV = AVENTURE({ X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, hote, demarre: () => demarre(), avance: () => avance(), ordi, attend, cb: () => CB, gagnants, bruit, tyr, MO, SC, ZIK });
+  const AV = AVENTURE({ X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO: o => ((O.get(o) || {}).d || "").replace(/^Objet à tenir\. /, ""), ti, TYX, TYE, rond, gros, art, icone, noteB, hote, demarre: () => demarre(), avance: () => avance(), ordi, attend, cb: () => CB, gagnants, bruit, tyr, MO, SC, ZIK });
   const cbtPeint = () => api.peint();
   const rideau = () => {
     const a = $("arene"), v = document.createElement("div"), p = document.createElement("div"), q = document.createElement("div"), z = a.getBoundingClientRect();
@@ -1325,6 +1377,7 @@ window.COMBAT = X => {
     },
     peins() {
       const g = G();
+      AV.recolte();
       if (g.phase === "rog") { etatG = ""; if (CB) CB.mort = true; CB = null; musique(); return AV.ecran(); }
       if (g.phase === "nuz") { etatG = ""; if (CB) CB.mort = true; CB = null; musique(); return MO.ecranNuz(); }
       if (manque()) { $("arene").innerHTML = '<p class="attente"><i></i>On remonte le temps…</p>'; remonte().then(() => PSIM.auHasard && G() && X.vue() === "arene" && cbtPeint()); return; }
@@ -1342,7 +1395,7 @@ window.COMBAT = X => {
         return g.mode === "pfou" ? MO.ecranFou() : atelier();
       }
       suit();
-      if (etatG !== g.cid) { etatG = g.cid; dessus = ""; dresse(); musique(); }
+      if (etatG !== g.cid) { etatG = g.cid; dessus = ""; dresse(); musique(); if (grand() && !CB.fait) CB.q.unshift(["", "mkboss"]); }
       else if (!CB.joue) outils();
       if (CB.q.length) joue(); else if (!CB.joue) panneau();
     },

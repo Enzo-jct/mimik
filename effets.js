@@ -2,7 +2,7 @@ window.EFFETS = ({ S, SC, scene, vite, calme, dodo, bouge }) => {
   const PAL = [["#ffffff", "#e8e2d0", "#7d7869"], ["#fff3d6", "#ff8a1f", "#8a2a00"], ["#ffffff", "#a9d4ff", "#3a78bd"], ["#f7d6ff", "#a63ddb", "#46146e"], ["#ffe9b8", "#c98a45", "#57310f"], ["#f2ead0", "#a89a68", "#484023"], ["#f6ffb0", "#a9c21c", "#4a5a05"], ["#dcc6ff", "#6b3fa0", "#210f3b"], ["#ffffff", "#9cc7d6", "#345a6a"], ["#fff6b0", "#ff8a1f", "#c41c0c"], ["#ffffff", "#3fa0ff", "#0d47a0"], ["#f0ffc0", "#53c234", "#125c18"], ["#ffffff", "#ffd91f", "#c27700"], ["#ffe3f0", "#ff4f95", "#84125b"], ["#ffffff", "#7fe0ff", "#1f7dae"], ["#e6e0ff", "#6b5cff", "#241896"], ["#d8c2d2", "#4b3a4a", "#0f0a0f"], ["#ffffff", "#ff9be6", "#ba3a9e"], ["#ffffff", "#ffcb05", "#2f8f8a"]];
   const VIF = ["#ffffff", "#ffcb05", "#0d0d11"], GRIS = ["#ffffff", "#c9c4ba", "#78736a"], VERT = ["#f2ffe0", "#4fd06a", "#0f6b35"];
   const FORME = ["anneau", "etoile", "lame", "rond", "carre", "roc", "rond", "rond", "carre", "flamme", "goutte", "feuille", "eclat", "anneau", "losange", "rond", "lame", "etoile", "losange"];
-  const al = (a, b) => a + Math.random() * (b - a), rap = () => S.pvit ? .5 : 1, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const al = (a, b) => a + Math.random() * (b - a), rap = () => 1 / (S.pvx || 1), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const VS = `#version 300 es
 uniform vec2 R,P,D;uniform float r;out vec2 p;void main(){p=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;vec2 q=p*D*.5;float c=cos(r),s=sin(r);q=P+vec2(q.x*c-q.y*s,q.x*s+q.y*c);gl_Position=vec4(q/R*vec2(2,-2)+vec2(-1,1),0,1);}`;
   const FS = `#version 300 es
@@ -255,20 +255,21 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     return dodo(520);
   };
 
-  let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", garde = 0, etat = -1, liste = [], boucle = 0;
+  let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", mis = "", garde = 0, etat = -1, liste = [], boucle = 0, tourne = false, apres = null, tours = 0, ou = 0, long = 0;
   const cmd = (f, a) => { if (cadreYt && cadreYt.pret && cadreYt.contentWindow) cadreYt.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
   const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT("vmu")); cmd("setVolume", [Math.min(100, S.vm * FORT("vmu"))]); if (au) au.volume = v; if (fan) fan.volume = v; };
-  const lance1 = () => { if (vu === joue) cmd("playVideo"); else { vu = joue; cmd("loadVideoById", [{ videoId: joue, suggestedQuality: "tiny" }]); } niveau(); };
+  const lance1 = () => { if (vu === joue) cmd("playVideo"); else { vu = joue; etat = -1; ou = long = 0; cmd("loadVideoById", [{ videoId: joue, suggestedQuality: "tiny" }]); } niveau(); };
   addEventListener("message", e => {
     if (!cadreYt || e.source !== cadreYt.contentWindow || typeof e.data !== "string") return;
     let d; try { d = JSON.parse(e.data); } catch (x) { return; }
     if (!yt && (d.event === "onReady" || d.event === "initialDelivery")) { yt = 1; if (joue) lance1(); }
+    if (d.info && typeof d.info === "object" && joue === vu) { if (d.info.currentTime >= 0) ou = d.info.currentTime; if (d.info.duration) long = d.info.duration; }
     const s = d.info && typeof d.info === "object" ? d.info.playerState : d.event === "onStateChange" ? d.info : undefined;
     if (s === undefined || s === null) { if (d.event === "onError" && joue === vu) secours(); return; }
     etat = s;
     if (!joue && s === 1) return cmd("pauseVideo");
     if (s === 1) { clearTimeout(garde); niveau(); }
-    if (s === 0) { cmd("seekTo", [0, true]); cmd("playVideo"); }
+    if (s === 0 && joue === vu) { if (tourne || !apres) { cmd("seekTo", [0, true]); cmd("playVideo"); } else apres(); }
   });
   const lecteur = id => {
     if (cadreYt) return;
@@ -279,20 +280,27 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     cadreYt.onload = () => { if (cadreYt && cadreYt.contentWindow) window.ECOUTE(cadreYt, 1); };
     document.body.append(cadreYt);
   };
-  const suivante = () => { if (!joue) return; if (!liste.length) return; [au.src, boucle] = liste.shift(); niveau(); au.play().catch(e => { if (e.name === "NotAllowedError") addEventListener("pointerdown", () => { if (joue && au.src) au.play().catch(() => {}); }, { once: true }); }); };
-  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (joue) { au.currentTime = boucle; au.play().catch(() => {}); } }; au.onerror = suivante; } suivante(); };
+  const lit = () => { niveau(); au.play().catch(e => { if (e.name === "NotAllowedError") addEventListener("pointerdown", () => { if (joue && joue === mis) au.play().catch(() => {}); }, { once: true }); }); };
+  const suivante = () => { if (!joue) return; if (!liste.length) { garde = setTimeout(() => { if (joue && apres) apres(); }, 6000); return; } mis = joue; [au.src, boucle] = liste.shift(); tours = 0; lit(); };
+  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (!joue) return; if (tourne || !apres || !tours++) { au.currentTime = boucle; au.play().catch(() => {}); } else { tours = 0; apres(); } }; au.ontimeupdate = () => { const r = au.duration - au.currentTime; if (tours && !tourne && apres && r < 4) au.volume = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT("vmu")) * Math.max(0, r / 4); }; au.onerror = suivante; } suivante(); };
   const stop = fin => { clearTimeout(garde); joue = ""; etat = -1; if (au) au.pause(); if (fan) fan.pause(); if (fin && cadreYt) { cadreYt.remove(); cadreYt = null; } else cmd("pauseVideo"); };
-  const piste = (z, plan) => {
+  const piste = (z, plan, sans, fini) => {
+    tourne = sans; apres = fini;
     if (joue === z.id && (au && !au.paused || cadreYt && !z.f)) return;
+    if (fan) fan.pause();
+    if (mis === z.id && au && !au.error) { joue = z.id; return lit(); }
     stop(); joue = z.id; liste = plan.map(u => [u, 0]);
-    if (z.f) { liste.unshift([SC.PR + "audio/bgm/battle_" + z.f + ".mp3", z.b]); return secours(); }
+    if (z.f) { liste.unshift(...[SC.PR, SC.PR2].map(u => [u + "audio/bgm/battle_" + z.f + ".mp3", z.b])); return secours(); }
+    if (mis) mis = "";
     if (cadreYt) { if (yt) lance1(); } else lecteur(z.id);
     garde = setTimeout(() => { if (etat !== 1) secours(); }, 9000);
   };
+  const temps = () => !joue ? null : mis === joue ? { t: au.currentTime, d: au.duration || 0 } : { t: ou, d: long };
+  const va = t => { if (mis === joue && au) au.currentTime = t; else { ou = t; cmd("seekTo", [t, true]); } };
   const fanfare = () => { if (S.pmu || !S.vm || vite()) return; stop(); fan = fan || new Audio(SC.PR + "audio/bgm/bw/victory_trainer.mp3"); fan.currentTime = 0; niveau(); fan.play().catch(() => {}); };
   const branche = () => ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://cdn.jsdelivr.net"].forEach(u => { if (document.head.querySelector(`link[href="${u}"]`)) return; const l = document.createElement("link"); l.rel = "preconnect"; l.href = u; document.head.append(l); });
 
-  return { fx, grain, gerbe, al, bruit, lance, choc, secoue, cadre, voile, image, PAL, VIF, GRIS, VERT, prepare, fanfare, branche, piste, stop, niveau, etat: () => ({ joue, etat, yt: !!cadreYt, mp3: au && !au.paused ? au.src : "" }), gl: () => init(), J, SIG };
+  return { fx, grain, gerbe, al, bruit, lance, choc, secoue, cadre, voile, image, PAL, VIF, GRIS, VERT, prepare, fanfare, branche, piste, stop, niveau, temps, va, etat: () => ({ joue, etat, yt: !!cadreYt, mp3: au && !au.paused ? au.src : "" }), gl: () => init(), J, SIG };
 };
 EFFETS.zik = `GIn8_Q27WFY|Amaryllis|Rubis Oméga, Saphir Alpha|3|celeste
 UDFWznA_L2k|Pierre Rochard|Rubis Oméga, Saphir Alpha|3|cimes|hoenn_champion_g6|11.762
@@ -303,9 +311,6 @@ VxV0eDM-TUw|Ghetis|Noir 2, Blanc 2|5||plasma_boss|25.624
 G1kHPeGqSw8|Iris|Noir 2, Blanc 2|5||champion_iris|10.145
 SYTS2sJWcIs|Red et Peter|HeartGold, SoulSilver|2|cimes
 NFTemk99fLU|Ultra-Necrozma|Ultra-Soleil, Ultra-Lune|7|distorsion|legendary_ultra_nec|10.344
-RJKIrqO1Zas|Champions d'arène de Kanto|Rouge, Bleu, Jaune|1|
-nXgAj5KdAC0|Maître de Kanto|Rouge, Bleu, Jaune|1|
-Fupfr_eVLPo|Dresseurs de Kanto|Rouge, Bleu, Jaune|1|
 -4vpdkEkup8|Blue|Rouge Feu, Vert Feuille|1|
 Jxk9DqdYsJ4|Red|Or, Argent, Cristal|2|
 fQagkch0yWU|Champions de Kanto|HeartGold, SoulSilver|2|
@@ -352,4 +357,79 @@ t3ZVveJK9lU|Kassis|Le Disque Indigo|9||champion_kieran|7.206
 3Py1MtAECV0|Zone Zéro|Écarlate, Violet|9|abysses|legendary_kor_mir|6.442
 kAHHFc-gIeI|Miror B.|Pokémon Colosseum|3|desert
 6XkhPGPdsD4|Commandants Ombre|Pokémon XD|3|
-bPGuiZ48PbA|Dialga primal|Donjon Mystère|4|distorsion`.split("\n").map(l => { const [id, n, j, g, d, f, b] = l.split("|"); return { id, n, j, g: +g, d, f, b: +b || 0 }; });
+bPGuiZ48PbA|Dialga primal|Donjon Mystère|4|distorsion
+r-kanto_gym|Champions d'arène de Kanto|Noir 2, Blanc 2|1||kanto_gym|13.857
+r-kanto_champion|Maître de Kanto|Noir 2, Blanc 2|1|cimes|kanto_champion|13.95
+r-legendary_kanto|Oiseaux légendaires et Mewtwo|X, Y|1||legendary_kanto|32.966
+r-rocket_grunt|Team Rocket|HeartGold, SoulSilver|1||rocket_grunt|12.707
+r-rocket_boss|Giovanni|Ultra-Soleil, Ultra-Lune|1||rocket_boss|9.115
+r-johto_gym|Champions d'arène de Johto|Noir 2, Blanc 2|2||johto_gym|12.911
+r-johto_champion|Maître de Johto|Noir 2, Blanc 2|2|cimes|johto_champion|23.498
+r-legendary_raikou|Raikou|HeartGold, SoulSilver|2||legendary_raikou|12.632
+r-legendary_entei|Entei|HeartGold, SoulSilver|2|volcan|legendary_entei|2.905
+r-legendary_suicune|Suicune|HeartGold, SoulSilver|2||legendary_suicune|12.636
+r-legendary_lugia|Lugia|HeartGold, SoulSilver|2|abysses|legendary_lugia|19.77
+r-hoenn_gym|Champions d'arène de Hoenn|Noir 2, Blanc 2|3||hoenn_gym|12.379
+r-hoenn_champion_g5|Maître de Hoenn|Noir 2, Blanc 2|3|cimes|hoenn_champion_g5|11.328
+r-hoenn_elite|Conseil 4 de Hoenn|Rubis Oméga, Saphir Alpha|3||hoenn_elite|11.35
+r-aqua_magma_grunt|Team Aqua et Team Magma|Rubis Oméga, Saphir Alpha|3||aqua_magma_grunt|12.062
+r-aqua_magma_boss|Arthur et Max|Rubis Oméga, Saphir Alpha|3|volcan|aqua_magma_boss|14.847
+r-legendary_regis_g5|Regirock, Regice et Registeel|Noir 2, Blanc 2|3||legendary_regis_g5|49.5
+r-legendary_regis_g6|Regirock, Regice et Registeel|Rubis Oméga, Saphir Alpha|3||legendary_regis_g6|21.13
+r-legendary_gro_kyo|Groudon et Kyogre|Rubis Oméga, Saphir Alpha|3|volcan|legendary_gro_kyo|10.547
+r-legendary_mew|Mew|Émeraude|3||legendary_mew|0
+r-final_encounter|Rayquaza|Donjon Mystère DX|3|celeste|final_encounter|19.159
+r-sinnoh_gym|Champions d'arène de Sinnoh|Noir 2, Blanc 2|4||sinnoh_gym|13.122
+r-sinnoh_champion|Cynthia|Noir 2, Blanc 2|4|cimes|sinnoh_champion|12.235
+r-galactic_grunt|Team Galaxie|Diamant Étincelant, Perle Scintillante|4||galactic_grunt|13.043
+r-galactic_admin|Commandants de la Team Galaxie|Diamant Étincelant, Perle Scintillante|4||galactic_admin|11.997
+r-galactic_boss|Hélio|Diamant Étincelant, Perle Scintillante|4|distorsion|galactic_boss|106.962
+r-legendary_lake_trio|Créhelf, Créfollet et Créfadet|Rubis Oméga, Saphir Alpha|4||legendary_lake_trio|16.887
+r-legendary_sinnoh|Légendaires de Sinnoh|Rubis Oméga, Saphir Alpha|4||legendary_sinnoh|22.77
+r-legendary_dia_pal|Dialga et Palkia|Rubis Oméga, Saphir Alpha|4|cimes|legendary_dia_pal|16.009
+r-legendary_giratina|Giratina|Rubis Oméga, Saphir Alpha|4|distorsion|legendary_giratina|10.451
+r-legendary_arceus|Arceus|HeartGold, SoulSilver|4|celeste|legendary_arceus|9.595
+r-legendary_origin_forme|Dialga et Palkia originels|Légendes Arceus|4|celeste|legendary_origin_forme|18.961
+r-champion_alder|Goyah|Noir, Blanc|5||champion_alder|27.653
+r-rival|Rival|Noir, Blanc|5||rival|14.11
+r-rival_2|N|Noir, Blanc|5||rival_2|17.714
+r-trainer|Dresseurs d'Unys|Noir, Blanc|5||trainer|13.686
+r-wild|Pokémon sauvage|Noir, Blanc|5||wild|12.703
+r-wild_strong|Pokémon sauvage puissant|Noir, Blanc|5||wild_strong|13.94
+r-plasma_grunt|Team Plasma|Noir, Blanc|5||plasma_grunt|14.758
+r-legendary_unova|Légendaires d'Unys|Noir, Blanc|5||legendary_unova|13.855
+r-legendary_kyurem|Kyurem|Noir, Blanc|5||legendary_kyurem|18.314
+r-kalos_elite|Conseil 4 de Kalos|X, Y|6||kalos_elite|12.34
+r-flare_grunt|Team Flare|X, Y|6||flare_grunt|4.228
+r-jacinthe|Violine|Légendes Z-A|6||jacinthe|0
+r-rogue_mega|Méga-Ferox|Légendes Z-A|6|neon|rogue_mega|0
+r-alola_elite|Conseil 4 d'Alola|Soleil, Lune|7||alola_elite|19.212
+r-champion_kukui|Professeur Euphorbe|Soleil, Lune|7||champion_kukui|15.784
+r-alola_champion|Maître d'Alola|Ultra-Soleil, Ultra-Lune|7||alola_champion|13.025
+r-skull_grunt|Team Skull|Soleil, Lune|7|neon|skull_grunt|20.87
+r-skull_admin|Apocyne|Soleil, Lune|7|neon|skull_admin|15.463
+r-aether_grunt|Fondation Æther|Soleil, Lune|7||aether_grunt|16
+r-legendary_dusk_dawn|Necrozma|Ultra-Soleil, Ultra-Lune|7|distorsion|legendary_dusk_dawn|5.211
+r-galar_elite|Tournoi des Champions|Épée, Bouclier|8||galar_elite|164.069
+r-mustard|Mustar|Épée, Bouclier|8||mustard|22.442
+r-macro_grunt|Macro Cosmos|Épée, Bouclier|8||macro_grunt|11.56
+r-oleana|Liv|Épée, Bouclier|8||oleana|14.11
+r-macro_boss|Shehroz|Épée, Bouclier|8||macro_boss|11.42
+r-legendary_zac_zam|Zacian et Zamazenta|Épée, Bouclier|8||legendary_zac_zam|11.424
+r-legendary_eternatus_p2|Éthernatos Infinimax|Épée, Bouclier|8|distorsion|legendary_eternatus_p2|0
+r-legendary_birds_galar|Oiseaux légendaires de Galar|Épée, Bouclier|8||legendary_birds_galar|0.175
+r-legendary_glas_spec|Blizzeval et Spectreval|Épée, Bouclier|8||legendary_glas_spec|12.503
+r-legendary_calyrex|Sylveroy|Épée, Bouclier|8||legendary_calyrex|50.641
+r-legendary_riders|Sylveroy cavalier|Épée, Bouclier|8||legendary_riders|18.155
+r-paldea_gym|Champions d'arène de Paldea|Écarlate, Violet|9||paldea_gym|127.489
+r-paldea_elite|Conseil 4 de Paldea|Écarlate, Violet|9||paldea_elite|12.77
+r-bb_elite|Conseil 4 de l'Institut Myrtille|Écarlate, Violet|9||bb_elite|19.434
+r-champion_geeta|Alisma|Écarlate, Violet|9||champion_geeta|37.447
+r-star_grunt|Sbires de la Team Star|Écarlate, Violet|9|neon|star_grunt|133.362
+r-star_admin|Boss de la Team Star|Écarlate, Violet|9|neon|star_admin|9.493
+r-star_boss|Cassiopée|Écarlate, Violet|9|neon|star_boss|25.764
+r-legendary_ruinous|Trésors du fléau|Écarlate, Violet|9||legendary_ruinous|6.333
+r-legendary_loyal_three|Adoramis|Écarlate, Violet|9||legendary_loyal_three|6.5
+r-legendary_ogerpon|Ogerpon|Écarlate, Violet|9||legendary_ogerpon|14.335
+r-legendary_pecharunt|Pêchaminus|Écarlate, Violet|9||legendary_pecharunt|6.508
+r-legendary_terapagos|Terapagos|Écarlate, Violet|9|abysses|legendary_terapagos|24.377`.split("\n").map(l => { const [id, n, j, g, d, f, b] = l.split("|"); return { id, n, j, g: +g, d, f, b: +b || 0 }; });
