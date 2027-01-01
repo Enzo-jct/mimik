@@ -2448,7 +2448,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 15;
+const VER = 16;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -5496,7 +5496,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=6"), script("effets.js?v=6"), script("modes.js?v=9"), script("apprends.js?v=1"), script("gacha.js?v=2"), script("aventure.js?v=4"), script("combat.js?v=17"), style("combat.css?v=15"), style("aventure.css?v=4")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=6"), script("effets.js?v=6"), script("modes.js?v=9"), script("apprends.js?v=1"), script("gacha.js?v=2"), script("aventure.js?v=5"), script("combat.js?v=17"), style("combat.css?v=15"), style("aventure.css?v=5")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change, nuage: { uid: () => ACC.user && ACC.prof ? ACC.user.uid : "", lis: async () => { const r = await fb(), d = await r.F.getDoc(r.F.doc(r.db, "users", ACC.user.uid)); return d.exists() ? d.data().aventure : ""; }, ecris: t => fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { aventure: t })) } });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
