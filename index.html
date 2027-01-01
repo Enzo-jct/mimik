@@ -2197,10 +2197,10 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
     <form class="chatForm" id="chatForm"><input class="field" id="chatTxt" maxlength="200" autocomplete="off" placeholder="Écris un message" aria-label="Message"><button class="mini">Envoyer</button></form>
   </div>
 </div>
-<script src="mots.js?v=10"></script>
-<script src="images.js?v=10"></script>
-<script src="infos.js?v=10" async></script>
-<script src="indices.js?v=10" async></script>
+<script src="mots.js?v=11"></script>
+<script src="images.js?v=11"></script>
+<script src="infos.js?v=11" async></script>
+<script src="indices.js?v=11" async></script>
 <script src="jeux.js?v=8"></script>
 <script src="pokemon.js?v=2"></script>
 <script>
@@ -2449,7 +2449,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 18;
+const VER = 19;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
