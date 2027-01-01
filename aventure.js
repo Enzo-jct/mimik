@@ -959,15 +959,15 @@ window.AVENTURE = Y => {
   const places = (m, cc) => {
     const h = G().h, l = parties(m).sort((a, b) => cc ? (a[1].js.length < h) - (b[1].js.length < h) : 0);
     if (!l.length) return "";
-    return `<div class="sauv" style="--n:${Math.max(NS, l.length)}">${l.map(([k, r], i) => { const n = cc ? r.js.length : 1; return `<div class="pla${i ? "" : " der"}"><button class="rep" data-c="rg" data-d="repr" data-q="${k}"${cc && h > n ? " disabled" : ""}><b>${cc ? "Reprendre" : "Continuer"}</b><small>vague ${r.v}</small><span class="cq">${(cc ? r.js : [r]).map(z => `<span>${z.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span>`).join("")}</span><em>${cc ? h > n ? "Se reprend à " + n : esc(r.js.map(z => z.nom).join(", ")) : BIO[r.lieu][0]} · ${quand(r.maj)}</em></button><button class="eff" data-c="rg" data-d="eff" data-q="${k}" aria-label="Effacer la partie de la vague ${r.v}">✕</button></div>`; }).join("")}${'<div class="pla">Place libre</div>'.repeat(Math.max(0, NS - l.length))}</div>`;
+    return `<div class="sauv" style="--n:${Math.max(NS, l.length)}">${l.map(([k, r], i) => { const n = cc ? r.js.length : 1; return `<div class="pla${i ? "" : " der"}"><button class="rep" data-c="rg" data-d="repr" data-q="${k}"${cc && h > n ? " disabled" : ""}><b>Vague ${r.v}</b><small>${cc ? "Reprendre" : "Continuer"}</small><span class="cq">${(cc ? r.js : [r]).map(z => `<span>${z.t.map(x => im(x, x.h ? "" : "ko")).join("")}</span>`).join("")}</span><em>${cc ? h > n ? "Se reprend à " + n : esc(r.js.map(z => z.nom).join(", ")) : BIO[r.lieu][0]} · ${quand(r.maj)}</em></button><button class="eff" data-c="rg" data-d="eff" data-q="${k}" aria-label="Effacer la partie de la vague ${r.v}">✕</button></div>`; }).join("")}${'<div class="pla lib">Place libre</div>'.repeat(Math.max(0, NS - l.length))}</div>`;
   };
   const ecranDepart = () => {
     const m = G().mode, cc = m === "rco", nd = RACINES.filter(p => fiche0(p.id)).length, ha = m !== "rcl" && m !== "rin", H = ha ? choixH() : {}, peut = !cc || hote(me());
     while (D.l.length && pts() < 0) D.l.pop();
-    return `<div class="rg dep" style="--bg:url(decors/prairie.webp)"><header><h2 data-brut>${gros(TITM[m])}</h2><nav>${[["partie", "Départ", 0], ["inv", "Invoquer", GA.solde()], ["mis", "Missions", GA.prets()], ["pan", "Panthéon", 0], ["reg", "Règles", 0]].map(([k, t, n]) => `<button data-c="rg" data-d="on" data-q="${k}" aria-pressed="${D.on === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</nav></header>
-      ${D.on === "reg" ? `<section class="pn dt"><ol class="lrg">${$("rules" + m[0].toUpperCase() + m.slice(1)).innerHTML}</ol></section>` : D.on === "pan" ? ecranPan() : D.on === "inv" ? GA.ecranInv() : D.on === "mis" ? GA.ecranMis(!cc, RG.run.rdj) : `${cc ? joueurs() : ""}${GA.affiche()}${places(m, cc)}
+    return `<div class="rg dep" style="--bg:url(decors/prairie.webp)"><header><h2 data-brut>${gros(TITM[m])}</h2><nav>${[["partie", "Départ", 0], ["inv", "Invoquer", GA.solde()], ["mis", "Missions", GA.prets()], ["pan", "Panthéon", 0], ["reg", "Règles", 0]].map(([k, t, n]) => `<button data-c="rg" data-d="on" data-q="${k}" aria-pressed="${D.on === k}">${t}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</nav>${D.on === "partie" ? GA.affiche() : ""}</header>
+      ${D.on === "reg" ? `<section class="pn dt"><ol class="lrg">${$("rules" + m[0].toUpperCase() + m.slice(1)).innerHTML}</ol></section>` : D.on === "pan" ? ecranPan() : D.on === "inv" ? GA.ecranInv() : D.on === "mis" ? GA.ecranMis(!cc, RG.run.rdj) : `${cc ? joueurs() : ""}${places(m, cc)}<div class="rgls">
       ${ha ? `<section class="has">${m === "rha" ? "<h4>Qu'est-ce qui part au hasard ?</h4>" : `<button class="plb" data-c="rg" data-d="pli" aria-expanded="${!!D.pli}"><b>${m === "rnz" ? "Du hasard en plus" : peut ? "Des règles en plus" : "Les règles, choisies par l'hôte"}</b><small>${Object.keys(HAS).filter(k => H[k]).map(k => HAS[k][0]).join(", ") || "aucune pour l'instant".replace("aucune", m === "rnz" ? "rien" : "aucune")}</small></button>`}<div${m === "rha" || D.pli ? "" : " hidden"}>${Object.entries(HAS).filter(x => m !== "rnz" || x[0] !== "n").map(([k, x]) => `<label title="${esc(x[1])}"><input type="checkbox" data-rgh="${k}"${H[k] ? " checked" : ""}${peut ? "" : " disabled"}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}</div></section>` : ""}
-      ${cc ? "" : `<section class="has mal"><button class="plb" data-c="rg" data-d="plm" aria-expanded="${!!D.plm}"><b>Malédictions</b><small>${Object.keys(MAL).filter(k => D.mal[k]).map(k => MAL[k][0]).join(", ") || "plus dur, mais plus de tickets"}</small></button><div${D.plm ? "" : " hidden"}>${Object.entries(MAL).map(([k, x]) => `<label><input type="checkbox" data-rgm="${k}"${D.mal[k] ? " checked" : ""}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}<p>Chaque malédiction rapporte un ticket de plus toutes les dix vagues.</p></div></section>`}
+      ${cc ? "" : `<section class="has mal"><button class="plb" data-c="rg" data-d="plm" aria-expanded="${!!D.plm}"><b>Malédictions</b><small>${Object.keys(MAL).filter(k => D.mal[k]).map(k => MAL[k][0]).join(", ") || "plus dur, mais plus de tickets"}</small></button><div${D.plm ? "" : " hidden"}>${Object.entries(MAL).map(([k, x]) => `<label><input type="checkbox" data-rgm="${k}"${D.mal[k] ? " checked" : ""}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span></label>`).join("")}<p>Chaque malédiction rapporte un ticket de plus toutes les dix vagues.</p></div></section>`}</div>
       ${ha && H.d ? `<footer class="pie">${pied()}</footer>` : `<div class="dpg"><div class="gau"><div class="flt"><input type="search" class="field" placeholder="Chercher" aria-label="Chercher un Pokémon" data-rgq value="${esc(D.q)}"><select class="field" data-rgg aria-label="Génération"><option value="0">Toutes les générations</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<option value="${g}"${D.g === g ? " selected" : ""}>Génération ${g}</option>`).join("")}</select><label class="chk"><input type="checkbox" data-rgo${D.ok ? " checked" : ""}> Débloqués</label><small>${nd} sur ${RACINES.length}</small></div><div class="gr0">${grille()}</div></div><aside>${volet()}</aside></div>
       <footer class="pie">${pied()}</footer>`}`}</div>`;
   };
@@ -999,13 +999,13 @@ window.AVENTURE = Y => {
     if (z.ph === "butin") {
       const c = V.cib, q = c && (c.a === "obj" ? z.bu : z.sh)[c.i], ok = q ? possibles(z, q.c) : [];
       h = `${z.msg.length ? `<ul class="jr">${z.msg.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<div class="g1"><section class="rbu"><h3>${c ? q.c[0] === "fus" ? c.un === undefined ? "Qui garde la tête ?" : "Avec qui ?" : "Pour qui ?" : "Prends une récompense"}</h3><div class="ob3s n${z.bu.length}">${z.bu.map((x, i) => tarif(z, x, i, "obj")).join("")}</div><div class="act2">${c ? bt("non", "Choisir autre chose", undefined, "sec") : bt("relance", `Relancer <small>${nb(prixR(z))} ₽</small>`, undefined, "", z.ar < prixR(z)) + bt("passe", "Ne rien prendre", undefined, "sec")}</div></section>
-        <section class="mag"><h4>Boutique</h4><div>${z.sh.map((x, i) => tarif(z, x, i, "ach")).join("")}</div></section></div><div class="g2"><h4>Mon équipe</h4>${listeE(z, (m, i) => q ? { a: "cib", non: !ok.includes(i) || c.un === i, vif: ok.includes(i) && c.un !== i, t: deja(m, q.c) } : {})}</div>`;
+        <section class="mag"><h4>Boutique</h4><div>${z.sh.map((x, i) => tarif(z, x, i, "ach")).join("")}</div></section></div><div class="g2"><h4>Mon équipe</h4>${listeE(z, (m, i) => q ? { a: "cib", non: !ok.includes(i) || c.un === i, vif: ok.includes(i) && c.un !== i, t: deja(m, q.c) } : {})}${potes}</div>`;
     }
-    if (["carte", "att"].includes(z.ph) && z.t.length) h += `<div class="g2"><h4>Mon équipe</h4>${listeE(z, z.ph === "att" ? () => ({ non: true }) : 0)}</div>`;
+    if (["carte", "att"].includes(z.ph) && z.t.length) h += `<div class="g2"><h4>Mon équipe</h4>${listeE(z, z.ph === "att" ? () => ({ non: true }) : 0)}${potes}</div>`;
     if (z.ph === "fin") h = `<section class="ev"><h3>${gros(z.g ? "Terminé" : "Vague " + z.v)}</h3><p>${z.g ? "200 vagues. " + (W ? "Vous l'avez" : "Tu l'as") + " fait." : "Tout le monde est au tapis."} ${z.stat.ko} K.O., ${z.stat.cap} capture${z.stat.cap > 1 ? "s" : ""}. ${z.v >= 10 ? "Le plus fort entre au panthéon. Touche les autres pour les y envoyer aussi." : "Le panthéon s'ouvre à partir de la vague 10."}</p>${listeE(z, m => ({ a: "pano", non: z.v < 10 || (z.nv || []).includes(m.u), t: (z.nv || []).includes(m.u) ? "· au panthéon" : "" }))}${z.mrt && z.mrt.length ? `<h4>Tombés en route</h4><div class="tmb">${z.mrt.map(m => `<span>${im(m)}<b>${esc(m.n)}</b><small>N.${m.lv}, vague ${m.v}</small></span>`).join("")}</div>` : ""}<div class="act2">${seul || hg ? bt("fini", "Terminer", undefined, "or") : ""}</div></section>`;
     const d = z.t[V.det];
     if (d && z.ph !== "fin") h = `<section class="pn">${detail(d, `<form data-rgn="${V.det}"><input class="field" maxlength="12" placeholder="Surnom" aria-label="Surnom" value="${esc(d.nom || "")}"><button class="rb">Renommer</button></form><div class="act2">${bt("det", "Retour", -1, "or")}${V.det && d.h ? bt("tete", "Passer en premier", V.det) : ""}${z.t.length > 1 ? bt("lache", "Relâcher", V.det, "sec") : ""}${W && z.t.length > 1 ? la(W).map((q, j) => j === QJ || q.t.length >= W.max ? "" : `<button class="rb sec" data-c="rg" data-d="don" data-i="${V.det}" data-q="${j}">Donner à ${esc(name(j))}</button>`).join("") : ""}</div>`, 1)}</section>`;
-    return `<div class="rg run p-${z.ph}" style="--bg:url(decors/${z.lieu}.webp)">${haut(z)}${h}${d && !fin ? "" : potes}${["butin", "carte"].concat(W ? "att" : []).includes(z.ph) && !d && (seul || hg) ? `<button class="stop" data-c="rg" data-d="arret">Arrêter cette partie</button>` : ""}</div>`;
+    return `<div class="rg run p-${z.ph}" style="--bg:url(decors/${z.lieu}.webp)">${haut(z)}${h}${d && !fin || h.includes('class="g2"') ? "" : potes}${["butin", "carte"].concat(W ? "att" : []).includes(z.ph) && !d && (seul || hg) ? `<button class="stop" data-c="rg" data-d="arret">Arrêter cette partie</button>` : ""}</div>`;
   };
   const ecranDuel = () => {
     const g = G(), d = g.du, moi = online() ? me() : g.qui || 0, l = DU[moi] = DU[moi] || [], ho = hote(me()), tir = V.tir = V.tir || [], dispo = RG.pan.map(e => e.x).concat(tir), av = d.l[moi] || [];
@@ -1017,7 +1017,22 @@ window.AVENTURE = Y => {
   };
   const GA = GACHA({ RG: () => RG, garde, PKI, P, RACINES, rare, force0, fiche0, debloque, esp, esc, de1, TYE, TYX, tyr, gros, art, im, nP, bruit, HAS, CALME: matchMedia("(prefers-reduced-motion:reduce)").matches, crie: k => { if (S.muet || !S.vc) return; const a = new Audio(X.cri(PKI.get(k))); a.volume = Math.min(1, (S.vc / 100) ** 1.4 * .7); a.play().catch(() => {}); }, redessine: () => { if (G() && G().phase === "rog") ecran(); } });
   GA.accueil();
-  let der = "", derH = "";
+  let der = "", derH = "", tK = "", tR = 1;
+  const PCL = matchMedia("(min-width:760px)");
+  const cadre = () => {
+    const a = $("arene"), r = a.querySelector(":scope>.rg"), d = document.documentElement;
+    if (!r) return;
+    if (!PCL.matches) { a.style.removeProperty("--rzj"); tK = ""; return; }
+    const met = x => a.style.setProperty("--rzj", x), p = r.querySelector(":scope>:is(.pn,.mis)"), max = borne(Math.min(innerWidth / 1440, innerHeight / 790), .84, 2.4), k = [der, innerWidth, innerHeight].join();
+    const tient = () => r.classList.contains("dep") ? !p || p.scrollHeight <= p.clientHeight + 1 : d.scrollHeight <= innerHeight;
+    let hi = k === tK ? Math.min(tR, max) : max, lo = Math.min(.74, hi);
+    tK = k; met(tR = hi);
+    if (tient()) return;
+    met(lo); if (!tient()) return met(tR = Math.max(lo, hi * .9));
+    for (let i = 0; i < 6; i++) { const m = (lo + hi) / 2; met(m); if (tient()) lo = m; else hi = m; }
+    met(tR = lo);
+  };
+  addEventListener("resize", cadre);
   const ecran = () => {
     if (!G()) return;
     QJ = Math.max(0, moiJ());
@@ -1027,6 +1042,7 @@ window.AVENTURE = Y => {
     if (ch !== null && der === k) { const q = a.querySelector("[data-rgn] input"); if (q) { q.value = ch; q.focus(); } }
     const n = a.querySelector(".gr0"); if (n) n.scrollTop = t;
     if (der !== k) { der = k; scrollTo(0, 0); }
+    cadre();
     if (z.ph === "ev" && z.file[0].y !== "cp" && !["plein", "nom", "rel"].includes(z.file[0].y) && V.son !== k) { V.son = k; bruit("brille"); }
   };
   const pars = d => act("f", ["rg", d]);
