@@ -1,5 +1,5 @@
 window.MODES = Y => {
-  const { X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb, gagnants, reglo, bruit, tyr } = Y;
+  const { catI, X, Dex, toID, P, TI, SACO, CI, NPS, REG, tire, apprend, plein, moteurMon, pkDe, vraie, de1, nC, nT, nO, ti, TYX, TYE, rond, gros, art, icone, hote, humain, demarre, cb, gagnants, reglo, bruit, tyr } = Y;
   const { $, esc, rand, shuffle, S, save, PK, PKI, sprite, name, pion, commit, act, win, online, me, total } = X, G = () => X.G, SD = "https://play.pokemonshowdown.com/";
   const mega = p => /[mz]/.test(p.c), esp = p => Dex.species.get(P.get(p.id).vrai), EV = ["hp", "atk", "def", "spa", "spd", "spe"];
 
@@ -429,7 +429,7 @@ window.MODES = Y => {
   };
 
   let prise = -1, tom = "";
-  const fiche = (m, i, a) => `<${a ? `button data-c="nz" data-d="${a}" data-i="${i}"` : "div"} class="nzm"><img src="${sprite(m.k)}" alt=""><b>${esc(nomM(m))}</b><small>N.${m.lv}${m.nom ? " · " + esc(PKI.get(m.k).n) : ""}</small>${tyr(esp({ id: m.k }).types)}${m.o ? `<em>${icone(m.o)}${esc(nO(m.o))}</em>` : ""}${a ? "" : `<p>${m.m.map(x => esc(nC(x))).join(", ")}</p>`}</${a ? "button" : "div"}>`;
+  const fiche = (m, i, a) => `<${a ? `button data-c="nz" data-d="${a}" data-i="${i}"` : "div"} class="nzm"><img src="${sprite(m.k)}" alt=""><b>${esc(nomM(m))}</b><small>N.${m.lv}${m.nom ? " · " + esc(PKI.get(m.k).n) : ""}</small>${tyr(esp({ id: m.k }).types)}${m.o ? `<em>${icone(m.o)}${esc(nO(m.o))}</em>` : ""}${a ? "" : `<p>${m.m.map(x => catI(Dex.moves.get(x)) + esc(nC(x))).join(", ")}</p>`}</${a ? "button" : "div"}>`;
   const tombe = m => `<li><img src="${sprite(m.k)}" alt=""><b>${esc(nomM(m))}</b><small>${esc(BOSS[m.e][0])}</small></li>`;
   const ecranNuz = () => {
     const g = G(), z = g.nuz, b = BOSS[z.e], moi = !online() || me() === z.j, bt = (a, t, i, cls) => `<button class="nzb${cls ? " " + cls : ""}" data-c="nz" data-d="${a}"${i === undefined ? "" : ` data-i="${i}"`}${moi ? "" : " disabled"}>${t}</button>`, qd = g.h > 1 && z.ph !== "fin" ? `<p class="nzj">${pion(z.j)}Au tour de <b>${esc(name(z.j))}</b></p>` : "";
