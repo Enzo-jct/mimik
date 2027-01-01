@@ -497,7 +497,9 @@ window.COMBAT = X => {
     if (!m) return;
     h.style.setProperty("--c", t ? CHAMP[t][1] : c.includes("trickroom") ? CHAMP.trickroom[1] : "transparent");
     h.classList.toggle("on", !!(t || c.includes("trickroom")));
-    m.className = "met " + ({ raindance: "pluie", primordialsea: "pluie", sunnyday: "soleil", desolateland: "soleil", sandstorm: "sable", hail: "neige", snow: "neige", snowscape: "neige", deltastream: "vent" }[CB.meteo] || "");
+    const k = { raindance: "pluie", primordialsea: "deluge", sunnyday: "soleil", desolateland: "canicule", sandstorm: "sable", hail: "grele", snow: "neige", snowscape: "neige", deltastream: "vent" }[CB.meteo] || "", scn = m.closest(".scn") || $("arene").querySelector(".scn");
+    m.className = "met " + k; scn.dataset.t = k;
+    SC.temps(scn, m, k, Math.max(1.8, 2.4 * (parseFloat($("arene").querySelector(".cb").style.getPropertyValue("--zh")) || 1)));
     $("arene").querySelector(".chx").innerHTML = terrain().map(([k, t, d]) => puce(TERX[k] || ["", "#4a4d58"], t, duree(d), ' data-c="fi" data-pl="ter"')).join("");
   };
   const pose = (s, c) => {
@@ -541,8 +543,13 @@ window.COMBAT = X => {
     if (w === "sandstorm" && !a("Rock", "Ground", "Steel") || w === "hail" && !a("Ice")) x += 1 / 16;
     return Math.min(m.hp, x * 100 / (p.mkx || 1));
   };
+  const DOPE = { guts: [/brn|psn|tox/, "Attaque ×1,5", "augmente son Attaque de moitié"], quickfeet: [/./, "Vitesse ×1,5", "augmente sa Vitesse de moitié"], marvelscale: [/./, "Défense ×1,5", "augmente sa Défense de moitié"], toxicboost: [/psn|tox/, "Physique ×1,5", "augmente ses attaques physiques de moitié"], flareboost: [/brn/, "Spéciale ×1,5", "augmente ses attaques spéciales de moitié"], poisonheal: [/psn|tox/, "+1/8 PV", "lui rend 1/8 de ses PV à chaque tour au lieu de lui en enlever"] };
+  const stx = m => {
+    const x = STX[m.st], p = x && m.s % 2 === pres()[0] % 2 && joueur(m), a = p && [p.ability].concat(Object.keys(p.volatiles).map(k => k.replace("ability:", ""))).find(k => DOPE[k] && DOPE[k][0].test(m.st));
+    return a ? [x[0], x[1], DOPE[a][1], `${nT(a)} ${DOPE[a][2]}.${a === "poisonheal" ? "" : m.st === "brn" || m.st === "psn" || m.st === "tox" ? " Il perd quand même des PV à chaque tour." : ""}`] : x;
+  };
   const etiquettes = m => {
-    const x = STX[m.st], v = joueur(m).volatiles, bou = G().fmt === "raid" && m.s === 3 && !CB.joue && CB.b.sides[3].mkbou;
+    const x = stx(m), v = joueur(m).volatiles, bou = G().fmt === "raid" && m.s === 3 && !CB.joue && CB.b.sides[3].mkbou;
     return (x ? `<i class="stt" style="--s:${STA[m.st][1]}">${bitI(x[1])}<b>${x[0]}</b><small>${m.st === "par" && D().gen < 7 ? "Vitesse ÷4" : x[2]}</small></i>` : "") + `<span class="etq">${bou ? puce(["mur", "#8a2020"], "Bouclier", bou) : ""}${m.tera ? `<i style="--s:${TYX[ti(m.tera)][1]}"><span>Téra ${TYX[ti(m.tera)][0]}</span></i>` : ""}${Object.entries(m.bo).filter(z => z[1]).map(([k, w]) => `<i class="${w > 0 ? "up" : "dn"}"><span>${BO[k][1]}</span> ${fleches(w)}</i>`).join("")}${m.vol.filter(w => VOL[w]).map(w => puce(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(v[w]) : "")).join("")}</span>`;
   };
   const plaque = (s, c) => {
@@ -1014,7 +1021,7 @@ window.COMBAT = X => {
     const face = en.map(([, , w]) => { const l = (w.tera && w.tera !== "Stellar" ? [w.tera] : tyM(w)).map(t => [t, immu(t, ty) ? 2 ** effi(t, ty) : 0]); return `<p class="fac">${mug(w)}<span>Face à <b>${esc(nP(w))}</b>, ${l.map(([t, x]) => `${bad(ti(t))} <b class="${x > 1 ? "mal" : x < 1 ? "bien" : ""}">${x ? "×" + (x === .5 ? "½" : x === .25 ? "¼" : x) : "aucun effet"}</b>`).join(" ")}</span></p>`; }).join("");
     const rg = z < 0 ? [] : rq.side.pokemon.map((_, k) => k).filter(k => k in offs), pas = d => s + "-r" + rg[(rg.indexOf(z) + d + rg.length) % rg.length];
     const v = Object.keys(m.cp), sp = b => Math.floor(Math.floor((2 * b + 31 + 63) * m.lv / 100 + 5) * 1.1), bp = pk.s[5];
-    const ef = (m.st ? effetL([STX[m.st][1], STA[m.st][1]], STX[m.st][0], "", STX[m.st][3]) : "") + m.vol.filter(w => VOL[w]).map(w => effetL(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(p.volatiles[w]) : "", VOX[w][2])).join("");
+    const ef = (m.st ? effetL([STX[m.st][1], STA[m.st][1]], STX[m.st][0], "", stx(m)[3]) : "") + m.vol.filter(w => VOL[w]).map(w => effetL(VOX[w], VOL[w][0], COMPTE.has(w) ? duree(p.volatiles[w]) : "", VOX[w][2])).join("");
     const bs = Object.keys(BO).filter((k, i) => i < 5 || m.bo[k]).map((k, i) => { const w = m.bo[k] || 0, b = i < 5 ? pk.s[i + 1] : 0; return `<li class="${w > 0 ? "up" : w < 0 ? "dn" : ""}"><small>${i < 5 ? STN[i + 1] : BO[k][0].replace(/^(L'|La )/, "")}</small><i style="--w:${b ? Math.min(100, b / 1.8) : 50}%;--c:${b ? ton(b) : "#8d909c"}"></i><b>${b ? moi ? p.getStat(k, false, true) : b : ""}</b>${w ? `<em>${mult(k, w)}</em>` : "<em></em>"}</li>`; }).join("");
     const cp = (moi ? p.moveSlots.filter(z => voit(p, z.id)).map(z => [z.id, z.pp + "/" + z.maxpp]) : v.map(z => [z, ""])).map(([z, n]) => { const M = D().moves.get(z), y = ti(M.type); return `<li style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(z))}</b><em>${n}</em><small><span>${pct(M)}</span>${moi ? vu(z) : ""}${esc((C.get(z) || {}).d || "")}</small></li>`; }).join("");
     const tal = moi ? toID(p.ability) : m.tal ? toID(m.tal) : "", ob = moi ? toID(p.item) : m.item ? toID(m.item) : "", dit = (t, n, d) => `<div class="fid"><small>${t}</small><b>${n}</b>${d ? `<p>${esc(d)}</p>` : ""}</div>`;
