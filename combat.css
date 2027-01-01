@@ -810,6 +810,8 @@ div.son .vol{margin-top:4px}
 .prp .cp.vide{background:none;border:2px dashed #5b5660;justify-content:center;display:flex;min-height:54px}
 .cat{display:inline-flex;align-items:center;gap:.35em;font:700 max(12px,.82em)/1 var(--txt);background:var(--c);color:#fff;padding:.3em .55em}
 .cat svg{width:1.15em;height:1.15em;fill:currentColor}
+.cai{display:inline-grid;place-items:center;width:1.45em;height:1.45em;margin-right:.45em;background:var(--c);vertical-align:-.32em;font-style:normal}
+.cai svg{width:1.05em;height:1.05em;fill:#fff}
 .prp .gr2{gap:12px 14px}
 .prp .gr2 label>span{display:flex;align-items:center;gap:6px;font-size:max(13px,.92em);margin-bottom:4px;min-height:24px}
 .prp .gr2 .field{min-height:44px;font-size:max(15px,1em)}
@@ -1150,3 +1152,4 @@ html:has(.cb,.fin.v3d),html:has(.cb,.fin.v3d) body{overflow:hidden}
 @media (min-width:700px) and (min-height:621px){.cb:not(.f-solo) .hud.loin{padding-right:clamp(116px,15vh,210px)}}
 .co .dr.pres{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;width:100%}
 @media (min-width:700px),(orientation:landscape){.co .dr.pres{width:auto;gap:8px;grid-auto-columns:clamp(190px,min(18vw,36vh),390px)}.co.n6 .dr.pres{grid-auto-columns:clamp(130px,17vw,360px)}.co.n8 .dr.pres{grid-auto-columns:clamp(110px,14.6vw,320px)}}
+@media (min-width:700px){#arene .atk .nf{white-space:nowrap;padding-right:0!important}#arene .atk:has(u) em{padding-right:0}#arene .atk u{bottom:auto;top:50%;right:20px;padding:3px 8px 4px;font-size:clamp(10px,1.3vh,14px)}}

@@ -1,5 +1,5 @@
 window.AVENTURE = Y => {
-  const { X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO, ti, TYX, TYE, rond, gros, art, icone, noteB, hote, demarre, avance, ordi, attend, cb, gagnants, bruit, tyr, MO, SC, ZIK } = Y;
+  const { pct, catI, X, Dex, toID, P, SACO, NPS, C, T, O, apprend, plein, de1, nC, nT, nO, dO, ti, TYX, TYE, rond, gros, art, icone, noteB, hote, demarre, avance, ordi, attend, cb, gagnants, bruit, tyr, MO, SC, ZIK } = Y;
   const { $, esc, rand, shuffle, S, PK, PKI, sprite, name, pion, commit, act, win, online, me, parti, total, STN } = X;
   const { regle, dire, fusNom, esp, mega, EV, BOSS, evolue, coups, quatre } = MO;
   const G = () => X.G, SD = "https://play.pokemonshowdown.com/", API = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
@@ -86,11 +86,11 @@ window.AVENTURE = Y => {
   };
   const nb = x => x < 1e6 ? String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\u202f") : ["M", "Md", "Bn", "Bd"].map((u, i) => [x / 1000 ** (i + 2), u]).filter(z => z[0] >= 1).pop().map((z, i) => i ? z : (z < 100 ? z.toFixed(1) : Math.round(z).toString()).replace(".", ",")).join(" ");
   const jeu = m => {
-    const s = esp({ id: m.k }), mo = { p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0 };
+    const s = esp({ id: m.k }), q = TENC.flatMap(k => Array(Math.min(9, (m.i || {})[k] || 0)).fill(k)), tenu = m.o || q.shift() || "", mo = { q, p: m.pa || [], i: m.i || {}, h: m.h, st: m.s || "", pp: m.pp || [], bar: m.bar || 0, dr: m.dr || 0 };
     if (m.rs || m.fu) mo.s = Object.fromEntries(EV.map((k, i) => [k, bases(m)[i]]));
     if (m.v) mo.v = m.v.map((_, i) => vit(m, i));
     if (m.rt || m.fu) mo.t = typesM(m);
-    return { k: m.k, fu: m.fu, nom: m.nom || m.fu ? nomC(m) : undefined, z: { species: s.id, moves: m.m, ability: m.a, item: m.o || "", level: m.lv, evs: Object.fromEntries(EV.map(k => [k, 0])), ivs: Object.fromEntries(EV.map((k, i) => [k, m.iv[i]])), nature: m.n, shiny: !!m.c, gender: "", teraType: typesM(m)[0], mo } };
+    return { k: m.k, fu: m.fu, nom: m.nom || m.fu ? nomC(m) : undefined, z: { species: s.id, moves: m.m, ability: m.a, item: tenu, level: m.lv, evs: Object.fromEntries(EV.map(k => [k, 0])), ivs: Object.fromEntries(EV.map((k, i) => [k, m.iv[i]])), nature: m.n, shiny: !!m.c, gender: "", teraType: typesM(m)[0], mo } };
   };
 
   const RELS = {
@@ -162,16 +162,29 @@ window.AVENTURE = Y => {
   };
   const mystere = z => { if (z.v < 3 || [0, 1, 9].includes(z.v % 10) || z.v - (z.my || 0) < 4 || Math.random() > .24) return; z.my = z.v; return z.mk = de1(Object.keys(MYS).filter(x => x !== z.mk && !(z.nz && MYS[x].pk))); };
   const croise = (z, k) => { if (k) z.file.push({ y: "mys", k, q: MYS[k].p ? MYS[k].p() : 0 }); };
-  const jeuR = (z, m) => { const j = jeu(z.ha.t ? m : vrai(m)); if (z.rel && z.rel.length) j.z.mo.r = z.rel; return j; };
+  const ANC = { leftovers: "restes", scopelens: "lent", shellbell: "coque", sitrusberry: "baie" };
+  const jeuR = (z, m) => { const a = m.o && (ANC[m.o] || tenue(m.o) && m.o); if (a) { pile1(m, a); delete m.o; } const j = jeu(z.ha.t ? m : vrai(m)); if (z.rel && z.rel.length) j.z.mo.r = z.rel; return j; };
   const rl = (p, k) => !!(p && p.set.mo && p.set.mo.r && p.set.mo.r.includes(k));
 
+  const TENP = { lifeorb: .3, expertbelt: .2, muscleband: .1, wiseglasses: .1, widelens: .1, rockyhelmet: 1 }, TENU = ["clearamulet", "covertcloak", "safetygoggles"], TENC = "focussash lumberry airballoon weaknesspolicy redcard throatspray whiteherb salacberry liechiberry petayaberry sitrusberry ejectbutton ejectpack".split(" ");
+  const tenue = k => k in TENP || TENU.includes(k) || TENC.includes(k), TEN = Object.keys(TENP).concat(TENU, TENC.slice(0, 10)).filter(k => O.has(k));
   const pile = (p, k) => (p && p.set.mo && p.set.mo.i && p.set.mo.i[k]) || 0;
+  const sur = (p, k) => { const n = pile(p, k); return n > 1 ? (1 + TENP[k] * n) / (1 + TENP[k]) : 1; };
+  const sort = (p, vif) => {
+    const q = p.mkq;
+    if (!q || !q.length || !p.hp || !p.isActive || p.item && !TENC.includes(p.item)) return;
+    const f = p.hp / p.maxhp, l = (p.item ? [p.item] : []).concat(q), pince = f <= .25 ? 8 : 0;
+    const note = k => k === vif ? 5 : { lumberry: p.status || p.volatiles.confusion ? 9 : 0, sitrusberry: f <= .5 ? 8 : 0, salacberry: pince, liechiberry: pince, petayaberry: pince, focussash: f === 1 ? 7 : 0, whiteherb: Object.values(p.boosts).some(x => x < 0) ? 6 : 0, airballoon: 4, weaknesspolicy: 3, redcard: 2 }[k] || 0;
+    const k = l.reduce((a, x) => note(x) > note(a) ? x : a);
+    if (k === p.item) return;
+    l.splice(l.indexOf(k), 1); p.mkq = l; p.setItem(k);
+  };
   regle("aventure", {
     onBegin() {
       this.getAllPokemon().forEach(p => {
         const o = p.set.mo;
         if (!o) return;
-        p.mkbaie = pile(p, "baie");
+        p.mkbaie = pile(p, "baie"); p.mkq = (o.q || []).slice();
         if (o.bar > 1) p.mkbar = { t: o.bar, n: o.bar, k: 0 };
         if (o.h < 1) p.hp = Math.max(1, Math.round(p.maxhp * o.h));
         if (o.st) { p.status = o.st; p.statusState = this.initEffectState({ id: o.st, target: p }); if (o.st === "slp") p.statusState.startTime = p.statusState.time = 2; if (o.st === "tox") p.statusState.stage = 0; }
@@ -183,10 +196,16 @@ window.AVENTURE = Y => {
     onSwitchIn(p) {
       p.mkvu = 1;
       ((p.set.mo || {}).p || []).forEach(a => { if (a === toID(p.ability)) return; delete p.volatiles["ability:" + a]; p.addVolatile("ability:" + a, p, this.dex.abilities.get(a)); });
+      Object.keys((p.set.mo || {}).i || {}).forEach(k => { if (!(k in TENP || TENU.includes(k)) || !pile(p, k)) return; delete p.volatiles["item:" + k]; p.addVolatile("item:" + k, p, this.dex.items.get(k)); });
     },
+    onUpdate(p) { sort(p); },
+    onTryHit(t, p, m) { if (t !== p && m.category !== "Status") sort(t, t.runEffectiveness(m) > 0 ? "weaknesspolicy" : "redcard"); },
+    onModifyAccuracy(a, t, p) { const x = sur(p, "widelens"); if (typeof a === "number" && x !== 1) return this.chainModify(x); },
+    onDamagingHit(d, t, p, m) { const n = pile(t, "rockyhelmet") - 1; if (n > 0 && this.checkMoveMakesContact(m, p, t, true)) this.damage(p.baseMaxhp * n / 6, p, t, this.dex.items.get("rockyhelmet")); },
     onBeforeMovePriority: 200,
     onBeforeMove(p) { if (p.mkpasse) { p.mkpasse = 0; return null; } },
     onModifyMove(m, p) {
+      if (m.flags.sound) sort(p, "throatspray");
       if (m.category === "Status") return;
       const r = pile(p, "roche"), n = pile(p, "multi");
       if (r && !(m.secondaries || []).some(s => s.volatileStatus === "flinch")) m.secondaries = (m.secondaries || []).concat({ chance: Math.min(60, 10 * r), volatileStatus: "flinch" });
@@ -195,6 +214,7 @@ window.AVENTURE = Y => {
     onBasePower(b, p, t, m) {
       const n = pile(p, "t" + ti(m.type)), k = m.mkmu;
       if (n) this.chainModify(1 + .2 * n);
+      const s = sur(p, m.category === "Physical" ? "muscleband" : "wiseglasses"); if (s !== 1) this.chainModify(s);
       if (p.set.mo && p.set.mo.r) {
         const l = p.side.pokemon; let x = 1;
         if (rl(p, "sang") && p.activeMoveActions <= 1) x *= 1.5;
@@ -207,7 +227,7 @@ window.AVENTURE = Y => {
       }
       if (k) this.chainModify((1 + .25 * k) / (1 + k));
     },
-    onModifyDamage(d, p, t) { const x = (rl(p, "pacte") ? 1.45 : 1) * (rl(t, "pacte") ? 1.25 : 1) * (rl(t, "cara") ? .8 : 1); if (x !== 1) return this.chainModify(x); },
+    onModifyDamage(d, p, t, m) { const x = sur(p, "lifeorb") * (t.getMoveHitData(m).typeMod > 0 ? sur(p, "expertbelt") : 1) * (rl(p, "pacte") ? 1.45 : 1) * (rl(t, "pacte") ? 1.25 : 1) * (rl(t, "cara") ? .8 : 1); if (x !== 1) return this.chainModify(x); },
     onModifyCritRatio(r, p) { const n = pile(p, "lent"); if (n) return r + n; },
     onFractionalPriority(q, p, t, m) { const n = pile(p, "griffe"); if (n && m && m.category !== "Status" && this.randomChance(Math.min(6, n), 10)) return .1; },
     onAfterMoveSecondarySelf(p, t, m) { const n = pile(p, "coque") + (rl(p, "vamp") ? 1 : 0); if (n && m.totalDamage) this.heal(m.totalDamage * n / 8, p); },
@@ -253,6 +273,7 @@ window.AVENTURE = Y => {
   };
   const dur = (z, m, x = 0) => { const n = Math.max(0, Math.floor((z.v - 200) / 20)) + x; if (n) m.v = EV.map(() => n); if (z.v > 250) m.i = { ...m.i, restes: Math.min(4, Math.floor(z.v / 250)) }; return m; };
   const equipe = (z, l, L, o = {}) => l.map((k, i) => { const m = cree(k, nivo(L - (l.length - 1 - i) * L * .03), { ha: z.ha, fort: z.v > 12, chr: 200, spe: o.spe || 60 }); m.dr = 1; if (z.v > 50 && (o.obj || !rand(3))) m.o = de1(SACO); return dur(z, m); });
+  const RSP = [22, 10, 7, 5], RCH = [40, 14, 9, 6];
   const prepare = z => {
     const v = z.v, L = nivV(v) * (aR(z, "dang") ? 1.1 : 1) * (aM(z, "fort") ? 1.12 : 1), F = L * Math.min(1, .82 + v / 280), r = RIV.indexOf(v), ch = z.inf && v > 200 ? (v % 30 === 0 ? (v / 30) % BOSS.length : -1) : CHA.indexOf(v);
     let a;
@@ -272,7 +293,7 @@ window.AVENTURE = Y => {
     } else if (v > 3 && (v % 5 === 0 || !rand(6))) {
       const bio = BIO[z.lieu][1], c = de1(CLA.filter(x => !x[2] ? v > 25 : x[2].some(t => bio.includes(t)))), n = borne(1 + Math.floor((v + rand(20)) / 28), 1, 5);
       a = { y: "d", n: c[0], spr: c[1], l: equipe(z, Array.from({ length: n }, () => tirage(z, L, { dr: 1, ty: c[2] || 0 })), L * (n > 1 ? .96 : 1.02)) };
-    } else a = { y: "s", n: "Sauvage", l: [dur(z, cree(tirage(z, L), nivo(L * (.97 + Math.random() * .1)), { ha: z.ha, spe: z.o.talent ? 10 : 22, chr: Math.round((z.o.chroma ? 14 : 40) / (aR(z, "etoi") ? 3 : 1)) }))] };
+    } else a = { y: "s", n: "Sauvage", l: [dur(z, cree(tirage(z, L), nivo(L * (.97 + Math.random() * .1)), { ha: z.ha, spe: RSP[z.o.talent || 0], chr: Math.round(RCH[z.o.chroma || 0] / (aR(z, "etoi") ? 3 : 1)) }))] };
     z.adv = a;
   };
 
@@ -299,11 +320,11 @@ window.AVENTURE = Y => {
     bon: { n: a => a ? "Bonbons pour tous" : "Super Bonbon", d: a => "Un niveau de plus" + (a ? " pour toute l'équipe." : "."), i: () => "rare-candy", c: a => true, tous: 1, f: (z, m, a) => (a ? z.t : [m]).forEach(x => monte(z, x, 1, 1)) },
     vit: { n: a => VITN[a][0], d: a => "+10 % en " + STN[a] + ", pour toujours. Ça se cumule.", i: a => VITN[a][1], c: () => true, f: (z, m, a) => { m.v = m.v || [0, 0, 0, 0, 0, 0]; m.v[a]++; } },
     typ: { n: a => TYON[a], d: a => "Attaques " + TYX[a][0] + " +20 %. Ça se cumule.", i: a => TYO[a], c: () => true, f: (z, m, a) => pile1(m, "t" + a) },
-    ten: { n: a => nO(a), d: a => dO(a), i: a => a, c: () => true, f: (z, m, a) => { m.o = a; } },
-    ct: { n: a => "CT " + nC(a), d: a => { const M = Dex.moves.get(a); return TYX[ti(M.type)][0] + (M.basePower ? ", puissance " + M.basePower : ", statut") + ". Choisis qui l'apprend."; }, i: a => "tm-" + Dex.moves.get(a).type.toLowerCase(), c: (m, a, z) => !m.m.includes(a) && (z.ha.a || sait(m, a)), f: (z, m, a) => { if (m.m.length < 4) m.m.push(a); else z.file.push({ y: "cp", u: m.u, m: a }); } },
+    ten: { n: a => nO(a), d: a => dO(a) + (TENC.includes(a) ? " Un seul usage par combat, mais ça se cumule." : a in TENP ? (a === "rockyhelmet" ? " Ça se cumule." : ` +${Math.round(TENP[a] * 100)} % par exemplaire, ça se cumule.`) : ""), i: a => a, c: (m, a) => !TENU.includes(a) || !(m.i || {})[a], f: (z, m, a) => { if (!tenue(a)) { m.o = a; return; } pile1(m, a); if (TENC.includes(a)) delete m.o; } },
+    ct: { n: a => "CT " + nC(a), d: a => { const M = Dex.moves.get(a); return TYX[ti(M.type)][0] + ", " + { Physical: "physique", Special: "spéciale", Status: "statut" }[M.category] + (M.basePower ? ", puissance " + M.basePower : "") + (M.accuracy === true ? "" : ", précision " + M.accuracy + " %") + ". " + ((C.get(a) || {}).d || ""); }, i: a => "tm-" + Dex.moves.get(a).type.toLowerCase(), c: (m, a, z) => !m.m.includes(a) && (z.ha.a || sait(m, a)), f: (z, m, a) => { if (m.m.length < 4) m.m.push(a); else z.file.push({ y: "cp", u: m.u, m: a }); } },
     pep: { n: a => a ? "Maxi Pépite" : "Pépite", d: a => "Se revend tout de suite.", i: a => a ? "big-nugget" : "nugget", f: (z, m, a) => { z.ar += baseA(z.v) * (a ? 8 : 3); } },
     pil: { n: a => ({ restes: "Restes", coque: "Grelot Coque", bandeau: "Bandeau", griffe: "Vive Griffe", lent: "Lentilscope", roche: "Roche Royale", baie: "3 Baies Sitrus", multi: "Multi-Lentille" })[a], d: a => ({ restes: "Rend 1/16 des PV à chaque tour.", coque: "Rend 1/8 des dégâts infligés.", bandeau: "10 % de chances de tenir à 1 PV.", griffe: "10 % de chances de jouer en premier.", lent: "Plus de coups critiques.", roche: "10 % de chances d'apeurer.", baie: "Se mange toute seule sous la moitié des PV.", multi: "Chaque attaque frappe une fois de plus, 25 % de dégâts en plus." })[a] + (a === "baie" ? "" : " Ça se cumule."), i: a => ({ restes: "leftovers", coque: "shell-bell", bandeau: "focus-band", griffe: "quick-claw", lent: "scope-lens", roche: "kings-rock", baie: "sitrus-berry", multi: "wide-lens" })[a], c: () => true, f: (z, m, a) => pile1(m, a, a === "baie" ? 3 : 1) },
-    eq: { n: a => ({ exp: "Multi Exp", oeuf: "Œuf Chance", piece: "Pièce Rune", chroma: "Charme Chroma", talent: "Charme Talent", tera: "Orbe Téra" })[a], d: a => ({ exp: "Ceux qui ne se battent pas gagnent plus d'expérience.", oeuf: "Toute l'équipe gagne 25 % d'expérience en plus.", piece: "30 % d'argent en plus.", chroma: "Beaucoup plus de chromatiques.", talent: "Deux fois plus de Pokémon spéciaux.", tera: "Une Téracristallisation par combat." })[a], i: a => ({ exp: "exp-share", oeuf: "lucky-egg", piece: "amulet-coin", chroma: "shiny-charm", talent: "oval-charm", tera: "tera-orb" })[a], f: (z, m, a) => { z.o[a] = (z.o[a] || 0) + 1; } },
+    eq: { n: a => ({ exp: "Multi Exp", oeuf: "Œuf Chance", piece: "Pièce Rune", chroma: "Charme Chroma", talent: "Charme Talent", tera: "Orbe Téra" })[a], d: a => ({ exp: "Ceux qui ne se battent pas gagnent plus d'expérience. Ça se cumule trois fois.", oeuf: "Toute l'équipe gagne 25 % d'expérience en plus. Ça se cumule.", piece: "30 % d'argent en plus. Ça se cumule.", chroma: "Beaucoup plus de chromatiques. Ça se cumule trois fois.", talent: "Deux fois plus de Pokémon spéciaux. Ça se cumule trois fois.", tera: "Une Téracristallisation par combat." })[a], i: a => ({ exp: "exp-share", oeuf: "lucky-egg", piece: "amulet-coin", chroma: "shiny-charm", talent: "oval-charm", tera: "tera-orb" })[a], f: (z, m, a) => { z.o[a] = (z.o[a] || 0) + 1; } },
     cap: { n: () => "Capsule Talent", d: () => "Change le talent du Pokémon pour un autre des siens.", i: () => "ability-capsule", c: m => libres(m).length > 0, f: (z, m) => { m.a = de1(libres(m)); note(z, nomC(m) + " a maintenant le talent " + nT(m.a) + "."); } },
     pas: { n: () => "Pilule Talent", d: () => "Un talent de plus" + (rog().ha.t ? ", au hasard." : ", tiré parmi les siens."), i: () => "ability-patch", c: (m, a, z) => libres(m, z.ha).length > 0, f: (z, m) => { const t = de1(libres(m, z.ha)); m.pa = (m.pa || []).concat(t); note(z, nomC(m) + " a aussi le talent " + nT(t) + "."); } },
     fus: { n: () => "Pointeau ADN", d: () => "Fusionne deux Pokémon de ton équipe en un seul.", i: () => "dna-splicers", c: m => !m.fu, f: () => {} },
@@ -318,10 +339,10 @@ window.AVENTURE = Y => {
   const ctAu = (z, r) => { for (let i = 0; i < 60; i++) { const m = de1(z.t), a = de1(z.ha.a ? CTX : apprend(m.k).filter(x => CTX.includes(x))), M = Dex.moves.get(a); if (m.m.includes(a)) continue; const p = (M.basePower || (M.category === "Status" ? 65 : 70)) * (M.multihit ? 2.5 : 1); if (p >= [0, 60, 85][r] && p <= [65, 90, 400][r]) return ["ct", a]; } return ["pep", 0]; };
   const lot = (z, r) => {
     const H = [
-      () => [[["bal", "p", 5], z.nz ? 3 : 6], [["pot", 0], blesse(z) ? 9 : 0], [["pot", 1], blesse(z) && z.v > 15 ? 6 : 0], [["eth", 0], vides(z) ? 5 : 0], [["bon", 0], 4], [["tso", 0], malade(z) ? 5 : 0], [["rap", 0], mort(z) ? 7 : 0], [ctAu(z, 0), 5]],
-      () => [[["bal", "s", 5], 5], [["pot", 2], blesse(z) ? 6 : 0], [["rap", 0], mort(z) ? 10 : 0], [["vit", rand(6)], 9], [["typ", ti(de1(typesM(de1(z.t))))], 7], [["ten", de1(SACO)], 5], [["pep", 0], 3], [ctAu(z, 1), 6], [["bon", 1], 3], [["eq", "exp"], (z.o.exp || 0) < 3 ? 3 : 0], [["pil", "baie"], 4]],
-      () => [[["bal", "h", 5], 4], [["pot", 3], blesse(z) ? 5 : 0], [["rap", 1], mort(z) ? 9 : 0], [["pil", de1(["restes", "coque", "bandeau", "griffe", "lent", "roche"])], 14], [["eq", de1(["exp", "oeuf", "piece"])], 5], [["cap", 0], 3], [["pep", 1], 3], [ctAu(z, 2), 6], [["oeu", 0], 4], [["bon", 1], 4]],
-      () => [[["bal", "m", 1], 4], [["pas", 0], z.t.some(m => OBJ.pas.c(m, 0, z)) ? 8 : 0], [["pil", "multi"], 4], [["fus", 0], z.t.length > 1 ? 5 : 0], [["meg", 0], z.t.some(m => OBJ.meg.c(m)) ? 7 : 0], [["eq", de1(["chroma", "talent", "tera"].filter(k => !z.o[k]).concat("oeuf"))], 4], [["cen", 0], mort(z) ? 4 : 0], [["oeu", 1 + !rand(6)], 4]]
+      () => [[["bal", "p", 5], z.nz ? 3 : 6], [["pot", 0], blesse(z) ? 9 : 0], [["pot", 1], blesse(z) && z.v > 15 ? 6 : 0], [["eth", 0], vides(z) ? 5 : 0], [["bon", 0], 4], [["tso", 0], malade(z) ? 5 : 0], [["rap", 0], mort(z) ? 7 : 0], [ctAu(z, 0), 3], [["pil", "baie"], 4], [["ten", de1(["lumberry", "salacberry", "liechiberry", "petayaberry"])], 2]],
+      () => [[["bal", "s", 5], 5], [["pot", 2], blesse(z) ? 6 : 0], [["rap", 0], mort(z) ? 10 : 0], [["vit", rand(6)], 9], [["typ", ti(de1(typesM(de1(z.t))))], 9], [["ten", de1(TEN)], 10], [["pep", 0], 3], [ctAu(z, 1), 4], [["bon", 1], 3], [["eq", "exp"], (z.o.exp || 0) < 3 ? 3 : 0], [["pil", "baie"], 3]],
+      () => [[["bal", "h", 5], 4], [["pot", 3], blesse(z) ? 5 : 0], [["rap", 1], mort(z) ? 9 : 0], [["pil", de1(["restes", "coque", "bandeau", "griffe", "lent", "roche"])], 14], [["eq", de1(["exp", "oeuf", "piece"].filter(k => k !== "exp" || (z.o.exp || 0) < 3))], 5], [["cap", 0], 3], [["pep", 1], 3], [ctAu(z, 2), 6], [["oeu", 0], 4], [["bon", 1], 4]],
+      () => [[["bal", "m", 1], 4], [["pas", 0], z.t.some(m => OBJ.pas.c(m, 0, z)) ? 8 : 0], [["pil", "multi"], 4], [["fus", 0], z.t.length > 1 ? 5 : 0], [["meg", 0], z.t.some(m => OBJ.meg.c(m)) ? 7 : 0], [["eq", de1(["chroma", "talent", "tera"].filter(k => (z.o[k] || 0) < (k === "tera" ? 1 : 3)).concat("oeuf"))], 4], [["cen", 0], mort(z) ? 4 : 0], [["oeu", 1 + !rand(6)], 4]]
     ][r]().filter(x => x[1] && (!cible(z, x[0]) || possibles(z, x[0]).length));
     let t = Math.random() * H.reduce((a, x) => a + x[1], 0);
     for (const x of H) if ((t -= x[1]) <= 0) return x[0].concat(x[0][0] === "bal" ? [] : []);
@@ -465,7 +486,7 @@ window.AVENTURE = Y => {
     if (m.v) r.v = six(m.v, 0, 5000, 0);
     if (Array.isArray(m.rt)) { const t = m.rt.filter(x => TYE.includes(x)).slice(0, 2); if (t.length) r.rt = t; }
     if (Array.isArray(m.rs)) r.rs = six(m.rs, 1, 255, 60);
-    if (m.i && typeof m.i === "object") { const i = {}; Object.keys(m.i).forEach(k => { if (/^(restes|coque|bandeau|griffe|lent|roche|baie|multi|t\d{1,2})$/.test(k)) i[k] = ent(m.i[k], 0, k === "multi" ? 9 : 5000, 0); }); r.i = i; }
+    if (m.i && typeof m.i === "object") { const i = {}; Object.keys(m.i).forEach(k => { if (/^(restes|coque|bandeau|griffe|lent|roche|baie|multi|t\d{1,2})$/.test(k) || tenue(k)) i[k] = ent(m.i[k], 0, k === "multi" ? 9 : 5000, 0); }); r.i = i; }
     return r;
   };
 
@@ -522,10 +543,10 @@ window.AVENTURE = Y => {
   const synC = W => W.js.forEach(z => { z.v = W.v; z.lieu = W.lieu; z.adv = W.adv && { y: W.adv.y, bos: W.adv.bos, cha: W.adv.cha, riv: W.adv.riv }; });
   const vifs = W => la(W).map((_, j) => j).filter(j => W.js[j].t.some(m => m.h));
   const prepC = (W, n) => {
-    W.o = { talent: W.js.some(z => z.o.talent), chroma: W.js.some(z => z.o.chroma) };
+    W.o = Object.fromEntries(["talent", "chroma"].map(k => [k, Math.max(...W.js.map(z => Math.min(3, z.o[k] || 0)))]));
     prepare(W);
     const a = W.adv, v = W.v, L = nivV(v);
-    if (a.y === "s") { a.cs = [a.l]; for (let e = 1; e < n; e++) a.cs.push([dur(W, cree(tirage(W, L), nivo(L * (a.bos ? .95 : .97 + Math.random() * .1)), { ha: W.ha, spe: W.o.talent ? 10 : 22, chr: W.o.chroma ? 14 : 40 }))]); a.ns = a.cs.map((_, e) => e ? "Sauvage" : a.bos ? "Boss" : "Sauvage"); }
+    if (a.y === "s") { a.cs = [a.l]; for (let e = 1; e < n; e++) a.cs.push([dur(W, cree(tirage(W, L), nivo(L * (a.bos ? .95 : .97 + Math.random() * .1)), { ha: W.ha, spe: RSP[W.o.talent], chr: RCH[W.o.chroma] }))]); a.ns = a.cs.map((_, e) => e ? "Sauvage" : a.bos ? "Boss" : "Sauvage"); }
     else {
       const max = W.max, aide = Math.min(max, borne(1 + Math.floor((v + rand(20)) / 32), 1, 4)), bio = BIO[W.lieu][1], cl = shuffle(CLA.filter(x => !x[2] ? v > 25 : x[2].some(t => bio.includes(t)))), pl = cl.concat(shuffle(CLA)).filter((x, i, t) => x[0] !== a.n && t.indexOf(x) === i);
       a.cs = [a.l.slice(-(a.cha || a.riv ? max + 1 : max))]; a.ns = [a.n];
@@ -759,10 +780,16 @@ window.AVENTURE = Y => {
   const coul = h => h > .5 ? "#3fc655" : h > .2 ? "#ffcb05" : "#e3101c";
   const STX = { brn: "BRÛ", par: "PAR", psn: "PSN", tox: "TOX", slp: "SOM", frz: "GEL" };
   const signes = m => (m.c ? `<i class="chr" title="Chromatique">✦</i>` : "") + (m.sp ? `<i class="spe" title="Spécial : deux talents">Spécial</i>` : "");
-  const carteM = (m, i, o = {}) => { const [a, b] = pvM(m), q = o.non; return `<button class="mb${m.h ? "" : " ko"}${o.vif ? " vif" : ""}" data-c="rg" data-d="${o.a || "mb"}" data-i="${i}"${q ? " disabled" : ""}>${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${m.lv}${m.s ? ` <em class="s-${m.s}">${STX[m.s]}</em>` : ""}${o.t ? " " + o.t : ""}</small><span class="bp"><i style="width:${(m.h * 100).toFixed(1)}%;background:${coul(m.h)}"></i></span><span class="bx"><i style="width:${(Math.min(1, m.x) * 100).toFixed(0)}%"></i></span></span><span class="mp">${m.h ? `<b>${nb(a)}</b>/${nb(b)}` : "K.O."}</span></button>`; };
-  const cpM = (x, pp) => { const M = Dex.moves.get(x), y = ti(M.type); return `<span class="cpm" style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(x))}</b><small>${M.category === "Status" ? "Statut" : M.basePower ? "Puiss. " + M.basePower : "Variable"}${pp === undefined ? "" : " · " + pp + "/" + ppMax(x) + " PP"}</small></span>`; };
+  const carteM = (m, i, o = {}) => { const [a, b] = pvM(m), q = o.non; return `<button class="mb${m.h ? "" : " ko"}${o.vif ? " vif" : ""}" data-c="rg" data-d="${o.a || "mb"}" data-i="${i}"${q ? " disabled" : ""}>${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${m.lv}${m.s ? ` <em class="s-${m.s}">${STX[m.s]}</em>` : ""}${o.t ? " " + o.t : ""}</small><span class="bp"><i style="width:${(m.h * 100).toFixed(1)}%;background:${coul(m.h)}"></i></span><span class="bx"><i style="width:${(Math.min(1, m.x) * 100).toFixed(0)}%"></i></span>${pochette(m)}</span><span class="mp">${m.h ? `<b>${nb(a)}</b>/${nb(b)}` : "K.O."}</span></button>`; };
+  const cpM = (x, pp) => { const M = Dex.moves.get(x), y = ti(M.type); return `<span class="cpm" style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(x))}</b><small>${pct(M)}${pp === undefined ? "" : " · " + pp + "/" + ppMax(x) + " PP"}</small></span>`; };
+  const penche = (m, x) => {
+    const M = Dex.moves.get(x), s = statsM(m), a = s[1], b = s[3], d = Math.abs(a - b) / Math.max(a, b) < .08;
+    return `<p class="pch"><span>Attaque <b>${nb(a)}</b></span><span>Attaque Spéciale <b>${nb(b)}</b></span>${d ? "Physique ou spéciale, ça revient au même pour lui." : "Il tape plus fort avec les attaques " + (a > b ? "physiques" : "spéciales") + "."}${M.category !== "Status" && typesM(m).includes(M.type) ? " Celle-ci est de son type : 50 % de dégâts en plus." : ""}</p>`;
+  };
   const ICP = { restes: "leftovers", coque: "shell-bell", bandeau: "focus-band", griffe: "quick-claw", lent: "scope-lens", roche: "kings-rock", baie: "sitrus-berry", multi: "wide-lens" };
-  const sacM = m => (m.o ? `<li>${icone(m.o)}<span>${esc(nO(m.o))}</span></li>` : "") + Object.entries(m.i || {}).filter(x => x[1]).map(([k, n]) => `<li>${ico(ICP[k] || TYO[+k.slice(1)])}<span>${ICP[k] ? OBJ.pil.n(k).replace("3 ", "") : TYON[+k.slice(1)]}</span><b>×${n}</b></li>`).join("") + (m.v || []).map((n, i) => n ? `<li>${ico(VITN[i][1])}<span>${VITN[i][0]}</span><b>×${n}</b></li>` : "").join("");
+  const icP = k => tenue(k) ? icone(k) : ico(ICP[k] || TYO[+k.slice(1)]);
+  const pochette = m => { const l = (m.o ? [icone(m.o)] : []).concat(Object.entries(m.i || {}).filter(x => x[1]).map(([k, n]) => `${icP(k)}${n > 1 ? `<u>${n}</u>` : ""}`)); return l.length ? `<span class="poc">${l.map(x => `<i>${x}</i>`).join("")}</span>` : ""; };
+  const sacM = m => (m.o ? `<li>${icone(m.o)}<span>${esc(nO(m.o))}</span></li>` : "") + Object.entries(m.i || {}).filter(x => x[1]).map(([k, n]) => `<li>${icP(k)}<span>${ICP[k] ? OBJ.pil.n(k).replace("3 ", "") : tenue(k) ? esc(nO(k)) : TYON[+k.slice(1)]}</span><b>×${n}</b></li>`).join("") + (m.v || []).map((n, i) => n ? `<li>${ico(VITN[i][1])}<span>${VITN[i][0]}</span><b>×${n}</b></li>` : "").join("");
   const detail = (m, plus = "") => { const s = statsM(m), mx = Math.max(...s), b = bases(m); return `<div class="dt"><div class="dh">${im(m, "gd")}<div><h3>${gros(nomC(m))}</h3><p>N.${m.lv}${m.fu ? " · " + esc(nP(m.k)) + " + " + esc(nP(m.fu)) : m.nom ? " · " + esc(nP(m.k)) : ""} ${signes(m)}</p>${tyr(typesM(m))}<p class="pw">Puissance <b>${nb(puiss(m))}</b></p></div></div>
     <ul class="sts">${s.map((x, i) => `<li><small>${STN[i]}</small><i style="--w:${Math.max(3, x / mx * 100).toFixed(0)}%"></i><b>${nb(x)}</b><em>${b[i]}</em></li>`).join("")}</ul>
     <h4>Attaques</h4><div class="cps4">${m.m.map((x, i) => cpM(x, m.pp ? m.pp[i] : undefined)).join("")}</div>
@@ -812,6 +839,7 @@ window.AVENTURE = Y => {
   const GEN = { b: "Boss", c: "Champion", r: "Rival" };
   const etape = z => { const d = Math.floor((z.v - 1) / 10) * 10, p = Array.from({ length: 30 }, (_, i) => z.v + 1 + i).find(v => genreV(z, v)), n = p - z.v; return `<div class="eta"><ol>${Array.from({ length: 10 }, (_, i) => { const v = d + i + 1, g = genreV(z, v); return `<li class="${v < z.v || v === z.v ? "ok" : ""}${v === z.v ? " ici" : ""}${g ? " g" + g : ""}">${g ? g === "b" ? CRA : GEN[g][0] : ""}</li>`; }).join("")}</ol><p class="${n === 1 ? "pro" : ""}">${GEN[genreV(z, p)]} ${n === 1 ? "à la prochaine vague" : "dans " + n + " vagues"}</p></div>`; };
   const haut = z => `<header>${co() ? `<div class="jou uni"><span class="moi">${pion(QJ)}<b>${esc(name(QJ))}</b></span></div>` : ""}<h2 data-brut><small>${BIO[z.lieu][0]}${z.nz ? ` <i title="${esc(z.mrt.map(m => m.n).join(", "))}">${z.mrt.length} mort${z.mrt.length > 1 ? "s" : ""}</i>` : ""}</small>Vague <b>${nb(z.v)}</b></h2><p class="or">${nb(z.ar)} ₽</p><p class="bls">${Object.keys(BAL).filter(k => z.b[k]).map(k => `<span title="${BAL[k][0]}">${ico(BAL[k][2])}${z.b[k]}</span>`).join("")}</p>${Object.keys(z.o).length ? `<p class="bls eqo">${Object.entries(z.o).map(([k, n]) => `<span title="${esc(OBJ.eq.n(k) + " : " + OBJ.eq.d(k))}">${ico(OBJ.eq.i(k))}${n > 1 ? n : ""}</span>`).join("")}</p>` : ""}${z.oeufs.length ? `<p class="bls"><span title="Œufs en route">${ico("mystery-egg")}${z.oeufs.length}</span></p>` : ""}${(z.rel || []).length || (z.mal || []).length ? `<button class="rlb" data-c="rg" data-d="rels" aria-expanded="${!!V.rel}" aria-label="Mes reliques et malédictions">${(z.rel || []).map(k => ico(RELS[k][2])).join("")}${(z.mal || []).length ? `<i>${z.mal.length} malédiction${z.mal.length > 1 ? "s" : ""}</i>` : ""}</button>` : ""}${noteB}${z.ph === "fin" ? "" : etape(z)}</header>${V.rel && (z.rel || z.mal || []).length ? `<ul class="rll">${(z.mal || []).map(k => `<li class="mdz"><b>${MAL[k][0]}</b><span>${MAL[k][1]}</span></li>`).join("")}${(z.rel || []).map(k => `<li>${ico(RELS[k][2])}<b>${RELS[k][0]}</b><span>${RELS[k][1]}</span></li>`).join("")}</ul>` : ""}`;
+  const deja = (m, c) => { const s = statsM(m), n = c[0] === "vit" ? (m.v || [])[c[1]] : (m.i || {})[c[0] === "typ" ? "t" + c[1] : c[1]]; return c[0] === "ten" && TENC.includes(c[1]) && m.o && !tenue(m.o) ? `· remplace ${esc(nO(m.o))}` : c[0] === "ct" ? `· Attaque ${nb(s[1])}, Atq. Spé. ${nb(s[3])}` : ["vit", "typ", "pil", "ten"].includes(c[0]) && n ? `· en a déjà ${n}` : ""; };
   const listeE = (z, o) => `<div class="eql">${z.t.map((m, i) => carteM(m, i, o ? o(m, i) : {})).join("")}</div>`;
   const ecranEv = z => {
     const e = z.file[0], m = e.u && z.t.find(q => q.u === e.u);
@@ -819,8 +847,8 @@ window.AVENTURE = Y => {
     if (e.y === "mys") { const M = MYS[e.k], i = e.q && e.q.k || M.i; return `<section class="ev my" style="--t:${TYX[TYE.indexOf(esp({ id: M.i }).types[0])][1]}"><div class="myi"><img class="${e.q && !e.r ? "omb" : ""}" src="${art(i)}" alt=""></div><div class="myt"><small>Rencontre</small><h3>${gros(M.t)}</h3><p>${esc(e.r || M.d(z, e))}</p>${e.r ? `<div class="act2">${bt("ev", "Continuer", 0, "or")}</div>` : `<div class="myc">${M.c(z, e).map((c, j) => `<button data-c="rg" data-d="ev" data-i="${j}"${c[3] === false ? " disabled" : ""}><b>${esc(c[0])}</b>${c[1] ? `<small>${esc(c[1])}</small>` : ""}</button>`).join("")}</div>`}</div></section>`; }
     if (e.y === "nom") return `<section class="ev"><div class="evc"><span class="mi gd"><img src="${art(m.k)}" alt=""></span><div><h3>${gros("Son surnom ?")}</h3><p>${esc(nP(m.k))} rejoint l'équipe. S'il tombe K.O., il est mort.</p></div></div><form data-rgn="ev"><input class="field" maxlength="12" placeholder="${esc(nP(m.k))}" aria-label="Surnom" autocomplete="off"><button class="rb or">C'est son nom</button></form><div class="act2">${bt("ev", "Pas de surnom", -1, "sec")}</div></section>`;
     if (e.y === "evo") return `<section class="ev"><div class="evo"><img class="a1" src="${art(m.k)}" alt=""><img class="a2" src="${art(e.l[0])}" alt=""></div><h3>${gros("Quoi ?")}</h3><p>${esc(nomC(m))} évolue${e.l.length > 1 ? ". À toi de choisir en quoi." : " en " + esc(nP(e.l[0])) + " !"}</p><div class="nz3">${e.l.length > 1 ? e.l.map(k => `<button data-c="rg" data-d="ev" data-i="${k}"><img src="${sprite(k)}" alt=""><b>${esc(nP(k))}</b>${tyr(esp({ id: k }).types)}</button>`).join("") : ""}</div><div class="act2">${e.l.length > 1 ? "" : bt("ev", "Laisser évoluer", e.l[0], "or")}${bt("ev", "L'arrêter", -1, "sec")}</div></section>`;
-    if (e.y === "cp") return `<section class="ev"><div class="evc">${im(m, "gd")}<div><h3>${gros(nC(e.m))}</h3><p>${esc(nomC(m))} veut apprendre cette attaque, mais il en connaît déjà quatre. Laquelle il oublie ?</p></div></div><div class="nvc">${cpM(e.m)}<p>${esc((C.get(e.m) || {}).d || "")}</p></div><div class="cho">${m.m.map((x, i) => `<button data-c="rg" data-d="ev" data-i="${i}">${cpM(x)}<em>${esc((C.get(x) || {}).d || "")}</em></button>`).join("")}</div><div class="act2">${bt("ev", "Ne pas l'apprendre", -1, "sec")}</div></section>`;
-    if (e.y === "plein") return `<section class="ev"><div class="evc">${im(e.x, "gd")}<div><h3>${gros(nomC(e.x))}</h3><p>Il est débloqué pour tes prochains départs. Pour l'avoir maintenant, il faut lui faire une place.</p>${tyr(typesM(e.x))}<p>N.${e.x.lv} · ${[e.x.a, ...(e.x.pa || [])].map(t => esc(nT(t))).join(", ")} · ${e.x.m.map(x => esc(nC(x))).join(", ")}</p></div></div>${listeE(z, () => ({ a: "ev" }))}<div class="act2">${bt("ev", "Garder mon équipe", -1, "sec")}</div></section>`;
+    if (e.y === "cp") return `<section class="ev"><div class="evc">${im(m, "gd")}<div><h3>${gros(nC(e.m))}</h3><p>${esc(nomC(m))} veut apprendre cette attaque, mais il en connaît déjà quatre. Laquelle il oublie ?</p></div></div><div class="nvc">${cpM(e.m, ppMax(e.m))}<p>${esc((C.get(e.m) || {}).d || "")}</p>${penche(m, e.m)}</div><div class="cho">${m.m.map((x, i) => `<button data-c="rg" data-d="ev" data-i="${i}">${cpM(x, m.pp && m.pp[i] >= 0 ? m.pp[i] : ppMax(x))}<em>${esc((C.get(x) || {}).d || "")}</em></button>`).join("")}</div><div class="act2">${bt("ev", "Ne pas l'apprendre", -1, "sec")}</div></section>`;
+    if (e.y === "plein") return `<section class="ev"><div class="evc">${im(e.x, "gd")}<div><h3>${gros(nomC(e.x))}</h3><p>Il est débloqué pour tes prochains départs. Pour l'avoir maintenant, il faut lui faire une place.</p>${tyr(typesM(e.x))}<p>N.${e.x.lv} · ${[e.x.a, ...(e.x.pa || [])].map(t => esc(nT(t))).join(", ")} · ${e.x.m.map(x => catI(Dex.moves.get(x)) + esc(nC(x))).join(", ")}</p></div></div>${listeE(z, () => ({ a: "ev" }))}<div class="act2">${bt("ev", "Garder mon équipe", -1, "sec")}</div></section>`;
     return `<section class="ev"><div class="evo oe"><img class="a1" src="${SD}sprites/itemicons/mystery-egg.png" alt=""><img class="a2" src="${art(e.k)}" alt=""></div><h3>${gros(nP(e.k))}</h3><p>L'œuf éclot : ${esc(nP(e.k))}${e.c ? " chromatique" : ""} est débloqué pour tes prochains départs.</p><div class="act2">${bt("ev", "Trop bien", 0, "or")}</div></section>`;
   };
   const ecranRun = () => {
@@ -833,7 +861,7 @@ window.AVENTURE = Y => {
     if (z.ph === "butin") {
       const c = V.cib, q = c && (c.a === "obj" ? z.bu : z.sh)[c.i], ok = q ? possibles(z, q.c) : [];
       h = `${z.msg.length ? `<ul class="jr">${z.msg.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<div class="g1"><section class="rbu"><h3>${c ? q.c[0] === "fus" ? c.un === undefined ? "Qui garde la tête ?" : "Avec qui ?" : "Pour qui ?" : "Prends une récompense"}</h3><div class="ob3s n${z.bu.length}">${z.bu.map((x, i) => tarif(z, x, i, "obj")).join("")}</div><div class="act2">${c ? bt("non", "Choisir autre chose", undefined, "sec") : bt("relance", `Relancer <small>${nb(prixR(z))} ₽</small>`, undefined, "", z.ar < prixR(z)) + bt("passe", "Ne rien prendre", undefined, "sec")}</div></section>
-        <section class="mag"><h4>Boutique</h4><div>${z.sh.map((x, i) => tarif(z, x, i, "ach")).join("")}</div></section></div><div class="g2"><h4>Mon équipe</h4>${listeE(z, (m, i) => q ? { a: "cib", non: !ok.includes(i) || c.un === i, vif: ok.includes(i) && c.un !== i } : {})}</div>`;
+        <section class="mag"><h4>Boutique</h4><div>${z.sh.map((x, i) => tarif(z, x, i, "ach")).join("")}</div></section></div><div class="g2"><h4>Mon équipe</h4>${listeE(z, (m, i) => q ? { a: "cib", non: !ok.includes(i) || c.un === i, vif: ok.includes(i) && c.un !== i, t: deja(m, q.c) } : {})}</div>`;
     }
     if (["carte", "att"].includes(z.ph) && z.t.length) h += `<div class="g2"><h4>Mon équipe</h4>${listeE(z, z.ph === "att" ? () => ({ non: true }) : 0)}</div>`;
     if (z.ph === "fin") h = `<section class="ev"><h3>${gros(z.g ? "Terminé" : "Vague " + z.v)}</h3><p>${z.g ? "200 vagues. " + (W ? "Vous l'avez" : "Tu l'as") + " fait." : "Tout le monde est au tapis."} ${z.stat.ko} K.O., ${z.stat.cap} capture${z.stat.cap > 1 ? "s" : ""}. ${z.v >= 10 ? "Le plus fort entre au panthéon. Touche les autres pour les y envoyer aussi." : "Le panthéon s'ouvre à partir de la vague 10."}</p>${listeE(z, m => ({ a: "pano", non: z.v < 10 || (z.nv || []).includes(m.u), t: (z.nv || []).includes(m.u) ? "· au panthéon" : "" }))}${z.mrt && z.mrt.length ? `<h4>Tombés en route</h4><div class="tmb">${z.mrt.map(m => `<span>${im(m)}<b>${esc(m.n)}</b><small>N.${m.lv}, vague ${m.v}</small></span>`).join("")}</div>` : ""}<div class="act2">${seul || hg ? bt("fini", "Terminer", undefined, "or") : ""}</div></section>`;
@@ -926,5 +954,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };
