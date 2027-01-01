@@ -8,7 +8,7 @@ window.MODES = Y => {
     metro: ["Métronome", "Une seule attaque pour tout le monde, et elle fait n'importe quoi.", 0, "coups"],
     chaos: ["Attaques au hasard", "Quatre nouvelles attaques à chaque tour.", 1, "coups"],
     hack: ["Hackmons", "N'importe quel talent et n'importe quelles attaques sur n'importe qui.", 0],
-    fusion: ["Fusions", "Deux Pokémon collés ensemble : la tête de l'un, les jambes de l'autre.", 0],
+    fusion: ["Fusions", "Deux Pokémon collés ensemble, avec la meilleure stat des deux à chaque fois.", 0],
     pv1: ["Un seul PV", "Le premier qui touche a gagné.", 1],
     inv: ["Types inversés", "Le Feu craint la Plante, et tout le reste pareil.", 1],
     tail: ["Géants et nains", "Du niveau 40 au niveau 160, et la taille qui va avec.", 0],
@@ -249,7 +249,7 @@ window.MODES = Y => {
         if (R("fusion")) {
           const p = PK.filter(q => !mega(q) && total(q) > 400 && q.d !== PKI.get(e.k).d && NPS.get(P.get(q.id).vrai) && d.species.get(P.get(q.id).vrai).exists && d.species.get(P.get(q.id).vrai).gen <= d.gen), q = p[rand(p.length)], s = d.species.get(P.get(q.id).vrai), a = d.species.get(z.species).types;
           r.fu = q.id; r.nom = fusNom(PKI.get(PKI.get(e.k).d).n, PKI.get(q.d).n);
-          mo.s = Object.fromEntries(EV.map(k => [k, Math.round(["hp", "spa", "spd"].includes(k) ? (2 * bs[k] + s.baseStats[k]) / 3 : (bs[k] + 2 * s.baseStats[k]) / 3)]));
+          mo.s = Object.fromEntries(EV.map(k => [k, Math.max(bs[k], s.baseStats[k])]));
           mo.t = [...new Set([a[0], s.types[1] || s.types[0]])];
           const m = plein({ k: q.id, v: rand(9) }).m.filter(x => d.moves.get(x).gen <= d.gen && !z.moves.includes(x)); z.moves = [...new Set(z.moves.slice(0, 2).concat(m.slice(0, 2), z.moves.slice(2)))].slice(0, 4);
         }

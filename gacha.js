@@ -103,8 +103,9 @@ window.GACHA = K => {
       <h4>Aujourd'hui <small>nouvelles missions dans ${dans(minuit)}</small></h4><ul class="lmi">${missions().map(x => ligne(x.t, m.p[x.k] || 0, x.n, x.q, "m", x.id, m.f[x.id])).join("")}</ul>
       <h4>Succès</h4><ul class="lmi">${succes().sort((a, b) => !!a.fini - !!b.fini || (b.v >= b.n) - (a.v >= a.n)).map(x => x.fini ? ligne(x.t, 1, 1, 0, "s", x.id, 1) : ligne(x.t, x.v, x.n, x.q, "s", x.id)).join("")}</ul></section>`;
   };
+  const loues = () => melange(R5.filter(k => PKI.get(k).s.reduce((a, b) => a + b) >= 480), des(hache("pret" + jour()))).slice(0, 3);
   const affiche = () => { const b = banniere(), s = solde(), n = prets(); return `<div class="pub"><button data-c="rg" data-d="on" data-q="inv" style="--t:${TYX[TYE.indexOf(esp({ id: b.k }).types[0])][1]}"><img src="${art(b.k)}" alt=""><span><b>${esc(nP(b.k))}</b><small>en bannière, encore <span data-rst>${dans(reste())}</span></small></span><em>${tk(s)}</em></button><button data-c="rg" data-d="on" data-q="mis"><span><b>${n ? n + " récompense" + (n > 1 ? "s" : "") + " à prendre" : "Missions et défi du jour"}</b><small>${n ? "dans les missions" : "de quoi gagner des tickets"}</small></span></button></div>`; };
   let vue = tranche();
   setInterval(() => { if (vue !== tranche()) { vue = tranche(); return redessine(); } document.querySelectorAll("[data-rst]").forEach(e => { e.textContent = dans(reste()); }); }, 15000);
-  return { accueil, banniere, solde, tire, montre, missions, defi, auj, jour, suit, prend, prets, mele, ecranInv, ecranMis, affiche, succes, rangs: [R3.length, R4.length, R5.length], fin: tranche };
+  return { accueil, banniere, solde, tire, montre, missions, defi, auj, jour, suit, prend, prets, mele, ecranInv, ecranMis, affiche, loues, succes, rangs: [R3.length, R4.length, R5.length], fin: tranche };
 };
