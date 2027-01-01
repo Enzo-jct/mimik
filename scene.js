@@ -280,5 +280,5 @@ window.SCENE = ({ calme }) => {
     c.querySelector(".gr").animate([{ transform: "translateX(40%) skewX(-12deg)", opacity: 0 }, { transform: "translateX(40%) skewX(-12deg)", opacity: 0, offset: .2, easing: "cubic-bezier(.1,.9,.2,1)" }, { transform: "none", opacity: 1, offset: .32 }, { transform: "translateX(-2%)", opacity: 1, offset: .84 }, { transform: "translateX(-60%)", opacity: 0 }], t);
     setTimeout(() => c.remove(), o.ms);
   };
-  return { cle, charge, sprite, icone, sol, roche, decor, deux, PR, vise, portrait, affine, entaille, LIEUX };
+  return { cle, charge, sprite, icone, sol, roche, decor, deux, PR, PR2, vise, portrait, affine, entaille, LIEUX };
 };

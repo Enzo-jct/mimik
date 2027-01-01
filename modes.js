@@ -212,8 +212,8 @@ window.MODES = Y => {
 
   const JEU = { solo: "singles", double: "doubles", multi: "multi" };
   const formate = g => {
-    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), nom = `[Gen ${n}] Mimik mode ${[g.fmt, st && "st", mo && "mo", g.rg && "av" + g.rg, ...r].filter(Boolean).join(" ")}`, id = toID(nom);
-    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ruleset: (g.rg === 1 ? REG.filter(x => x !== "Team Preview") : REG).concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], g.rg ? "mimikaventure" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
+    const n = g.gen || 9, st = n === 9 && !g.tera, r = (g.reg || []).filter(k => REGLES[k] && REGLES[k][2]), mo = g.eq.some(l => l.some(e => e.z && e.z.mo)), gros = g.fmt === "multi" && g.ordre.length > 4 ? g.ordre.length : 0, nom = `[Gen ${n}] Mimik mode ${[g.fmt, gros && "n" + gros, st && "st", mo && "mo", g.rg && "av" + g.rg, ...r].filter(Boolean).join(" ")}`, id = toID(nom);
+    if (!Dex.formats.get(id).exists) Dex.formats.extend([{ name: nom, mod: "gen" + n, gameType: JEU[g.fmt] || "freeforall", ...(gros ? { playerCount: gros } : {}), ruleset: (g.rg === 1 ? REG.filter(x => x !== "Team Preview") : REG).concat(st ? "Terastal Clause" : [], mo ? "mimikespece" : [], g.rg ? "mimikaventure" : [], r.concat(["royal", "chasse", "raid"].includes(g.fmt) ? g.fmt : []).map(k => "mimik" + k)), section: "Mimik" }]);
     return id;
   };
 
@@ -324,14 +324,14 @@ window.MODES = Y => {
   };
 
   const BOSS = [
-    ["Pierre", "brock", 12, "RJKIrqO1Zas", "canyon", [74, 95], "Le premier badge. Mon Onix va t'écraser."],
+    ["Pierre", "brock", 12, "r-kanto_gym", "canyon", [74, 95], "Le premier badge. Mon Onix va t'écraser."],
     ["Ondine", "misty", 20, "fQagkch0yWU", "abysses", [54, 120, 121], "Tout pour l'attaque, tout pour les types Eau !"],
-    ["Major Bob", "ltsurge", 26, "RJKIrqO1Zas", "plage", [100, 25, 26], "L'électricité m'a sauvé pendant la guerre."],
+    ["Major Bob", "ltsurge", 26, "r-kanto_gym", "plage", [100, 25, 26], "L'électricité m'a sauvé pendant la guerre."],
     ["Blanche", "whitney", 30, "fQagkch0yWU", "prairie", [35, 39, 241], "Mon Écrémeuh a déjà fait pleurer des milliers de gamins."],
     ["Mortimer", "morty", 35, "fQagkch0yWU", "cerisiers", [92, 200, 93, 94], "Je vois ce que les autres ne voient pas."],
     ["Norman", "norman", 39, "U730ft9yESk", "desert", [264, 288, 327, 289], "Je ne te ferai aucun cadeau."],
     ["Inezia", "elesa", 43, "gFRw4tSDnjs", "neon", [587, 595, 180, 523], "Prépare-toi à être ébloui."],
-    ["Giovanni", "giovanni", 48, "nXgAj5KdAC0", "volcan", [53, 51, 31, 34, 112], "La Team Rocket ne perd jamais."],
+    ["Giovanni", "giovanni", 48, "r-kanto_champion", "volcan", [53, 51, 31, 34, 112], "La Team Rocket ne perd jamais."],
     ["N", "n", 54, "O0ajBL15Knk", "distorsion", [565, 567, 584, 571, 644], "Je veux séparer les Pokémon des humains."],
     ["Pierre Rochard", "steven", 60, "UDFWznA_L2k", "cimes", [227, 344, 346, 348, 306, 376], "Montre-moi ce que vous valez, toi et tes Pokémon."],
     ["Amaryllis", "zinnia", 65, "GIn8_Q27WFY", "celeste", [706, 334, 715, 697, 10089], "Le Peuple du Dragon attend ce jour depuis mille ans."],
