@@ -936,6 +936,7 @@ html.dark .go{--o:#ffeccb}
 #mkRoom{--c1:var(--pink)}
 .bar{background:none;isolation:isolate}
 .bar::before{content:"";position:absolute;inset:-2px calc(50% - 50vw) 0;z-index:-3;background:var(--bg);clip-path:polygon(0 16px,100% 0,100% 100%,0 100%)}
+.bar:not(:has(>:not([hidden])))::before{content:none}
 .bar .link:empty{display:none}
 :is(#bid,#frk) .bar::before,html.poke #fun .bar::before{content:none}
 @media (max-width:999px){html.poke #fun:not(:has(.mg)) .bar::before{content:""}}
@@ -2196,10 +2197,10 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
     <form class="chatForm" id="chatForm"><input class="field" id="chatTxt" maxlength="200" autocomplete="off" placeholder="Écris un message" aria-label="Message"><button class="mini">Envoyer</button></form>
   </div>
 </div>
-<script src="mots.js?v=9"></script>
-<script src="images.js?v=9"></script>
-<script src="infos.js?v=9" async></script>
-<script src="indices.js?v=9" async></script>
+<script src="mots.js?v=10"></script>
+<script src="images.js?v=10"></script>
+<script src="infos.js?v=10" async></script>
+<script src="indices.js?v=10" async></script>
 <script src="jeux.js?v=8"></script>
 <script src="pokemon.js?v=2"></script>
 <script>
@@ -2448,7 +2449,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 17;
+const VER = 18;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
