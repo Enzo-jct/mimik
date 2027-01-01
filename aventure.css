@@ -346,6 +346,9 @@
 .rlc .oi{width:84px;height:84px}.rlc b{font:italic 800 23px/1 var(--fo)}.rlc small{font-size:15px;line-height:1.35;color:#d9dbe4;text-wrap:balance}
 .rlc button:is(:hover,:focus-visible){background:var(--j)}.rlc button:is(:hover,:focus-visible) :is(b,small){color:#0b0a0c}
 
+.mal .plb b{color:#ff8a7d}.mal>div p{grid-column:1/-1;font-size:13.5px;color:#c3c6d2;margin:4px 0 0}
+.rlb i{font:italic 700 14px/28px var(--fo);color:#ff8a7d;padding:0 4px}
+.rll .mdz{grid-template-columns:auto;box-shadow:inset 4px 0 0 #e3101c;padding-left:12px}
 .my{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);padding:0!important;overflow:clip;min-height:min(58vh,520px)}
 .myi{display:grid;place-items:center;background:var(--t);clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
 .myi img{width:min(90%,400px);aspect-ratio:1;object-fit:contain;translate:-5% 0;animation:arrive .34s cubic-bezier(.2,.9,.3,1)}
