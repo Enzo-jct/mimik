@@ -1392,6 +1392,7 @@ window.COMBAT = X => {
   const api = {
     agit,
     compte: () => AV.compte(),
+    recupere: c => AV.recupere(c),
     calme: musique,
     fort: () => FX.niveau(),
     peint() {

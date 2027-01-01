@@ -17,6 +17,7 @@ window.AVENTURE = Y => {
     X.nuage.ecris(txt).then(() => { NU.vu = txt; }, () => {});
   };
   const garde = vite => {
+    try { const o = JSON.parse(localStorage.getItem(CLE) || "{}"); if (o.uid === RG.uid) Object.values(o.run || {}).forEach(range); } catch (e) {}
     try { localStorage.setItem(CLE, JSON.stringify(RG)); } catch (e) {}
     if (vite) return pousse();
     if (!NU.t && X.nuage && X.nuage.uid()) NU.t = setTimeout(pousse, Math.max(1500, 20000 - Date.now() + NU.der));
@@ -424,6 +425,8 @@ window.AVENTURE = Y => {
 
   const NS = 5, parties = m => Object.entries(RG.run).filter(([, z]) => z.mo === m).sort((a, b) => b[1].maj - a[1].maj);
   const casier = z => { const k = Object.keys(RG.run).find(x => RG.run[x].u === z.u); if (k) return k; let i = 0; while (RG.run[i ? z.mo + "-" + i : z.mo]) i++; return i ? z.mo + "-" + i : z.mo; };
+  const mieux = (a, b) => a.u === b.u && a.v !== b.v ? a.v > b.v : a.maj >= b.maj;
+  const range = z => { if (!z || !z.u || RG.fini.includes(z.u)) return; const k = z.mo === "rdj" ? "rdj" : casier(z); if (!RG.run[k] || !mieux(RG.run[k], z)) RG.run[k] = z; };
   const jette = u => { RG.fini = RG.fini.filter(x => x !== u).concat(u).slice(-200); Object.keys(RG.run).forEach(k => { if (RG.run[k].u === u) delete RG.run[k]; }); };
 
   let QJ = 0, LOT = 0;
@@ -644,6 +647,7 @@ window.AVENTURE = Y => {
   };
   const recolte = W => {
     const k = casier(W), r = RG.run[k], vu = Math.max(r && r.vu || 0, RG.ev && RG.ev.u === W.u ? RG.ev.n : 0), mz = W.js[online() ? me() : 0]; let n = vu;
+    if (r && !mieux(W, r)) return;
     if (mz && GA.suit(mz, W.u, W.v)) garde();
     la(W).forEach((z, j) => { if (!online() || j === me()) (z.ev || []).forEach(e => { if (e.n <= vu) return; n = Math.max(n, e.n); if (e.y === "deb") debloque(e.m, e.q); if (e.y === "pan" && e.x) honore({ v: W.v, u: W.u, nv: [] }, e.x); }); });
     if (W.ph === "fin") { if (!RG.fini.includes(W.u)) jette(W.u); else if (n === vu) return; }
@@ -660,9 +664,18 @@ window.AVENTURE = Y => {
     vaC(W);
   };
   const sain = o => typeof o === "string" ? !/["<>]/.test(o) : !o || typeof o !== "object" || Object.values(o).every(sain);
+  const bonne = w => w && w.mo === "rco" && w.u && w.v > 0 && Array.isArray(w.js) && BIO[w.lieu] && sain(w) && w.js.every(z => z && Array.isArray(z.t) && z.t.every(m => PKI.has(m.k) && P.has(m.k)));
+  const recupere = async c => {
+    const w = JSON.parse(await new Response(new Blob([Uint8Array.from(atob(c.replace(/-/g, "+").replace(/_/g, "/")), x => x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    if (!bonne(w)) throw 0;
+    RG.fini = RG.fini.filter(x => x !== w.u); range(w); garde(1);
+    return RG.run[casier(w)].v;
+  };
   const reprC = w => {
     const g = G(), h = g.h;
-    if (!w || w.mo !== "rco" || !Array.isArray(w.js) || w.js.length < h || !BIO[w.lieu] || !sain(w) || !w.js.every(z => z && Array.isArray(z.t) && z.t.every(m => PKI.has(m.k) && P.has(m.k)))) return;
+    if (!bonne(w) || w.js.length < h) return;
+    const r = Object.values(RG.run).find(x => x.u === w.u);
+    if (r && bonne(r) && r.js.length >= h && !mieux(w, r)) w = r;
     const W = JSON.parse(JSON.stringify(w)), l = W.js.slice(), js = Array(h).fill(null), prend = f => js.forEach((x, j) => { if (x) return; const i = l.findIndex(z => f(z, j)); if (i >= 0) js[j] = l.splice(i, 1)[0]; });
     if (online()) prend((z, j) => z.id && z.id === X.R.ids[j]);
     prend((z, j) => z.nom === name(j)); prend(() => true);
@@ -794,7 +807,7 @@ window.AVENTURE = Y => {
       RG.pan = RG.pan.concat(n.pan.filter(e => !RG.pan.some(q => q.id === e.id))).filter(e => !RG.ote.includes(e.id)).map(e => ({ ...e, x: propre(e.x) })).filter(e => e.x).sort((a, b) => puiss(b.x) - puiss(a.x)).slice(0, PMAX);
       GA.mele(n);
       Object.keys(RG.run).forEach(k => { if (RG.fini.includes(RG.run[k].u)) delete RG.run[k]; });
-      Object.values(n.run).forEach(z => { if (!z || !z.u || RG.fini.includes(z.u)) return; const k = z.mo === "rdj" ? "rdj" : casier(z); if (!RG.run[k] || z.maj > RG.run[k].maj) RG.run[k] = z; });
+      Object.values(n.run).forEach(range);
       Object.keys(n.rec).forEach(k => { RG.rec[k] = Math.max(RG.rec[k] || 0, n.rec[k] || 0); });
       RG.nb = Math.max(RG.nb, n.nb);
     }
@@ -988,5 +1001,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { recupere, sac: sacM, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { mieux, range, DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };
