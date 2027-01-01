@@ -1287,7 +1287,7 @@ window.COMBAT = X => {
     if (k === "prem") { choix.t.push(+d); const s = CB.b.sides[i]; if (choix.t.length < Math.min(s.active.length, s.pokemon.length)) return panneau(); return envoie(i, "team " + choix.t.concat(s.pokemon.map((_, z) => z).filter(z => !choix.t.includes(z))).map(z => z + 1).join("")); }
     if (k === "sac") { sac = !sac; return panneau(); }
     if (k === "balls") { sac = "bal"; return panneau(); }
-    if (k === "bal" || k === "fui") { sac = false; choix = null; return act("f", [k, d || null, 0]); }
+    if (k === "bal" || k === "fui") { sac = false; choix = null; return act("f", [k, d || null, i]); }
     if (k === "gim") { choix.g = choix.g === d ? "" : d; return panneau(); }
     if (k === "recu") { if (choix.m !== null) choix.m = null; else { while (choix.l.length && choix.l[choix.l.length - 1] === "pass") choix.l.pop(); choix.l.pop(); } return panneau(); }
     if (k === "sw") { sac = false; choix.l.push("switch " + (+d + 1)); return avanceChoix(i); }
