@@ -649,7 +649,7 @@ window.COMBAT = X => {
   const PISTES = ["bw-rival", "bw-subway-trainer", "bw-trainer", "bw2-kanto-gym-leader", "bw2-rival", "dpp-rival", "dpp-trainer", "hgss-johto-trainer", "hgss-kanto-trainer", "oras-rival", "oras-trainer", "sm-rival", "sm-trainer", "xy-rival", "xy-trainer"];
   const MZ = { z: null, h: [], off: false, tire: false }, mz = document.createElement("div"), mns = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   mz.className = "mzk"; mz.hidden = true;
-  mz.innerHTML = `<p><b></b><small></small></p><div class="mzt"><span>0:00</span><input type="range" min="0" max="1" step="1" value="0" data-mz="pos" aria-label="Avancer ou reculer dans la musique"><span>0:00</span></div><div class="mzb">${[["av", "Musique d'avant", "M5 5h3v14H5zM20 5v14L9 12z"], ["pause", "Pause", "M6 5h4v14H6zM14 5h4v14h-4z"], ["ap", "Musique d'après", "M16 5h3v14h-3zM4 5v14l11-7z"]].map(([k, t, d]) => `<button data-mz="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div>${jukes()}`;
+  mz.innerHTML = `<p><b></b><small></small></p><div class="mzt"><span>0:00</span><input type="range" min="0" max="1" step="1" value="0" data-mz="pos" aria-label="Avancer ou reculer dans la musique"><span>0:00</span></div><div class="mzb">${[["av", "Musique d'avant", "M5 5h3v14H5zM20 5v14L9 12z"], ["pause", "Pause", "M6 5h4v14H6zM14 5h4v14h-4z"], ["ap", "Musique d'après", "M16 5h3v14h-3zM4 5v14l11-7z"]].map(([k, t, d]) => `<button data-mz="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div><div class="mzm" role="group" aria-label="À la fin du morceau">${[["suite", "À la suite"], ["boucle", "En boucle"]].map(([k, t]) => `<button data-mz="${k}">${t}</button>`).join("")}</div>${jukes()}`;
   document.body.append(mz);
   const barre = () => {
     const ici = X.vue() === "arene" && !!G(), t = ici && FX.temps(), d = t && t.d || 0, [a, p, b] = mz.querySelectorAll(".mzt>*"), z = MZ.z;
@@ -659,20 +659,21 @@ window.COMBAT = X => {
     mz.querySelector("p b").textContent = z ? z.n : "Pas de musique"; mz.querySelector("p small").textContent = z ? "Pokémon " + z.j : "";
     mz.querySelector('[data-mz="pause"] path').setAttribute("d", MZ.off || !t ? "M7 4v16l13-8z" : "M6 5h4v14H6zM14 5h4v14h-4z");
     mz.querySelector("[data-juk]").value = S.pjuk || "";
+    mz.querySelectorAll(".mzm button").forEach(x => x.setAttribute("aria-pressed", (x.dataset.mz === "boucle") === !!S.pbo));
     if (MZ.tire || MZ.off) return;
     p.disabled = !d; p.max = Math.max(1, Math.floor(d)); p.value = t ? t.t : 0; p.style.setProperty("--v", (d ? t.t / d * 100 : 0) + "%"); a.textContent = mns(t ? t.t : 0); b.textContent = mns(d);
   };
   setInterval(() => { if (!mz.hidden) barre(); }, 400);
   const voisin = () => { const g = G(), l = g && g.gen && !g.rg ? ZIK.filter(x => x.g === g.gen) : ZIK, v = g && g.zik && !MZ.h.includes(g.zik) && ZIK.find(x => x.id === g.zik), n = l.filter(x => !MZ.h.includes(x.id)); return v || de1(n.length ? n : l); };
-  const enchaine = () => { MZ.z = voisin(); musique(); };
+  const enchaine = () => { MZ.fini = (G() || {}).zik; if (S.pjuk) { S.pjuk = ""; save(); } MZ.z = voisin(); musique(); };
   const musique = () => {
-    const g = G(), la = X.vue() === "arene" && !!g, fixe = ZIK.find(x => x.id === S.pjuk), voulu = la && g.zik && (g.mode === "pnuz" || g.zif) && ZIK.find(x => x.id === g.zik);
-    if (!la) MZ.z = null;
+    const g = G(), la = X.vue() === "arene" && !!g, fixe = ZIK.find(x => x.id === S.pjuk), voulu = la && g.zik && (g.mode === "pnuz" || g.zif) && g.zik !== MZ.fini && ZIK.find(x => x.id === g.zik);
+    if (!la) MZ.z = MZ.fini = null;
     if (MZ.off || S.pmu || !S.vm || !la || !(g.rog && g.rg !== 2 && g.rog.ph !== "fin") && (!CB || g.phase !== "combat" || CB.b.ended && !CB.joue)) { FX.stop(!la); return barre(); }
     const z = MZ.z = fixe || voulu || MZ.z || theme();
     if (MZ.h[MZ.h.length - 1] !== z.id) MZ.h = MZ.h.filter(x => x !== z.id).concat(z.id).slice(-60);
     if (FX.etat().joue !== z.id) silence();
-    FX.piste(z, shuffle(PISTES.map(x => SD + "audio/" + x + ".mp3")), !!(fixe || voulu), enchaine);
+    FX.piste(z, shuffle(PISTES.map(x => SD + "audio/" + x + ".mp3")), !!S.pbo, enchaine);
     barre();
   };
   document.addEventListener("click", e => {
@@ -680,11 +681,12 @@ window.COMBAT = X => {
     if (!b) { if (!mz.hidden && !mz.contains(e.target)) { mz.hidden = true; barre(); } return; }
     if (k === "ouv") { mz.hidden = !mz.hidden; if (!mz.hidden) { const r = b.getBoundingClientRect(), q = +getComputedStyle(mz).zoom || 1; mz.style.left = Math.max(10, Math.min(r.left, innerWidth - mz.offsetWidth * q - 10)) / q + "px"; mz.style.top = (r.bottom + 6) / q + "px"; } return barre(); }
     if (k === "pause") { MZ.off = !MZ.off; if (!MZ.off && S.pmu) { S.pmu = false; save(); if (CB) outils(); } return musique(); }
+    if (k === "suite" || k === "boucle") { S.pbo = k === "boucle"; save(); musique(); return FX.niveau(); }
     if (k !== "av" && k !== "ap") return;
     const t = FX.temps(); MZ.off = false; S.pjuk = ""; save();
     if (k === "av" && t && t.t > 4) { FX.va(0); return barre(); }
     if (k === "ap") return enchaine();
-    MZ.h.pop(); const id = MZ.h.pop(); MZ.z = ZIK.find(x => x.id === id) || voisin(); musique();
+    MZ.fini = (G() || {}).zik; MZ.h.pop(); const id = MZ.h.pop(); MZ.z = ZIK.find(x => x.id === id) || voisin(); musique();
   });
   mz.addEventListener("input", e => { if (e.target.dataset.mz !== "pos") return; MZ.tire = true; const p = e.target; p.style.setProperty("--v", p.value / p.max * 100 + "%"); p.previousElementSibling.textContent = mns(+p.value); });
   mz.addEventListener("change", e => { if (e.target.dataset.mz === "pos") { MZ.tire = false; return FX.va(+e.target.value); } S.pjuk = e.target.value; MZ.off = false; save(); if (!S.pjuk) MZ.z = voisin(); $("arene").querySelectorAll("[data-juk]").forEach(x => { x.value = S.pjuk; }); musique(); });

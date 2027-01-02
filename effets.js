@@ -255,21 +255,25 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     return dodo(520);
   };
 
-  let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", mis = "", garde = 0, etat = -1, liste = [], boucle = 0, tourne = false, apres = null, tours = 0, ou = 0, long = 0;
+  let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", mis = "", garde = 0, etat = -1, liste = [], boucle = 0, tourne = false, apres = null, ou = 0, long = 0;
   const cmd = (f, a) => { if (cadreYt && cadreYt.pret && cadreYt.contentWindow) cadreYt.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
   const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()); cmd("setVolume", [Math.min(100, S.vm * FORT())]); if (au) au.volume = v; if (fan) fan.volume = v; };
   const lance1 = () => { if (vu === joue) cmd("playVideo"); else { vu = joue; etat = -1; ou = long = 0; cmd("loadVideoById", [{ videoId: joue, suggestedQuality: "tiny" }]); } niveau(); };
+  const coince = () => { if (!joue || joue !== vu || mis === joue) return; if (!tourne && apres) return apres(); if (ou < 2) return secours(); vu = ""; lance1(); veille(9000); };
+  const veille = ms => { clearTimeout(garde); garde = setTimeout(() => { if (etat !== 1) coince(); }, ms); };
   addEventListener("message", e => {
     if (!cadreYt || e.source !== cadreYt.contentWindow || typeof e.data !== "string") return;
     let d; try { d = JSON.parse(e.data); } catch (x) { return; }
     if (!yt && (d.event === "onReady" || d.event === "initialDelivery")) { yt = 1; if (joue) lance1(); }
     if (d.info && typeof d.info === "object" && joue === vu) { if (d.info.currentTime >= 0) ou = d.info.currentTime; if (d.info.duration) long = d.info.duration; }
     const s = d.info && typeof d.info === "object" ? d.info.playerState : d.event === "onStateChange" ? d.info : undefined;
-    if (s === undefined || s === null) { if (d.event === "onError" && joue === vu) secours(); return; }
+    if (s === undefined || s === null) { if (d.event === "onError") coince(); return; }
+    const avant = etat;
     etat = s;
     if (!joue && s === 1) return cmd("pauseVideo");
     if (s === 1) { clearTimeout(garde); niveau(); }
-    if (s === 0 && joue === vu) { if (tourne || !apres) { cmd("seekTo", [0, true]); cmd("playVideo"); } else apres(); }
+    if (s === 3 && avant !== 3) veille(ou < 2 ? 9000 : 6000);
+    if (s === 0 && avant > 0 && joue === vu) { if (tourne || !apres) { cmd("seekTo", [0, true]); cmd("playVideo"); } else apres(); }
   });
   const lecteur = id => {
     if (cadreYt) return;
@@ -281,8 +285,8 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     document.body.append(cadreYt);
   };
   const lit = () => { niveau(); au.play().catch(e => { if (e.name === "NotAllowedError") addEventListener("pointerdown", () => { if (joue && joue === mis) au.play().catch(() => {}); }, { once: true }); }); };
-  const suivante = () => { if (!joue) return; if (!liste.length) { garde = setTimeout(() => { if (joue && apres) apres(); }, 6000); return; } mis = joue; [au.src, boucle] = liste.shift(); tours = 0; lit(); };
-  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (!joue) return; if (tourne || !apres || !tours++) { au.currentTime = boucle; au.play().catch(() => {}); } else { tours = 0; apres(); } }; au.ontimeupdate = () => { const r = au.duration - au.currentTime; if (tours && !tourne && apres && r < 4) au.volume = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()) * Math.max(0, r / 4); }; au.onerror = suivante; } suivante(); };
+  const suivante = () => { if (!joue) return; if (!liste.length) { garde = setTimeout(() => { if (joue && apres) apres(); }, 6000); return; } mis = joue; [au.src, boucle] = liste.shift(); lit(); };
+  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (!joue) return; if (tourne || !apres) { au.currentTime = boucle; au.play().catch(() => {}); } else apres(); }; au.ontimeupdate = () => { const r = au.duration - au.currentTime; if (!tourne && apres && r < 4) au.volume = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()) * Math.max(0, r / 4); }; au.onerror = suivante; } suivante(); };
   const stop = fin => { clearTimeout(garde); joue = ""; etat = -1; if (au) au.pause(); if (fan) fan.pause(); if (fin && cadreYt) { cadreYt.remove(); cadreYt = null; } else cmd("pauseVideo"); };
   const piste = (z, plan, sans, fini) => {
     tourne = sans; apres = fini;
@@ -293,10 +297,10 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
     if (z.f) { liste.unshift(...[SC.PR, SC.PR2].map(u => [u + "audio/bgm/battle_" + z.f + ".mp3", z.b])); return secours(); }
     if (mis) mis = "";
     if (cadreYt) { if (yt) lance1(); } else lecteur(z.id);
-    garde = setTimeout(() => { if (etat !== 1) secours(); }, 9000);
+    veille(9000);
   };
   const temps = () => !joue ? null : mis === joue ? { t: au.currentTime, d: au.duration || 0 } : { t: ou, d: long };
-  const va = t => { if (mis === joue && au) au.currentTime = t; else { ou = t; cmd("seekTo", [t, true]); } };
+  const va = t => { if (mis === joue && au) { au.currentTime = t; niveau(); } else { ou = t; cmd("seekTo", [t, true]); } };
   const fanfare = () => { if (S.pmu || !S.vm || vite()) return; stop(); fan = fan || new Audio(SC.PR + "audio/bgm/bw/victory_trainer.mp3"); fan.currentTime = 0; niveau(); fan.play().catch(() => {}); };
   const branche = () => ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://cdn.jsdelivr.net"].forEach(u => { if (document.head.querySelector(`link[href="${u}"]`)) return; const l = document.createElement("link"); l.rel = "preconnect"; l.href = u; document.head.append(l); });
 

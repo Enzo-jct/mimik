@@ -1125,6 +1125,8 @@ html:has(.cb,.fin.v3d),html:has(.cb,.fin.v3d) body{overflow:hidden}
 .mzb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .mzb button{min-height:42px;border:0;background:#24262f;display:grid;place-items:center;cursor:pointer}
 .mzb svg{width:22px;height:22px;fill:#fff}.mzb button:hover{background:#ffcb05}.mzb button:hover svg{fill:#0d0d11}
+.mzm{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mzm button{min-height:38px;border:0;background:#24262f;color:#fff;font:italic 700 15px/1 var(--fo);cursor:pointer}.mzm [aria-pressed=true]{background:#ffcb05;color:#0d0d11}
 .mzk .field{width:100%;min-height:38px;padding:0 8px;border:0;border-radius:0;background:#22232a;color:#fff;font:italic 600 15px/1 var(--fo)}
 .bos .cbT h2{background:#d3202c}
 .bos .ar::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#3a0208d9,#3a020800 46%)}
