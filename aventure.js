@@ -25,7 +25,8 @@ window.AVENTURE = Y => {
   document.addEventListener("visibilitychange", () => { if (document.hidden && NU.t) pousse(); });
 
   const TALB = "hugepower purepower intimidate speedboost adaptability technician toughclaws moxie beastboost regenerator multiscale filter thickfat waterabsorb voltabsorb flashfire sapsipper lightningrod stormdrain motordrive drought drizzle sandstream snowwarning electricsurge psychicsurge grassysurge mistysurge guts protean tintedlens sniper serenegrace ironfist strongjaw megalauncher sharpness reckless punkrock transistor dragonsmaw waterbubble fluffy icescales furcoat stamina justified defiant competitive download magicguard magicbounce roughskin flamebody static cursedbody prankster galewings triage simple compoundeyes victorystar hustle parentalbond skilllink aerilate pixilate refrigerate galvanize shadowshield prismarmor wonderguard supremeoverlord swordofruin beadsofruin goodasgold purifyingsalt analytic toxicchain steamengine berserk angerpoint gluttony solarpower sandrush swiftswim chlorophyll slushrush poisonheal shedskin naturalcure noguard".split(" ").filter(a => T.has(a) && Dex.abilities.get(a).exists);
-  const NATS = "Adamant Modest Jolly Timid Bold Impish Calm Careful Brave Quiet Lonely Mild Naive Hasty Serious".split(" ");
+  const NATS = "Adamant Modest Jolly Timid Bold Impish Calm Careful Brave Quiet Lonely Mild Naive Hasty Serious".split(" "), NATF = "Rigide Modeste Jovial Timide Assuré Malin Calme Prudent Brave Discret Solo Doux Naïf Pressé Sérieux".split(" ");
+  const natF = n => NATF[NATS.indexOf(n)] || "Sérieux", natD = n => { const N = Dex.natures.get(n), s = k => STN[EV.indexOf(k)]; return N.plus ? `+10 % ${s(N.plus)}, −10 % ${s(N.minus)}` : "aucun effet"; };
   const APP = new Map(window.APPRENDS.split("\n").map(r => r.split("|"))), A64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_", CI = [...C.keys()], chif = x => A64.indexOf(x[0]) * 64 + A64.indexOf(x[1]);
   const lecons = k => { const l = APP.get(String(k)) || ""; return l[0] === "=" ? lecons(l.slice(1)) : (l.match(/..../g) || []).map(x => [chif(x), CI[chif(x.slice(2))]]); };
   const degats = m => { const M = Dex.moves.get(m); return M.category !== "Status" && (M.basePower > 0 || !!M.basePowerCallback || !!M.damage); };
@@ -569,6 +570,7 @@ window.AVENTURE = Y => {
   const diff = (a, b) => {
     if (a.lv !== b.lv) return ["niveau " + nb(a.lv) + " → " + nb(b.lv)];
     const s = statsM(a), t = statsM(b), l = s.map((x, i) => x !== t[i] && STN[i] + " " + nb(x) + " → " + nb(t[i])).filter(Boolean), i = a.i || {};
+    if (a.n !== b.n) l.unshift(natF(a.n) + " → " + natF(b.n));
     if (a.h !== b.h) l.push("PV " + nb(pvM(a)[0]) + " → " + nb(pvM(b)[0]));
     Object.entries(b.i || {}).forEach(([k, n]) => { if (i[k] && n !== i[k]) l.push("× " + i[k] + " → × " + n); });
     return l;
@@ -1045,7 +1047,7 @@ window.AVENTURE = Y => {
   const coul = h => h > .5 ? "#3fc655" : h > .2 ? "#ffcb05" : "#e3101c";
   const STX = { brn: "BRÛ", par: "PAR", psn: "PSN", tox: "TOX", slp: "SOM", frz: "GEL" };
   const signes = m => (m.c ? `<i class="chr" title="Chromatique">✦</i>` : "") + (m.sp ? `<i class="spe" title="Spécial : deux talents">Spécial</i>` : "");
-  const carteM = (m, i, o = {}) => { const [a, b] = pvM(m), q = o.non; return `<button class="mb${m.h ? "" : " ko"}${o.vif ? " vif" : ""}" data-c="rg" data-d="${o.a || "mb"}" data-i="${i}"${q ? " disabled" : ""}>${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${m.lv}${m.s ? ` <em class="s-${m.s}">${STX[m.s]}</em>` : ""}${o.t ? " " + o.t : ""}</small><span class="bp"><i style="width:${(m.h * 100).toFixed(1)}%;background:${coul(m.h)}"></i></span><span class="bx"><i style="width:${(Math.min(1, m.x) * 100).toFixed(0)}%"></i></span>${pochette(m)}</span><span class="mp">${m.h ? `<b>${nb(a)}</b>/${nb(b)}` : "K.O."}</span></button>`; };
+  const carteM = (m, i, o = {}) => { const [a, b] = pvM(m), q = o.non; return `<button class="mb${m.h ? "" : " ko"}${o.vif ? " vif" : ""}" data-c="rg" data-d="${o.a || "mb"}" data-i="${i}"${q ? " disabled" : ""}>${im(m)}<span class="mt"><b>${esc(nomC(m))}${signes(m)}</b><small>N.${m.lv}${o.t ? "" : " · " + natF(m.n)}${m.s ? ` <em class="s-${m.s}">${STX[m.s]}</em>` : ""}${o.t ? " " + o.t : ""}</small><span class="bp"><i style="width:${(m.h * 100).toFixed(1)}%;background:${coul(m.h)}"></i></span><span class="bx"><i style="width:${(Math.min(1, m.x) * 100).toFixed(0)}%"></i></span>${pochette(m)}</span><span class="mp">${m.h ? `<b>${nb(a)}</b>/${nb(b)}` : "K.O."}</span></button>`; };
   const cpM = (x, pp) => { const M = Dex.moves.get(x), y = ti(M.type); return `<span class="cpm" style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(x))}</b><small>${pct(M)}${pp === undefined ? "" : " · " + pp + "/" + ppMax(x) + " PP"}</small></span>`; };
   const penche = (m, x) => {
     const M = Dex.moves.get(x), s = statsM(m), a = s[1], b = s[3], d = Math.abs(a - b) / Math.max(a, b) < .08;
@@ -1076,8 +1078,8 @@ window.AVENTURE = Y => {
   const pochette = m => { const l = sacL(m); return l.length ? `<span class="poc">${bandeI(l, 12)}</span>` : ""; };
   const sacM = m => sacL(m).map(([k, n]) => `<li>${icP(k)}<span><b>${esc(nomI(k))}${n > 1 ? " × " + nb(n) : ""}</b><small>${esc(descI(k, n))}</small></span></li>`).join("");
   const ordre = m => rangs(esp({ id: m.k }).id, m.m);
-  const detail = (m, plus = "", edit) => { const s = statsM(m), mx = Math.max(...s), b = bases(m); return `<div class="dt"><div class="dh">${im(m, "gd")}<div><h3>${gros(nomC(m))}</h3><p>N.${m.lv}${m.fu ? " · " + esc(nP(m.k)) + " + " + esc(nP(m.fu)) : m.nom ? " · " + esc(nP(m.k)) : ""} ${signes(m)}</p>${tyr(typesM(m))}<p class="pw">Puissance <b>${nb(puiss(m))}</b></p></div></div>
-    <ul class="sts">${s.map((x, i) => `<li><small>${STN[i]}</small><i style="--w:${Math.max(3, x / mx * 100).toFixed(0)}%"></i><b>${nb(x)}</b><em>${b[i]}</em></li>`).join("")}</ul>
+  const detail = (m, plus = "", edit) => { const s = statsM(m), mx = Math.max(...s), b = bases(m), N = Dex.natures.get(m.n); return `<div class="dt"><div class="dh">${im(m, "gd")}<div><h3>${gros(nomC(m))}</h3><p>N.${m.lv}${m.fu ? " · " + esc(nP(m.k)) + " + " + esc(nP(m.fu)) : m.nom ? " · " + esc(nP(m.k)) : ""} ${signes(m)}</p>${tyr(typesM(m))}<p class="pw">Puissance <b>${nb(puiss(m))}</b></p><p class="nat">Nature <b>${natF(m.n)}</b> <small>${natD(m.n)}</small></p></div></div>
+    <ul class="sts">${s.map((x, i) => `<li${EV[i] === N.plus ? ' class="up"' : EV[i] === N.minus ? ' class="dn"' : ""}><small>${STN[i]}</small><i style="--w:${Math.max(3, x / mx * 100).toFixed(0)}%"></i><b>${nb(x)}</b><em>${b[i]}</em></li>`).join("")}</ul>
     <h4>Attaques${edit && m.m.length > 1 ? ` <small>${V.ord ? "Avec laquelle on l'échange ?" : "Touche deux attaques pour les échanger."}</small>` : ""}</h4><div class="cps4">${ordre(m).map(i => { const h = cpM(m.m[i], m.pp ? m.pp[i] : undefined); return edit && m.m.length > 1 ? `<button data-c="rg" data-d="ordc" data-i="${i}" aria-pressed="${V.ord === m.m[i]}">${h}</button>` : h; }).join("")}</div>
     <h4>${(m.pa || []).length ? "Talents" : "Talent"}</h4><ul class="tls">${[m.a, ...(m.pa || [])].map((t, i) => `<li${i ? ' class="p"' : ""}><b>${esc(nT(t))}</b><span>${esc(dT(t))}</span></li>`).join("")}</ul>
     ${sacM(m) ? `<h4>Objets</h4><ul class="sac">${sacM(m)}</ul>` : ""}${plus}</div>`; };
@@ -1132,7 +1134,7 @@ window.AVENTURE = Y => {
   const PASV = ["cap", "pas", "meg", "fus", "dfu", "mem", "pie", "ct"];
   const avant = (z, m, c) => { if (PASV.includes(c[0]) || !OBJ[c[0]].c(m, c[1], z)) return ""; const n = copie(m); OBJ[c[0]].f({ ...z, file: [], jl: [], t: [n] }, n, c[1], c[2]); return diff(m, n).map(t => "· " + t).join(" "); };
   const deja = (z, m, c) => avant(z, m, c) || dejaT(m, c);
-  const dejaT = (m, c) => { const s = statsM(m), n = c[0] === "vit" ? (m.v || [])[c[1]] : (m.i || {})[c[0] === "typ" ? "t" + c[1] : c[1]]; return c[0] === "ten" && c[1] in DUO ? n ? "· l'a déjà" : duo(m, c[1]) ? `· avec ${esc(duo(m, c[1]))}` : "" : c[0] === "ten" && TENC.includes(c[1]) && m.o && !tenue(m.o) ? `· remplace ${esc(nO(m.o))}` : c[0] === "ct" ? `· Attaque ${nb(s[1])}, Atq. Spé. ${nb(s[3])}` : ""; };
+  const dejaT = (m, c) => { const s = statsM(m), n = c[0] === "vit" ? (m.v || [])[c[1]] : (m.i || {})[c[0] === "typ" ? "t" + c[1] : c[1]]; return c[0] === "aro" ? `· ${natF(m.n)}, déjà la bonne` : c[0] === "ten" && c[1] in DUO ? n ? "· l'a déjà" : duo(m, c[1]) ? `· avec ${esc(duo(m, c[1]))}` : "" : c[0] === "ten" && TENC.includes(c[1]) && m.o && !tenue(m.o) ? `· remplace ${esc(nO(m.o))}` : c[0] === "ct" ? `· Attaque ${nb(s[1])}, Atq. Spé. ${nb(s[3])}` : ""; };
   const listeE = (z, o) => `<div class="eql">${z.t.map((m, i) => carteM(m, i, o ? o(m, i) : {})).join("")}</div>`;
   const ecranEv = z => {
     const e = z.file[0], m = e.u && z.t.find(q => q.u === e.u);
@@ -1296,5 +1298,5 @@ window.AVENTURE = Y => {
   const bilan = () => { QJ = Math.max(0, moiJ()); const z = rog(); return z && z.t ? `<div class="team"><div class="th"><div><b>L'équipe</b></div></div><ul>${z.t.map(m => `<li><img class="spr" src="${sprite(m.k)}" alt=""><span>${esc(nomC(m))}<small>N.${m.lv} · ${m.m.map(nC).join(", ")}</small></span></li>`).join("")}</ul></div>` : ""; };
   const accroche = () => { const a = G().rog.adv; return a.dit && a.y === "d" ? `<b>${esc(a.n)}</b> « ${esc(a.dit)} »` : ""; };
   rend(); compte();
-  return { recupere, sac: sacM, bande, journal, recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { RAID, chef, ultime, sublime, mieux, range, DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
+  return { recupere, sac: sacM, bande, journal, nature: n => natF(n) + " : " + natD(n) + ".", recolte: () => { const W = co(); if (W && W.js) recolte(W); }, agit, ecran, clic, saisie, nomme, apres, lance, retour, balles, boutons, bilan, compte, accroche, BIO, test: { RAID, chef, ultime, sublime, mieux, range, DUO, duo, duos, ALP, alpha, TEN, TENC, pile1, fusion, parties, casier, recolte, vrai, libres, tals, passif, mystere, cree, jeu, tirage, prepare, puiss, propre, GA, RELS, MAL, MYS, offre, fusion, nivV, capV, RACINES, cout0, lecons, butin, boutique, hasard, honore, vide, places, get RG() { return RG; }, set RG(x) { RG = x; } } };
 };
