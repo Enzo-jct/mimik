@@ -11,13 +11,13 @@ window.GACHA = K => {
   const solde = () => RG().gt - RG().gd, garantie = () => MAX5 - (RG().gd - RG().gp);
   const accueil = () => { const r = RG(); if (r.gc) return; r.gc = 1; r.gt += 10 + Object.values(r.rec).reduce((a, v) => a + Math.floor(v / 10), 0); garde(); };
   const tire = n => {
-    const r = RG(), b = banniere(), o = [];
+    const r = RG(), b = banniere(), o = [], own = R3.filter(fiche0);
     if (solde() < n) return o;
     for (let i = 0; i < n; i++) {
       r.gd++;
-      const x = Math.random(), e = r.gd - r.gp >= MAX5 || x < TAUX[0] ? 5 : r.gd - r.g4 >= 10 || x < TAUX[1] ? 4 : 3, k = e === 5 ? b.k : e === 4 ? de1(Math.random() < .6 ? b.l : R4) : de1(R3), c = Math.random() < (e === 5 ? .06 : .02), nv = !fiche0(k), q = nv ? 1 : DOU[e];
+      const x = Math.random(), e = r.gd - r.gp >= MAX5 || x < TAUX[0] ? 5 : r.gd - r.g4 >= 10 || x < TAUX[1] ? 4 : 3, k = e === 5 ? b.k : e === 4 ? de1(Math.random() < .6 ? b.l : R4) : de1(own.length && Math.random() < .5 ? own : R3), c = Math.random() < (e === 5 ? .06 : .02), nv = !fiche0(k), q = nv ? 1 : DOU[e];
       if (e === 5) r.gp = r.gd; if (e > 3) r.g4 = r.gd;
-      debloque({ k, a: de1(P.get(k).tal), c }, q); o.push({ k, r: e, c, nv, b: q });
+      debloque({ k, a: de1(P.get(k).tal), c }, q, 1); o.push({ k, r: e, c, nv, b: q });
     }
     garde(1); return o;
   };

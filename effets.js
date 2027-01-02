@@ -257,7 +257,7 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
 
   let cadreYt = null, yt = 0, vu = "", au = null, fan = null, joue = "", mis = "", garde = 0, etat = -1, liste = [], boucle = 0, tourne = false, apres = null, tours = 0, ou = 0, long = 0;
   const cmd = (f, a) => { if (cadreYt && cadreYt.pret && cadreYt.contentWindow) cadreYt.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
-  const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT("vmu")); cmd("setVolume", [Math.min(100, S.vm * FORT("vmu"))]); if (au) au.volume = v; if (fan) fan.volume = v; };
+  const niveau = () => { const v = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()); cmd("setVolume", [Math.min(100, S.vm * FORT())]); if (au) au.volume = v; if (fan) fan.volume = v; };
   const lance1 = () => { if (vu === joue) cmd("playVideo"); else { vu = joue; etat = -1; ou = long = 0; cmd("loadVideoById", [{ videoId: joue, suggestedQuality: "tiny" }]); } niveau(); };
   addEventListener("message", e => {
     if (!cadreYt || e.source !== cadreYt.contentWindow || typeof e.data !== "string") return;
@@ -282,7 +282,7 @@ else if(K==21){float y=abs(p.y),g=.5-.5*cos(min(u*2.4,1.)*3.14159)-S(.7,1.,u),x=
   };
   const lit = () => { niveau(); au.play().catch(e => { if (e.name === "NotAllowedError") addEventListener("pointerdown", () => { if (joue && joue === mis) au.play().catch(() => {}); }, { once: true }); }); };
   const suivante = () => { if (!joue) return; if (!liste.length) { garde = setTimeout(() => { if (joue && apres) apres(); }, 6000); return; } mis = joue; [au.src, boucle] = liste.shift(); tours = 0; lit(); };
-  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (!joue) return; if (tourne || !apres || !tours++) { au.currentTime = boucle; au.play().catch(() => {}); } else { tours = 0; apres(); } }; au.ontimeupdate = () => { const r = au.duration - au.currentTime; if (tours && !tourne && apres && r < 4) au.volume = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT("vmu")) * Math.max(0, r / 4); }; au.onerror = suivante; } suivante(); };
+  const secours = () => { clearTimeout(garde); if (!au) { au = new Audio(); au.onended = () => { if (!joue) return; if (tourne || !apres || !tours++) { au.currentTime = boucle; au.play().catch(() => {}); } else { tours = 0; apres(); } }; au.ontimeupdate = () => { const r = au.duration - au.currentTime; if (tours && !tourne && apres && r < 4) au.volume = Math.min(1, (S.vm / 100) ** 1.4 * .8 * FORT()) * Math.max(0, r / 4); }; au.onerror = suivante; } suivante(); };
   const stop = fin => { clearTimeout(garde); joue = ""; etat = -1; if (au) au.pause(); if (fan) fan.pause(); if (fin && cadreYt) { cadreYt.remove(); cadreYt = null; } else cmd("pauseVideo"); };
   const piste = (z, plan, sans, fini) => {
     tourne = sans; apres = fini;
