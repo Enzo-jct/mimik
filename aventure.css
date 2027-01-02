@@ -92,6 +92,8 @@
 .sts li:not(:has(em)){grid-template-columns:74px minmax(0,1fr) 34px}
 .sts small{color:#c3c6d2;font-size:13px;white-space:nowrap}
 .sts i{height:8px;background:linear-gradient(90deg,var(--j) var(--w),#343742 0)}
+.sts .up small{color:#ff8a7a}.sts .up small::after{content:" ▲"}.sts .dn small{color:#7fb4ff}.sts .dn small::after{content:" ▼"}
+.nat b{font:italic 800 17px/1 var(--fo)}.nat small{color:#c3c6d2;font-size:13px}
 .sts b{text-align:right}.sts em{font-style:normal;font-size:12px;color:#9a9daa;text-align:right}
 .tlx{display:grid;gap:4px;margin-top:12px}
 .tlx button{display:grid;gap:2px;border:0;border-left:4px solid #4b4e5b;background:#24262f;padding:8px 10px;text-align:left}
@@ -511,4 +513,6 @@ html.tirage{overflow:hidden}
 .dep .jou{flex-wrap:nowrap;gap:3px;margin-bottom:6px}.dep .jou span{flex:1 1 0;min-width:0;padding:3px 6px 3px 3px;gap:5px}.dep .jou .pion{width:24px;height:24px}.dep .jou b{font-size:15px;overflow:hidden;text-overflow:ellipsis}.dep .jou small{display:none}
 .dep .sauv{margin-bottom:6px}.dep .pla{min-height:60px}.dep .rep{grid-template:"b e" auto "q q" 30px/auto minmax(0,1fr);gap:1px 9px;padding:4px 8px 3px 10px}.dep .rep b{grid-area:b;white-space:nowrap}.dep .rep em{grid-area:e;padding-right:26px}.dep .rep small{display:none}.dep .cq{grid-area:q;height:30px;margin:0;padding:0}.dep .cq .mi{flex-basis:29px;height:30px}.dep .eff{height:34px}
 }
-@media (max-width:699px){.run>.jnl{position:fixed;top:71px}.jnl button{padding:4px 10px 5px;font-size:13px}.flt.flt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flt.flt>*{width:100%;min-width:0}.ptl span,.ptl small{display:none}.ptl button{flex:1 1 0}}
+.run>.jnl button{font-size:calc(14px/var(--rzj,1));padding:.3em .8em .4em}
+.run>.jnl{position:fixed;top:calc(72px/var(--rzj,1));left:max(12px,3vw/var(--rzj,1))}.cb:has(.fic)>.jnl{display:none}
+@media (max-width:699px){.jnl button{padding:4px 10px 5px;font-size:13px}.flt.flt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flt.flt>*{width:100%;min-width:0}.ptl span,.ptl small{display:none}.ptl button{flex:1 1 0}}
