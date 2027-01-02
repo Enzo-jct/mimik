@@ -410,7 +410,7 @@ window.COMBAT = X => {
   const nomM = m => { const n = nP(m), c = cote(), autre = G().ordre.length === 2; return m.s === c ? n : RG(1) && m.s % 2 ? n + (G().rog.adv.y === "s" ? " sauvage" : " adverse") : c >= 0 && autre ? n + " adverse" : n + " " + de(maitre(m.s)).replace(/^de /, "de "); };
 
   const ZIK = EFFETS.zik;
-  const theme = () => { const g = G(), l = g.zik ? ZIK.filter(x => x.id === g.zik) : g.gen ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[g.graine[1] % l.length]; };
+  const theme = () => { const g = G(), l = g.zik ? ZIK.filter(x => x.id === g.zik) : g.gen ? ZIK.filter(x => x.g === g.gen) : ZIK; return l[(g.graine ? g.graine[1] : rand(999)) % l.length]; };
   const lieu = () => { const g = G(), l = Object.keys(SC.LIEUX); return g.lieu || theme().d || l[g.graine[0] % l.length]; };
   const decor = k => `<img class="dec" src="decors/${k}.webp" alt=""><div class="cha"></div><div class="vo"></div>`;
   const LOIN3 = [[24, 1], [66, 1]], LOIN4 = [[20, 1], [50, 0], [80, 1]];
@@ -454,11 +454,43 @@ window.COMBAT = X => {
   const grand = () => { const a = RG(1) && G().rog.adv; return !a ? "" : a.alp ? a.rev ? "Revanche" : "Raid" : a.bos ? "Boss" : a.riv ? "Rival" : a.cha ? "Champion" : ""; };
   const entree = async () => {
     if (CB.vite || calme.matches || document.hidden) return;
-    const a = G().rog.adv, t = grand(), x = a.l[0], d = document.createElement("div"), c = CB;
-    d.className = "bsi" + (a.alp ? " alf" : a.bos ? "" : " dr2"); d.style.setProperty("--d", (a.alp ? 3300 : 2300) * rap() + "ms");
-    d.innerHTML = `${a.alp ? "<s></s><s></s>" : ""}<i></i><i></i><img src="${a.bos ? art(x.k) : SD + "sprites/trainers/" + a.spr + ".png"}" alt=""><div>${gros(t)}<p>${esc(a.bos ? PKI.get(x.k).n : a.n)}</p><small>${a.bos ? `Niveau ${x.lv}${a.alp ? " · 3 phases<br>" + (a.rev ? "Dernière chance" : aPlusieurs() ? "Vous tous contre lui" : "Impossible à attraper") : x.bar > 1 ? ` · ${x.bar} barres de vie` : ""}` : `${a.l.length} Pokémon`}</small></div>`;
-    $("arene").querySelector(".cb").append(d); bruit("fissure"); setTimeout(() => d.isConnected && bruit("fort"), (a.alp ? 1500 : 420) * rap());
-    await dodo(a.alp ? 3300 : 2300); if (!c.mort) d.remove();
+    const a = G().rog.adv, t = grand(), d = document.createElement("div"), c = CB;
+    d.className = "bsi dr2"; d.style.setProperty("--d", 2300 * rap() + "ms");
+    d.innerHTML = `<i></i><i></i><img src="${SD}sprites/trainers/${a.spr}.png" alt=""><div>${gros(t)}<p>${esc(a.n)}</p><small>${a.l.length} Pokémon</small></div>`;
+    $("arene").querySelector(".cb").append(d); bruit("fissure"); setTimeout(() => d.isConnected && bruit("fort"), 420 * rap());
+    await dodo(2300); if (!c.mort) d.remove();
+  };
+  const PRISME = ["#ff5a4f", "#ffb02e", "#ffe14d", "#5fe08a", "#4fd0ff", "#7f8bff", "#e07bff"];
+  const faille = () => { const p = (r, k) => Array.from({ length: 26 }, (_, i) => { const a = i * Math.PI / 13, q = (i % 2 ? .3 : .62 + Math.random() * .38) * r; return (i ? "L" : "M") + (Math.cos(a) * q).toFixed(1) + " " + (Math.sin(a) * q * k).toFixed(1); }).join("") + "z"; return `<svg viewBox="-100 -34 200 68" aria-hidden="true"><path d="${p(98, .3)}" fill="#08060a"/><path d="${p(66, .27)}" fill="var(--t)"/><path d="${p(38, .25)}" fill="#fff6e4"/></svg>`; };
+  const surgit = async (m, B) => {
+    const a = G().rog.adv, c = CB, x = a.l[0], n = nP(m), T = a.ult ? 5200 : a.alp ? 4300 : 3300, cb = $("arene").querySelector(".cb"), s = cb.querySelector(".scn"), d = document.createElement("div"), h = document.createElement("div"), t0 = a.ult ? 3600 : 0, y = TYX[ti(tyM(m)[0])][1];
+    let fini = false;
+    const t1 = performance.now();
+    const pas = async u => { const t = performance.now(), r = (t0 + T * u) * rap() - t + t1; if (fini || c.mort || r < 5) return; await dodo(r / rap()); if (performance.now() - t < r * .8) fini = true; };
+    const om = [...B.d.querySelectorAll(".om,.pi,.et")], cache = (e, ms) => e.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms * rap() });
+    d.className = h.className = "srg" + (a.alp ? " alf" : "") + (a.ult ? " ult" : "");
+    [d, h].forEach(e => { e.style.cssText = `--d:${T * rap()}ms;--w:${t0 * rap()}ms;--t:${y};--n:${Math.max(5, n.length)};--x:${B.x}px;--y:${B.b}px`; });
+    d.innerHTML = `<i class="nui"></i>${a.ult ? '<i class="rai"></i>' : ""}<div class="nom"><b>${[...n].map((l, i) => `<u style="--i:${i};--c:${a.ult ? PRISME[i % 7] : "#ffeccb"}">${l === " " ? "&nbsp;" : esc(l)}</u>`).join("")}</b></div><div class="fai">${faille()}</div>`;
+    h.classList.add("dev"); h.innerHTML = `<i></i><i></i>${a.ult ? `<div class="eve"><img src="${art(800)}" alt=""><p>Il a mangé la lumière</p></div>` : ""}<div class="brg">${gros(grand())}<p><b>Niveau ${x.lv}</b> ${a.alp ? "3 phases. " + (a.rev ? "Dernière chance." : aPlusieurs() ? "Vous tous contre lui." : "Impossible à attraper.") : x.bar > 1 ? x.bar + " barres de vie. Casse-les pour l'attraper." : ""}</p></div>`;
+    const monte = B.i.animate([{ transform: "translateY(102%)", clipPath: "inset(-10% -30% 102% -30%)", filter: "brightness(0)" }, { transform: "translateY(64%)", clipPath: "inset(-10% -30% 64% -30%)", filter: "brightness(0)", offset: .3 }, { transform: "translateY(58%)", clipPath: "inset(-10% -30% 58% -30%)", filter: "brightness(0)", offset: .5 }, { transform: "translateY(0)", clipPath: "inset(-10% -30% 0% -30%)", filter: "brightness(0)", easing: "linear" }], { duration: T * .34 * rap(), delay: (t0 + T * .24) * rap(), fill: "both", easing: "cubic-bezier(.3,0,.2,1)" });
+    om.forEach(e => cache(e, t0 + T * .6));
+    s.insertBefore(d, s.querySelector(".mon")); cb.append(h); cb.classList.add("srgi");
+    const roc = k => { gerbe(B.x, B.b, k, 620 * (B.H / 900 + .4), ["#1c1715", "#6b5a4c", "#3b2f2a"], "roc", { g: 1500, a: -1.57, e: 1, l: 2, s: 2.2 }); FX.secoue(7); };
+    if (a.ult) { bruit("fissure"); await pas(-.4); if (!fini) bruit("brille"); await pas(-.12); if (!fini) bruit("fort"); await pas(0); }
+    if (!fini) { bruit("fissure"); FX.secoue(12); roc(10); }
+    await pas(.2); if (!fini) { bruit("earthquake", { max: 1500 }); roc(16); }
+    await pas(.32); if (!fini) roc(12);
+    await pas(.46); if (!fini) roc(22);
+    await pas(.59);
+    monte.cancel();
+    if (!fini) {
+      crie(m, a.alp); bruit("fort"); FX.image(110); FX.secoue(26); FX.voile("#fff", 420); FX.cadre(B.x, B.b - B.h * .45, a.alp ? 1.3 : 1.7, T * .46, .84);
+      B.i.animate([{ filter: "brightness(9)" }, { filter: "none" }], { duration: 480 * rap() });
+      fx(6, B.x, B.b - 6, B.h * 5, B.h * 1.5, 700, a.ult ? PAL[13] : PAL[ti(tyM(m)[0])] || PAL[0]); gerbe(B.x, B.b - B.h / 2, 30, 760, a.ult ? [PRISME[0], PRISME[2], PRISME[4]] : ["#fff", y, "#ffeccb"], "losange", { l: 1.8 });
+      if (fiM(m).c) bruit("brille", { dl: 300 });
+    }
+    await pas(1);
+    d.remove(); h.remove(); cb.classList.remove("srgi");
   };
   const titre = () => { const h = $("arene").querySelector(".cbT h2"); if (h) h.innerHTML = RG(1) ? `Vague <b>${G().rog.v}</b>` : CB.tour ? `Tour <b>${CB.tour}</b>` : ""; };
   const bandeau = () => {
@@ -560,7 +592,7 @@ window.COMBAT = X => {
     d.hidden = !m || m.ko;
     if (!m) return;
     const pk = pkDe(m.sp), cle = m.i + "-" + pk.id;
-    if (d._i !== cle) { d._i = cle; d._st = ""; d.innerHTML = `${mug(m)}<span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i><i class="mq"></i></span><span class="ch"></span><span class="bs"></span><span class="tg"></span>`; }
+    if (d._i !== cle) { d._i = cle; d._st = ""; d.innerHTML = `${mug(m)}<span class="nm"></span><span class="hp"><i class="tr"></i><i class="pv"></i><i class="mq"></i></span><span class="ch"></span><span class="bs"></span><span class="tg"></span><span class="obs"></span>`; }
     const [, a, b, n, z, t] = d.children, [v, mx] = m.pv && s === cote() ? m.pv.split("/").map(Number) : [Math.ceil(m.hp), 0], ty = m.tera ? [m.tera] : m.ty || tyM(m), q = perte(m), h = etiquettes(m);
     d.style.setProperty("--n", nP(m).length);
     a.innerHTML = `<b>${esc(nP(m))}</b>${SEXE[m.g] || ""}${m.lv !== 100 ? `<small>N.${m.lv}</small>` : ""}`;
@@ -575,6 +607,7 @@ window.COMBAT = X => {
     compte(n, v, x => `<b>${x}</b><small>${mx ? "/" + mx : "%"}</small>`);
     z.innerHTML = tyr(ty);
     if (t._h !== h) { t.innerHTML = h; t._h = h; }
+    if (RG(1)) { const o = d.lastChild, w = AV.bande(joueur(m), (G().ordre.length > 2 && !(G().al && s === 1) ? 7 : 11) - (innerWidth < 700 ? 3 : 0)); if (o._h !== w) { o.innerHTML = w; o._h = w; d.classList.toggle("avo", !!w); } }
     if (m.st && d._st !== m.st && t.firstChild) t.firstChild.classList.add("neu");
     d._st = m.st;
   };
@@ -635,7 +668,7 @@ window.COMBAT = X => {
   const musique = () => {
     const g = G(), la = X.vue() === "arene" && !!g, fixe = ZIK.find(x => x.id === S.pjuk), voulu = la && g.zik && (g.mode === "pnuz" || g.zif) && ZIK.find(x => x.id === g.zik);
     if (!la) MZ.z = null;
-    if (MZ.off || S.pmu || !S.vm || !la || !(RG(1) && g.rog.ph !== "fin") && (!CB || g.phase !== "combat" || CB.b.ended && !CB.joue)) { FX.stop(!la); return barre(); }
+    if (MZ.off || S.pmu || !S.vm || !la || !(g.rog && g.rg !== 2 && g.rog.ph !== "fin") && (!CB || g.phase !== "combat" || CB.b.ended && !CB.joue)) { FX.stop(!la); return barre(); }
     const z = MZ.z = fixe || voulu || MZ.z || theme();
     if (MZ.h[MZ.h.length - 1] !== z.id) MZ.h = MZ.h.filter(x => x !== z.id).concat(z.id).slice(-60);
     if (FX.etat().joue !== z.id) silence();
@@ -693,6 +726,7 @@ window.COMBAT = X => {
     const B = centre(m);
     if (dj) return dodo(120);
     if (!B || CB.vite || calme.matches) { crie(m); return dodo(620); }
+    if (sv && G().rog.adv.bos && q.s === 1 && !document.hidden) { await Promise.race([SC.charge(vu(m)).catch(() => {}), dodo(1500)]); return surgit(m, B); }
     if (sv) { crie(m); bouge(B.i, [{ transform: "translateX(180px)", filter: "brightness(0)", opacity: 0 }, { transform: "translateX(0)", filter: "brightness(0)", opacity: 1, offset: .6 }, { transform: "none", filter: "none" }], 620); if (fiM(m).c) { bruit("brille", { dl: 420 }); setTimeout(() => gerbe(B.x, B.y, 26, 300, ["#fff", "#ffe27a", "#7fe0ff"], "etoile", { l: 1.6 }), 460); } return dodo(720); }
     bruit("jette");
     const g = B.d.classList.contains("dos") ? -30 : B.W + 30, y0 = B.H * .5, y1 = B.b - 34;
@@ -1027,7 +1061,7 @@ window.COMBAT = X => {
     const bs = Object.keys(BO).filter((k, i) => i < 5 || m.bo[k]).map((k, i) => { const w = m.bo[k] || 0, b = i < 5 ? pk.s[i + 1] : 0; return `<li class="${w > 0 ? "up" : w < 0 ? "dn" : ""}"><small>${i < 5 ? STN[i + 1] : BO[k][0].replace(/^(L'|La )/, "")}</small><i style="--w:${b ? Math.min(100, b / 1.8) : 50}%;--c:${b ? ton(b) : "#8d909c"}"></i><b>${b ? moi ? p.getStat(k, false, true) : b : ""}</b>${w ? `<em>${mult(k, w)}</em>` : "<em></em>"}</li>`; }).join("");
     const cp = (moi ? p.moveSlots.filter(z => voit(p, z.id)).map(z => [z.id, z.pp + "/" + z.maxpp]) : v.map(z => [z, ""])).map(([z, n]) => { const M = D().moves.get(z), y = ti(M.type); return `<li style="--t:${TYX[y][1]}">${rond(y)}<b>${esc(nC(z))}</b><em>${n}</em><small><span>${pct(M)}</span>${moi ? vu(z) : ""}${esc((C.get(z) || {}).d || "")}</small></li>`; }).join("");
     const tal = moi ? toID(p.ability) : m.tal ? toID(m.tal) : "", ob = moi ? toID(p.item) : m.item ? toID(m.item) : "", dit = (t, n, d) => `<div class="fid"><small>${t}</small><b>${n}</b>${d ? `<p>${esc(d)}</p>` : ""}</div>`;
-    return `<div class="fic gde" data-o="${s}-${c}" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><div class="fia"><img src="${art(pk.id)}" alt=""><h3 style="--n:${nP(m).length}">${gros(nP(m))}</h3><span class="tys">${ty.map(t => bad(ti(t))).join("")}</span><div class="fiv"><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><b>${m.pv && moi ? m.pv.replace("/", " / ") + " PV" : Math.ceil(m.hp) + " %"}</b></div>${ef ? `<ul class="efs">${ef}</ul>` : ""}${face}${z < 0 ? "" : `<div class="fiq"><button class="bt" data-c="fi" data-pl="${pas(-1)}" data-f="-1" aria-label="Pokémon d'avant"><b>‹</b></button>${offs[z] ? `<button class="bt gd" data-c="${offs[z]}" data-d="${z}"><b>Envoyer</b></button>` : `<p>${m.ko ? "K.O." : "Impossible de l'envoyer"}</p>`}<button class="bt" data-c="fi" data-pl="${pas(1)}" data-f="1" aria-label="Pokémon d'après"><b>›</b></button></div>`}</div><div class="fib"><div class="fit"><h4>${moi ? "Ses stats" : "Ses stats de base"}</h4><ul class="sts">${bs}</ul></div><div class="fit fai">${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}</div><div class="fit duo2">${dit("Talent", tal ? nT(tal) : "Inconnu", tal ? (T.get(tal) || {}).d : x.p.tal.map(nT).join(", "))}${dit("Objet", ob ? icone(ob) + nO(ob) : moi ? "Aucun" : m.item === null ? "Inconnu" : "Plus rien", ob ? ((O.get(ob) || {}).d || "").replace(/^Objet à tenir\. /, "") : "")}${RG(1) && p.set.mo && Object.keys(p.set.mo.i || {}).length ? `<div class="fid"><small>Tout ce qu'il porte</small><ul class="sac">${AV.sac({ i: p.set.mo.i })}</ul></div>` : ""}${dit("Vitesse", moi ? p.getStat("spe", false, false) : "au plus " + sp(bp), moi ? "" : "Sans compter un objet ou un bonus")}</div><div class="fit"><h4>${moi ? "Ses attaques" : "Attaques déjà vues"}</h4>${cp ? `<ul class="fcp">${cp}</ul>` : `<p>Aucune pour l'instant.</p>`}</div></div></div>`;
+    return `<div class="fic gde" data-o="${s}-${c}" style="--k:${teinte(s)}"><button class="bt" data-c="fi"><b>Fermer</b></button><div class="fia"><img src="${art(pk.id)}" alt=""><h3 style="--n:${nP(m).length}">${gros(nP(m))}</h3><span class="tys">${ty.map(t => bad(ti(t))).join("")}</span><div class="fiv"><span class="hp"><i class="pv" style="width:${m.hp}%;background:${coulPv(m.hp)}"></i></span><b>${m.pv && moi ? m.pv.replace("/", " / ") + " PV" : Math.ceil(m.hp) + " %"}</b></div>${ef ? `<ul class="efs">${ef}</ul>` : ""}${face}${z < 0 ? "" : `<div class="fiq"><button class="bt" data-c="fi" data-pl="${pas(-1)}" data-f="-1" aria-label="Pokémon d'avant"><b>‹</b></button>${offs[z] ? `<button class="bt gd" data-c="${offs[z]}" data-d="${z}"><b>Envoyer</b></button>` : `<p>${m.ko ? "K.O." : "Impossible de l'envoyer"}</p>`}<button class="bt" data-c="fi" data-pl="${pas(1)}" data-f="1" aria-label="Pokémon d'après"><b>›</b></button></div>`}</div><div class="fib"><div class="fit"><h4>${moi ? "Ses stats" : "Ses stats de base"}</h4><ul class="sts">${bs}</ul></div><div class="fit fai">${li(z => z > 1, "Craint")}${li(z => z > 0 && z < 1, "Résiste à")}${li(z => !z, "Insensible à")}</div><div class="fit duo2">${dit("Talent", tal ? nT(tal) : "Inconnu", tal ? (T.get(tal) || {}).d : x.p.tal.map(nT).join(", "))}${dit("Objet", ob ? icone(ob) + nO(ob) : moi ? "Aucun" : m.item === null ? "Inconnu" : "Plus rien", ob ? ((O.get(ob) || {}).d || "").replace(/^Objet à tenir\. /, "") : "")}${RG(1) && p.set.mo && Object.keys(p.set.mo.i || {}).length ? `<div class="fid"><small>Tout ce qu'il porte</small><ul class="sac">${AV.sac({ i: p.set.mo.i, v: (p.set.mo.v || []).map(x => Math.round((x - 1) * 10)) })}</ul></div>` : ""}${dit("Vitesse", moi ? p.getStat("spe", false, false) : "au plus " + sp(bp), moi ? "" : "Sans compter un objet ou un bonus")}</div><div class="fit"><h4>${moi ? "Ses attaques" : "Attaques déjà vues"}</h4>${cp ? `<ul class="fcp">${cp}</ul>` : `<p>Aucune pour l'instant.</p>`}</div></div></div>`;
   };
   const finHtml = () => {
     const g = G(), w = gagnants(), c = cote(), k = Object.entries(CB.kos).sort((a, b) => b[1] - a[1])[0], best = k && k[0].split("-").map(Number), m = best && CB.c[best[0]].eq[best[1]], t = !w.length ? "Égalité" : (c < 0 ? w.some(i => humain(g.ordre[i])) : w.includes(c)) ? "Victoire" : "Défaite", tr = m && joueur(m).transformed;
@@ -1264,7 +1298,7 @@ window.COMBAT = X => {
     dernier = b;
     bruit({ sac: "retour", recu: "retour", opt: "retour", fi: "retour", roule: "crante" }[k] || "clic");
     if (g.phase === "nuz") return MO.clicNuz(b);
-    if (g.phase === "rog") return AV.clic(b);
+    if (g.phase === "rog" || d === "jnl") return AV.clic(b);
     if (g.phase === "equipe") {
       if (["cou", "reg", "roue", "ser"].includes(k)) return act("f", [k, d]);
       const j = monJ(), x = E.i >= 0 && g.eq[j] && g.eq[j][E.i] && plein(g.eq[j][E.i]), ko = b.closest(".sheet") && b.closest(".sheet").querySelector(".ko");
@@ -1396,7 +1430,7 @@ window.COMBAT = X => {
     compte: () => AV.compte(),
     recupere: c => AV.recupere(c),
     calme: musique,
-    fort: () => FX.niveau(),
+    fort: () => S.vm && FX.etat().joue ? FX.niveau() : musique(),
     peint() {
       const g = G(), a = $("arene"), k = g.phase + (g.phase === "combat" ? g.cid : ""), r = ecran && ecran !== k && !(RG(1) && g.rog.v % 10 !== 1) && !calme.matches && !document.hidden && a.offsetParent ? rideau() : null;
       ecran = k;
@@ -1424,9 +1458,10 @@ window.COMBAT = X => {
         return g.mode === "pfou" ? MO.ecranFou() : atelier();
       }
       suit();
-      if (etatG !== g.cid) { etatG = g.cid; dessus = ""; dresse(); musique(); if (grand() && !CB.fait) CB.q.unshift(["", "mkboss"]); }
+      if (etatG !== g.cid) { etatG = g.cid; dessus = ""; dresse(); musique(); if (grand() && !G().rog.adv.bos && !CB.fait) CB.q.unshift(["", "mkboss"]); }
       else if (!CB.joue) outils();
       if (CB.q.length) joue(); else if (!CB.joue) panneau();
+      if (RG(1)) AV.journal();
     },
     bilan() {
       const g = G(), k = g.kos || {};

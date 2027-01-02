@@ -18,6 +18,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a0c'/%3E%3Cpath d='M32 2l7 17 18-7-7 18 14 9-17 5 2 18-17-11-17 11 2-18-17-5 14-9-7-18 18 7z' fill='%23e3101c'/%3E%3Cpath d='M15 48V17h9l8 14 8-14h9v31h-8V31l-9 14-9-14v17z' fill='%23ffeccb' stroke='%230b0a0c' stroke-width='3' paint-order='stroke'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="monde/monde.js?v=17">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js">
+<link rel="preload" href="monde/monde.bin?v=3" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("uc-fond")!=="light")document.documentElement.classList.add("dark");const m=JSON.parse(localStorage.getItem("undercover2")||"{}").mode;if(/^a/.test(m))document.documentElement.classList.add("poke","ani");else if(/^r(cl|in|ha|du|nz|co)$/.test(m))document.documentElement.classList.add("poke","av");else if(/^z/.test(m))document.documentElement.classList.add("poke","zik");else if(/^p(?!laf)/.test(m))document.documentElement.classList.add("poke")}catch(e){}</script>
 <style>
@@ -2079,7 +2082,7 @@ html.poke #fun:has(.cd) #funBox>.cd{grid-column:1;grid-row:1/span 3;height:92px;
   <div class="sheet">
     <h3>Le site</h3>
     <div class="ligne"><span>Ambiance</span><div class="seg" id="jour"><button data-j="light">Jour</button><button data-j="dark">Nuit</button></div></div>
-    <div class="ligne"><span>Musique du menu</span><div class="seg" id="zic"><button data-z="1">Oui</button><button data-z="">Non</button></div></div>
+    <div class="ligne"><span>Musique de Mimik</span><div class="seg" id="zic"><button data-z="1">Oui</button><button data-z="">Non</button></div></div>
     <div class="ligne"><span>Intro à chaque visite</span><div class="seg" id="intr"><button data-z="1">Oui</button><button data-z="">Non</button></div></div>
     <button class="mini" id="revoir2" hidden>Revoir l'intro</button>
   </div>
@@ -2477,7 +2480,7 @@ const isU = m => isP(m) || isZ(m) || isA(m) || isV(m);
 const uni = m => isP(m) ? "poke" : isZ(m) ? "bt" : isA(m) ? "an" : isV(m) ? "av" : "soir";
 const DERN = { soir: "mm", poke: "pm", bt: "zm", an: "am", av: "vm0" };
 if (!isV(S.vm0)) S.vm0 = "rcl";
-const VER = 30;
+const VER = 31;
 const MUS = [], OEU = [], SPECIA = [];
 const lisMusiques = () => {
   MUSIQUES.split("\n").forEach(r => {
@@ -5530,7 +5533,7 @@ const lisAnimes = () => {
 let cbt = null, cbtP = null;
 const style = u => new Promise((ok, ko) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; l.onload = ok; l.onerror = ko; document.head.append(l); });
 const script = u => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = ko; document.head.append(s); });
-const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=8"), script("effets.js?v=6"), script("modes.js?v=12"), script("apprends.js?v=1"), script("gacha.js?v=7"), script("aventure.js?v=16"), script("combat.js?v=25"), style("combat.css?v=20"), style("aventure.css?v=10")]).then(() => {
+const combat = () => cbtP || (cbtP = Promise.all([script("moteur.js?v=3"), script("equipes.js?v=1"), script("sons.js?v=1"), script("scene.js?v=9"), script("effets.js?v=7"), script("modes.js?v=12"), script("apprends.js?v=1"), script("gacha.js?v=8"), script("aventure.js?v=17"), script("combat.js?v=26"), style("combat.css?v=21"), style("aventure.css?v=11")]).then(() => {
   cbt = COMBAT({ get G() { return G; }, get R() { return R; }, script, randomLook, vue: () => page || atelierOn || home ? "" : view, $, esc, rand, shuffle, S, save, PK, PKI, TY, icoT, STN, ton, badge, cri, sprite, name, pion, commit, act, win, online, me, parti, total, six, camps, boss, quiEst, mou, and, silence: () => { konoha(false); }, accueil: goHome, isHost, victoire, troisD: () => !!V3, change, nuage: { uid: () => ACC.user && ACC.prof ? ACC.user.uid : "", lis: async () => { const r = await fb(), d = await r.F.getDoc(r.F.doc(r.db, "users", ACC.user.uid)); return d.exists() ? d.data().aventure : ""; }, ecris: t => fb().then(r => r.F.updateDoc(r.F.doc(r.db, "users", ACC.user.uid), { aventure: t })) } });
   if (G && CBT(G.mode)) paint();
 }).catch(() => { cbtP = null; $("arene").innerHTML = '<p class="attente">Le combat ne se charge pas. Vérifie ta connexion, puis recharge la page.</p>'; }));
@@ -6426,7 +6429,7 @@ function menuOpen(on) {
   if (enCours() && (home || view === "lobby")) it.push(["resume", reprise()]);
   it.push(["regles", "Règles"], ["reglages", "Réglages"]);
   it.push(["theme", document.documentElement.classList.contains("dark") ? "Mode clair" : "Mode sombre"]);
-  if (V3) it.push(["muet", S.muet ? "Remettre la musique" : "Couper la musique"]);
+  if (V3) it.push(["muet", S.muet ? "Remettre la musique de Mimik" : "Couper la musique de Mimik"]);
   it.push(online() ? ["chat", "Chat du salon"] : ["net", "Jouer à distance"]);
   if (G && !isGuest()) it.push(["stop", "Arrêter la partie", 1]);
   if (online()) it.push(["quit", isHost() ? "Fermer le salon" : "Quitter le salon", 1]);
@@ -6471,8 +6474,8 @@ const lisRegle = (m, tourne) => {
 };
 $("rgU").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (b && b.dataset.u !== uni(rgM)) { lisRegle({ soir: "uc", poke: PMODES[0], bt: ZMODES[0], an: AMODES[0], av: "rcl" }[b.dataset.u], true); paint(); } });
 $("rgJ").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && b.dataset.m !== rgM) { lisRegle(b.dataset.m, true); paint(); } });
-const VOLS = { vol: "Tout", vmu: "Musique", vbr: "Bruitages", zvol: "Blind test" };
-const CURS = { vol: "Tout le site", vmu: "Toute la musique", vbr: "Tous les bruitages", zvol: "Blind test", vm: "Musique des combats", vb: "Bruitages des combats", vc: "Cris des Pokémon" };
+const VOLS = { vol: "Tout", vmu: "Mimik", vm: "Pokémon", zvol: "Blind test", vbr: "Bruitages" };
+const CURS = { vol: "Tout le site", vmu: "Musique de Mimik", vm: "Musique de Pokémon", zvol: "Musique du blind test", vbr: "Tous les bruitages", vb: "Bruitages des combats", vc: "Cris des Pokémon" };
 function paintReglages() {
   const d = RACINE.classList.contains("dark");
   if (!$("curs").children.length) $("curs").innerHTML = "<h3>Le son</h3>" + lignesV(CURS, "ligne");
@@ -6803,7 +6806,7 @@ if (porte) {
   document.body.insertAdjacentHTML("beforeend", `<button id="porte" aria-label="Entrer"></button>`);
   setTimeout(() => { const p = $("porte"); if (p && !V3) p.remove(); }, 15000);
 }
-import("./monde/monde.js?v=16").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
+import("./monde/monde.js?v=17").then(m => m.ouvre($("ville"), { base: "monde/", PARTS, COLORS }, S.me.look)).then(async v => {
   drawUnis();
   await Promise.race([document.fonts.load("40px Anton"), new Promise(r => setTimeout(r, 2500))]);
   v.M.affiche(avatar(S.me.look));
